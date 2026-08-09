@@ -1,0 +1,49 @@
+{
+  "completed_pairs": 6,
+  "in_progress_pairs": 0,
+  "missing_pairs": 0,
+  "pairs": [
+    {
+      "d": 10,
+      "N": 100,
+      "status": "completed",
+      "completed_configs": 1,
+      "best_valid_label_mse": 13.02818208694458
+    },
+    {
+      "d": 10,
+      "N": 200,
+      "status": "completed",
+      "completed_configs": 1,
+      "best_valid_label_mse": 12.918649463653564
+    },
+    {
+      "d": 10,
+      "N": 500,
+      "status": "completed",
+      "completed_configs": 1,
+      "best_valid_label_mse": 12.898799152374268
+    },
+    {
+      "d": 10,
+      "N": 1000,
+      "status": "completed",
+      "completed_configs": 1,
+      "best_valid_label_mse": 12.841975002288818
+    },
+    {
+      "d": 10,
+      "N": 2000,
+      "status": "completed",
+      "completed_configs": 1,
+      "best_valid_label_mse": 12.945013561248778
+    },
+    {
+      "d": 10,
+      "N": 5000,
+      "status": "completed",
+      "completed_configs": 1,
+      "best_valid_label_mse": 12.894812412261963
+    }
+  ]
+}

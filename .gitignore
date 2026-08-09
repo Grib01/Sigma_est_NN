@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local outputs produced by the scripts.
+results/
+plots/
+hyperparameters/results/
+figures/plot_prediction/
+figures/cv_rate/

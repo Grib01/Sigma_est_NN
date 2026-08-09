@@ -1,0 +1,2 @@
+d,n_train_paths,n_valid_paths,n_test_paths,interval_radius,interval_radius_rule,degree,k_values,penalty_kappa,selection_variant,n_success,valid_true_mse_mean,test_true_mse_mean,valid_label_mse_mean,test_label_mse_mean,best_epoch_mean,checkpoint_path
+1,2000,1000,1000,3.0,fixed,3,1-2-4-8-16-32,4.0,repeated_compact,50,0.3263717998516906,0.3284105632221873,14.905092386812605,14.846074103818708,0.0,

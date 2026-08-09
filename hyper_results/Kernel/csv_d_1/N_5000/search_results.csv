@@ -1,0 +1,2 @@
+d,n_train_paths,n_valid_paths,n_test_paths,kernel,c_diff,n_success,valid_true_mse_mean,test_true_mse_mean,valid_label_mse_mean,test_label_mse_mean,best_epoch_mean,checkpoint_path
+1,5000,1000,1000,product_triangular_direct,1.0,50,0.005323615451305847,0.0062909251303121,14.545164519438224,14.498945369535384,0.0,

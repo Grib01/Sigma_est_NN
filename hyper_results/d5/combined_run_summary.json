@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-05T12:27:40Z",
+  "out_dir": "hyper_results/d5",
+  "methods": {
+    "paper": {
+      "method": "paper",
+      "out_dir": "hyper_results/d5",
+      "run_context_path": "hyper_results/d5/paper/run_context.json",
+      "best_parameters_path": "hyper_results/d5/paper/best_parameters.json",
+      "run_summary_path": "hyper_results/d5/paper/run_summary.json",
+      "run_summary": {
+        "completed_pairs": 6,
+        "in_progress_pairs": 0,
+        "missing_pairs": 0,
+        "pairs": [
+          {
+            "d": 5,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.238435688018798
+          },
+          {
+            "d": 5,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.189537525177002
+          },
+          {
+            "d": 5,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.20034408569336
+          },
+          {
+            "d": 5,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.138415050506591
+          },
+          {
+            "d": 5,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.205818214416503
+          },
+          {
+            "d": 5,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.161726093292236
+          }
+        ]
+      },
+      "budget_stopped": false
+    },
+    "identity": {
+      "method": "identity",
+      "out_dir": "hyper_results/d5",
+      "run_context_path": "hyper_results/d5/identity/run_context.json",
+      "best_parameters_path": "hyper_results/d5/identity/best_parameters.json",
+      "run_summary_path": "hyper_results/d5/identity/run_summary.json",
+      "run_summary": {
+        "completed_pairs": 6,
+        "in_progress_pairs": 0,
+        "missing_pairs": 0,
+        "pairs": [
+          {
+            "d": 5,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.251060295104981
+          },
+          {
+            "d": 5,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.194609146118164
+          },
+          {
+            "d": 5,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.204364795684814
+          },
+          {
+            "d": 5,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.141021099090576
+          },
+          {
+            "d": 5,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.207777576446533
+          },
+          {
+            "d": 5,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.16267520904541
+          }
+        ]
+      },
+      "budget_stopped": false
+    },
+    "qv_average": {
+      "method": "qv_average",
+      "out_dir": "hyper_results/d5",
+      "run_context_path": "hyper_results/d5/qv_average/run_context.json",
+      "best_parameters_path": "hyper_results/d5/qv_average/best_parameters.json",
+      "run_summary_path": "hyper_results/d5/qv_average/run_summary.json",
+      "run_summary": {
+        "completed_pairs": 6,
+        "in_progress_pairs": 0,
+        "missing_pairs": 0,
+        "pairs": [
+          {
+            "d": 5,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.239518814086914
+          },
+          {
+            "d": 5,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.192096672058106
+          },
+          {
+            "d": 5,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.203950290679932
+          },
+          {
+            "d": 5,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.141586093902587
+          },
+          {
+            "d": 5,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.208514766693115
+          },
+          {
+            "d": 5,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.163102664947509
+          }
+        ]
+      },
+      "budget_stopped": false
+    }
+  }
+}

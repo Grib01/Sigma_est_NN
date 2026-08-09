@@ -1,0 +1,2 @@
+d,n_train_paths,n_valid_paths,n_test_paths,hidden_dims,lr,weight_decay,batch_size,zeta,eps,n_success,valid_true_mse_mean,test_true_mse_mean,valid_label_mse_mean,test_label_mse_mean,best_epoch_mean,checkpoint_path
+2,5000,1000,1000,"16,32,32,16",0.001,0.0,256,1.0,0.001,50,0.08657561243046075,0.08623821534216404,13.398829326629638,13.37982032775879,91.44,checkpoints/best_model_qv_average_d2_N5000.npz

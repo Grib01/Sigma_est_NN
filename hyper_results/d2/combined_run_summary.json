@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-06-25T00:18:48Z",
+  "out_dir": "hyper_results/d2",
+  "methods": {
+    "paper": {
+      "method": "paper",
+      "out_dir": "hyper_results/d2",
+      "run_context_path": "hyper_results/d2/paper/run_context.json",
+      "best_parameters_path": "hyper_results/d2/paper/best_parameters.json",
+      "run_summary_path": "hyper_results/d2/paper/run_summary.json",
+      "run_summary": {
+        "completed_pairs": 12,
+        "in_progress_pairs": 0,
+        "missing_pairs": 0,
+        "pairs": [
+          {
+            "d": 1,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 14.635790195465088
+          },
+          {
+            "d": 1,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 14.518760375976562
+          },
+          {
+            "d": 1,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 14.595150604248047
+          },
+          {
+            "d": 1,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 14.48288158416748
+          },
+          {
+            "d": 1,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 14.528935890197754
+          },
+          {
+            "d": 1,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 14.502126369476319
+          },
+          {
+            "d": 2,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.270355720520019
+          },
+          {
+            "d": 2,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.265514297485351
+          },
+          {
+            "d": 2,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.292334384918213
+          },
+          {
+            "d": 2,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.314572677612304
+          },
+          {
+            "d": 2,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.352451038360595
+          },
+          {
+            "d": 2,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.316072082519531
+          }
+        ]
+      },
+      "budget_stopped": false
+    },
+    "identity": {
+      "method": "identity",
+      "out_dir": "hyper_results/d2",
+      "run_context_path": "hyper_results/d2/identity/run_context.json",
+      "best_parameters_path": "hyper_results/d2/identity/best_parameters.json",
+      "run_summary_path": "hyper_results/d2/identity/run_summary.json",
+      "run_summary": {
+        "completed_pairs": 12,
+        "in_progress_pairs": 0,
+        "missing_pairs": 0,
+        "pairs": [
+          {
+            "d": 1,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.496183910369872
+          },
+          {
+            "d": 1,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.370572967529297
+          },
+          {
+            "d": 1,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.443772640228271
+          },
+          {
+            "d": 1,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.215657863616944
+          },
+          {
+            "d": 1,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.175914630889892
+          },
+          {
+            "d": 1,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.104577236175537
+          },
+          {
+            "d": 2,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.388572998046875
+          },
+          {
+            "d": 2,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.391487560272218
+          },
+          {
+            "d": 2,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.38854019165039
+          },
+          {
+            "d": 2,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.386061153411866
+          },
+          {
+            "d": 2,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.442422275543214
+          },
+          {
+            "d": 2,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.385627460479736
+          }
+        ]
+      },
+      "budget_stopped": false
+    },
+    "qv_average": {
+      "method": "qv_average",
+      "out_dir": "hyper_results/d2",
+      "run_context_path": "hyper_results/d2/qv_average/run_context.json",
+      "best_parameters_path": "hyper_results/d2/qv_average/best_parameters.json",
+      "run_summary_path": "hyper_results/d2/qv_average/run_summary.json",
+      "run_summary": {
+        "completed_pairs": 12,
+        "in_progress_pairs": 0,
+        "missing_pairs": 0,
+        "pairs": [
+          {
+            "d": 1,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.505222263336181
+          },
+          {
+            "d": 1,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.397637405395507
+          },
+          {
+            "d": 1,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.361219749450683
+          },
+          {
+            "d": 1,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.39407953262329
+          },
+          {
+            "d": 1,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.10510398864746
+          },
+          {
+            "d": 1,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 15.280656490325928
+          },
+          {
+            "d": 2,
+            "N": 100,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.382151412963868
+          },
+          {
+            "d": 2,
+            "N": 200,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.396436214447021
+          },
+          {
+            "d": 2,
+            "N": 500,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.430205726623536
+          },
+          {
+            "d": 2,
+            "N": 1000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.435796146392823
+          },
+          {
+            "d": 2,
+            "N": 2000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.455089111328125
+          },
+          {
+            "d": 2,
+            "N": 5000,
+            "status": "completed",
+            "completed_configs": 1,
+            "best_valid_label_mse": 13.398829326629638
+          }
+        ]
+      },
+      "budget_stopped": false
+    }
+  }
+}

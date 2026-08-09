@@ -1,0 +1,2 @@
+d,n_train_paths,n_valid_paths,n_test_paths,hidden_dims,lr,weight_decay,batch_size,zeta,eps,n_success,valid_true_mse_mean,test_true_mse_mean,valid_label_mse_mean,test_label_mse_mean,best_epoch_mean,checkpoint_path
+10,200,1000,1000,"16,32,32,16",0.001,0.0,128,3.0,0.001,50,0.08643781952559948,0.08570866860449314,12.918649463653564,12.99978775024414,71.28,checkpoints/best_model_identity_d10_N200.npz

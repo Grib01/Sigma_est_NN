@@ -1,0 +1,2 @@
+d,n_train_paths,n_valid_paths,n_test_paths,hidden_dims,lr,weight_decay,batch_size,zeta,eps,n_success,valid_true_mse_mean,test_true_mse_mean,valid_label_mse_mean,test_label_mse_mean,best_epoch_mean,checkpoint_path
+2,1000,1000,1000,"16,32,32,16",0.001,0.0,256,1.0,0.001,50,0.007276857951655984,0.007279952745884657,13.314572677612304,13.315647411346436,85.44,checkpoints/best_model_paper_d2_N1000.npz
