@@ -1,0 +1,2 @@
+d,n_train_paths,n_valid_paths,n_test_paths,hidden_dims,activation,weight_sparsity,lr,weight_decay,batch_size,zeta,eps,active_parameter_count,total_parameter_count,n_success,valid_true_mse_mean,test_true_mse_mean,valid_label_mse_mean,test_label_mse_mean,best_epoch_mean,checkpoint_path
+2,100,1000,1000,"16,32,32,16",tanh,0.0,0.001,0.0,256,3.0,0.001,2227,2227,50,0.030167568195611238,0.03037308532744646,13.37068738937378,13.396699504852295,84.8,/Users/Mathis/Recherche/Sigma_est_NN/hyper_results/d2_architecture_sweep/paper/checkpoints/best_model_paper_d2_N100_fb276260c335c79b.npz

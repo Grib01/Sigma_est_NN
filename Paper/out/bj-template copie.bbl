@@ -1,0 +1,206 @@
+\begin{thebibliography}{16}
+% BibTex style file: imsart-nameyear.bst, 2017-11-03
+% Default style options (sort=1,type=nameyear).
+% Used options (sort=1,type=nameyear).
+
+\bibitem[\protect\citeauthoryear{Aronson}{1968}]{aronson_1968}
+\begin{barticle}[author]
+\bauthor{\bsnm{Aronson},~\bfnm{Donald~G.}\binits{D.~G.}}
+(\byear{1968}).
+\btitle{Non-negative Solutions of Linear Parabolic Equations}.
+\bjournal{Annali della Scuola Normale Superiore di Pisa}
+\bvolume{22}
+\bpages{607--694}.
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Bandi and Moloche}{2018}]{BandiMoloche2018}
+\begin{barticle}[author]
+\bauthor{\bsnm{Bandi},~\bfnm{Federico~M.}\binits{F.~M.}} \AND
+  \bauthor{\bsnm{Moloche},~\bfnm{Guillermo}\binits{G.}}
+(\byear{2018}).
+\btitle{On the Functional Estimation of Multivariate Diffusion Processes}.
+\bjournal{Econometric Theory}
+\bvolume{34}
+\bpages{896--946}.
+\bdoi{10.1017/S0266466617000305}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Chui and Quak}{1992}]{chui_quak_1992}
+\begin{bincollection}[author]
+\bauthor{\bsnm{Chui},~\bfnm{Charles~K.}\binits{C.~K.}} \AND
+  \bauthor{\bsnm{Quak},~\bfnm{Ewald}\binits{E.}}
+(\byear{1992}).
+\btitle{Wavelets on a Bounded Interval}.
+In \bbooktitle{Numerical Methods in Approximation Theory},
+\bvolume{9}
+\bpages{53--75}.
+\bpublisher{Birkh{\"a}user}, \baddress{Basel}.
+\end{bincollection}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Chui and Wang}{1992}]{chui_wang_1992}
+\begin{barticle}[author]
+\bauthor{\bsnm{Chui},~\bfnm{Charles~K.}\binits{C.~K.}} \AND
+  \bauthor{\bsnm{Wang},~\bfnm{Jianzhong}\binits{J.}}
+(\byear{1992}).
+\btitle{On Compactly Supported Spline Wavelets and a Duality Principle}.
+\bjournal{Transactions of the American Mathematical Society}
+\bvolume{330}
+\bpages{903--915}.
+\bdoi{10.1090/S0002-9947-1992-1045427-5}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Comte, Genon-Catalot and
+  Rozenholc}{2007}]{ComteGenonCatalotRozenholc2007}
+\begin{barticle}[author]
+\bauthor{\bsnm{Comte},~\bfnm{Fabienne}\binits{F.}},
+  \bauthor{\bsnm{Genon-Catalot},~\bfnm{Valentine}\binits{V.}} \AND
+  \bauthor{\bsnm{Rozenholc},~\bfnm{Yves}\binits{Y.}}
+(\byear{2007}).
+\btitle{Penalized Nonparametric Mean Square Estimation of the Coefficients of
+  Diffusion Processes}.
+\bjournal{Bernoulli}
+\bvolume{13}
+\bpages{514--543}.
+\bdoi{10.3150/07-BEJ5173}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{De~Ryck, Lanthaler and
+  Mishra}{2021}]{deryck_2021}
+\begin{barticle}[author]
+\bauthor{\bsnm{De~Ryck},~\bfnm{Tim}\binits{T.}},
+  \bauthor{\bsnm{Lanthaler},~\bfnm{Samuel}\binits{S.}} \AND
+  \bauthor{\bsnm{Mishra},~\bfnm{Siddhartha}\binits{S.}}
+(\byear{2021}).
+\btitle{On the approximation of functions by tanh neural networks}.
+\bjournal{Neural Networks}
+\bvolume{143}
+\bpages{732--750}.
+\bdoi{10.1016/j.neunet.2021.08.015}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Ella-Mintsa}{2024}]{EllaMintsa2024}
+\begin{barticle}[author]
+\bauthor{\bsnm{Ella-Mintsa},~\bfnm{Eddy}\binits{E.}}
+(\byear{2024}).
+\btitle{Nonparametric Estimation of the Diffusion Coefficient from i.i.d. {SDE}
+  Paths}.
+\bjournal{Statistical Inference for Stochastic Processes}
+\bvolume{27}
+\bpages{585--640}.
+\bdoi{10.1007/s11203-024-09310-9}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Florens-Zmirou}{1993}]{FlorensZmirou1993}
+\begin{barticle}[author]
+\bauthor{\bsnm{Florens-Zmirou},~\bfnm{Dani{\`e}le}\binits{D.}}
+(\byear{1993}).
+\btitle{On Estimating the Diffusion Coefficient from Discrete Observations}.
+\bjournal{Journal of Applied Probability}
+\bvolume{30}
+\bpages{790--804}.
+\bdoi{10.2307/3214513}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Freedman}{1975}]{freedman_1975}
+\begin{barticle}[author]
+\bauthor{\bsnm{Freedman},~\bfnm{David~A.}\binits{D.~A.}}
+(\byear{1975}).
+\btitle{On Tail Probabilities for Martingales}.
+\bjournal{The Annals of Probability}
+\bvolume{3}
+\bpages{100--118}.
+\bdoi{10.1214/aop/1176996452}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Genon-Catalot}{1990}]{GenonCatalot1990}
+\begin{barticle}[author]
+\bauthor{\bsnm{Genon-Catalot},~\bfnm{Valentine}\binits{V.}}
+(\byear{1990}).
+\btitle{Maximum Contrast Estimation for Diffusion Processes from Discrete
+  Observations}.
+\bjournal{Statistics}
+\bvolume{21}
+\bpages{99--116}.
+\bdoi{10.1080/02331889008802231}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Hoffmann}{1999}]{Hoffmann1999Lp}
+\begin{barticle}[author]
+\bauthor{\bsnm{Hoffmann},~\bfnm{Marc}\binits{M.}}
+(\byear{1999}).
+\btitle{{$L_p$} Estimation of the Diffusion Coefficient}.
+\bjournal{Bernoulli}
+\bvolume{5}
+\bpages{447--481}.
+\bdoi{10.2307/3318712}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Revuz and Yor}{1999}]{revuz_yor}
+\begin{bbook}[author]
+\bauthor{\bsnm{Revuz},~\bfnm{Daniel}\binits{D.}} \AND
+  \bauthor{\bsnm{Yor},~\bfnm{Marc}\binits{M.}}
+(\byear{1999}).
+\btitle{Continuous Martingales and Brownian Motion},
+\bedition{Third} ed.
+\bpublisher{Springer}, \baddress{Berlin}.
+\end{bbook}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Schmidt-Hieber}{2020}]{SchmidtHieber2020}
+\begin{barticle}[author]
+\bauthor{\bsnm{Schmidt-Hieber},~\bfnm{Johannes}\binits{J.}}
+(\byear{2020}).
+\btitle{Nonparametric regression using deep neural networks with {ReLU}
+  activation function}.
+\bjournal{The Annals of Statistics}
+\bvolume{48}
+\bpages{1875--1897}.
+\bdoi{10.1214/19-AOS1875}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Suzuki}{2018}]{suzuki_2019}
+\begin{barticle}[author]
+\bauthor{\bsnm{Suzuki},~\bfnm{Taiji}\binits{T.}}
+(\byear{2018}).
+\btitle{Adaptivity of deep {ReLU} network for learning in {B}esov and mixed
+  smooth {B}esov spaces: optimal rate and curse of dimensionality}.
+\bjournal{arXiv:1810.08033}.
+\bnote{Proceedings of ICLR 2019}.
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Tsybakov}{2009}]{tsybakov_2009}
+\begin{bbook}[author]
+\bauthor{\bsnm{Tsybakov},~\bfnm{Alexandre~B.}\binits{A.~B.}}
+(\byear{2009}).
+\btitle{Introduction to Nonparametric Estimation}.
+\bpublisher{Springer}, \baddress{New York}.
+\bdoi{10.1007/b13794}
+\end{bbook}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Vyb{\'i}ral}{2006}]{vybiral_2006}
+\begin{barticle}[author]
+\bauthor{\bsnm{Vyb{\'i}ral},~\bfnm{Jan}\binits{J.}}
+(\byear{2006}).
+\btitle{Function spaces with dominating mixed smoothness}.
+\bjournal{Dissertationes Mathematicae}
+\bvolume{436}
+\bpages{1--73}.
+\bdoi{10.4064/dm436-0-1}
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}

@@ -11,6 +11,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
+from .architecture import apply_sparsity_masks, active_parameter_count, total_parameter_count
 from .spodnet_model import IdentitySpodNetDiffusionNet
 from .runtime import (
     autocast_context,
@@ -77,6 +78,10 @@ class TrainConfig:
     zeta: float = 1.0
     eps: float = 1e-4
     init_matrix: str = "identity"
+    activation: str = "tanh"
+    weight_sparsity: float = 0.0
+    mask_seed: int | None = None
+    model_seed: int | None = None
     device: str = "auto"
     amp_dtype: str = "auto"
     compile_model: bool = True
@@ -98,6 +103,8 @@ class TrainArtifacts:
     best_valid_true_mse: float
     best_epoch: int
     history: list[dict[str, float]]
+    active_parameter_count: int = 0
+    total_parameter_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -122,6 +129,10 @@ def train_config_to_dict(train_config: TrainConfig) -> dict[str, Any]:
         "zeta": train_config.zeta,
         "eps": train_config.eps,
         "init_matrix": train_config.init_matrix,
+        "activation": train_config.activation,
+        "weight_sparsity": train_config.weight_sparsity,
+        "mask_seed": train_config.mask_seed,
+        "model_seed": train_config.model_seed,
         "device": train_config.device,
         "amp_dtype": train_config.amp_dtype,
         "compile_model": train_config.compile_model,
@@ -144,6 +155,10 @@ def train_config_from_dict(payload: dict[str, Any]) -> TrainConfig:
         zeta=float(payload["zeta"]),
         eps=float(payload["eps"]),
         init_matrix=str(payload.get("init_matrix", "identity")),
+        activation=str(payload.get("activation", "tanh")),
+        weight_sparsity=float(payload.get("weight_sparsity", 0.0)),
+        mask_seed=(None if payload.get("mask_seed") is None else int(payload["mask_seed"])),
+        model_seed=(None if payload.get("model_seed") is None else int(payload["model_seed"])),
         device=str(payload.get("device", "auto")),
         amp_dtype=str(payload.get("amp_dtype", "auto")),
         compile_model=bool(payload.get("compile_model", True)),
@@ -206,6 +221,9 @@ def load_model_checkpoint(checkpoint_path: Path, *, device: str = "cpu") -> Load
             zeta=train_config.zeta,
             eps=train_config.eps,
             init_matrix=train_config.init_matrix,
+            activation=train_config.activation,
+            weight_sparsity=train_config.weight_sparsity,
+            mask_seed=train_config.mask_seed if train_config.mask_seed is not None else train_config.model_seed,
         )
 
         ordered_state_dict: OrderedDict[str, torch.Tensor] = OrderedDict()
@@ -391,6 +409,12 @@ def train_model(
         raise ValueError("num_workers must be non-negative.")
     if train_config.grad_clip_norm is not None and train_config.grad_clip_norm <= 0.0:
         raise ValueError("grad_clip_norm must be positive when provided.")
+    if train_config.model_seed is not None:
+        seed = int(train_config.model_seed)
+        np.random.seed(seed % (2**32 - 1))
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
 
     resolved_device = resolve_device(train_config.device)
     configure_torch_runtime(resolved_device)
@@ -416,6 +440,9 @@ def train_model(
         zeta=train_config.zeta,
         eps=train_config.eps,
         init_matrix=train_config.init_matrix,
+        activation=train_config.activation,
+        weight_sparsity=train_config.weight_sparsity,
+        mask_seed=train_config.mask_seed if train_config.mask_seed is not None else train_config.model_seed,
         initial_matrix=_spodnet_initial_matrix_from_labels(
             y_train_tensor,
             d=d,
@@ -452,6 +479,7 @@ def train_model(
             if train_config.grad_clip_norm is not None:
                 torch.nn.utils.clip_grad_norm_(base_model.parameters(), max_norm=train_config.grad_clip_norm)
             optimizer.step()
+            apply_sparsity_masks(base_model)
 
             batch_losses.append(float(loss.detach().item()))
 
@@ -530,4 +558,6 @@ def train_model(
         best_valid_true_mse=float(best_valid_true_mse),
         best_epoch=best_epoch,
         history=history,
+        active_parameter_count=active_parameter_count(base_model),
+        total_parameter_count=total_parameter_count(base_model),
     )

@@ -1,0 +1,1864 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[english,french]{babel}
+\frenchsetup{ItemLabels=\textendash}
+\usepackage{amsmath,amssymb}
+\usepackage[left=2.2cm,right=2.2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{fvextra}
+\usepackage{longtable,booktabs,array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single,rulecolor=\color{black!35},breaksymbolleft={},breaksymbolright={}}
+\DeclareMathOperator{\softplus}{softplus}
+\newcommand{\etq}[1]{\textsf{\small[#1]}}
+\newcommand{\avant}{\noindent\textsc{avant}}
+\newcommand{\apres}{\noindent\textsc{après}}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt}
+
+\title{Réponse au rapport du referee (EMS, \emph{Mathematical Statistics and Learning})\\[4pt]\large Propositions de correction du manuscrit « Minimax estimation of the diffusion coefficient of a multidimensional stochastic process via neural networks »}
+\author{}
+\date{19 octobre 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{En bref}
+
+Le referee a raison sur l'essentiel. Sa revendication de priorité est fondée : Hoffmann et Ray écrivent eux-mêmes « the first minimax results for estimating the diffusion coefficient in a multidimensional setting ». Il a aussi raison sur l'énoncé $d=1$ non démontré, sur l'inutilité de la contrainte $\mathcal C^+$ et de la saturation $\zeta$, et sur la longueur. Un seul point est refusé (M3(e)). Un point reste ouvert : l'invariance de la condition (c) par changement de $\mathfrak c_{\mathrm{stab}}$ quand $d\ge2$ \etq{gap}. Le théorème principal est inchangé : même logarithme dans les deux bornes, centré sur le réseau de neurones.
+
+Les étiquettes \etq{proved}, \etq{cited}, \etq{conjecture} et \etq{gap} qualifient les affirmations mathématiques de ce rapport. Elles ne figurent jamais dans le texte proposé pour le papier.
+
+\section{Fichiers}
+
+Les chemins du prompt étaient tronqués. Ont été utilisés : \texttt{rapport\_referee\_EMS.md} (racine du projet) et, dans le dossier \texttt{Recherche/Sigma\_est\_NN/Paper/}, les fichiers \texttt{main.tex}, \texttt{references.bib} et \texttt{Guidelines-Journals.pdf}. Le rapport, \texttt{main.tex} (2314 lignes) et le PDF compilé (70 pages) ont été lus en entier.
+
+\textbf{Aucun fichier du papier original n'est modifié.} La copie corrigée est livrée avec ce rapport, dans le même dossier de sortie :
+\begin{Verbatim}[frame=none]
+manuscrit_corrige.pdf
+manuscrit_corrige_sources.zip
+\end{Verbatim}
+L'archive contient le manuscrit source, sa bibliographie et les fichiers nécessaires à la compilation.
+Les blocs « avant » de la section~\ref{sec:blocs} ont été extraits automatiquement de \texttt{main.tex} : chacun est une sous-chaîne qui y apparaît exactement une fois. Les numéros de ligne renvoient à \texttt{main.tex} dans son état du 18 octobre 2026.
+
+\section{Tableau récapitulatif}
+
+{\small
+\begin{longtable}{@{}P{1.7cm}P{2.3cm}P{6.6cm}P{4.3cm}@{}}
+\toprule
+n° & verdict & ce qui change & blocs (lignes de \texttt{main.tex})\\
+\midrule
+\endhead
+M1(a) & partielle & (a) et (b) remplaçables par des bornes sur les dérivées de $a$ (Cor~3.6) ; invariance de (c) déclarée ouverte & I7 (148), A21 (628), C5 (881), E6 (2194)\\
+M1(b) & acceptée & dépendance aux axes de $Q$ dite explicitement & C5 (881)\\
+M1(c) & acceptée (identification partielle) & Prop~2.15 : $m$ dérivées par variable $\Rightarrow$ (b) $\Rightarrow C^{m-1}$ & A21 (628), A22 (632)\\
+M1(d) & acceptée & abstract et introduction ; sous-classe des bosses (Cor~3.5) & F3, I7, C5, E6\\
+M2 & acceptée & abstract, introduction, discussion & F3, I1, I6, A14, G1\\
+M3(a) & acceptée & priorité corrigée ; Hoffmann--Ray et taux de Ren et al. & I9 (162), I11 (201--205), G1\\
+M3(b) & acceptée & Genon-Catalot--Jacod, Nickl, Oga--Koike & I8 (153), I9 (162)\\
+M3(c) & partielle & Bölcskei et al., Suzuki, Montanelli--Du, Neumann 2000, Donoho--Johnstone 1994 ajoutés ; cinq autres non ajoutés & I12 (206), G1 (2203), G2 (2209)\\
+M3(d) & acceptée & contribution (i) présentée comme variante $LDL^\top$ (Pinheiro--Bates, SpodNet) & I10 (193--200)\\
+M3(e) & rejetée & Massart 2007 non consultable ; la preuve de dix lignes reste & --\\
+M4(a) & acceptée & phrase sur l'entraînement corrigée ; constantes de l'estimateur listées & B7 (739--750), G9 (2290)\\
+M4(b) & acceptée & paragraphe « role of the neural networks » & G5 (2242)\\
+M4(c) & acceptée & $\zeta$, $\kappa$ et la contrainte $\mathcal C^+$ supprimés & I5, I14, A6--A12, A19, A20, B2--B5, C4, D2--D5, E1, G6\\
+M4(d) & partielle & commentaire seulement, pas de remplacement prouvé & G9\\
+M5 & acceptée (rétrogradation) & énoncé $d=1$ remplacé par une attente explicite ; conclusion adoucie & G3 (2227--2237)\\
+M6(a) & acceptée & reformulation & G7 (2282)\\
+M6(b) & acceptée & sous-échantillonnage et question ouverte & C5 (881), G7\\
+M6(c) & acceptée & lecture de la borne droite de la fenêtre & G7\\
+M7 longueur & partielle & plan détaillé (section~\ref{sec:plan}), non appliqué & --\\
+M7 énoncé informel & acceptée & contribution (ii) & I11\\
+M7 perte $L_2(Q)$ & acceptée & Cor~3.4 et sa preuve & C5, E6\\
+m1 & acceptée & titre & F1 (33)\\
+m2 & acceptée & abstract & F3 (108)\\
+m3 & acceptée & $b$ non supposée connue ; Cor~3.7 & I2 (121), C5, E6, G8\\
+m4 & acceptée & hypothèse sur $\nu$ affaiblie & I4 (138), A2--A4, C4, D2, E2, E3\\
+m5 & acceptée & « Notation » & A1 (217)\\
+m6 & acceptée & localisateur Aronson & A5 (311)\\
+m7 & acceptée & base fixée & A15 (449)\\
+m8 & acceptée & Th.~3.2 de Jia retiré ; convention d'ordre & A16, A17, A18\\
+m9 & acceptée & « parameter class », « approximation order » & A13, A14, I6, I13\\
+m10 & acceptée, modifiée & énoncé démontré à la place de l'affirmation non sourcée & A22 (632)\\
+m11 & acceptée & Remarque devenue Définition~2.23 & B7, C3, D1, E5\\
+m12 & acceptée & non-uniformité en $R$ & C4 (879)\\
+m13 & acceptée & tableau de la fenêtre & C2 (859)\\
+m14 & partielle & $\kappa_F=2+\kappa_1(2d+m+1)$ ; $\kappa_1$ non chiffré & D4 (1114), C4\\
+m15 & sans objet & l'estimation visée est supprimée (M4) & D3\\
+m16 & acceptée & heuristique précisée & D6 (1331)\\
+m17 & identique à M6(a) & & G7\\
+m18 & partielle & $L$, $\Lambda_k$, $\eta$, $J$, $s$, $\rho$ (Lemme~5.5) renommés ; $p_d$, $p_a$, $\rho_t$, $\rho$, $\rho_r$, $\varepsilon$ gardés & R1--R5, R2b, G1\\
+m19 & acceptée & Corollaire~6.2 et sa preuve & G4 (2240)\\
+m20 & acceptée & dérive déplacée en section~3 & G8, C5\\
+m21 & partielle & « Paper No.~17 », Donoho--Johnstone 1994, références d'application réduites ; noms Ella-Mintsa et clé Zhao gardés & I3, G2, \texttt{.bib}\\
+m22 & acceptée & codes MSC secondaires & F2 (97)\\
+m23 & acceptée & table des matières & F4\\
+coquilles & acceptées sauf deux & fixed-depth, « fill this gap », contribution (i), $\lVert\theta\rVert_0$, sélection mesurable, budget condition, approximation order ; refus : orthographe en -ize, théorème de Hörmander & F3, I9, I10, B1, B6, D7, G1\\
+\bottomrule
+\end{longtable}
+}
+
+\section{Vérifications et décisions, point par point}
+
+\subsection{M3 (littérature), traité en premier}
+
+\textbf{Hoffmann--Ray} \etq{cited}. Crossref : PTRF 191 (2025), no.~1--2, 103--180, DOI \texttt{10.1007/s00440-024-01317-w}. Contenu lu sur arXiv:2211.12267v3 :
+\begin{itemize}
+\item diffusion réfléchie dans un domaine convexe borné de $\mathbb R^d$, de dérive $\nabla f$ et de coefficient $2f I_d$, avec $f$ scalaire ;
+\item un seul chemin, observé à haute fréquence ($D=N^{-a}$, $a\in(1/2,1)$) ;
+\item Th.~6 : borne inférieure $N^{-2s/(2s+d)}$ sur les boules de Hölder ;
+\item Th.~10 : borne supérieure pour des moindres carrés pénalisés en ondelettes ;
+\item les auteurs écrivent : « these are the first minimax results for estimating the diffusion coefficient in a multidimensional setting ».
+\end{itemize}
+La phrase de la ligne 205 est donc fausse. La version publiée est en CC-BY, mais Springer bloque l'accès automatique : la concordance des numéros de théorèmes avec arXiv n'a pas pu être vérifiée. Ces numéros ne figurent donc pas dans le papier.
+
+\textbf{Ren et al.} \etq{cited, arXiv:2312.05793v1}. Un seul chemin ergodique, tenseur de diffusion complet. Leur Th.~4 donne $N^{-2s/(2s+d)}\log^3+\tau$. Ils comparent ce taux à celui de la régression, mais ne démontrent pas de borne inférieure dans le modèle de diffusion. Le referee a raison : le texte doit citer ce taux.
+
+\textbf{Autres références ajoutées, métadonnées vérifiées} \etq{cited} :
+\begin{itemize}
+\item Genon-Catalot et Jacod, AIHP 29 (1993), no.~1, 119--151 (Numdam) ;
+\item Nickl, AoS 52 (2024), no.~2, 519--549 ; résumé arXiv lu : diffusivité scalaire, basse fréquence ;
+\item Oga et Koike, SPA 170 (2024), Paper No.~104240 ; texte arXiv lu : un chemin long, haute fréquence ;
+\item Bölcskei, Grohs, Kutyniok et Petersen, SIMODS 1 (2019), 8--45 ; texte arXiv lu : activations sigmoïdales d'ordre au moins deux, ou versions lisses de ReLU, mais pas $\tanh$ ;
+\item Montanelli et Du, SIMODS 1 (2019), 78--92 ;
+\item Suzuki, ICLR 2019 (arXiv:1810.08033) ;
+\item Neumann, Statist. Sinica 10 (2000), no.~2, 399--431. \textbf{Seuls l'index de la revue et le résumé ont été consultés}, et le papier ne cite que le contenu du résumé ;
+\item Donoho et Johnstone, PTRF 99 (1994), 277--303 ;
+\item Pinheiro et Bates, Stat. Comput. 6 (1996), 289--296 ;
+\item Demko, Moss et Smith, Math. Comp. 43 (1984), 491--499 : métadonnées vérifiées, article non lu (le site de l'AMS bloque l'accès automatique). La référence est citée sans localisateur, et l'argument est redonné dans la preuve.
+\end{itemize}
+
+\textbf{Référence déjà présente dans le \texttt{.bib} mais jamais citée.} \texttt{PouliquenMassiasVayer2025} (SpodNet, ICLR 2025) construit des couches $\mathrm{SPD}\to\mathrm{SPD}$ par la condition de Schur \etq{cited, texte arXiv v4 lu}. Elle est très proche de la contribution (i) et doit être citée.
+
+\textbf{Références non ajoutées} (vérifiées, mais redondantes ou non essentielles) :
+\begin{itemize}
+\item Elbrächter et al., IEEE TIT 67 (2021), 2581--2623 ;
+\item Neumann et von Sachs, AoS 25 (1997), 38--76 ;
+\item Donoho, Johnstone, Kerkyacharian et Picard, AoS 24 (1996), 508--539 ;
+\item Kohler et Langer, AoS 49 (2021), 2231--2249 ;
+\item Nakada et Imaizumi : non vérifiée.
+\end{itemize}
+
+\textbf{Aronson, Théorème C} \etq{cited, PDF Numdam lu}. On le trouve en section~1 (« Preliminary Results »), \textbf{p.~616}, sous le titre « Interior Hölder Continuity » ; Aronson le reprend d'Aronson et Serrin. C'est exactement l'énoncé utilisé dans le Lemme~2.2(ii).
+
+\textbf{Codes MSC} : non revérifiés en ligne, car zbMATH refuse l'accès automatique. Ils sont à contrôler.
+
+\subsection{M1 et M2 (la classe)}
+
+\paragraph{(a) Indépendance par rapport à $(\mathfrak c_{\mathrm{stab}},\kappa)$.}
+Après la simplification de M4, $\kappa$ n'existe plus et $\mathcal A$ ne dépend que de $\mathfrak c_{\mathrm{stab}}$. Changer $\mathfrak c_{\mathrm{stab}}$ en $\mathfrak c'_{\mathrm{stab}}$ agit sur l'application latente par
+\begin{equation*}
+\Phi(\alpha,\xi)=(g(\alpha_1),\dots,g(\alpha_d),\xi),
+\qquad
+g(\alpha)=\softplus^{-1}\bigl(\softplus(\alpha)+\mathfrak c_{\mathrm{stab}}-\mathfrak c'_{\mathrm{stab}}\bigr),
+\end{equation*}
+La formule définit $g$ sur l'intervalle $I=\{\alpha\in\mathbb R:\softplus(\alpha)+\mathfrak c_{\mathrm{stab}}-\mathfrak c'_{\mathrm{stab}}>0\}$, où elle est de classe $C^\infty$ et strictement croissante. Cet intervalle contient les coordonnées latentes utilisées ici : si $a(x)\succeq\lambda I_d$, chaque complément de Schur successif $v_r(x)$ vérifie $v_r(x)\ge\lambda>\mathfrak c'_{\mathrm{stab}}$. En effet, pour la matrice principale $A_r=a(x)_{1:r,1:r}$, on a $A_r^{-1}\preceq\lambda^{-1}I_r$ et $v_r=(e_r^\top A_r^{-1}e_r)^{-1}\ge\lambda$ \etq{proved}.
+\begin{itemize}
+\item Conditions (a) et (b) : invariantes à constantes près. La Prop~2.15 montre que « $m$ dérivées bornées dans chaque variable » entraîne (b). Le Cor~3.6 remplace (a) et (b) par des bornes sur $\partial_r^ja$, $j\le m$, qui ne font pas intervenir $\mathcal A$, avec le même taux exact \etq{proved}.
+\item Condition (c) : \etq{gap}. Il faudrait que $g\circ h$ s'approche en $S^{-m}$ par $S$ termes dès que $h$ vérifie (b) et (c). Or (c) est une condition $\ell_{\tau,\infty}$ faible, avec $\tau=2/(2m+1)<1$, sur la ligne $1/\tau=m+\frac12$ : c'est un cadre quasi-Banach, en régularité mixte, que les théorèmes classiques de superposition ne couvrent pas. La caractérisation de (c) par un espace de Besov n'est même pas établie pour le système de Jia. La linéarisation $g(h)\approx g(h_{\mathrm{grossier}})+g'(\cdot)(h-h_{\mathrm{grossier}})$ crée des interactions entre niveaux hyperboliques, dont le nombre n'a pas pu être borné sans perte logarithmique. \etq{conjecture} : (c) est invariante à constantes près.
+\item Formulation honnête retenue, dans le texte placé après le Cor~3.6 : seule (c) dépend de $\mathcal A$. Les coordonnées latentes sont explicites : ce sont les entrées de $a$ au-dessus de la diagonale et les fonctions $\log(e^{v_r-\mathfrak c_{\mathrm{stab}}}-1)$, où $v_r$ est un rapport de mineurs principaux. En dimension un, la classe est intrinsèque (Prop~6.1). En dimension au moins deux, la question est ouverte.
+\end{itemize}
+
+\paragraph{(b) Dépendance aux axes de $Q$.} Acceptée : le texte le dit explicitement, dans le même passage.
+
+\paragraph{(c) Identification de la condition (b).}
+\begin{itemize}
+\item \etq{proved} On a l'encadrement $\{\lVert h\rVert_\infty\le K,\ \lVert\partial_r^mh\rVert_\infty\le K\ \forall r\}\subset(\mathrm b)$ avec $L_0=C_\partial K$ (Prop~2.15) ; dans l'autre sens, (b) est contenue dans une boule de $C^{m-1}$ (Lemme~2.12).
+\item \etq{proved, esquisse, lettre seulement} Le même argument de dualité, avec l'inégalité de Whitney à la place de Taylor, donne : boule de $B^m_{\infty,\infty}(Q)\subset(\mathrm b)$.
+\item \etq{conjecture} Pour $d\ge2$, (b) n'est pas contenue dans $B^m_{\infty,\infty}$. En effet, (b) autorise environ $(k+1)^{d-1}$ prewavelets de niveaux $|l|_\infty=k$ au même point. C'est cohérent avec Schäfer, Ullrich et Vedel (résumé arXiv:1912.08034 vérifié).
+\item Poids $m'$ à la place de $m$ : la preuve du Th~5.12 marche telle quelle (pour $m'\ge2$) et donne le logarithme si et seulement si $d/(d+2m')>1/(2m+1)$ \etq{proved}. La borne supérieure demanderait en revanche de refaire la section~4, car le contrôle $C^{m-1}$ du Lemme~2.12 n'est plus valable \etq{gap}. Ce point figure dans la lettre seulement.
+\end{itemize}
+
+\paragraph{(d) Exemple précis et position des sous-classes.}
+\begin{itemize}
+\item Cor~3.5 \etq{proved} : le taux est déjà minimax sur $\Sigma^m_{\mathrm{bump}}(R)$. Cette famille est formée des $a_J$, c'est-à-dire de la matrice $\mu I_d$ à laquelle on ajoute $s$ bosses de largeur $2^{-k}$ placées à des positions inconnues. Leurs normes de Sobolev mixtes tendent vers l'infini comme une puissance de $NM$.
+\item Sur les boules de Hölder et de Sobolev mixte, l'ordre d'approximation est $S^{-(m+1)}$, à un logarithme près \etq{proved, preuve de la Prop~2.14}.
+\item Un taux minimax plus rapide sur ces boules est seulement \etq{proved, esquisse, hors papier}. L'inégalité oracle avec $S'\asymp(NM/\log NM)^{1/(2m+3)}$ et le cross hyperbolique donne une borne plus rapide d'une puissance de $N$, mais seulement si $\delta>m/(m+1)$. À $\delta=m/(m+1)$, le terme $\Delta^2$ ne laisse qu'un gain logarithmique.
+\item C'est pourquoi l'abstract dit « far outside these balls », qui est démontré, et non « faster minimax rates ».
+\end{itemize}
+
+\paragraph{M2.} L'abstract, l'introduction et la discussion attribuent l'absence de $d$ dans l'exposant à la mesure de la régularité par un ordre d'approximation. La dimension réapparaît dans la condition $m\ge(d-1)/2$ et dans l'ordre de Hölder $d(m+1)$.
+
+\subsection{M5 (dimension un) : rétrogradation}
+
+Une preuve complète de la borne supérieure demande un autre estimateur (polynômes par morceaux) et la concentration de sa matrice de Gram \etq{gap}. La borne inférieure en dimension un, par Varshamov--Gilbert sur tous les sous-ensembles, est \etq{proved, esquisse}, mais elle n'est pas énoncée dans le papier. Le texte garde la Prop~6.1, dit « We expect\ldots » pour $d=1$, et réduit la conclusion « dimension at least two » à la borne inférieure.
+
+\subsection{M4 (l'estimateur)}
+
+\paragraph{(c) du referee : $\mathcal C^+$ et $\zeta$ ne servent qu'à borner les sorties} \etq{proved}.
+\begin{itemize}
+\item La contrainte $\mathcal C^+$ ne sert qu'à quatre endroits : le Lemme~2.18, pour la borne $\mathcal B$ (la minoration spectrale qu'il donne n'est jamais utilisée) ; le Lemme~2.21 ; l'étape~4 du Th~4.3, avec l'estimation en norme uniforme de l'étape~2 ; la Prop~6.2.
+\item $\zeta$ et $\kappa$ n'interviennent que dans la Déf~2.4, le Lemme~2.7, la preuve de la Prop~2.6, la constante $\mathfrak c_1$ et les listes de constantes.
+\item Sans saturation, $\mathcal A$ reste de classe $C^\infty$. C'est une bijection sur l'ouvert $\mathcal C^+:=\{v_r>\mathfrak c_{\mathrm{stab}}\}$, qui contient $\{A\succeq\lambda I\}$, et $\mathcal A^{-1}$ est $C^\infty$ sur $\mathcal C^+$. La borne $\mathcal B/2:=\max_{|h|\le B_H}\lVert\mathcal A(h)\rVert_F$ remplace l'ancienne.
+\item Conséquences : l'estimateur n'utilise plus $\Lambda$ ; $\kappa$ disparaît de toutes les listes de constantes ; l'estimation en norme uniforme de l'étape~2 du Th~4.3 disparaît, ce qui rend le mineur~15 sans objet ; $\mathcal B$ dépend désormais de $L_0$ (par $B_H$), ce qui est permis puisque les constantes de la section~4 dépendent déjà de $L_0$.
+\end{itemize}
+
+\paragraph{(a) du referee.} La phrase « over all the sparsity patterns » est corrigée. La remarque devient la Définition~2.23 : « least-squares estimator over $\mathcal M_{S,L}$ ».
+
+\paragraph{(b) du referee : ce que le réseau apporte} \etq{proved par inspection}.
+La preuve du Th~4.13 n'utilise que quatre propriétés de $\mathcal M_{S,L}$ : recouvrement, borne $\mathcal B$, borne $C^{m-1}$, approximation. Les moindres carrés sur $S$ prewavelets de niveaux $|l|_\infty\le k_S$, à coefficients vérifiant (b), les possèdent aussi, et atteignent donc le même taux. Le réseau n'améliore pas le taux : il offre une architecture unique où la position d'un prewavelet varie continûment.
+
+\paragraph{(d) du referee : contrainte sur les dérivées.} Commentaire seulement. Son remplacement par une contrainte sur les poids ou par une pénalité n'est pas prouvé ; en dimension deux, la contrainte ne sert pas.
+
+\subsection{M6 (fenêtre d'observation)}
+
+\begin{itemize}
+\item (b) \etq{proved}. Le risque dépend de $\Delta$, à la fois par l'oracle $\bar a$ et par la mesure de plan. La monotonie en $M$ n'est donc pas immédiate. L'argument passe par le Cor~3.4 (perte $L_2(Q)$, indépendante de $\Delta$) et par l'inégalité (2.10).
+\item L'uniformité des constantes pour des horizons dans $[T/2,T]$ est \etq{proved par inspection, à revérifier}. Elle repose sur Aronson pour $t\le T$, sur $c_{\mathbb P}$ et sur $C_{\mathrm{occ}}/T$.
+\item Un facteur polynomial subsiste entre les deux bornes : la question est déclarée ouverte.
+\end{itemize}
+
+\subsection{M7}
+L'énoncé informel est dans le bloc I11. La perte $L_2(Q)$ fait l'objet du Corollaire~3.4 \etq{proved}. Le plan détaillé est en section~\ref{sec:plan}.
+
+\subsection{Mineurs 4 et 10}
+\begin{itemize}
+\item \textbf{Mineur 4} \etq{proved}. On minore la mesure de plan par les temps $t_n\ge T/2$ : il y en a au moins $M/3$ si $M\ge2$. Cela vaut pour toute loi initiale de densité bornée. Les constantes dépendent de $r_\nu$, rayon d'une boule de masse au moins $\frac12$ sous $\nu$.
+\item \textbf{Mineur 10} \etq{proved}. La condition (c) seule ne borne pas la classe : un tableau à un seul coefficient non nul n'a pas de queue. La condition (b) rend la classe relativement compacte.
+\end{itemize}
+
+\section{Blocs « avant » et « après »}
+\label{sec:blocs}
+
+Chaque bloc « avant » est cité exactement à partir de \texttt{main.tex}. Chaque bloc « après » est complet et prêt à coller. Les numéros de ligne sont ceux de \texttt{main.tex} ; les renommages sont regroupés en section~\ref{sec:renommages}.
+
+\subsection{Page de titre et résumé}
+
+\subsubsection*{F1 --- Mineur 1 --- l.~33}
+\textit{Pourquoi :} le processus est une diffusion. \etq{—}
+
+\avant
+\begin{Verbatim}
+\title{Minimax estimation of the diffusion coefficient of a multidimensional stochastic process via neural networks}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\title{Minimax estimation of the diffusion coefficient of a multidimensional diffusion process via neural networks}
+\end{Verbatim}
+
+\subsubsection*{F2 --- Mineur 22 --- l.~97}
+\textit{Pourquoi :} codes secondaires pour l'indexation. \etq{cited, non revérifiés en ligne}
+
+\avant
+\begin{Verbatim}
+\classification{62M45}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\classification[62G05, 62C20, 62M05, 60J60, 41A46, 68T07]{62M45}
+\end{Verbatim}
+
+\subsubsection*{F3 --- M1(d), M2, Mineur 2, coquille « fixed-depth » --- l.~108}
+\textit{Pourquoi :} l'abstract définit $n$, nomme l'ordre d'approximation, explique l'absence de $d$ et situe les sous-classes. \etq{proved : Prop.~2.14, Cor.~3.5}
+
+\avant
+\begin{Verbatim}
+We estimate the diffusion coefficient of a multidimensional diffusion process from independent paths observed at high frequency over a finite horizon. The estimator is a sparse neural network with activation $\tanh$, fitted by least squares to the quadratic increments, whose output is mapped to a positive definite matrix. We assume that the diffusion coefficient, written in suitable coordinates, is sparse in a basis of spline prewavelets. This class contains Hölder balls, balls of Sobolev spaces of dominating mixed smoothness, and coefficients that vary rapidly at an unknown place. If the order of sparsity $m$ is large enough compared with the dimension and the sampling step is suitably chosen, then, for $n$ observed increments, the minimax excess risk is of the order of $(\log n/n)^{2m/(2m+1)}$, and the least-squares estimator attains it.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+We estimate the diffusion coefficient of a multidimensional diffusion process from $N$ independent paths, each observed at $M+1$ equally spaced times over a fixed horizon, and we put $n:=NM$. The estimator fits the quadratic increments by least squares over a class of sparse neural networks of fixed depth with activation $\tanh$, whose output is mapped to a positive definite matrix. We assume that the diffusion coefficient, read in suitable coordinates, is approximated by $S$ tensor products of spline prewavelets with an error of order $RS^{-m}$, wherever these prewavelets sit. Since this assumption measures regularity by an order of approximation, the exponent of the rate does not depend on the dimension $d$, which enters through the condition $m\ge(d-1)/2$ and through the isotropic smoothness, of order $d(m+1)$, that guarantees the order $m$. The class contains balls of Hölder spaces and of Sobolev spaces of dominating mixed smoothness, but the rate is driven by coefficients that vary rapidly in a few small regions at unknown places, far outside these balls. If $d\ge2$, $m\ge\max\{2,(d-1)/2\}$ and the sampling step lies in an explicit range, then the minimax excess risk is of the order of $R^{2/(2m+1)}(\log n/n)^{2m/(2m+1)}$, with the same power of $\log n$ in the upper and in the lower bound, and this least-squares estimator attains it.
+\end{Verbatim}
+
+\subsubsection*{F4 --- Mineur 23 --- l.~111--112}
+\textit{Pourquoi :} table des matières, autorisée au-delà de 50 pages (Guidelines, §12). \etq{—}
+
+\avant
+\begin{Verbatim}
+\maketitle
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\maketitle
+
+\tableofcontents
+\end{Verbatim}
+
+\subsection{Introduction}
+
+\subsubsection*{I1 --- M2 --- l.~119}
+\textit{Pourquoi :} l'absence de $d$ est attribuée à la classe, pas au réseau. \etq{proved, §6}
+
+\avant
+\begin{Verbatim}
+We show that a sparse neural network attains the minimax rate for the excess risk over a class of coefficients with a sparse structure, and that \emph{the exponent of this rate does not depend on the dimension}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+We show that a sparse neural network attains the minimax rate for the excess risk over a class of coefficients with a sparse structure, with the same power of the logarithm in the upper and in the lower bound. The exponent of this rate does not depend on the dimension, because the class measures regularity by an order of approximation.
+\end{Verbatim}
+
+\subsubsection*{I2 --- Mineur 3 --- l.~121}
+\textit{Pourquoi :} l'estimateur n'utilise ni $b$ ni $\nu$. \etq{proved par inspection, Cor.~3.7}
+
+\avant
+\begin{Verbatim}
+Let $b:\mathbb R^d\to\mathbb R^d$ be a known drift of class $C^2$ that is bounded together with its first and second derivatives, $\nu$ a known probability law on $\mathbb R^d$, and $\sigma:\mathbb R^d\to\mathbb R^{d\times d}$ an unknown function.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Let $b:\mathbb R^d\to\mathbb R^d$ be a drift of class $C^2$ that is bounded together with its first and second derivatives, $\nu$ a probability law on $\mathbb R^d$, and $\sigma:\mathbb R^d\to\mathbb R^{d\times d}$ an unknown function. The estimator uses neither $b$ nor $\nu$, and the rate holds uniformly over the drifts with a bounded norm in $C^2$ (Corollary~\ref{cor:drift}).
+\end{Verbatim}
+
+\subsubsection*{I3 --- Mineur 21 --- l.~131}
+\textit{Pourquoi :} références d'application réduites à quatre ; les entrées restent dans le \texttt{.bib}, et BibTeX n'imprime que les entrées citées. \etq{—}
+
+\avant
+\begin{Verbatim}
+Diffusion processes provide a widely used framework for modelling continuous-time random dynamics in fields such as finance (see \cite{Merton1973,Vasicek1977,CoxIngersollRoss1985}), biology (see \cite{Fisher1937,Turing1952}), physics (see \cite{Kramers1940,Chandrasekhar1943}), and engineering (see \cite{KalmanBucy1961,Kushner1967}). More recently, they have become the basis of diffusion-based generative modelling (see \cite{HoEtAl2020,SongEtAl2021}).
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Diffusion processes provide a widely used framework for modelling continuous-time random dynamics in fields such as finance \cite{Merton1973}, physics \cite{Kramers1940} and engineering \cite{KalmanBucy1961}, and, more recently, generative modelling \cite{SongEtAl2021}.
+\end{Verbatim}
+
+\subsubsection*{I4 --- Mineur 4 --- l.~138}
+\textit{Pourquoi :} la minoration de $f_\nu$ sur $Q$ est inutile (bloc A4). \etq{proved}
+
+\avant
+\begin{Verbatim}
+We also assume that $\nu$ has a density that is bounded on $\mathbb R^d$ and bounded below on $Q$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+We also assume that $\nu$ has a bounded density.
+\end{Verbatim}
+
+\subsubsection*{I5 --- M4(c) --- l.~144}
+\textit{Pourquoi :} opérateur simplifié, sans saturation. \etq{proved, nouveau Lemme~2.7}
+
+\avant
+\begin{Verbatim}
+As explained below, the operator $\mathcal{A}$, built from $\lambda$ and $\Lambda$, maps $\mathbb R^{d(d+1)/2}$ bijectively onto a set of positive definite matrices that contains every symmetric matrix with eigenvalues in $[\lambda - \mathfrak{c}_1,\Lambda + \mathfrak{c}_1]$, for a constant $\mathfrak{c}_1 \in (0,\lambda)$ that depends only on $\lambda$, $\Lambda$ and $\mathcal A$ (Lemma~\ref{lem:inverse}).
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+As explained below, the operator $\mathcal A$ depends on a number $\mathfrak c_{\mathrm{stab}}$ with $0<\mathfrak c_{\mathrm{stab}}<\lambda$, and it maps the space $\mathbb R^{d(d+1)/2}$ bijectively onto the set of positive definite matrices whose successive Schur complements exceed $\mathfrak c_{\mathrm{stab}}$, and this set contains every symmetric matrix with eigenvalues at least $\lambda$ (Lemma~\ref{lem:inverse}).
+\end{Verbatim}
+
+\subsubsection*{I6 --- Mineur 9, M2 --- l.~146}
+\textit{Pourquoi :} terminologie juste. \etq{—}
+
+\avant
+\begin{Verbatim}
+We fix an integer $m\ge2$, the order of sparsity, and a radius $R>0$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+We fix an integer $m\ge2$, the approximation order, and a radius $R>0$.
+\end{Verbatim}
+
+\subsubsection*{I7 --- M1(a)(c)(d), M2 --- l.~148}
+\textit{Pourquoi :} dit ce que contient la classe et ce qui porte le taux, avec renvoi aux énoncés prouvés. \etq{proved : Prop.~2.14, 2.15, Cor.~3.5, 3.6}
+
+\avant
+\begin{Verbatim}
+We also require a bound $L_0$ on the $C^2$ norm of $\sigma\sigma^\top$ on $\mathbb R^d$, and a bound on each coefficient of the expansion, equal to $L_0$ times a weight that decays with the level of the prewavelet. The class $\Sigma^m(R,L_0)$ is the set of diffusion coefficients $\sigma\sigma^\top$ that are uniformly positive definite, whose latent maps are sparse in the sense above, and that satisfy these two bounds (Definition~\ref{def:class}). Among the uniformly positive definite diffusion coefficients with $C^2$ norm at most $L_0$, for $L_0$ and $R$ large enough, the class contains the coefficients whose restrictions to $Q$ lie in a ball of the Hölder space $C^{d(m+1)}(Q)$, and those whose latent maps lie in a ball of the Sobolev space $S^{m+1}_2W(Q)$ of dominating mixed smoothness of order $m+1$ (Proposition~\ref{prop:examples}). It is much larger than these balls, however, because it contains coefficients whose latent maps vary rapidly in a small region, at an unknown place, with a mixed Sobolev norm as large as we wish.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+We also require a bound $L_0$ on the $C^2$ norm of $\sigma\sigma^\top$ on $\mathbb R^d$, and a bound on each coefficient of the expansion, equal to $L_0$ times a weight that decays with the level of the prewavelet. The class $\Sigma^m(R,L_0)$ is the set of diffusion coefficients $\sigma\sigma^\top$ that are uniformly positive definite, whose latent maps are sparse in the sense above, and that satisfy these two bounds (Definition~\ref{def:class}). The bound on the coefficients holds as soon as the latent map has $m$ bounded derivatives in each variable (Proposition~\ref{prop:directional}), and it may be replaced by bounds on the derivatives of $\sigma\sigma^\top$ itself, which do not involve $\mathcal A$, without changing the rate (Corollary~\ref{cor:intrinsic}). For $L_0$ and $R$ large enough, the class contains the coefficients whose restrictions to $Q$ lie in a ball of the Hölder space $C^{d(m+1)}(Q)$, and those whose latent maps lie in a ball of the Sobolev space $S^{m+1}_2W(Q)$ of dominating mixed smoothness of order $m+1$ (Proposition~\ref{prop:examples}). On these balls, $S$ terms of the expansion approximate the latent map to the order $S^{-(m+1)}$, up to a power of $\log S$, which is faster than the order $S^{-m}$ of the class. The rate of this paper is driven by other coefficients, which are equal to a constant matrix outside $s$ boxes with sides of the order of $2^{-k}$, at unknown positions, and vary rapidly inside them. These coefficients belong to the class, their latent maps have mixed Sobolev norms as large as we wish, and the minimax rate over them alone is already the rate of the whole class (Corollary~\ref{cor:bumps}).
+\end{Verbatim}
+
+\subsubsection*{I8 --- M3(b) --- l.~153}
+\textit{Pourquoi :} référence fondatrice du cas multidimensionnel. \etq{cited}
+
+\avant
+\begin{Verbatim}
+and the estimation of the diffusion coefficient under $L_p$ loss was studied in \cite{Hoffmann1999Lp}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+and the estimation of the diffusion coefficient under $L_p$ loss was studied in \cite{Hoffmann1999Lp}. In the multidimensional case, a parametric diffusion coefficient was estimated in \cite{GenonCatalotJacod1993} from high-frequency observations of one path over a fixed interval.
+\end{Verbatim}
+
+\subsubsection*{I9 --- M3(a)(b), coquille « fill this gap » --- l.~162}
+\textit{Pourquoi :} revendication de priorité corrigée ; Hoffmann--Ray, Ren et al. (avec leur taux), Nickl et Oga--Koike situés. \etq{cited}
+
+\avant
+\begin{Verbatim}
+Neural-network estimators have also been considered for inference of stochastic processes. In \cite{RenEtAl2024}, both the drift and a spatially inhomogeneous diffusion tensor are estimated from a single multidimensional ergodic trajectory. In \cite{ZhaoLiuHoffmann2025}, neural networks are used to estimate the drift from discretely observed independent copies of a multidimensional stochastic process. To our knowledge, neural networks have not been used to estimate the diffusion coefficient from independent paths observed over a finite horizon. This paper aims to fill this gap.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+In dimension $d$, minimax rates for the diffusion coefficient were obtained in \cite{HoffmannRay2025}, for a reflected diffusion in a bounded domain whose diffusion coefficient is $2fI_d$, with a scalar function $f$, observed at high frequency along one long path. Over Hölder balls of smoothness $s$, the rate $N^{-2s/(2s+d)}$ in squared $L_2$ norm, for $N$ observations, is proved there to be a minimax lower bound, and it is attained by penalized least-squares estimators and by posterior means. Its exponent depends on $d$, because the class is isotropic. For low-frequency observations of the same model, consistent inference on $f$ is studied in \cite{Nickl2024}.
+
+Neural-network estimators have also been considered for inference of stochastic processes. In \cite{RenEtAl2024}, both the drift and a spatially inhomogeneous diffusion tensor are estimated from a single multidimensional ergodic trajectory, and the convergence rate obtained for the diffusion tensor over Hölder classes of smoothness $s$ is $N^{-2s/(2s+d)}$, for $N$ observations, up to logarithmic factors and a term of the order of the time step. Deep neural networks estimate the drift of a multidimensional diffusion observed along one long path in \cite{OgaKoike2024}, and the drift from discretely observed independent copies of a multidimensional stochastic process in \cite{ZhaoLiuHoffmann2025}. To our knowledge, neither the minimax rate for a matrix-valued diffusion coefficient observed along independent paths over a finite horizon, nor a neural network estimator that attains a minimax rate for a diffusion coefficient with the same power of the logarithm in both bounds, was available.
+\end{Verbatim}
+
+\subsubsection*{I10 --- M3(d), coquille contribution (i) --- l.~193--200}
+\textit{Pourquoi :} contribution présentée comme une adaptation ; la décomposition $LDL^\top$ se lit sur la factorisation par $\Pi_r$. \etq{cited}
+
+\avant
+\begin{Verbatim}
+whose output is positive definite on $Q$ by construction (Definitions~\ref{def:decoder} and~\ref{def:estimator}). The main idea is to turn the output of the neural network, a vector of length $d(d+1)/2$, into an estimator of $a_0$ by the Schur complement criterion (see \cite{zhang2005schur}). Let $k\ge2$, $A$ a positive definite $(k-1)\times(k-1)$ matrix, $u\in\mathbb R^{k-1}$ and $c\in\mathbb R$. Then the matrix
+    \begin{equation*}
+    \begin{pmatrix}
+        A & u\\
+        u^\top & c
+    \end{pmatrix}
+    \end{equation*}
+    is positive definite if and only if $c-u^\top A^{-1}u > 0$. The number $c-u^\top A^{-1}u$ is called the Schur complement of $A$ in this matrix, and this criterion gives the mechanism that constructs the estimator of $a_0$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+whose output is positive definite on $Q$ by construction (Definitions~\ref{def:decoder} and~\ref{def:estimator}). The output of the neural network, a vector of length $d(d+1)/2$, is turned into a positive definite matrix by prescribing its successive Schur complements, which a symmetric matrix must have positive in order to be positive definite \cite{zhang2005schur}, and which we keep above a fixed threshold. This construction is a variant of the factorization $LDL^\top$, in the spirit of the unconstrained parametrizations of covariance matrices of \cite{PinheiroBates1996}, and Schur complements also guarantee positive definite outputs in the neural network layers of \cite{PouliquenMassiasVayer2025}.
+\end{Verbatim}
+
+\subsubsection*{I11 --- M3(a), M7(b), Mineur 12 --- l.~201--205}
+\textit{Pourquoi :} énoncé informel, priorité qualifiée, renvoi à la perte $L_2(Q)$. \etq{proved : Th.~3.3, Cor.~3.4}
+
+\avant
+\begin{Verbatim}
+\item We determine the minimax rate of the excess risk over the class $\Sigma^m(R,L_0)$ (Theorem~\ref{thm:minimax}). Let $d\ge2$ and $m\ge\max\{2,(d-1)/2\}$, let $L_0$ and $R$ be larger than two constants $L_\star$ and $R_\star$, and let $\Delta$ be of the order of $N^{-\delta}$, with $\delta$ in an interval that is nonempty exactly when $m\ge(d-1)/2$. With $N$ trajectories observed at $M+1$ points of a regular grid, and for $N$ larger than a threshold that depends on $R$, the minimax risk is, up to two constants that do not depend on $N$, $M$, or $R$,
+    \begin{equation*}
+        R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},
+    \end{equation*}
+    and our estimator $\widehat a$ attains it, with a number $S$ of nonzero weights of the order of $(NMR^2/\log(NM))^{1/(2m+1)}$. To our knowledge, this is the first minimax rate for the estimation of a multidimensional diffusion coefficient.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\item We determine the minimax rate of the excess risk over the class $\Sigma^m(R,L_0)$ (Theorem~\ref{thm:minimax}). Informally, the result reads as follows. Let $d\ge2$ and $m\ge\max\{2,(d-1)/2\}$, let $L_0$ and $R$ be larger than two constants $L_\star$ and $R_\star$, and let $\Delta$ be of the order of $N^{-\delta}$, with $\delta$ in an explicit interval that is nonempty exactly when $m\ge(d-1)/2$. Then, for $N$ larger than a threshold that depends on $R$, the minimax risk over $\Sigma^m(R,L_0)$ is, up to two constants that do not depend on $N$, $M$ or $R$,
+    \begin{equation*}
+        R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},
+    \end{equation*}
+    and the least-squares estimator $\widehat a$ over the neural network class attains it, with a number $S$ of nonzero weights of the order of $(NMR^2/\log(NM))^{1/(2m+1)}$. The same rate holds for the loss $\lVert\widetilde a-\sigma\sigma^\top\rVert^2_{L_2(Q)}$ (Corollary~\ref{cor:l2}). To our knowledge, this is the first minimax rate for a matrix-valued diffusion coefficient observed along independent paths over a finite horizon, and the first minimax rate for a diffusion coefficient, with the same power of the logarithm in both bounds, attained by a neural network estimator.
+\end{Verbatim}
+
+\subsubsection*{I12 --- M3(c) --- l.~206}
+\textit{Pourquoi :} situe le Th.~4.3 par rapport à Bölcskei et al., dont les activations ne sont pas $\tanh$. \etq{cited}
+
+\avant
+\begin{Verbatim}
+there is a neural network $H$ with at most $S$ nonzero weights such that $\lVert\mathcal A\circ H-a_0\rVert_{L_2(Q)}$ is at most a constant times $RS^{-m}$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+there is a neural network $H$ with at most $S$ nonzero weights such that $\lVert\mathcal A\circ H-a_0\rVert_{L_2(Q)}$ is at most a constant times $RS^{-m}$. Results of this kind are known in $L_2(\mathbb R^d)$ for functions that are sparse in affine systems, wavelets included, with sigmoidal activation functions of order at least two or smooth versions of $u\mapsto\max\{0,u\}$ \cite{BolcskeiGrohsKutyniokPetersen2019}. Theorem~\ref{thm:approximation} uses the activation $\tanh$ and a fixed depth, and it controls the derivatives of order at most $m-1$ of the approximant, which Section~\ref{sec:empirical-to-risk} needs.
+\end{Verbatim}
+
+\subsubsection*{I13 --- Mineur 9 --- l.~210}
+\textit{Pourquoi :} plan mis à jour. \etq{—}
+
+\avant
+\begin{Verbatim}
+Section~\ref{sec:model} describes the model, the operator $\mathcal{A}$, the prewavelet system, and the class of estimation, and gives examples of coefficients in the class. Section~\ref{sec:estimator} defines the estimator, and Section~\ref{sec:main} describes the observation scheme and states the main result. Sections~\ref{sec:upper} and~\ref{sec:lower} prove the upper and the lower bound, and Section~\ref{sec:proof-minimax} combines them into the proof of Theorem~\ref{thm:minimax}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Section~\ref{sec:model} describes the model, the operator $\mathcal{A}$, the prewavelet system and the parameter class, with examples of coefficients in the class. Section~\ref{sec:estimator} defines the estimator, and Section~\ref{sec:main} describes the observation scheme, states the main result and draws its consequences. Sections~\ref{sec:upper} and~\ref{sec:lower} prove the upper and the lower bound, and Section~\ref{sec:proof-minimax} combines them into the proofs of Theorem~\ref{thm:minimax} and of its corollaries.
+\end{Verbatim}
+
+\subsubsection*{I14 --- M4(c) --- l.~175}
+\textit{Pourquoi :} plus de fenêtre spectrale. \etq{proved}
+
+\avant
+\begin{Verbatim}
+For an integer $S\ge1$, the neural network class is the set of maps $\mathcal A\circ H$ on $Q$ with $H$ a neural network with activation $\tanh$, at most $S$ nonzero weights bounded by a power of $S$, whose eigenvalues lie in $[\lambda-\mathfrak c_1,\Lambda+\mathfrak c_1]$ and whose derivatives of order at most $m-1$ are bounded on $Q$ by a constant that does not depend on $S$ (Definition~\ref{def:decoded-class}).
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+For an integer $S\ge1$, the neural network class is the set of maps $\mathcal A\circ H$ on $Q$ with $H$ a neural network with activation $\tanh$, at most $S$ nonzero weights bounded by a power of $S$, and outputs bounded on $Q$, whose derivatives of order at most $m-1$ are bounded on $Q$ by a constant that does not depend on $S$ (Definition~\ref{def:decoded-class}).
+\end{Verbatim}
+
+\subsection{Section 2}
+
+\subsubsection*{A1 --- Mineur 5 --- l.~217}
+\textit{Pourquoi :} « Notation » au singulier. \etq{—}
+
+\avant
+\begin{Verbatim}
+\subsection{Notations}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\subsection{Notation}
+\end{Verbatim}
+
+\subsubsection*{A2 --- Mineur 4 --- l.~256}
+\textit{Pourquoi :} $M\ge2$ suffit à la nouvelle minoration de la mesure de plan. \etq{proved}
+
+\avant
+\begin{Verbatim}
+observed at the points $t_n=n\Delta$, $0\le n\le M$, of the grid of step $\Delta=T/M$, and the training dataset is $\mathcal D_N$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+observed at the points $t_n=n\Delta$, $0\le n\le M$, of the grid of step $\Delta=T/M$, with $M\ge2$, and the training dataset is $\mathcal D_N$.
+\end{Verbatim}
+
+\subsubsection*{A3 --- Mineur 4 --- l.~262}
+\textit{Pourquoi :} hypothèse affaiblie. \etq{proved}
+
+\avant
+\begin{Verbatim}
+The law $\nu$ has a density $f_\nu$ such that $f_\nu\le C_\nu$ on $\mathbb R^d$ and $f_\nu\ge c_\nu$ on $Q$, for two constants $0<c_\nu\le C_\nu$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The law $\nu$ has a density $f_\nu$ such that $f_\nu\le C_\nu$ on $\mathbb R^d$, for a constant $C_\nu$. We fix $r_\nu>0$ such that $\nu$ gives the mass at least $\frac12$ to the ball of radius $r_\nu$ centred at the origin.
+\end{Verbatim}
+
+\subsubsection*{A4 --- Mineur 4 --- l.~334--339}
+\textit{Pourquoi :} minoration obtenue à partir des temps $t_n\ge T/2$. \etq{proved}
+
+\avant
+\begin{Verbatim}
+For the lower bound, let $y\in Q$, and let $r_Q$ be the length of the smallest side of $Q$. If $r\le r_Q$, then $Q\cap B(y,r)$ contains a cube of side $r/\sqrt d$. Hence, for $0<t\le T$,
+\begin{align*}
+\rho_t(y)&\ge c_\nu C^{-1}\int_{Q\cap B(y,\sqrt t\wedge r_Q)}t^{-d/2}e^{-C|x-y|^2/t}\dd x\\
+&\ge c_\nu C^{-1}e^{-C}d^{-d/2}\min\bigl\{1,r_Q^dT^{-d/2}\bigr\},
+\end{align*}
+and $\rho_0=f_\nu\ge c_\nu$ on $Q$. Averaging over $n$ gives $c_{\mathbb P}$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+For the lower bound, let $y\in Q$, put $\bar q:=\sup_{x\in Q}|x|$, and let $B_\nu$ be the ball of radius $r_\nu$ centred at the origin. For $T/2\le t\le T$ and $x\in B_\nu$, we have $|x-y|\le r_\nu+\bar q$, and the lower bound on $p$ gives
+\begin{equation*}
+\rho_t(y)\ge C^{-1}\int_{B_\nu}f_\nu(x)t^{-d/2}e^{-C|x-y|^2/t}\dd x\ge\frac12C^{-1}T^{-d/2}e^{-2C(r_\nu+\bar q)^2/T}.
+\end{equation*}
+Since $M\ge2$, at least $M/3$ of the indices $0\le n\le M-1$ satisfy $T/2\le t_n<T$. Averaging over $n$ gives the lower bound, with $c_{\mathbb P}:=\frac16C^{-1}T^{-d/2}e^{-2C(r_\nu+\bar q)^2/T}$.
+\end{Verbatim}
+
+\subsubsection*{A5 --- Mineur 6 --- l.~311}
+\textit{Pourquoi :} localisateur vérifié dans la source. \etq{cited}
+
+\avant
+\begin{Verbatim}
+Theorem~C of \cite{Aronson1968}, applied on this cylinder, gives (ii), with $C_{\mathrm A}$ and $\alpha_0$ depending only on the structure.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The interior Hölder estimate \cite[Section~1, Theorem~C, p.~616]{Aronson1968}, applied on this cylinder, gives (ii), with $C_{\mathrm A}$ and $\alpha_0$ depending only on the structure.
+\end{Verbatim}
+
+\subsubsection*{A6 --- M4(c), Déf.~2.4 --- l.~349--361}
+\textit{Pourquoi :} suppression de $\kappa$, $\zeta$ et de la saturation. \etq{proved}
+
+\avant
+\begin{Verbatim}
+Fix $\mathfrak c_{\mathrm{stab}}\in(0,\lambda)$ and $\kappa>0$, and put $\zeta:=(1+\kappa)(\Lambda-\lambda)$. For a vector $h=(\alpha_1,\ldots,\alpha_d,\xi_2,\ldots,\xi_d)\in\mathbb R^{p_d}$, with $\alpha_r\in\mathbb R$ and $\xi_r\in\mathbb R^{r-1}$, set $\boldsymbol v_r(h):=\mathfrak c_{\mathrm{stab}}+\softplus(\alpha_r)$, where $\softplus(u):=\log(1+e^u)$. Set $\boldsymbol A_1(h):=(\boldsymbol v_1(h))$ and, for $r=2,\ldots,d$,
+\begin{equation}
+\label{eq:decoder-recursion}
+\begin{gathered}
+\boldsymbol u_r(h):=\Bigl(1+\frac{\xi_r^\top\boldsymbol A_{r-1}(h)^{-1}\xi_r}{\zeta}\Bigr)^{-1/2}\xi_r,
+\\
+\boldsymbol A_r(h):=
+\begin{pmatrix}
+\boldsymbol A_{r-1}(h)&\boldsymbol u_r(h)\\
+\boldsymbol u_r(h)^\top&\boldsymbol v_r(h)+\boldsymbol u_r(h)^\top\boldsymbol A_{r-1}(h)^{-1}\boldsymbol u_r(h)
+\end{pmatrix}.
+\end{gathered}
+\end{equation}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Fix $\mathfrak c_{\mathrm{stab}}\in(0,\lambda)$. For a vector $h=(\alpha_1,\ldots,\alpha_d,\xi_2,\ldots,\xi_d)\in\mathbb R^{p_d}$, with $\alpha_r\in\mathbb R$ and $\xi_r\in\mathbb R^{r-1}$, set $\boldsymbol v_r(h):=\mathfrak c_{\mathrm{stab}}+\softplus(\alpha_r)$, where $\softplus(u):=\log(1+e^u)$. Set $\boldsymbol A_1(h):=(\boldsymbol v_1(h))$ and, for $r=2,\ldots,d$,
+\begin{equation}
+\label{eq:decoder-recursion}
+\boldsymbol A_r(h):=
+\begin{pmatrix}
+\boldsymbol A_{r-1}(h)&\xi_r\\
+\xi_r^\top&\boldsymbol v_r(h)+\xi_r^\top\boldsymbol A_{r-1}(h)^{-1}\xi_r
+\end{pmatrix}.
+\end{equation}
+\end{Verbatim}
+
+\subsubsection*{A7 --- M4(c) --- l.~365}
+\textit{Pourquoi :} $\boldsymbol u_r$ supprimé. \etq{proved}
+
+\avant
+\begin{Verbatim}
+If $\boldsymbol A_{r-1}(h)$ is positive definite, then $\boldsymbol u_r(h)$ is defined, and
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+If $\boldsymbol A_{r-1}(h)$ is positive definite, then $\boldsymbol A_r(h)$ is defined, and
+\end{Verbatim}
+
+\subsubsection*{A8 --- M4(c) --- l.~377}
+\textit{Pourquoi :} $\boldsymbol u_r$ supprimé. \etq{proved}
+
+\avant
+\begin{Verbatim}
+\boldsymbol u_r(h)^\top\boldsymbol A_{r-1}(h)^{-1}&1
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\xi_r^\top\boldsymbol A_{r-1}(h)^{-1}&1
+\end{Verbatim}
+
+\subsubsection*{A9 --- M4(c), Lemme~2.5 --- l.~384--390}
+\textit{Pourquoi :} seule la minoration sert encore. \etq{proved}
+
+\avant
+\begin{Verbatim}
+Let $0<\lambda'\le\Lambda'$, let $r\ge2$, and let
+$A=\bigl(\begin{smallmatrix}A'&u\\ u^\top&c\end{smallmatrix}\bigr)\in\mathbb S^r$, with $A'\in\mathbb S^{r-1}$, satisfy $\lambda'I_r\preceq A\preceq\Lambda'I_r$. Put $q:=u^\top A'^{-1}u$ and $v:=c-q$. Then $\lambda'\le v\le\Lambda'$ and $0\le q\le\Lambda'-\lambda'$.
+\end{lemma}
+
+\begin{proof}
+The block $A'$ satisfies $A'\succeq\lambda'I_{r-1}$, so $q\ge0$. For $y\in\mathbb R$, the quadratic form of $A$ at the vector $(-A'^{-1}uy,y)$ equals $vy^2$, and it is at least $\lambda'y^2$. Hence $v\ge\lambda'$. At the last vector of the canonical basis, the quadratic form equals $c$, so $c\le\Lambda'$. Therefore $q=c-v\le\Lambda'-\lambda'$, and $v\le c\le\Lambda'$.
+\end{proof}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Let $\lambda'>0$, let $r\ge2$, and let
+$A=\bigl(\begin{smallmatrix}A'&u\\ u^\top&c\end{smallmatrix}\bigr)\in\mathbb S^r$, with $A'\in\mathbb S^{r-1}$, satisfy $A\succeq\lambda'I_r$. Then $A'$ is invertible, and $v:=c-u^\top A'^{-1}u\ge\lambda'$.
+\end{lemma}
+
+\begin{proof}
+The block $A'$ satisfies $A'\succeq\lambda'I_{r-1}$, so it is invertible. For $y\in\mathbb R$, the quadratic form of $A$ at the vector $z:=(-A'^{-1}uy,y)$ equals $vy^2$, and it is at least $\lambda'|z|^2\ge\lambda'y^2$. Hence $v\ge\lambda'$.
+\end{proof}
+\end{Verbatim}
+
+\subsubsection*{A10 --- M4(c) --- l.~392--405}
+\textit{Pourquoi :} $\mathcal C^+$ devient l'image de $\mathcal A$ ; le symbole est gardé, avec une nouvelle définition. \etq{proved}
+
+\avant
+\begin{Verbatim}
+We fix the window
+\begin{equation*}
+\mathcal C^+:=\bigl\{A\in\mathbb S^d:(\lambda-\mathfrak c_1)I_d\preceq A\preceq(\Lambda+\mathfrak c_1)I_d\bigr\},
+\qquad
+\mathfrak c_1:=\frac12\min\Bigl\{\lambda-\mathfrak c_{\mathrm{stab}},\frac{\kappa(\Lambda-\lambda)}2\Bigr\}.
+\end{equation*}
+The constant $\mathfrak c_1$ lies in $(0,\lambda)$ and depends only on $\lambda$, $\Lambda$, $\mathfrak c_{\mathrm{stab}}$ and $\kappa$. The set $\mathcal C^+$ contains the values of every function that satisfies \eqref{eq:ellipticity}.
+
+For $A\in\mathbb S^d_{++}$ and $1\le r\le d$, let $A_r$ be the leading $r\times r$ block of $A$, and put $v_1:=A_{11}$. For $2\le r\le d$, let $u_r\in\mathbb R^{r-1}$ be the first $r-1$ entries of the last column of $A_r$, and put $q_r:=u_r^\top A_{r-1}^{-1}u_r$ and $v_r:=A_{rr}-q_r$. If $A\in\mathcal C^+$, then every leading block $A_r$ satisfies $(\lambda-\mathfrak c_1)I_r\preceq A_r\preceq(\Lambda+\mathfrak c_1)I_r$, and Lemma~\ref{lem:schur-margin}, with $\lambda'=\lambda-\mathfrak c_1$ and $\Lambda'=\Lambda+\mathfrak c_1$, gives
+\begin{equation*}
+v_r\ge\lambda-\mathfrak c_1>\mathfrak c_{\mathrm{stab}},
+\qquad
+q_r\le\Lambda-\lambda+2\mathfrak c_1<\zeta .
+\end{equation*}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+For $A\in\mathbb S^d_{++}$ and $1\le r\le d$, let $A_r$ be the leading $r\times r$ block of $A$, and put $v_1:=A_{11}$. For $2\le r\le d$, let $u_r\in\mathbb R^{r-1}$ be the first $r-1$ entries of the last column of $A_r$, and let $v_r:=A_{rr}-u_r^\top A_{r-1}^{-1}u_r$ be the Schur complement of $A_{r-1}$ in $A_r$. The functions $v_r$ are of class $C^\infty$ on the open set $\mathbb S^d_{++}$, and we put
+\begin{equation*}
+\mathcal C^+:=\bigl\{A\in\mathbb S^d_{++}:v_r>\mathfrak c_{\mathrm{stab}}\text{ for }1\le r\le d\bigr\},
+\end{equation*}
+an open subset of $\mathbb S^d$. If $A\succeq\lambda I_d$, then $v_1\ge\lambda$, every leading block satisfies $A_r\succeq\lambda I_r$, and Lemma~\ref{lem:schur-margin}, with $\lambda'=\lambda$, gives $v_r\ge\lambda>\mathfrak c_{\mathrm{stab}}$ for $2\le r\le d$. The set $\mathcal C^+$ therefore contains the values of every function that satisfies \eqref{eq:ellipticity}.
+\end{Verbatim}
+
+\subsubsection*{A11 --- M4(c) --- l.~413}
+\textit{Pourquoi :} preuve raccourcie. \etq{proved}
+
+\avant
+\begin{Verbatim}
+Hence so are $\tilde q_r:=\xi_r^\top\boldsymbol A_{r-1}^{-1}\xi_r\ge0$ and $(1+\tilde q_r/\zeta)^{-1/2}$. Thus $\boldsymbol u_r$ and $\boldsymbol A_r$ are in $C^\infty$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Hence so is $\xi_r^\top\boldsymbol A_{r-1}^{-1}\xi_r$, and $\boldsymbol A_r$ is in $C^\infty$.
+\end{Verbatim}
+
+\subsubsection*{A12 --- M4(c), Lemme~2.7 --- l.~420--433}
+\textit{Pourquoi :} inverse explicite plus simple. \etq{proved}
+
+\avant
+\begin{Verbatim}
+The operator $\mathcal A$ is a bijection from $\mathbb R^{p_d}$ onto the set of matrices $A\in\mathbb S^d_{++}$ such that $v_r>\mathfrak c_{\mathrm{stab}}$ for $1\le r\le d$ and $q_r<\zeta$ for $2\le r\le d$, and this set contains $\mathcal C^+$. The inverse $\mathcal A^{-1}$ is of class $C^\infty$ on a neighbourhood of $\mathcal C^+$ in $\mathbb S^d$, and it is given by
+\begin{equation}
+\label{eq:inverse-coordinates}
+\alpha_r=\log\bigl(e^{v_r-\mathfrak c_{\mathrm{stab}}}-1\bigr),
+\qquad
+\xi_r=u_r\Bigl(1-\frac{q_r}\zeta\Bigr)^{-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We check that \eqref{eq:inverse-coordinates} inverts the recursion \eqref{eq:decoder-recursion} block by block. Let $A\in\mathbb S^d_{++}$ satisfy $v_r>\mathfrak c_{\mathrm{stab}}$ and $q_r<\zeta$, and let $h$ be defined by \eqref{eq:inverse-coordinates}. Since $\softplus(\alpha_r)=v_r-\mathfrak c_{\mathrm{stab}}$, we have $\boldsymbol v_r(h)=v_r$ for every $r$, and in particular $\boldsymbol A_1(h)=(A_{11})$. Suppose that $\boldsymbol A_{r-1}(h)=A_{r-1}$. Then $\xi_r^\top A_{r-1}^{-1}\xi_r=q_r(1-q_r/\zeta)^{-1}$ and $1+\zeta^{-1}q_r(1-q_r/\zeta)^{-1}=(1-q_r/\zeta)^{-1}$, so that $\boldsymbol u_r(h)=u_r$. The lower right entry of $\boldsymbol A_r(h)$ is then $v_r+q_r=A_{rr}$. Hence $\boldsymbol A_r(h)=A_r$, and $\mathcal A(h)=A$.
+
+For uniqueness, the map $\alpha\mapsto\mathfrak c_{\mathrm{stab}}+\softplus(\alpha)$ is a bijection of $\mathbb R$ onto $(\mathfrak c_{\mathrm{stab}},\infty)$. For a fixed $A'\in\mathbb S^{r-1}_{++}$, the map $\xi\mapsto(1+\xi^\top A'^{-1}\xi/\zeta)^{-1/2}\xi$ is a bijection of $\mathbb R^{r-1}$ onto $\{u:u^\top A'^{-1}u<\zeta\}$. By induction on $r$, the block $\boldsymbol A_r(h)$ therefore determines $\alpha_1,\dots,\alpha_r$ and $\xi_2,\dots,\xi_r$. Every matrix $\mathcal A(h)$ satisfies $v_r=\boldsymbol v_r(h)>\mathfrak c_{\mathrm{stab}}$ and $q_r<\zeta$, so $\mathcal A$ is a bijection. By the display that precedes Proposition~\ref{prop:decoder}, this set contains $\mathcal C^+$. Finally, on a neighbourhood of $\mathcal C^+$, the functions in \eqref{eq:inverse-coordinates} are compositions of functions in $C^\infty$, so $\mathcal A^{-1}$ is of class $C^\infty$ there.
+\end{proof}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The operator $\mathcal A$ is a bijection from $\mathbb R^{p_d}$ onto $\mathcal C^+$. The inverse $\mathcal A^{-1}$ is of class $C^\infty$ on $\mathcal C^+$, and it is given by
+\begin{equation}
+\label{eq:inverse-coordinates}
+\alpha_r=\log\bigl(e^{v_r-\mathfrak c_{\mathrm{stab}}}-1\bigr),
+\qquad
+\xi_r=u_r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We check that \eqref{eq:inverse-coordinates} inverts the recursion \eqref{eq:decoder-recursion} block by block. Let $A\in\mathcal C^+$, and let $h$ be defined by \eqref{eq:inverse-coordinates}. Since $\softplus(\alpha_r)=v_r-\mathfrak c_{\mathrm{stab}}$, we have $\boldsymbol v_r(h)=v_r$ for every $r$, and in particular $\boldsymbol A_1(h)=(A_{11})$. Suppose that $\boldsymbol A_{r-1}(h)=A_{r-1}$. Then the last column of $\boldsymbol A_r(h)$ has the entries $\xi_r=u_r$ above the diagonal, and its lower right entry is $v_r+u_r^\top A_{r-1}^{-1}u_r=A_{rr}$. Hence $\boldsymbol A_r(h)=A_r$, and $\mathcal A(h)=A$.
+
+For uniqueness, the map $\alpha\mapsto\mathfrak c_{\mathrm{stab}}+\softplus(\alpha)$ is a bijection of $\mathbb R$ onto $(\mathfrak c_{\mathrm{stab}},\infty)$. By induction on $r$, the block $\boldsymbol A_r(h)$ therefore determines $\alpha_1,\dots,\alpha_r$ and $\xi_2,\dots,\xi_r$. Every matrix $\mathcal A(h)$ is positive definite, and its Schur complements are $v_r=\boldsymbol v_r(h)>\mathfrak c_{\mathrm{stab}}$, so it lies in $\mathcal C^+$, and $\mathcal A$ is a bijection onto $\mathcal C^+$. Finally, on the open set $\mathcal C^+$, the functions in \eqref{eq:inverse-coordinates} are compositions of functions of class $C^\infty$, so $\mathcal A^{-1}$ is of class $C^\infty$ there.
+\end{proof}
+\end{Verbatim}
+
+\subsubsection*{A13 --- Mineur 9 --- l.~512}
+\textit{Pourquoi :} titre. \etq{—}
+
+\avant
+\begin{Verbatim}
+\subsubsection{The class of estimation}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\subsubsection{The parameter class}
+\end{Verbatim}
+
+\subsubsection*{A23 --- mise en page après le nouveau titre --- l.~515}
+\textit{Pourquoi :} le titre en ligne du §2.2.4 créait une ligne trop large. \etq{—}
+
+\avant
+\begin{Verbatim}
+We write $h=\sum_{l,i}w_{l,i}\psi_{l,i}$, with $w_{l,i}\in\mathbb R^{p_d}$, for the expansion of a latent map $h\in L_2(Q;\mathbb R^{p_d})$ in the prewavelet system (Lemma~\ref{lem:prewavelets}(i)), and $|w|_{(1)}\ge|w|_{(2)}\ge\cdots$ for the nonincreasing rearrangement of the Euclidean lengths $|w_{l,i}|$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+We expand every latent map $h\in L_2(Q;\mathbb R^{p_d})$ in the prewavelet system as $h=\sum_{l,i}w_{l,i}\psi_{l,i}$, with $w_{l,i}\in\mathbb R^{p_d}$ (Lemma~\ref{lem:prewavelets}(i)). We write $|w|_{(1)}\ge|w|_{(2)}\ge\cdots$ for the Euclidean lengths $|w_{l,i}|$, rearranged in nonincreasing order.
+\end{Verbatim}
+
+\subsubsection*{A14 --- Mineur 9 --- l.~440}
+\textit{Pourquoi :} terminologie. \etq{—}
+
+\avant
+\begin{Verbatim}
+Throughout, $m\ge2$ is the order of sparsity of Section~\ref{sec:introduction}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Throughout, $m\ge2$ is the approximation order of Section~\ref{sec:introduction}
+\end{Verbatim}
+
+\subsubsection*{A15 --- Mineur 7 --- l.~449}
+\textit{Pourquoi :} base fixée ($C_\psi$ en dépend). \etq{—}
+
+\avant
+\begin{Verbatim}
+For $1\le l<l_p$, let $\{\varphi_{l,i}\}_{i\in\mathcal I_l}$ be an arbitrary basis of $W_l$,
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+For $1\le l<l_p$, let $\{\varphi_{l,i}\}_{i\in\mathcal I_l}$ be a basis of $W_l$, fixed once and for all,
+\end{Verbatim}
+
+\subsubsection*{A16 --- Mineur 8 --- l.~482}
+\textit{Pourquoi :} le Th.~3.2 de Jia n'est pas nécessaire. \etq{cited}
+
+\avant
+\begin{Verbatim}
+whereas the lower bounds in (i) and (ii) use Theorems~3.1 and~3.2 of \cite{Jia2006}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+whereas the lower bounds in (i) and (ii) use \cite[Theorem~3.1]{Jia2006}.
+\end{Verbatim}
+
+\subsubsection*{A17 --- Mineur 8 --- l.~507}
+\textit{Pourquoi :} l'orthogonalité des $W_l$ et le Théorème~3.1 suffisent. \etq{proved, cited}
+
+\avant
+\begin{Verbatim}
+For the lower bound, by \cite[Theorem~3.2]{Jia2006}, the functions $2^{l/2}\varphi_{l,i}$ of one variable, for $l\ge l_p$, together with any basis of the finite-dimensional space $V_{l_p-1}=W_0\oplus\cdots\oplus W_{l_p-1}$, form a Riesz basis of $L_2([0,1])$. Tensor products of Riesz bases are Riesz bases.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+For the lower bound, in one variable, the functions $2^{l/2}\varphi_{l,i}$, $i\in\mathcal I_l$, form a Riesz basis of $W_l$ with bounds that do not depend on $l\ge l_p$, by \cite[Theorem~3.1]{Jia2006}, since our normalization differs from that of \cite{Jia2006} by factors that do not depend on $l$. The finitely many levels $l<l_p$ carry fixed bases of finite-dimensional spaces. Since the spaces $W_l$ are mutually orthogonal, the functions $2^{l/2}\varphi_{l,i}$, $l\ge0$, $i\in\mathcal I_l$, therefore form a Riesz basis of $L_2([0,1])$. Tensor products of Riesz bases are Riesz bases.
+\end{Verbatim}
+
+\subsubsection*{A18 --- Mineur 8 --- l.~604}
+\textit{Pourquoi :} convention de Jia (ordre = degré + 1) rappelée. \etq{cited}
+
+\avant
+\begin{Verbatim}
+\emph{Proof of (i).} Since $p=m+1$, we have $m+1<p+\frac12$. By \cite[Theorem~4.1]{Jia2006}, after the affine change of variables,
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\emph{Proof of (i).} In \cite{Jia2006}, the splines are described by their order, which is $p+1$ here, and \cite[Theorem~4.1]{Jia2006} applies to the Sobolev spaces of order less than $p+\frac12$. Since $p=m+1$, the order $m+1$ is less than $p+\frac12$. By this theorem, after the affine change of variables,
+\end{Verbatim}
+
+\subsubsection*{A19 --- M4(c) --- l.~594}
+\textit{Pourquoi :} $\kappa$ supprimé. \etq{—}
+
+\avant
+\begin{Verbatim}
+There is a constant $C_K$, depending only on $K$, $d$, $m$, $Q$, $\lambda$, $\Lambda$, $\mathfrak c_{\mathrm{stab}}$ and $\kappa$, such that
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+There is a constant $C_K$, depending only on $K$, $d$, $m$, $Q$, $\lambda$, $\Lambda$ and $\mathfrak c_{\mathrm{stab}}$, such that
+\end{Verbatim}
+
+\subsubsection*{A20 --- M4(c) --- l.~623}
+\textit{Pourquoi :} compact explicite à la place de $\mathcal C^+$. \etq{proved}
+
+\avant
+\begin{Verbatim}
+By Lemma~\ref{lem:inverse}, $\mathcal A^{-1}$ is $C^\infty$ on a neighbourhood of the compact set $\mathcal C^+$, which contains the values of $a$ on $Q$. Its derivatives of order at most $d(m+1)$ are therefore bounded on $\mathcal C^+$ by a constant that depends only on $d$, $m$, $\lambda$, $\Lambda$, $\mathfrak c_{\mathrm{stab}}$ and $\kappa$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+By Lemma~\ref{lem:inverse}, $\mathcal A^{-1}$ is $C^\infty$ on the open set $\mathcal C^+$, which contains the compact set of the matrices $A\in\mathbb S^d$ with $\lambda I_d\preceq A\preceq\Lambda I_d$, and hence the values of $a$ on $Q$. Its derivatives of order at most $d(m+1)$ are therefore bounded on this compact set by a constant that depends only on $d$, $m$, $\lambda$, $\Lambda$ and $\mathfrak c_{\mathrm{stab}}$.
+\end{Verbatim}
+
+\subsubsection*{A21 --- M1(a)(c), nouvelle Prop.~2.15 --- l.~628--629}
+\textit{Pourquoi :} identifie la condition (b) par des dérivées dans chaque variable ; la proposition est insérée avant la remarque \texttt{rem:besov}. \etq{proved}
+
+\avant
+\begin{Verbatim}
+\begin{remark}
+\label{rem:besov}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Condition (b) is close to a condition on the derivatives of the latent map in each variable separately. Lemma~\ref{lem:regularity} shows that it implies that $h_a$ is of class $C^{m-1}$ on $Q$, and the next proposition shows that $m$ bounded derivatives in each variable imply it.
+
+\begin{proposition}
+\label{prop:directional}
+There is a constant $C_\partial$, depending only on $p$, $d$ and $Q$, such that the following holds. Let $K>0$, and let $h:Q\to\mathbb R^{p_d}$ be continuous, with $\lVert h\rVert_{\infty,Q}\le K$. Suppose that, for $1\le r\le d$, the derivative $\partial_r^mh$ exists and is continuous on $Q$, with $\lVert\partial_r^mh\rVert_{\infty,Q}\le K$. Then the coefficients of $h$ satisfy $|w_{l,i}|\le C_\partial K2^{-|l|_1/2-m|l|_\infty}$ for every $(l,i)$.
+\end{proposition}
+
+\begin{proof}
+We compute the coefficients with the dual basis of the prewavelet system, which is localized and orthogonal to the polynomials of degree at most $p$, and we expand $h$ by Taylor's formula in the variable of the finest level.
+
+\emph{Step 1: the dual functions in one variable.} Let $l\ge0$. For $l\ge l_p$, we order $\mathcal I_l$ as follows: the left boundary elements first, then the inner elements in the increasing order of $i$, then the right boundary elements. Let $\mathsf B_l$ be the Gram matrix of the functions $2^{l/2}\varphi_{l,i}$, $i\in\mathcal I_l$, in $L_2([0,1])$. By \cite[Theorem~3.1]{Jia2006}, and since there are finitely many levels $l<l_p$, the eigenvalues of $\mathsf B_l$ lie in an interval $[\mathsf a,\mathsf a']\subset(0,\infty)$ that does not depend on $l$. By the description of the supports in Definition~\ref{def:prewavelets}, there is an integer $\mathsf d\ge1$, depending only on $p$, such that the entry $(i,i')$ of $\mathsf B_l$ vanishes if $|i-i'|>\mathsf d$, where each index is identified with its rank. For an integer $k\ge0$, the polynomial $P_k(x):=\mathsf a'^{-1}\sum_{j=0}^k(1-x/\mathsf a')^j$ satisfies $1-xP_k(x)=(1-x/\mathsf a')^{k+1}$, so that
+\begin{equation*}
+\bigl\lVert\mathsf B_l^{-1}-P_k(\mathsf B_l)\bigr\rVert_{\mathrm{op}}\le\max_{\mathsf a\le x\le\mathsf a'}\frac{(1-x/\mathsf a')^{k+1}}x\le\frac{\varkappa^{k+1}}{\mathsf a},
+\qquad
+\varkappa:=1-\frac{\mathsf a}{\mathsf a'}.
+\end{equation*}
+The entry $(i,i')$ of $P_k(\mathsf B_l)$ vanishes when $|i-i'|>k\mathsf d$. As in \cite{DemkoMossSmith1984}, the choice $k:=\lceil|i-i'|/\mathsf d\rceil-1$ gives $|(\mathsf B_l^{-1})_{i,i'}|\le\mathsf a^{-1}\varkappa^{|i-i'|/\mathsf d}$. Put
+\begin{equation*}
+\check\varphi_{l,i}:=\sum_{i'\in\mathcal I_l}(\mathsf B_l^{-1})_{i,i'}2^{l/2}\varphi_{l,i'},
+\qquad i\in\mathcal I_l,
+\end{equation*}
+so that $\int_0^12^{l/2}\varphi_{l,i}\check\varphi_{l,i'}=1$ if $i=i'$ and $0$ otherwise. Each function $\check\varphi_{l,i}$ lies in $W_l$. If $l\ge1$, it is therefore orthogonal to $V_{l-1}$, which contains the polynomials of degree at most $p$. Fix a point $y_{l,i}$ in the support of $\varphi_{l,i}$. At a point $y\in[0,1]$, at most $C_\psi$ of the functions $\varphi_{l,i'}$ do not vanish (Lemma~\ref{lem:structure}(ii)), and those that do not vanish satisfy $2^l|y-y_{l,i}|\le2|i-i'|+C$, with $C$ depending only on $p$. Hence there are constants $C$ and $\gamma_0>0$, depending only on $p$, such that $|\check\varphi_{l,i}(y)|\le C2^{l/2}e^{-\gamma_02^l|y-y_{l,i}|}$ for $y\in[0,1]$, and therefore
+\begin{equation}
+\label{eq:dual-moments}
+\int_0^1|y-y_{l,i}|^j|\check\varphi_{l,i}(y)|\dd y\le C_j2^{-l(j+1/2)},\qquad j\ge0,
+\end{equation}
+with $C_j$ depending only on $j$ and $p$.
+
+\emph{Step 2: the coefficients.} For $l\in\mathbb N_0^d$ and $i\in\mathcal I_l$, put
+\begin{equation*}
+\check\psi_{l,i}(x):=\frac1{|Q|}\prod_{r=1}^d\check\varphi_{l_r,i_r}\bigl((T_Qx)_r\bigr),\qquad x\in Q.
+\end{equation*}
+The change of variables $T_Q$ and Step~1 give $\int_Q\psi_{l,i}\check\psi_{l,i}=1$. The integral $\int_Q\psi_{l,i}\check\psi_{l',i'}$ vanishes if $l\ne l'$, because $l_r\ne l'_r$ for some $r$ and the spaces $W_{l_r}$ and $W_{l'_r}$ are orthogonal, and it vanishes if $l=l'$ and $i\ne i'$, by Step~1. Since the expansion of $h$ converges in $L_2(Q)$, it follows that $w_{l,i}=\int_Qh\check\psi_{l,i}$, componentwise.
+
+\emph{Step 3: the bound.} Put $g:=h\circ T_Q^{-1}$ on $[0,1]^d$. Then $|g|\le K$ and $|\partial_r^mg|\le C_QK$ on $[0,1]^d$ for every $r$, with $C_Q$ depending only on $Q$. If $l=\boldsymbol 0$, then \eqref{eq:dual-moments} gives $|w_{l,i}|\le K\prod_r\int_0^1|\check\varphi_{0,i_r}|\le C_0^dK$. Otherwise, let $k:=|l|_\infty\ge1$, and let $r_\ast$ be such that $l_{r_\ast}=k$. For fixed values of the other variables, Taylor's formula of order $m-1$ at the point $y_{k,i_{r_\ast}}$ writes $g$, as a function of $y_{r_\ast}$, as a polynomial of degree at most $m-1<p$ plus a remainder bounded by $C_QK|y_{r_\ast}-y_{k,i_{r_\ast}}|^m/m!$. The polynomial is orthogonal to $\check\varphi_{k,i_{r_\ast}}$. Fubini's theorem and \eqref{eq:dual-moments}, with $j=m$ in the variable $y_{r_\ast}$ and $j=0$ in the other variables, give
+\begin{equation*}
+|w_{l,i}|\le\frac{C_QK}{m!}C_m2^{-k(m+1/2)}\prod_{r\ne r_\ast}C_02^{-l_r/2}\le C_\partial K2^{-|l|_1/2-m|l|_\infty}.\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{remark}
+\label{rem:besov}
+\end{Verbatim}
+
+\subsubsection*{A22 --- Mineur 10 --- l.~632}
+\textit{Pourquoi :} l'affirmation de non-compacité non sourcée est remplacée par un fait démontré. \etq{proved}
+
+\avant
+\begin{Verbatim}
+The pair $(m,\tau)$ lies on the critical line $1/\tau=m+\frac12$, on which the embedding of $S^m_{\tau,\tau}B$ into $L_2$ holds but is not compact, even on bounded domains. In this sense, $\Sigma^m(R,L_0)$ is a weak-type ball at the Besov level $S^m_{\tau,\tau}B$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The pair $(m,\tau)$ lies on the line $1/\tau=m+\frac12$, the borderline case of the embedding of $S^m_{\tau,\tau}B$ into $L_2$. Condition (c) alone does not even bound the latent maps in $L_2(Q)$: the functions $c\psi_{l,i}$, $c\in\mathbb R$, satisfy it for every $R>0$, since an array with a single nonzero coefficient has no tail. Condition (b) bounds $\sum_{|l|_\infty>k}\sum_i|w_{l,i}|^2$ by a quantity that tends to zero with $k$ (Step~1 of the proof of Theorem~\ref{thm:approximation}), so that the latent maps of $\Sigma^m(R,L_0)$ form a relatively compact subset of $L_2(Q)$. In this sense, $\Sigma^m(R,L_0)$ is a weak-type ball at the Besov level $S^m_{\tau,\tau}B$.
+\end{Verbatim}
+
+\subsubsection*{B1 --- coquille p.~19 --- l.~648}
+\textit{Pourquoi :} précision. \etq{—}
+
+\avant
+\begin{Verbatim}
+the complexity of a neural network is measured by $\lVert\theta\rVert_0$, and not by the number of its entries.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+the complexity of a neural network is measured by the number $\lVert\theta\rVert_0$ of its nonzero parameters, and not by the number of its entries.
+\end{Verbatim}
+
+\subsubsection*{B2 --- M4(c), Déf.~2.17 (devenue 2.18) --- l.~660--668}
+\textit{Pourquoi :} contrainte de fenêtre supprimée. \etq{proved}
+
+\avant
+\begin{Verbatim}
+\begin{multline*}
+\mathcal M_{S,L}
+:=\Bigl\{(\mathcal A\circ H)\mathbf 1_Q:H\in\mathcal F_S,\\
+\mathcal A\circ H(x)\in\mathcal C^+\text{ for every }x\in Q,\quad
+\lVert\mathcal A\circ H\rVert_{C^{m-1}(Q)}\le L\Bigr\}.
+\end{multline*}
+\end{definition}
+
+The first constraint makes the values uniformly positive definite on $Q$. The second bounds the derivatives of order at most $m-1$. It is used only when $d\ge3$, to compare the empirical design measure with the design measure in Section~\ref{sec:upper}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\begin{equation*}
+\mathcal M_{S,L}:=\Bigl\{(\mathcal A\circ H)\mathbf 1_Q:H\in\mathcal F_S,\quad\lVert\mathcal A\circ H\rVert_{C^{m-1}(Q)}\le L\Bigr\}.
+\end{equation*}
+\end{definition}
+
+The values of the elements of $\mathcal M_{S,L}$ on $Q$ are positive definite, since $\mathcal A$ takes its values in $\mathcal C^+$. The constraint bounds the derivatives of order at most $m-1$. It is used only when $d\ge3$, to compare the empirical design measure with the design measure in Section~\ref{sec:upper}.
+\end{Verbatim}
+
+\subsubsection*{B3 --- M4(c), Lemme Mbounds --- l.~672--677}
+\textit{Pourquoi :} la borne vient de la continuité de $\mathcal A$ sur une boule. \etq{proved}
+
+\avant
+\begin{Verbatim}
+Every $a\in\mathcal M_{S,L}$ satisfies $(\lambda-\mathfrak c_1)I_d\preceq a(x)\preceq(\Lambda+\mathfrak c_1)I_d$ and $\lVert a(x)\rVert_F\le\mathcal B/2:=(\Lambda+\mathfrak c_1)\sqrt d$ for every $x\in Q$.
+\end{lemma}
+
+\begin{proof}
+The first assertion is the definition of $\mathcal C^+$, and the inequality $\lVert A\rVert_F\le\sqrt d\lVert A\rVert_{\mathrm{op}}$ gives the second.
+\end{proof}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+There is a constant $\mathcal B$, depending only on $d$, $\mathfrak c_{\mathrm{stab}}$ and $B_H$, such that $\lVert a(x)\rVert_F\le\mathcal B/2$ for every $a\in\mathcal M_{S,L}$ and every $x\in Q$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:decoder}, $\mathcal A$ is continuous, so that the maximum $\mathcal B/2$ of $\lVert\mathcal A(h)\rVert_F$ over the vectors $h\in\mathbb R^{p_d}$ with $|h|\le B_H$ is finite. If $a=(\mathcal A\circ H)\mathbf 1_Q\in\mathcal M_{S,L}$ and $x\in Q$, then $|H(x)|\le B_H$ by Definition~\ref{def:networks}.
+\end{proof}
+\end{Verbatim}
+
+\subsubsection*{B4 --- M4(c) --- l.~728}
+\textit{Pourquoi :} une contrainte de moins. \etq{—}
+
+\avant
+\begin{Verbatim}
+So the three constraints of Definitions~\ref{def:networks} and~\ref{def:decoded-class} cut out a closed, hence compact, subset $\Theta_S$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+So the constraints of Definitions~\ref{def:networks} and~\ref{def:decoded-class} cut out a closed, hence compact, subset $\Theta_S$.
+\end{Verbatim}
+
+\subsubsection*{B5 --- M4(c) --- l.~730}
+\textit{Pourquoi :} une contrainte de moins. \etq{—}
+
+\avant
+\begin{Verbatim}
+Finally, $\mathcal A\circ h_\star=a_\star$ takes its values in $\mathcal C^+$, and its $C^{m-1}(Q)$ norm is $\mu\sqrt d\le L$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Finally, $\mathcal A\circ h_\star=a_\star$ has the norm $\mu\sqrt d\le L$ in $C^{m-1}(Q)$.
+\end{Verbatim}
+
+\subsubsection*{B6 --- coquille p.~22 --- l.~732}
+\textit{Pourquoi :} précision. \etq{—}
+
+\avant
+\begin{Verbatim}
+The measurable maximum theorem \cite[Theorem~18.19]{AliprantisBorder2006} therefore gives a measurable minimizer
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The measurable maximum theorem \cite[Theorem~18.19]{AliprantisBorder2006}, which provides measurable selections of minimizers, therefore gives a measurable minimizer
+\end{Verbatim}
+
+\subsubsection*{B7 --- M4(a)(b), Mineur 11 --- l.~739--750}
+\textit{Pourquoi :} la remarque devient une définition et la phrase sur l'entraînement est corrigée ; le label \texttt{rem:minimizer} disparaît (voir C3, D1, E5). \etq{—}
+
+\avant
+\begin{Verbatim}
+\mathsf G(\widetilde a):=\widehat{\mathcal R}(\widetilde a)-\inf_{a\in\mathcal M_{S,L}}\widehat{\mathcal R}(a)\ge0 .
+\end{equation*}
+\end{definition}
+
+\begin{remark}
+\label{rem:minimizer}
+In practice, such an estimator is obtained by training the neural network, that is, by minimizing the empirical risk over all the weights and over all the sparsity patterns, possibly approximately. Its optimization gap $\mathsf G(\widetilde a)$ measures how far the training is from an exact minimization. We write $\widehat a$ for an estimator with values in $\mathcal M_{S,L}$ whose optimization gap vanishes, that is, such that
+\begin{equation*}
+\widehat{\mathcal R}(\widehat a)=\min_{a\in\mathcal M_{S,L}}\widehat{\mathcal R}(a).
+\end{equation*}
+By Lemma~\ref{lem:existence}, such an estimator exists as soon as $L_0\ge L_\star$, $L\ge\mu\sqrt d$ and $S\ge S_\star$.
+\end{remark}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\mathsf G(\widetilde a):=\widehat{\mathcal R}(\widetilde a)-\inf_{a\in\mathcal M_{S,L}}\widehat{\mathcal R}(a)\ge0 .
+\end{equation*}
+A \emph{least-squares estimator over} $\mathcal M_{S,L}$ is an estimator $\widehat a$ with values in $\mathcal M_{S,L}$ such that $\mathsf G(\widehat a)=0$, that is,
+\begin{equation*}
+\widehat{\mathcal R}(\widehat a)=\min_{a\in\mathcal M_{S,L}}\widehat{\mathcal R}(a).
+\end{equation*}
+\end{definition}
+
+By Lemma~\ref{lem:existence}, a least-squares estimator over $\mathcal M_{S,L}$ exists as soon as $L_0\ge L_\star$, $L\ge\mu\sqrt d$ and $S\ge S_\star$. In practice, an estimator with values in $\mathcal M_{S,L}$ is computed by training the neural network with a gradient method, which updates the nonzero weights of a given sparsity pattern, or of a pattern obtained by pruning, and does not search over all the sparsity patterns. Its optimization gap $\mathsf G(\widetilde a)$ measures how far the training is from an exact minimization. Our analysis does not bound it. Theorem~\ref{thm:population} holds for every estimator with values in $\mathcal M_{S,L}$, with the term $\mathbb E[\mathsf G(\widetilde a)]$, and Theorem~\ref{thm:minimax} concerns the least-squares estimators.
+\end{Verbatim}
+
+\subsection{Section 3}
+
+\subsubsection*{C1 --- annonce des corollaires --- l.~830}
+\textit{Pourquoi :} annonce des corollaires. \etq{—}
+
+\avant
+\begin{Verbatim}
+and Section~\ref{sec:main-result} states Theorem~\ref{thm:minimax}, together with the three results from which it follows.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+and Section~\ref{sec:main-result} states Theorem~\ref{thm:minimax}, the three results from which it follows, and its consequences.
+\end{Verbatim}
+
+\subsubsection*{C2 --- Mineur 13 --- l.~859}
+\textit{Pourquoi :} tableau de la fenêtre ; valeurs recalculées à partir de (3.1). \etq{proved}
+
+\avant
+\begin{Verbatim}
+For instance, when $m=2$, the admissible exponents form the interval $[\frac23,4)$ if $d=2$, the interval $[\frac23,\frac{16}9)$ if $d=3$, and the interval $[\frac23,\frac{16}{19})$ if $d=5$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The following table gives the admissible exponents for $2\le d\le7$, for the smallest admissible order $m$ and for the next one.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$d$ & $m$ & $\delta$ & $d$ & $m$ & $\delta$\\
+\midrule
+$2$ & $2$ & $[\frac23,4)$ & $2$ & $3$ & $[\frac34,6)$\\
+$3$ & $2$ & $[\frac23,\frac{16}9)$ & $3$ & $3$ & $[\frac34,\frac{36}{13})$\\
+$4$ & $2$ & $[\frac23,\frac87)$ & $4$ & $3$ & $[\frac34,\frac95)$\\
+$5$ & $2$ & $[\frac23,\frac{16}{19})$ & $5$ & $3$ & $[\frac34,\frac43)$\\
+$6$ & $3$ & $[\frac34,\frac{18}{17})$ & $6$ & $4$ & $[\frac45,\frac{16}{11})$\\
+$7$ & $3$ & $[\frac34,\frac{36}{41})$ & $7$ & $4$ & $[\frac45,\frac{64}{53})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{Verbatim}
+
+\subsubsection*{C3 --- M4(b), Mineur 11 --- l.~872}
+\textit{Pourquoi :} renvoi à la nouvelle définition. \etq{—}
+
+\avant
+\begin{Verbatim}
+for every $N\ge N_0$ and every estimator $\widehat a$ as in Remark~\ref{rem:minimizer}, with sparsity level $S=S_{NM}$,
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+for every $N\ge N_0$ and every least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$ (Definition~\ref{def:estimator}), with sparsity level $S=S_{NM}$,
+\end{Verbatim}
+
+\subsubsection*{C4 --- M4(c), Mineurs 4, 12, 14 --- l.~879}
+\textit{Pourquoi :} dépendances mises à jour ; non-uniformité en $R$ explicite. \etq{—}
+
+\avant
+\begin{Verbatim}
+The depth $\mathsf D$ depends only on $d$ and $m$. The constants $\kappa_F$ and $L$, and the constants of the two relations $\asymp$, depend only on $d$, $m$, $T$, $Q$, $b$, $c_\nu$, $C_\nu$, $\lambda$, $\Lambda$, $L_0$, $\mathfrak c_{\mathrm{stab}}$ and $\kappa$, and the threshold $N_0$ depends in addition on $\delta$, $c_\Delta$, $C_\Delta$ and $R$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The depth $\mathsf D$ depends only on $d$ and $m$, and the exponent $\kappa_F$ only on $d$, $m$ and $Q$. The constant $L$, and the constants of the two relations $\asymp$, depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$, $L_0$ and $\mathfrak c_{\mathrm{stab}}$, and the threshold $N_0$ depends in addition on $\delta$, $c_\Delta$, $C_\Delta$ and $R$. In particular, for a fixed $N$, the two relations do not hold uniformly in $R$.
+\end{Verbatim}
+
+\subsubsection*{C5 --- M6(b), M7(c), M1(a)(b)(d), Mineur 3 ; fin du §3.2 (Cor.~3.4 à 3.7) --- l.~881}
+\textit{Pourquoi :} question ouverte au-delà de la fenêtre, et quatre corollaires. \etq{proved, preuves en E6}
+
+\avant
+\begin{Verbatim}
+The lower bound, for a step $\Delta$ small enough, and the oracle inequality hold in every dimension $d\ge2$. The restriction $m\ge(d-1)/2$ comes only from the observation scheme (Lemma~\ref{lem:window}), that is, from the requirement that the bias of the labels and the fluctuation of the empirical design measure be both negligible.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The lower bound, for a step $\Delta$ small enough, and the oracle inequality hold in every dimension $d\ge2$. The restriction $m\ge(d-1)/2$ comes only from our analysis of the observation scheme (Lemma~\ref{lem:window}), in which the bias of the labels and the fluctuation of the empirical design measure must both be negligible. Whether the rate of Theorem~\ref{thm:minimax} remains the minimax rate beyond the window \eqref{eq:window} is an open question, which Section~\ref{sec:discussion} discusses.
+
+For the loss $\lVert\widetilde a-a\rVert^2_{L_2(Q)}$, which involves neither $\Delta$ nor the design measure, the rate of Theorem~\ref{thm:minimax} is the same.
+
+\begin{corollary}
+\label{cor:l2}
+Under the assumptions of Theorem~\ref{thm:minimax}, and with its notation, for every $N\ge N_0$,
+\begin{align*}
+\inf_{\widetilde a}\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\lVert\widetilde a-a\rVert^2_{L_2(Q)}\bigr]&\asymp R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},\\
+\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\lVert\widehat a-a\rVert^2_{L_2(Q)}\bigr]&\asymp R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},
+\end{align*}
+where the infimum runs over all estimators $\widetilde a$.
+\end{corollary}
+
+Coefficients that vary rapidly in a few small regions, at unknown places, drive the rate. Let $(\mathsf c,k,J)$ be an admissible triple in the sense of Definition~\ref{def:hypotheses}, with $|J|=s$. The function $a_J$ of this definition is equal to $\mu I_d$ outside the supports of the $s$ prewavelets $\psi_{\boldsymbol k,i}$, $i\in J$, which are boxes inside $Q$ with sides of the order of $2^{-k}$, and its first diagonal entry has on each of them a bump of height of the order of $\mathsf c2^{dk/2}$. Let $\Sigma^m_{\mathrm{bump}}(R)$ be the set of the functions $a_J$ for all admissible triples $(\mathsf c,k,J)$. By Lemma~\ref{lem:hypotheses}(i), it is contained in $\Sigma^m(R,L_0)$ when $L_0\ge L_\star$ and $R\ge R_\star$.
+
+\begin{corollary}
+\label{cor:bumps}
+Under the assumptions of Theorem~\ref{thm:minimax}, and with its notation, the two relations of Theorem~\ref{thm:minimax} hold for every $N\ge N_0$ when $\Sigma^m(R,L_0)$ is replaced by the set $\Sigma^m_{\mathrm{bump}}(R)$. Moreover, $\lVert h_{a_J}-h_\star\rVert^2_{S^{m+1}_2W(Q)}\ge C_{\mathrm{ex}}^{-1}2^{2(m+1)dk}s\mathsf c^2$ for every admissible triple $(\mathsf c,k,J)$ with $|J|=s$.
+\end{corollary}
+
+Along the hypotheses of the proof of Theorem~\ref{thm:lower}, $s\mathsf c^2$ is of the order of the rate and $2^{k(d/2+m)}$ is of the order of $(NM/\log(NM))^{1/2}$, so that these norms tend to infinity as a power of $NM$. The rate of Theorem~\ref{thm:minimax} is therefore the minimax rate over coefficients that lie far outside the balls of Proposition~\ref{prop:examples}.
+
+Condition (b) and the bound in $C^2$ can be replaced by bounds on the derivatives of $a$ itself, which do not involve $\mathcal A$. For $R>0$ and $K>0$, let $\Sigma^m_\partial(R,K)$ be the set of the functions $a\in C^2(\mathbb R^d;\mathbb S^d)$ that satisfy \eqref{eq:ellipticity} with $L_0=K$ and condition (c) of Definition~\ref{def:class}, and such that, for $1\le r\le d$ and $1\le j\le m$, the derivative $\partial_r^ja$ exists and is continuous on $Q$, with $\lVert\partial_r^ja\rVert_{\infty,Q}\le K$.
+
+\begin{corollary}
+\label{cor:intrinsic}
+There is a constant $K_\star\ge L_\star$, depending only on $d$, $m$, $\lambda$, $\Lambda$ and $\mathfrak c_{\mathrm{stab}}$, and, for every $K\ge K_\star$, there is a number $L_\partial(K)\ge K$, depending only on $K$, $d$, $m$, $Q$, $\lambda$, $\Lambda$ and $\mathfrak c_{\mathrm{stab}}$, such that the following hold for $K\ge K_\star$ and $R\ge R_\star$.
+\begin{enumerate}[(i)]
+\item The set $\Sigma^m_\partial(R,K)$ is contained in $\Sigma^m(R,L_\partial(K))$.
+\item Under the assumptions of Theorem~\ref{thm:minimax} with $L_0:=L_\partial(K)$, and with its notation, the two relations of Theorem~\ref{thm:minimax} hold for every $N\ge N_0$ when $\Sigma^m(R,L_0)$ is replaced by the set $\Sigma^m_\partial(R,K)$.
+\end{enumerate}
+\end{corollary}
+
+In $\Sigma^m_\partial(R,K)$, only condition (c) involves $\mathcal A$. By \eqref{eq:inverse-coordinates}, the latent map of $a$ has the coordinates
+\begin{equation*}
+\xi_r=u_r,
+\qquad
+\alpha_r=\log\bigl(e^{v_r-\mathfrak c_{\mathrm{stab}}}-1\bigr),
+\end{equation*}
+where the vectors $u_r$ collect the entries of $a$ above the diagonal and $v_r$ is the ratio of the leading principal minors of $a$ of sizes $r$ and $r-1$. Condition (c) therefore asks these $d(d+1)/2$ functions of $a$ to be approximated by $S$ prewavelets to the accuracy $RS^{-m}$. It depends on $\mathfrak c_{\mathrm{stab}}$ and, through the tensor products of the prewavelet system, on the axes of $Q$: the class is not invariant under the changes of variables $x\mapsto Ox$, $a\mapsto OaO^\top$, with $O$ orthogonal, which are natural for a diffusion coefficient. When $d=1$, condition (c) follows from condition (b) (Proposition~\ref{prop:dimension-one}), and, for $R$ large enough, $\Sigma^m_\partial(R,K)$ is defined by bounds on the derivatives of $a$ alone. When $d\ge2$, we do not know whether two values of $\mathfrak c_{\mathrm{stab}}$ define the same class up to the values of $R$ and $K$.
+
+Finally, the estimator uses neither the drift nor the initial law, and the rate does not require them to be known.
+
+\begin{corollary}
+\label{cor:drift}
+Let $B>0$. Under the assumptions of Theorem~\ref{thm:minimax}, the two relations of Theorem~\ref{thm:minimax} hold uniformly over the drifts $b$ with $\lVert b\rVert_{C^2}\le B$ and over the laws $\nu$ that satisfy Assumption~\ref{ass:initial} with fixed $C_\nu$ and $r_\nu$, with $B$ in place of $b$ in the list of the quantities on which the constants depend. In particular, the rate of Theorem~\ref{thm:minimax} is also the minimax rate when the supremum in \eqref{eq:minimax-risk} runs over these drifts and these laws as well.
+\end{corollary}
+\end{Verbatim}
+
+\subsection{Section 4}
+
+\subsubsection*{D1 --- renvoi --- l.~886}
+\textit{Pourquoi :} renvoi. \etq{—}
+
+\avant
+\begin{Verbatim}
+for the estimator $\widehat a$ of Remark~\ref{rem:minimizer}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+for a least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$.
+\end{Verbatim}
+
+\subsubsection*{D2 --- dépendances --- l.~888}
+\textit{Pourquoi :} dépendances. \etq{—}
+
+\avant
+\begin{Verbatim}
+In this section, unless stated otherwise, a constant depends only on $d$, $m$, $T$, $Q$, $b$, $c_\nu$, $C_\nu$, $\lambda$, $\Lambda$, $L_0$, $\mathfrak c_{\mathrm{stab}}$ and $\kappa$,
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+In this section, unless stated otherwise, a constant depends only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$, $L_0$ and $\mathfrak c_{\mathrm{stab}}$,
+\end{Verbatim}
+
+\subsubsection*{D3 --- M4(c), Mineur 15 ; étape 2 du Th.~4.3 --- l.~1087--1093}
+\textit{Pourquoi :} l'estimation en norme uniforme ne servait qu'à la fenêtre. \etq{proved}
+
+\avant (y compris le saut de ligne qui précède)
+\begin{Verbatim}
+The same terms are small in the uniform norm. Condition (c) at the integer $\lfloor S_0/2\rfloor$ gives $|w|^2_{(S_0)}\le CR^2S_0^{-2m-1}$, since at least $S_0/2$ of the terms $|w|_{(k)}^2$ with $k>\lfloor S_0/2\rfloor$ are at least $|w|^2_{(S_0)}$. Fix $x\in Q$ and a level $l$. By Lemma~\ref{lem:structure}(ii) and condition (b), the discarded indices of this level contribute at most $C_\psi L_02^{-m|l|_\infty}$ to $|h(x)-h_{\mathcal S}(x)|$. If moreover $|l|_\infty\le k_S$, each discarded index satisfies $|w_{l,i}|\le|w|_{(S_0)}$, and these indices contribute at most $CRS_0^{-m-1/2}2^{|l|_1/2}$. Put $j_S:=\lfloor(m+\frac12)\log_2S_0\rfloor$. We sum the second bound over the levels with $|l|_\infty\le k_S$ and $|l|_1\le j_S$, and the first bound over the other levels, which satisfy $|l|_\infty>\min\{k_S,j_S/d\}$. The two sums give
+\begin{equation*}
+\lVert h-h_{\mathcal S}\rVert_{\infty,Q}\le C(R+L_0)(\log S_0)^dS_0^{-\kappa_\infty},
+\qquad
+\kappa_\infty:=\min\Bigl\{\frac{2m+1}4,\frac{m(2m+1)}{2d}\Bigr\}>0 .
+\end{equation*}
+\end{Verbatim}
+\apres : bloc supprimé.
+
+\subsubsection*{D4 --- Mineur 14 --- l.~1114}
+\textit{Pourquoi :} $\kappa_F$ explicite en fonction de $\kappa_1$, car $S_0L_0K_S\le CS^{1+\kappa_1(2d+m+1)}$. \etq{proved}
+
+\avant
+\begin{Verbatim}
+Since $R\ge R_\star$, this bound is at most $S^{\kappa_F}$ for $S\ge S_1$, with a constant $\kappa_F$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Put $\kappa_F:=2+\kappa_1(2d+m+1)$, which depends only on $d$, $m$ and $Q$. Since $R\ge R_\star$, the bound $S_0L_0K_S$ is at most $S^{\kappa_F}$ for $S\ge S_1$.
+\end{Verbatim}
+
+\subsubsection*{D5 --- M4(c) --- l.~1123}
+\textit{Pourquoi :} plus de vérification de fenêtre. \etq{proved}
+
+\avant
+\begin{Verbatim}
+In the uniform norm, $\lVert a^\circ_S-a\rVert_{\infty,Q}\le L_{\mathcal A}(B_H)(\lVert h-h_{\mathcal S}\rVert_{\infty,Q}+RS^{-m})$, which is at most $\mathfrak c_1$ for $S\ge S_1$. Since $a(x)$ satisfies $\lambda I_d\preceq a(x)\preceq\Lambda I_d$ and the operator norm is at most the Frobenius norm, $a^\circ_S(x)\in\mathcal C^+$ for every $x\in Q$. Finally, $\mathcal A$ has bounded derivatives on $[-B_H,B_H]^{p_d}$, so Faà di Bruno's formula bounds
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Finally, the derivatives of $\mathcal A$ are bounded on $[-B_H,B_H]^{p_d}$, and Faà di Bruno's formula bounds
+\end{Verbatim}
+
+\subsubsection*{D6 --- Mineur 16 --- l.~1331}
+\textit{Pourquoi :} heuristique précisée. \etq{—}
+
+\avant
+\begin{Verbatim}
+Heuristically, in a set of volume $r$, this time is of the order of $r^{2/d}$ if $d\ge3$, and of the order of $r\log(1/r)$ if $d=2$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Heuristically, for the diffusion started in a set of volume $r$, the time spent in this set is of the order of $r^{2/d}$ if $d\ge3$, and of the order of $r\log(1/r)$ if $d=2$.
+\end{Verbatim}
+
+\subsubsection*{D7 --- coquille p.~41 --- l.~1409}
+\textit{Pourquoi :} nom de la condition (4.2). \etq{—}
+
+\avant
+\begin{Verbatim}
+put $\mathsf t_S:=C_{\mathrm t}S\log(NM)$, and consider the condition
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+put $\mathsf t_S:=C_{\mathrm t}S\log(NM)$, and consider the \emph{budget condition}
+\end{Verbatim}
+
+\subsection{Section 5}
+
+\subsubsection*{E1 --- M4(c) --- l.~1569}
+\textit{Pourquoi :} $\boldsymbol u_r$ supprimé. \etq{proved}
+
+\avant
+\begin{Verbatim}
+In this proof, $\boldsymbol A_r$, $\boldsymbol u_r$ and $\boldsymbol v_r$ are evaluated at $h_\star+ue_{\alpha_1}$. Since $\xi_r=0$, the recursion \eqref{eq:decoder-recursion} gives $\boldsymbol u_r=0$, and
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+In this proof, $\boldsymbol A_r$ and $\boldsymbol v_r$ are evaluated at $h_\star+ue_{\alpha_1}$. Since $\xi_r=0$, the recursion \eqref{eq:decoder-recursion} gives
+\end{Verbatim}
+
+\subsubsection*{E2 --- Mineur 4 --- l.~1552}
+\textit{Pourquoi :} dépendances. \etq{—}
+
+\avant
+\begin{Verbatim}
+Throughout this section, Assumption~\ref{ass:initial} holds. Unless stated otherwise, a constant depends only on $d$, $m$, $T$, $Q$, $b$, $c_\nu$, $C_\nu$,
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Throughout this section, Assumption~\ref{ass:initial} holds. Unless stated otherwise, a constant depends only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$,
+\end{Verbatim}
+
+\subsubsection*{E3 --- Mineur 4 --- l.~2087}
+\textit{Pourquoi :} dépendances. \etq{—}
+
+\avant
+\begin{Verbatim}
+The constants $c_{\mathrm{low}}$ and $c_{\mathrm s}$ depend only on $d$, $m$, $T$, $Q$, $b$, $c_\nu$, $C_\nu$,
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The constants $c_{\mathrm{low}}$ and $c_{\mathrm s}$ depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$,
+\end{Verbatim}
+
+\subsubsection*{E4 --- titre --- l.~2154}
+\textit{Pourquoi :} titre. \etq{—}
+
+\avant
+\begin{Verbatim}
+\subsection{Proof of Theorem~\ref{thm:minimax}}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\subsection{Proofs of Theorem~\ref{thm:minimax} and of its corollaries}
+\end{Verbatim}
+
+\subsubsection*{E5 --- renvoi --- l.~2162}
+\textit{Pourquoi :} renvoi. \etq{—}
+
+\avant
+\begin{Verbatim}
+and let $\widehat a$ be an estimator as in Remark~\ref{rem:minimizer}, with sparsity level $S$,
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+and let $\widehat a$ be a least-squares estimator over $\mathcal M_{S,L}$, with sparsity level $S$,
+\end{Verbatim}
+
+\subsubsection*{E6 --- preuves des Cor.~3.4 à 3.7 --- l.~2194--2195}
+\textit{Pourquoi :} preuves des quatre corollaires. \etq{proved ; Cor.~3.7 par inspection}
+
+\avant
+\begin{Verbatim}
+and the lower bound gives both relations of Theorem~\ref{thm:minimax}. The constants $c_{\mathrm{low}}/2$ and $C(C_{\mathbb P}C_{\mathrm{app}}^2+3+\epsilon_{\mathrm b})$ do not depend on $N$, $M$, $\Delta$, $S$ or $R$.
+\end{proof}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+and the lower bound gives both relations of Theorem~\ref{thm:minimax}. The constants $c_{\mathrm{low}}/2$ and $C(C_{\mathbb P}C_{\mathrm{app}}^2+3+\epsilon_{\mathrm b})$ do not depend on $N$, $M$, $\Delta$, $S$ or $R$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:l2}]
+Let $N\ge N_0$ and $a\in\Sigma^m(R,L_0)$. The lower inequality of \eqref{eq:excess-vs-target}, computed under $\mathbf P_a$, and Lemma~\ref{lem:design} give
+\begin{equation*}
+c_{\mathbb P}\lVert\widehat a-a\rVert^2_{L_2(Q)}\le\lVert\widehat a-a\mathbf 1_Q\rVert^2_{L_2(\mathbb P)}\le2\mathcal E_a(\widehat a)+2C_\beta^2\Delta^2 .
+\end{equation*}
+The upper bound in the proof of Theorem~\ref{thm:minimax} and Lemma~\ref{lem:remainders}(iii) bound the expectation of the right-hand side by a constant times $R^{2/(2m+1)}(\log(NM)/NM)^{2m/(2m+1)}$, uniformly over $a$. This gives the upper bounds of both relations, since $\widehat a$ is one of the estimators of the infimum. For the lower bounds, let $\widetilde a$ be an estimator. Since $N\ge N_0$, the assumptions of Theorem~\ref{thm:lower} hold, as in the proof of Theorem~\ref{thm:minimax}. With the notation of the proof of Theorem~\ref{thm:lower}, Step~3 and Step~4 of this proof give
+\begin{equation*}
+\max_{J\in\mathfrak J\cup\{\varnothing\}}\mathbb E_{a_J}\bigl[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}\bigr]\ge\frac{\mathsf r^2}4=\frac{\mathsf c^2s}{32C_{\mathrm{hyp}}}\ge\frac{c_{\mathrm{amp}}^{2m/(2m+1)}}{128C_{\mathrm{hyp}}}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
+\end{equation*}
+Since every function $a_J$ belongs to $\Sigma^m(R,L_0)$, this proves the lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bumps}]
+By Lemma~\ref{lem:hypotheses}(i), $\Sigma^m_{\mathrm{bump}}(R)\subset\Sigma^m(R,L_0)$, and Theorem~\ref{thm:minimax} gives the upper bounds. The proof of Theorem~\ref{thm:lower} uses only the functions $a_J$, $J\in\mathfrak J\cup\{\varnothing\}$, built from admissible triples (Step~1), which belong to $\Sigma^m_{\mathrm{bump}}(R)$. It therefore bounds $\mathfrak R(\Sigma^m_{\mathrm{bump}}(R))$ from below by the right-hand side of Theorem~\ref{thm:lower}, and the lower bound in the proof of Theorem~\ref{thm:minimax} applies verbatim. Finally, let $(\mathsf c,k,J)$ be admissible, with $|J|=s$. By the proof of Lemma~\ref{lem:hypotheses}(i), $h_{a_J}-h_\star=\mathsf c\psi_{\boldsymbol k,J}e_{\alpha_1}$, whose coefficients are the vectors $\mathsf ce_{\alpha_1}$ at the $s$ indices $(\boldsymbol k,i)$, $i\in J$, and zero elsewhere. This function is, in each variable, a spline of degree $p=m+1$ and of class $C^{p-1}$, so that it lies in $S^{m+1}_2W(Q)$, and the lower inequality of \eqref{eq:mixed-coeff} gives the bound on its norm.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:intrinsic}]
+\emph{Proof of (i).} Let $K>0$, $R>0$ and $a\in\Sigma^m_\partial(R,K)$. The values of $a$ lie in the compact set of the matrices $A\in\mathbb S^d$ with $\lambda I_d\preceq A\preceq\Lambda I_d$, which is contained in the open set $\mathcal C^+$, on which $\mathcal A^{-1}$ is of class $C^\infty$ (Lemma~\ref{lem:inverse}). Let $C'\ge1$ bound the norms of $\mathcal A^{-1}$ and of its derivatives of order at most $m$ on this compact set. Let $1\le r\le d$ and $1\le j\le m$. On each segment of $Q$ parallel to the $r$-th axis, Faà di Bruno's formula writes $\partial_r^jh_a$ as a sum, over the partitions of $\{1,\dots,j\}$, of a derivative of $\mathcal A^{-1}$ at $a(x)$ applied to the derivatives $\partial_r^{j'}a(x)$, one for each block of size $j'$ of the partition. There are at most $j^j$ partitions, and each block has a size at most $m$, so that $\lVert\partial_r^jh_a\rVert_{\infty,Q}\le m^mC'(1+K)^m$. Since $\lVert h_a\rVert_{\infty,Q}\le C'$, Proposition~\ref{prop:directional} shows that $h_a$ satisfies condition (b) with $L_0:=C_\partial m^mC'(1+K)^m$. Since $a$ satisfies \eqref{eq:ellipticity} with $L_0=K$ and condition (c), (i) holds with $L_\partial(K):=\max\{K,C_\partial m^mC'(1+K)^m\}$.
+
+\emph{Proof of (ii).} Let $\mathsf C_m$ be the largest of the norms $\lVert\softplus^{(j)}\rVert_{\infty,\mathbb R}$, $1\le j\le m$, which are finite, and put $K_\star:=\max\{L_\star,m^m\mathsf C_m\}$. Let $K\ge K_\star$. The upper bounds follow from (i) and from Theorem~\ref{thm:minimax}, applied with $L_0=L_\partial(K)$. As in the proof of Corollary~\ref{cor:bumps}, the lower bounds follow once we show that every function $a_J$ built from an admissible triple $(\mathsf c,k,J)$ belongs to $\Sigma^m_\partial(R,K)$. By Lemma~\ref{lem:hypotheses}(i), $a_J$ satisfies \eqref{eq:ellipticity} with $L_0=L_\star\le K$ and condition (c). Put $u:=\mathsf c\psi_{\boldsymbol k,J}$, so that $a_J-a_\star=\mathsf f_\star(u)e_1e_1^\top$. For $1\le j\le m=p-1$, Lemma~\ref{lem:structure}(ii) and the first condition of \eqref{eq:hyp-conditions} give, as in the proof of Lemma~\ref{lem:hypotheses},
+\begin{equation*}
+\lVert\partial_r^ju\rVert_{\infty,Q}\le C_\psi^2\mathsf c2^{k(d/2+j)}\le C_\psi^2c_{\mathrm{adm}}\le1 .
+\end{equation*}
+The derivatives of $\mathsf f_\star$ of order at most $m$ are bounded by $\mathsf C_m$, and Faà di Bruno's formula gives $\lVert\partial_r^ja_J\rVert_{\infty,Q}\le m^m\mathsf C_m\le K$. These derivatives are continuous on $Q$, because $\psi_{\boldsymbol k,i}\in C^{p-1}(\mathbb R^d)$ for $i\in\mathcal J_k$ (Lemma~\ref{lem:prewavelets}(ii)). Hence $a_J\in\Sigma^m_\partial(R,K)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:drift}]
+Neither $b$ nor $\nu$ enters the estimator $\widehat a$. By an inspection of the proofs, the constants depend on $b$ only through $\lVert b\rVert_{C^2}$, in Lemmas~\ref{lem:aronson}, \ref{lem:moments}, \ref{lem:ito-taylor}, \ref{lem:gauss} and~\ref{lem:derivatives}, and on $\nu$ only through $C_\nu$ and $r_\nu$. The upper bounds of Theorem~\ref{thm:minimax} therefore hold uniformly over these drifts and these laws. A lower bound for one drift and one law bounds from below the minimax risk over all of them.
+\end{proof}
+\end{Verbatim}
+
+\subsection{Section 6}
+
+\subsubsection*{G1 --- M2, Mineur 18 ($s$), M3(c) --- l.~2203}
+\textit{Pourquoi :} renommage $s\to s_{\mathrm{iso}}$ ; positionnement (Hoffmann--Ray, Neumann, Montanelli--Du, Suzuki). \etq{cited}
+
+\avant
+\begin{Verbatim}
+The exponent $2m/(2m+1)$ is dimension free, but the dimension enters the number of derivatives that the order $m$ requires. For isotropic wavelets in $d$ variables, the order $m$ in $L_2(\mathbb R^d)$ is that of the Besov space $B^{dm}_\tau(L_\tau(\mathbb R^d))$, with $\tau=2/(2m+1)$ as in Remark~\ref{rem:besov} \cite[Section~7.6]{DeVore1998}, that is, of functions with $s=dm$ derivatives. As a function of $s$, the exponent reads $\frac{2m}{2m+1}=\frac{2s}{2s+d}$, the exponent of nonparametric regression with $s$ derivatives in $d$ variables \cite{Stone1982}, which deteriorates as $d$ grows.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+The exponent $2m/(2m+1)$ is dimension free, but the dimension enters the number of derivatives required by the approximation order $m$. For isotropic wavelets in $d$ variables, the approximation order $m$ in $L_2(\mathbb R^d)$ is that of the Besov space $B^{dm}_\tau(L_\tau(\mathbb R^d))$, with $\tau=2/(2m+1)$ as in Remark~\ref{rem:besov} \cite[Section~7.6]{DeVore1998}, that is, of functions with $s_{\mathrm{iso}}:=dm$ derivatives. As a function of $s_{\mathrm{iso}}$, the exponent reads $\frac{2m}{2m+1}=\frac{2s_{\mathrm{iso}}}{2s_{\mathrm{iso}}+d}$, the exponent of nonparametric regression with $s_{\mathrm{iso}}$ derivatives in $d$ variables \cite{Stone1982}, which deteriorates as $d$ grows. It is also the exponent obtained in \cite{HoffmannRay2025} over Hölder balls for a scalar diffusion coefficient. Tensor-product wavelets adapt to anisotropic smoothness in \cite{Neumann2000}, and, for neural networks with the activation $u\mapsto\max\{0,u\}$, the curse of dimensionality is lessened or avoided on classes of dominating mixed smoothness in \cite{MontanelliDu2019,Suzuki2019}.
+\end{Verbatim}
+
+\subsubsection*{G2 --- M3(c), Mineur 21 --- l.~2209}
+\textit{Pourquoi :} source originale du facteur $\log(p/s)$. \etq{cited}
+
+\avant
+\begin{Verbatim}
+when $1+\log|\mathcal J_k|<R^2NM\le|\mathcal J_k|^{2m+1}$, by \cite[eq.~(11.33) and Theorem~11.7]{Johnstone2019}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+when $1+\log|\mathcal J_k|<R^2NM\le|\mathcal J_k|^{2m+1}$, by \cite[eq.~(11.33) and Theorem~11.7]{Johnstone2019}, after \cite{DonohoJohnstone1994}.
+\end{Verbatim}
+
+\subsubsection*{G3 --- M5 --- l.~2227--2237}
+\textit{Pourquoi :} l'énoncé $d=1$ non démontré est rétrogradé et la conclusion adoucie. \etq{conjecture dite comme telle}
+
+\avant
+\begin{Verbatim}
+In the proof of Theorem~\ref{thm:lower}, the ratio $|\mathcal J_k|/s$ then stays bounded. We state the following result, and we give only a sketch of its proof. Let $d=1$, let Assumption~\ref{ass:initial} hold, let $L_0\ge L_\star$ and $R\ge R_\star$, and let $c_\Delta N^{-\delta}\le\Delta\le C_\Delta N^{-\delta}$ with $\frac m{m+1}<\delta<2m$. Then, for $N$ larger than a threshold that does not depend on $R$,
+\begin{equation*}
+\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\asymp(NM)^{-\frac{2m}{2m+1}}.
+\end{equation*}
+For the upper bound, Lemma~\ref{lem:aronson}(i) gives $\mathbb E_x[f(X_t)]\le Ct^{-1/2}\lVert f\rVert_{L_1}$ for $f\ge0$, and the proof of Lemma~\ref{lem:occupation} then yields its conclusions with $\mathsf b_g:=C(\mathsf v_g+\Delta\lVert g\rVert^2_{\infty,Q})$, which is linear in $\mathsf v_g$. By condition (b), Lemma~\ref{lem:structure}(ii) and Markov's inequality for polynomials, every $a\in\Sigma^m(R,L_0)$ satisfies
+\begin{equation*}
+\bigl|a^{(m-1)}(x+2u)-2a^{(m-1)}(x+u)+a^{(m-1)}(x)\bigr|\le Cu,\qquad u>0,\quad x,x+2u\in Q,
+\end{equation*}
+so that $a$ lies within $C|I|^m$ of a polynomial of degree $m$ on every interval $I\subset Q$. Consider the least-squares estimator over the functions whose restrictions to each of $2^J$ intervals of equal length are of this type, with $2^J\asymp(NM)^{1/(2m+1)}$, and restrict its values to $[\lambda,\Lambda]$. The condition $\delta<2m$ makes its Gram matrix concentrate, and its risk is at most a constant times the sum of $\Delta^2$ and $(NM)^{-2m/(2m+1)}$, uniformly over $\Sigma^m(R,L_0)$. For the lower bound, the Varshamov--Gilbert bound \cite[Lemma~2.9]{Tsybakov2009}, applied to all the subsets of $\mathcal J_k$, takes the place of Lemma~\ref{lem:gv}, and the proof of Theorem~\ref{thm:lower} then applies with $\mathsf c$ of the order of $(NM)^{-1/2}$ and $2^k\asymp(NM)^{1/(2m+1)}$. The condition $\delta>\frac m{m+1}$ makes $\Delta4^k$ and $C_\beta^2\Delta^2(NM)^{2m/(2m+1)}$ tend to zero.
+
+On compact intervals, this rate agrees with the literature on diffusions of dimension one. The upper bounds of \cite[Theorem~2]{ComteGenonCatalotRozenholc2007} and \cite[Corollary~4.2]{EllaMintsa2024}, and the lower bounds of \cite[Theorem~4.1]{EllaMintsa2025Minimax}, have the exponent $\frac{2m}{2m+1}$ for a smoothness of order $m$, and carry no logarithmic factor. The power of $\log(NM)$ in Theorem~\ref{thm:minimax} is thus a phenomenon of \emph{dimension at least two}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+In the proof of Theorem~\ref{thm:lower}, the ratio $|\mathcal J_k|/s$ then stays bounded, and the factor $\log(|\mathcal J_k|/s)$, which produces the logarithm when $d\ge2$, disappears. We do not determine the minimax rate over $\Sigma^m(R,L_0)$ when $d=1$. We expect it to be $(NM)^{-2m/(2m+1)}$, without a logarithm, when $\frac m{m+1}<\delta<2m$. A proof of the upper bound would require an estimator and an analysis that differ from those of this paper, and we do not give it.
+
+On compact intervals, the literature on diffusions of dimension one carries no logarithm either. The upper bounds of \cite[Theorem~2]{ComteGenonCatalotRozenholc2007} and \cite[Corollary~4.2]{EllaMintsa2024}, and the lower bounds of \cite[Theorem~4.1]{EllaMintsa2025Minimax}, have the exponent $\frac{2m}{2m+1}$ for a smoothness of order $m$, and carry no logarithmic factor. In the lower bound of Theorem~\ref{thm:lower}, the power of $\log(NM)$ is thus a phenomenon of \emph{dimension at least two}: it comes from the number $|\mathcal J_k|$ of positions, which grows faster than the number $s$ of bumps only when $d\ge2$.
+\end{Verbatim}
+
+\subsubsection*{G4 --- Mineur 19 ; Cor.~6.2 --- l.~2240}
+\textit{Pourquoi :} la borne inférieure d'approximation devient un corollaire démontré. \etq{proved}
+
+\avant
+\begin{Verbatim}
+Theorem~\ref{thm:minimax} shows that this logarithm is a property of $\Sigma^m(R,L_0)$, and not of $\widehat a$. When $d\ge2$, no choice of $S$ removes it, and $\mathcal M_{S,L}$ cannot approximate $\Sigma^m(R,L_0)$ uniformly to the accuracy $(S\log S)^{-m}$: otherwise, Theorem~\ref{thm:population} with $S$ of the order of $(NM)^{1/(2m+1)}/\log(NM)$ would contradict Theorem~\ref{thm:lower}.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Theorem~\ref{thm:minimax} shows that this logarithm is a property of $\Sigma^m(R,L_0)$, and not of $\widehat a$. When $d\ge2$, no choice of $S$ removes it, and Theorem~\ref{thm:lower} also gives a lower bound on the approximation of $\Sigma^m(R,L_0)$ by $\mathcal M_{S,L}$.
+
+\begin{corollary}
+\label{cor:no-super}
+Let $d\ge2$, $m\ge\max\{2,(d-1)/2\}$, $L_0\ge L_\star$, $R\ge R_\star$ and $L\ge\mu\sqrt d$, and let $\mathsf D$ and $\kappa_F$ be those of Theorem~\ref{thm:approximation}. Then
+\begin{equation*}
+\limsup_{S\to\infty}\Bigl((S\log S)^m\sup_{a\in\Sigma^m(R,L_0)}\inf_{a'\in\mathcal M_{S,L}}\lVert a'-a\rVert_{L_2(Q)}\Bigr)=\infty .
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+The quantity in the statement does not depend on the model, and we may choose $T:=1$, $b:=0$, $\nu$ the uniform law on a ball that contains $Q$, and $M:=\lceil N^\delta\rceil$, with $\frac m{m+1}<\delta<\frac{4m^2}{2m(d-1)+d-2}$. This interval is not empty by Lemma~\ref{lem:window}, and the scheme is admissible. Suppose that the upper limit is finite. Then there are $C_0$ and $S_0\ge2$ such that, for $S\ge S_0$ and $a\in\Sigma^m(R,L_0)$, the set $\mathcal M_{S,L}$ contains an element at distance at most $C_0(S\log S)^{-m}$ of $a$ in $L_2(Q)$. Put $S:=\lceil(NM)^{1/(2m+1)}/\log(NM)\rceil$. For $N$ large, $S\ge\max\{S_0,S_\star\}$, $S\le S_{NM}$ and $\log S\ge\log(NM)/(4m+2)$. Since $\mathsf t_S$ and $\mathsf E_N$ increase with $S$, Lemma~\ref{lem:remainders}(i) and (ii) hold for this $S$. Theorem~\ref{thm:population}, Lemma~\ref{lem:design} and Lemma~\ref{lem:remainders} then give, for a least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$,
+\begin{multline*}
+\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathcal E_a(\widehat a)\bigr]\le C\Bigl(\frac{C_0^2}{(S\log S)^{2m}}+\frac{S\log(NM)}{NM}+\Delta^2\Bigr)\\
++CN^{-\kappa_{\mathrm d}}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
+\end{multline*}
+The first two terms are at most $C(1+C_0^2)(NM)^{-2m/(2m+1)}$. Since $\delta>\frac m{m+1}$, we have $2\delta>2m(1+\delta)/(2m+1)$, so that $\Delta^2\le N^{-2\delta}$ is also at most $C(NM)^{-2m/(2m+1)}$. The right-hand side is therefore negligible with respect to the rate of Theorem~\ref{thm:minimax}, and this contradicts the lower bound of this theorem.
+\end{proof}
+\end{Verbatim}
+
+\subsubsection*{G5 --- M4(b) du referee --- l.~2242}
+\textit{Pourquoi :} répond à « que fait le réseau de plus que $S$ termes de prewavelets ». \etq{proved par inspection}
+
+\avant
+\begin{Verbatim}
+A gain of this kind is proved in \cite[Theorem~2]{Yarotsky2017} for Lipschitz functions of one variable, with neural networks of fixed depth, the activation $u\mapsto\max\{0,u\}$ and an architecture that depends on the function. We do not know whether $\mathcal M_{S,L}$ allows it.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+A gain of this kind is proved in \cite[Theorem~2]{Yarotsky2017} for Lipschitz functions of one variable, with neural networks of fixed depth, the activation $u\mapsto\max\{0,u\}$ and an architecture that depends on the function. We do not know whether $\mathcal M_{S,L}$ allows it.
+
+\paragraph{The role of the neural networks.}
+The proof of Theorem~\ref{thm:population} uses only four properties of $\mathcal M_{S,L}$: the bound of Lemma~\ref{lem:covering} on its covering numbers, the bound $\mathcal B$ of Lemma~\ref{lem:Mbounds}, the bound $L$ on the derivatives of order at most $m-1$, and the approximation property of Theorem~\ref{thm:approximation}. These properties also hold, for $S$ large enough, for the set of the maps $(\mathcal A\circ h)\mathbf 1_Q$, where $h$ is a combination of at most $S$ prewavelets $\psi_{l,i}$ with $|l|_\infty\le k_S$, as in the proof of Theorem~\ref{thm:approximation}, whose coefficients satisfy condition (b) of Definition~\ref{def:class}. Indeed, the number of these prewavelets is at most a power of $S$, Lemma~\ref{lem:regularity} bounds the derivatives of $h$, and Steps~1 and~2 of the proof of Theorem~\ref{thm:approximation} provide the approximation. The least-squares estimator over this set therefore attains the rate of Theorem~\ref{thm:minimax} as well. The neural networks do not improve the rate. Theorem~\ref{thm:approximation} shows that a single architecture, which does not depend on the prewavelet system, attains it, and, in this architecture, the position of a prewavelet is a parameter that varies continuously, through the shift vectors of the first hidden layer.
+\end{Verbatim}
+
+\subsubsection*{G6 --- M4(c) --- l.~2267}
+\textit{Pourquoi :} plus de vérification de fenêtre. \etq{proved}
+
+\avant
+\begin{Verbatim}
+For $c_{\mathrm{bump}}$ small, $|u|\le\min\{1,(\Lambda-\lambda)/2\}$ on $Q$, so that $\lVert H\rVert_{\infty,Q}\le|h_\star|+1\le B_H$ by the proof of Lemma~\ref{lem:existence}, and $H\in\mathcal F_S$. By Lemma~\ref{lem:operator-axis}, $\mathcal A\circ H=a_\star+\mathsf f_\star(u)e_1e_1^\top$ on $Q$, with the eigenvalues $\mu$ and $\mu+\mathsf f_\star(u)\in[\lambda,\Lambda]$, because $|\mathsf f_\star(u)|\le|u|$, so that its values lie in $\mathcal C^+$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+If $c_{\mathrm{bump}}$ is small, then $|u|\le1$ on $Q$, and the proof of Lemma~\ref{lem:existence} gives $\lVert H\rVert_{\infty,Q}\le|h_\star|+1\le B_H$, so that $H\in\mathcal F_S$. By Lemma~\ref{lem:operator-axis}, $\mathcal A\circ H=a_\star+\mathsf f_\star(u)e_1e_1^\top$ on $Q$.
+\end{Verbatim}
+
+\subsubsection*{G7 --- M6(a)(b)(c), Mineur 17 --- l.~2282}
+\textit{Pourquoi :} reformulation, lecture de la borne droite, argument de sous-échantillonnage et question ouverte. \etq{proved ; uniformité en l'horizon par inspection}
+
+\avant
+\begin{Verbatim}
+The design term $\mathsf E_N$ therefore stems from an estimate that cannot be improved on $\mathcal M_{S,L}$.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+Proposition~\ref{prop:bumps} concerns Lemma~\ref{lem:no-spike} only. It does not show that the bound of Lemma~\ref{lem:occupation} on the moments of the occupation times, or the comparison of Lemma~\ref{lem:ratio}, cannot be improved, and a fortiori it does not show that the rate of Theorem~\ref{thm:minimax} fails outside the window \eqref{eq:window}.
+
+The right end point of \eqref{eq:window} has a simple reading. When $d=2$, it is the condition $\delta<2m$, which makes \eqref{eq:budget}, that is, $S\log^2(NM)\le CN$, hold for $S=S_{NM}$. When $d\ge3$, it makes $\mathsf E_N$ negligible with respect to the rate. In both cases, the number of nonzero weights must be small compared with the number $N$ of paths: with a fixed horizon, the information on a small region comes only from the paths that visit it.
+
+Beyond the window, the minimax risk is bounded by a monotonicity argument. Let $\delta^\ast:=4m^2/(2m(d-1)+d-2)$ be the right end point of \eqref{eq:window}, let $c_\Delta N^{-\delta}\le\Delta\le C_\Delta N^{-\delta}$ with $\delta\ge\delta^\ast$, and let $\delta'\in[\frac m{m+1},\delta^\ast)$. An estimator may use only the observations at the times $t_{qn}$, $0\le n\le\lfloor M/q\rfloor$, where $q:=\lceil N^{\delta-\delta'}\rceil$. For $N$ large, these observations form the data of an admissible scheme with the exponent $\delta'$ and the horizon $q\lfloor M/q\rfloor\Delta\in[T/2,T]$, and an inspection of the proofs shows that the constants of Corollary~\ref{cor:l2} may be chosen uniformly over the horizons in $[T/2,T]$. Corollary~\ref{cor:l2}, applied to these observations, Lemma~\ref{lem:design} and the upper inequality of \eqref{eq:excess-vs-target}, applied to the original scheme, give
+\begin{equation*}
+\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\le CR^{\frac2{2m+1}}\Bigl(\frac{\log N}{N^{1+\delta'}}\Bigr)^{\frac{2m}{2m+1}}+2C_\beta^2\Delta^2
+\end{equation*}
+for every $N$ larger than a threshold that depends on $\delta'$. Because $\Delta$ is smaller than under an admissible scheme, Theorem~\ref{thm:lower} still gives the lower bound of Theorem~\ref{thm:minimax}. A polynomial factor remains between these two bounds. We do not know whether the rate of Theorem~\ref{thm:minimax} is the minimax rate for every $\delta\ge\frac m{m+1}$, and this is the main open question on the observation scheme.
+\end{Verbatim}
+
+\subsubsection*{G8 --- Mineurs 3, 20 --- l.~2288--2290}
+\textit{Pourquoi :} paragraphe déplacé en §3 (Cor.~3.7). \etq{—}
+
+\avant (paragraphe suivi de deux sauts de ligne)
+\begin{Verbatim}
+The estimator $\widehat a$ uses neither $b$ nor $\nu$, and an inspection of the proofs shows that the constants depend on $b$ only through $\lVert b\rVert_{C^2}$, in Lemmas~\ref{lem:aronson}, \ref{lem:moments}, \ref{lem:ito-taylor}, \ref{lem:gauss} and~\ref{lem:derivatives}, and on $\nu$ only through $c_\nu$ and $C_\nu$. For every $B>0$, Theorem~\ref{thm:minimax} therefore holds uniformly over the drifts with $\lVert b\rVert_{C^2}\le B$ and over the laws that satisfy Assumption~\ref{ass:initial} with fixed $c_\nu$ and $C_\nu$, and $B$ then replaces $b$ in the list of dependences. Since a lower bound for one drift bounds from below the minimax risk over all of them, the rate of Theorem~\ref{thm:minimax} is also the minimax rate when $b$ is unknown and $\lVert b\rVert_{C^2}\le B$.
+\end{Verbatim}
+\apres : bloc supprimé.
+
+\subsubsection*{G9 --- M4(a)(d) --- l.~2290}
+\textit{Pourquoi :} constantes de l'estimateur et contrainte sur les dérivées. \etq{—}
+
+\avant
+\begin{Verbatim}
+We do not know whether gradient methods reach an optimization gap of the order of the rate, nor whether a choice of $S$ from the data attains the rate without the knowledge of $m$ and $R$, which $S_{NM}$ uses.
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+We do not know whether gradient methods reach an optimization gap of the order of the rate. The estimator also uses constants that depend on the class: the sparsity level $S_{NM}$ depends on $m$ and $R$, the bound $B_H$ on $L_0$, and the operator $\mathcal A$ on a number $\mathfrak c_{\mathrm{stab}}<\lambda$. We do not know whether a choice of $S$ from the data attains the rate without the knowledge of $m$ and $R$. When $d\ge3$, the bound $L$ on the derivatives in Definition~\ref{def:decoded-class} excludes spikes (Lemma~\ref{lem:no-spike}). We do not know whether it can be replaced by a bound on the weights, or by a penalty, that is easier to enforce in practice. When $d=2$, the proofs do not use it.
+\end{Verbatim}
+
+
+\section{Renommages (mineur 18) : liste complète des occurrences}
+\label{sec:renommages}
+
+{\small
+\begin{longtable}{@{}P{3.6cm}P{2.1cm}P{9.2cm}@{}}
+\toprule
+renommage & ligne & avant $\to$ après (toutes les occurrences de la ligne)\\
+\midrule
+\endhead
+R1 : $J\to\mathsf J$ (premier « fact » de la preuve du Lemme~4.1) & 929 & \Verb|$1\le i\le J$| $\to$ \Verb|$1\le i\le\mathsf J$| ; \Verb|_J| $\to$ \Verb|_{\mathsf J}| (quatre fois : \Verb|H_{\theta_J}| deux fois, \Verb|u_J| deux fois)\\
+ & 931, 933 & \Verb|W^{(k)}_J|, \Verb|v^{(k)}_J| $\to$ \Verb|_{\mathsf J}|\\
+R2 : $L\to\mathsf D_0$, $\Lambda_k\to\mathsf Y_k$ & 950 & \Verb|Put $L:=\lceil| $\to$ \Verb|Put $\mathsf D_0:=\lceil| ; \Verb|n_L=1| $\to$ \Verb|n_{\mathsf D_0}=1|\\
+ & 951--957 & display remplacé ci-dessous (bloc R2b)\\
+ & 958 & \Verb|each map $\Lambda_k$| $\to$ \Verb|$\mathsf Y_k$| ; \Verb|applied $L$ times| $\to$ \Verb|applied $\mathsf D_0$ times| ; \Verb|$L+1=\lceil| $\to$ \Verb|$\mathsf D_0+1=\lceil|\\
+ & 960 & \Verb|n_{L-1}| (deux fois) $\to$ \Verb|n_{\mathsf D_0-1}| ; \Verb|with $L-1$ copies| $\to$ \Verb|with $\mathsf D_0-1$ copies|\\
+R3 : $J\to\mathsf P_S$, $\eta\to\varepsilon'$ (Lemme~4.5) & 1201 & \Verb|J:=Sd| $\to$ \Verb|\mathsf P_S:=Sd|\\
+ & 1203 & \Verb|\eta| $\to$ \Verb|\varepsilon'| (six fois)\\
+ & 1205 & \Verb|\binom JS| $\to$ \Verb|\binom{\mathsf P_S}S| ; \Verb|\frac{eJ}S| $\to$ \Verb|\frac{e\mathsf P_S}S| ; \Verb|\frac{2F}\eta| $\to$ \Verb|\frac{2F}{\varepsilon'}|\\
+ & 1207, 1209 & \Verb|\eta| $\to$ \Verb|\varepsilon'|\\
+ & 1220 & \Verb|Since $J\le CS^2$| $\to$ \Verb|Since $\mathsf P_S\le CS^2$| ; \Verb|\log(eJ/S)| $\to$ \Verb|\log(e\mathsf P_S/S)|\\
+R4 : $J\to\mathsf J$ (Th~4.3, étape~3) & 1099 & \Verb|(l_J,i_J)| $\to$ \Verb|(l_{\mathsf J},i_{\mathsf J})| ; \Verb|$J\le S_0$| $\to$ \Verb|$\mathsf J\le S_0$| ; \Verb|q\le J$| $\to$ \Verb|q\le\mathsf J$| ; \Verb|width $JC| $\to$ \Verb|width $\mathsf JC|\\
+ & 1101, 1103, 1105, 1107 (deux fois) & \Verb|_J| $\to$ \Verb|_{\mathsf J}|\\
+ & 1109, 1113 (deux fois) & \Verb|\sum_{q=1}^J| $\to$ \Verb|\sum_{q=1}^{\mathsf J}|\\
+R5 : $\rho\to\mathsf y$ (Lemme~5.5(i)) & 1743 (deux fois), 1745 (trois fois), 1749 (une fois) & \Verb|\rho| $\to$ \Verb|\mathsf y|\\
+$s\to s_{\mathrm{iso}}$ & 2203 & dans le bloc G1\\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{Bloc R2b.} Le display des lignes 951--957 devient le suivant ; le passage à la ligne évite un display trop large après renommage.
+
+\avant
+\begin{Verbatim}
+\begin{gather*}
+\Lambda_1(s):=\bigl(\Xi_{n_0}(s,\dots,s),\mathsf q_\upsilon(s)\bigr),
+\qquad
+\Lambda_k(u,w):=\bigl(\Xi_{n_{k-1}}(u),\mathsf i_\epsilon(w)\bigr)\quad\text{for }2\le k\le L,
+\\
+\widetilde\Phi:=\mathsf m_\epsilon\circ\Lambda_L\circ\cdots\circ\Lambda_1,
+\end{gather*}
+\end{Verbatim}
+\apres
+\begin{Verbatim}
+\begin{gather*}
+\mathsf Y_1(s):=\bigl(\Xi_{n_0}(s,\dots,s),\mathsf q_\upsilon(s)\bigr),
+\\
+\mathsf Y_k(u,w):=\bigl(\Xi_{n_{k-1}}(u),\mathsf i_\epsilon(w)\bigr)\quad\text{for }2\le k\le\mathsf D_0,
+\\
+\widetilde\Phi:=\mathsf m_\epsilon\circ\mathsf Y_{\mathsf D_0}\circ\cdots\circ\mathsf Y_1,
+\end{gather*}
+\end{Verbatim}
+
+\paragraph{Non renommés.}
+\begin{itemize}
+\item $p_d$ et $p_a$ : toujours écrits avec leur indice.
+\item $\rho_t$ (Lemme~2.3), $\rho$ (Prop~2.14) et $\rho_r$ (Th~4.2) : chacun local à un énoncé ou à une preuve.
+\item $\varepsilon$ : usages locaux.
+\end{itemize}
+
+\paragraph{Symboles nouveaux.} Ils ont été vérifiés libres dans \texttt{main.tex} : $\mathsf J$, $\mathsf P$, $\mathsf Y$, $\mathsf y$, $\mathsf B_l$, $\mathsf a$, $\mathsf d$, $\mathsf C_m$ et \verb|\check|.
+
+\section{Preuves nouvelles et résultats en aval à revérifier}
+
+{\small
+\begin{longtable}{@{}P{3.6cm}P{1.2cm}P{3.4cm}P{6.7cm}@{}}
+\toprule
+preuve nouvelle ou modifiée & bloc & statut & labels en aval\\
+\midrule
+\endhead
+Prop~2.15 \texttt{prop:directional} & A21 & \etq{proved} ; cite Jia Th.~3.1 et Demko--Moss--Smith sans localisateur & \texttt{cor:intrinsic}\\
+Lemme~2.3 \texttt{lem:design}, minoration & A4 & \etq{proved} ; il faut $M\ge2$ & \texttt{lem:occupation}, \texttt{lem:no-spike}, \texttt{cor:occupation}, \texttt{lem:ratio}, \texttt{lem:kl}, \texttt{thm:lower}, \texttt{prop:bumps}, preuve de \texttt{thm:minimax}, \texttt{cor:l2}, \texttt{cor:no-super} (constantes : $r_\nu$ au lieu de $c_\nu$)\\
+Lemme~2.5 \texttt{lem:schur-margin} & A9 & \etq{proved} & affichage de $\mathcal C^+$ (A10), \texttt{lem:inverse}\\
+Déf~2.4 et Lemme~2.7 \texttt{lem:inverse} & A6, A12 & \etq{proved} & \texttt{prop:decoder}, \texttt{lem:existence} (coordonnées de $h_\star$ inchangées), \texttt{prop:examples}(ii), \texttt{thm:approximation} (étape~4), \texttt{lem:covering}, \texttt{lem:Mbounds}, \texttt{lem:operator-axis}, \texttt{lem:hypotheses}(i), \texttt{prop:bumps}, \texttt{cor:intrinsic}\\
+Lemme~2.19 \texttt{lem:Mbounds} & B3 & \etq{proved} ; $\mathcal B$ dépend maintenant de $L_0$ & \texttt{thm:oracle-emp}, \texttt{lem:ratio} ($\mathcal B'$), \texttt{thm:population}\\
+Th~4.3, étapes 2 à 4, et $\kappa_F$ & D3--D5 & \etq{proved} & \texttt{thm:minimax}, \texttt{prop:bumps} (choix de $\kappa_F$), \texttt{cor:no-super}, \texttt{rem:besov} (renvoie à l'étape~1, inchangée)\\
+Déf~2.23 \texttt{def:estimator} & B7 & -- & \texttt{thm:minimax}, introduction de la section~4, preuve de \texttt{thm:minimax}, \texttt{cor:no-super}\\
+Cor~3.4 à 3.7 & C5, E6 & \etq{proved} ; Cor~3.7 par inspection & paragraphe « beyond the window » (G7)\\
+Cor~6.2 \texttt{cor:no-super} & G4 & \etq{proved} & --\\
+Argument au-delà de la fenêtre & G7 & \etq{proved} ; uniformité sur $[T/2,T]$ par inspection, \textbf{à revérifier} & --\\
+\bottomrule
+\end{longtable}
+}
+
+Le Lemme~2.2, le Lemme~2.10(i) (bloc A17) et la Prop~2.14 n'ont pas d'aval changé : seules leurs justifications changent.
+
+\section{Nouvelles entrées BibTeX}
+
+Les métadonnées ont été vérifiées sur Crossref, Numdam, arXiv ou l'index de la revue, sauf indication contraire en section~4.1.
+
+\textbf{Modification d'une entrée existante.} Dans l'entrée \texttt{EllaMintsa2025Minimax}, la ligne
+\begin{Verbatim}
+  pages   = {17},
+\end{Verbatim}
+est à remplacer par la ligne suivante. Le style \texttt{emss.bst} gère le champ \texttt{eid}, et le rendu devient « 28 (2025), no.~3, Paper No.~17 ».
+\begin{Verbatim}
+  eid     = {Paper No. 17},
+\end{Verbatim}
+
+\textbf{Entrées à ajouter.}
+\begin{Verbatim}
+@article{HoffmannRay2025,
+  author  = {Hoffmann, Marc and Ray, Kolyan},
+  title   = {Nonparametric {B}ayesian Estimation in a Multidimensional Diffusion Model with High Frequency Data},
+  journal = {Probab. Theory Related Fields},
+  volume  = {191},
+  number  = {1--2},
+  pages   = {103--180},
+  year    = {2025},
+  doi     = {10.1007/s00440-024-01317-w}
+}
+
+@article{GenonCatalotJacod1993,
+  author  = {Genon-Catalot, Valentine and Jacod, Jean},
+  title   = {On the Estimation of the Diffusion Coefficient for Multi-Dimensional Diffusion Processes},
+  journal = {Ann. Inst. H. Poincar{\'e} Probab. Statist.},
+  volume  = {29},
+  number  = {1},
+  pages   = {119--151},
+  year    = {1993}
+}
+
+@article{Nickl2024,
+  author  = {Nickl, Richard},
+  title   = {Consistent Inference for Diffusions from Low Frequency Measurements},
+  journal = {Ann. Statist.},
+  volume  = {52},
+  number  = {2},
+  pages   = {519--549},
+  year    = {2024},
+  doi     = {10.1214/24-AOS2357}
+}
+
+@article{OgaKoike2024,
+  author  = {Oga, Akihiro and Koike, Yuta},
+  title   = {Drift Estimation for a Multi-Dimensional Diffusion Process Using Deep Neural Networks},
+  journal = {Stochastic Process. Appl.},
+  volume  = {170},
+  eid     = {Paper No. 104240},
+  year    = {2024},
+  doi     = {10.1016/j.spa.2023.104240}
+}
+
+@article{BolcskeiGrohsKutyniokPetersen2019,
+  author  = {B{\"o}lcskei, Helmut and Grohs, Philipp and Kutyniok, Gitta and Petersen, Philipp},
+  title   = {Optimal Approximation with Sparsely Connected Deep Neural Networks},
+  journal = {SIAM J. Math. Data Sci.},
+  volume  = {1},
+  number  = {1},
+  pages   = {8--45},
+  year    = {2019},
+  doi     = {10.1137/18M118709X}
+}
+
+@article{MontanelliDu2019,
+  author  = {Montanelli, Hadrien and Du, Qiang},
+  title   = {New Error Bounds for Deep {ReLU} Networks Using Sparse Grids},
+  journal = {SIAM J. Math. Data Sci.},
+  volume  = {1},
+  number  = {1},
+  pages   = {78--92},
+  year    = {2019},
+  doi     = {10.1137/18M1189336}
+}
+
+@misc{Suzuki2019,
+  author       = {Suzuki, Taiji},
+  title        = {Adaptivity of Deep {ReLU} Network for Learning in {B}esov and Mixed Smooth {B}esov Spaces: Optimal Rate and Curse of Dimensionality},
+  howpublished = {International Conference on Learning Representations},
+  year         = {2019},
+  archive      = {arXiv},
+  eprint       = {1810.08033}
+}
+
+@article{Neumann2000,
+  author  = {Neumann, Michael H.},
+  title   = {Multivariate Wavelet Thresholding in Anisotropic Function Spaces},
+  journal = {Statist. Sinica},
+  volume  = {10},
+  number  = {2},
+  pages   = {399--431},
+  year    = {2000}
+}
+
+@article{DonohoJohnstone1994,
+  author  = {Donoho, David L. and Johnstone, Iain M.},
+  title   = {Minimax Risk over {$\ell_p$}-Balls for {$\ell_q$}-Error},
+  journal = {Probab. Theory Related Fields},
+  volume  = {99},
+  number  = {2},
+  pages   = {277--303},
+  year    = {1994},
+  doi     = {10.1007/BF01199026}
+}
+
+@article{PinheiroBates1996,
+  author  = {Pinheiro, Jos{\'e} C. and Bates, Douglas M.},
+  title   = {Unconstrained Parametrizations for Variance-Covariance Matrices},
+  journal = {Stat. Comput.},
+  volume  = {6},
+  number  = {3},
+  pages   = {289--296},
+  year    = {1996},
+  doi     = {10.1007/BF00140873}
+}
+
+@article{DemkoMossSmith1984,
+  author  = {Demko, Stephen and Moss, William F. and Smith, Philip W.},
+  title   = {Decay Rates for Inverses of Band Matrices},
+  journal = {Math. Comp.},
+  volume  = {43},
+  number  = {168},
+  pages   = {491--499},
+  year    = {1984},
+  doi     = {10.1090/S0025-5718-1984-0758197-9}
+}
+\end{Verbatim}
+L'entrée \texttt{PouliquenMassiasVayer2025} est déjà dans le \texttt{.bib} ; il suffit maintenant de la citer.
+
+\section{Compilation de la copie (\texttt{latexmk -lualatex main.tex})}
+
+\begin{itemize}
+\item \textbf{Aucune erreur.}
+\item \textbf{Avertissements} : un seul, « inputenc package ignored with utf8 based engines », déjà présent dans l'original.
+\item \textbf{Aucune boîte trop large} (Overfull). Les premières versions des blocs en produisaient 23 ; toutes ont été supprimées par reformulation locale, et les blocs de ce rapport sont les versions finales.
+\item \textbf{Une boîte trop lâche} (Underfull, badness 1142), dans la bibliographie (entrée Freedman 1975). Elle est identique à l'original.
+\item \textbf{Aucune référence ni citation indéfinie.}
+\item \textbf{76 pages} au lieu de 70 : une de plus pour la table des matières, cinq pour le contenu nouveau. Les sections commencent aux pages 2, 7, 27, 30, 49 et 67, et les références à la page 73.
+\item \textbf{Nouvelle numérotation} : Prop~2.15 ; la Remarque besov devient 2.16 ; Déf~2.17 et 2.18 ; Lemme~2.19 ; Déf~2.23 pour l'estimateur ; Cor~3.4 (perte $L_2$), 3.5 (bosses), 3.6 (classe intrinsèque), 3.7 (dérive) ; Cor~6.2 ; la Prop bumps devient 6.3.
+\end{itemize}
+
+\section{Plan de la version raccourcie (M7(a))}
+\label{sec:plan}
+
+Cible : un texte principal d'environ 41 à 43 pages et des annexes d'environ 33 pages.
+
+\begin{enumerate}
+\item \textbf{Introduction (environ 5 pages).} Motivation ; énoncé informel (bloc I11) ; littérature resserrée (blocs I8, I9, I12) ; nouvelle feuille de route d'une page. Celle-ci présente les quatre sources d'erreur — biais (Lemme~2.25), bruit (Th~4.8), plan (Lemmes~4.9 à 4.12), approximation (Th~4.3) — puis la borne inférieure par Fano, avec une divergence de Kullback--Leibler uniforme en $\Delta$ (Prop~5.10).
+\item \textbf{Cadre (environ 9 pages).}
+\begin{itemize}
+\item Restent en entier : notation, modèle, Déf~2.4, Déf~2.8, Déf~2.11, Lemme~2.12, estimateur (Déf~2.17 à 2.23) et Lemme~2.24.
+\item Seuls les énoncés restent, les preuves passant en annexe : Lemmes~2.2, 2.3, 2.7, 2.9, 2.10, 2.22, 2.25 et Prop~2.14, 2.15.
+\end{itemize}
+\item \textbf{Résultat principal (environ 4 pages).} Th~3.3, Cor~3.4 à 3.7 et le tableau de la fenêtre.
+\item \textbf{Borne supérieure (environ 12 pages).}
+\begin{itemize}
+\item Énoncés seulement pour le Lemme~4.1 et les Th~4.2 et 4.3, avec un paragraphe d'idée : environ 8 pages passent en annexe.
+\item Restent en entier : Lemme~4.4, Th~4.8, Lemmes~4.9 à 4.12, Th~4.13 et Lemme~4.14 ; c'est le cœur original du papier.
+\item En annexe : Lemmes~4.5 à 4.7.
+\end{itemize}
+\item \textbf{Borne inférieure (environ 8 pages).}
+\begin{itemize}
+\item Restent en entier : les hypothèses, les Lemmes~5.3 et 5.11, le Th~5.12 et la preuve du Th~3.3.
+\item Énoncés seulement : Lemme~5.4 et Prop~5.10.
+\item En annexe : les Lemmes~5.5 à 5.9 et la preuve de la Prop~5.10, soit environ 7 pages.
+\end{itemize}
+\item \textbf{Discussion (environ 5 pages).}
+\end{enumerate}
+
+\textbf{Annexes.}
+\begin{itemize}
+\item A : densités de transition et mesure de plan (Lemmes~2.2, 2.3, 2.21, 2.25).
+\item B : opérateur et prewavelets (preuves des énoncés 2.5 à 2.10, 2.14, 2.15 et 2.22).
+\item C : constructions de réseaux. Les deux « faits » de la preuve du Lemme~4.1 (produit et composition de réseaux) deviennent un Lemme~C.1, énoncé une fois et réutilisé dans les Th~4.2 et 4.3 ; on y ajoute le Lemme~4.5.
+\item D : concentration (Lemmes~4.6 et 4.7).
+\item E : bornes gaussiennes et formule de Duhamel (Lemmes~5.4 à 5.9 et Prop~5.10).
+\item F : preuves des Cor~3.4 à 3.7.
+\end{itemize}
+
+\textbf{Remplacement par des citations : aucun proposé.} Ce qui n'a pas pu être vérifié ne peut pas remplacer une preuve :
+\begin{itemize}
+\item le Th.~1.6 de Freedman ne couvre que des accroissements bornés, alors que le Lemme~4.6 travaille sous une condition de moments ;
+\item le Lemme~4.10 de Massart n'a pas été consulté ;
+\item aucune référence vérifiée ne donne les bornes gaussiennes à exposant fin.
+\end{itemize}
+On déplace donc en annexe, sans remplacer.
+
+\section{Brouillon de lettre au referee}
+
+\noindent\textit{Brouillon de lettre, à utiliser seulement après intégration des blocs de la section~\ref{sec:blocs} et nouvelle vérification du manuscrit. La réorganisation M7 n'est pas appliquée : le paragraphe correspondant décrit exactement l'état présent et le travail restant.}
+
+\medskip
+\begin{otherlanguage}{english}
+Dear Referee,
+
+We thank you for your careful reading of the manuscript, and for a report that checks the proofs in detail and raises the right questions about the class, the literature and the presentation. We answer point by point below. Theorem numbers refer to the revised version.
+
+\paragraph{M1 (the parameter class).}
+(a) We agree that the class must be described intrinsically as far as possible. We made three changes.
+\begin{itemize}
+\item The operator $\mathcal A$ is simplified (see M4(c)). It now depends only on $\mathfrak c_{\mathrm{stab}}<\lambda$, and the latent coordinates of $a$ are explicit: the entries of $a$ above the diagonal, and $\log(e^{v_r-\mathfrak c_{\mathrm{stab}}}-1)$, where $v_r$ is the ratio of the leading principal minors of sizes $r$ and $r-1$.
+\item The new Proposition~2.15 shows that $m$ bounded derivatives in each variable imply condition (b).
+\item The new Corollary~3.6 shows that conditions (a) and (b) can be replaced by bounds on the derivatives of $a$ itself, which do not involve $\mathcal A$, with the same rate and the same power of the logarithm in both bounds.
+\end{itemize}
+Changing $\mathfrak c_{\mathrm{stab}}$ acts on the latent map through a fixed smooth increasing function of the coordinates $\alpha_r$ only. We could not settle whether condition (c) is invariant under such a map when $d\ge2$. The difficulty is that (c) is a weak-$\ell_\tau$ condition with $\tau=2/(2m+1)<1$, on the borderline of the embedding into $L_2$: this is a quasi-Banach regime that standard superposition theorems do not cover. We state the question as open in Section~3. When $d=1$, the class is determined by bounds on the derivatives of $a$ (Proposition~6.1).
+
+(b) We now state explicitly that the class depends on the axes of $Q$ and is not invariant under $x\mapsto Ox$, $a\mapsto OaO^\top$ (Section~3, after Corollary~3.6).
+
+(c) Proposition~2.15 and Lemma~2.12 place (b) between two conditions: $m$ bounded derivatives in each variable, and $C^{m-1}$. The same duality argument, with Whitney's inequality in place of Taylor's formula, shows that the balls of $B^m_{\infty,\infty}(Q)$ satisfy (b). For $d\ge2$, we expect the converse inclusion to fail, since (b) allows about $k^{d-1}$ hyperbolic coefficients of size $2^{-mk}$ at the same point. This agrees with the work of Schäfer, Ullrich and Vedel that you mention.
+
+On the weight $m|l|_\infty$: the proof of Theorem~5.12 holds verbatim with a weight $m'|l|_\infty$, $m'\ge2$, and gives the logarithm exactly when $d/(d+2m')>1/(2m+1)$, as you computed. The upper bound would require a new version of Section~4, since Lemma~2.12 uses the weight $m$ to control $m-1$ derivatives. We did not include this in the paper.
+
+(d) We agree. The abstract and the introduction now say that the familiar balls are approximated at a faster order ($S^{-(m+1)}$, up to a logarithm), and that the rate is driven by coefficients outside them. The new Corollary~3.5 gives the precise example you ask for. The minimax rate is already attained on the coefficients that equal a constant matrix outside $s$ small boxes at unknown positions. Their mixed Sobolev norms tend to infinity as a power of $NM$.
+
+\paragraph{M2.} We agree. The abstract, the introduction and Section~6 now attribute the dimension-free exponent to the measurement of regularity by an order of approximation. They also say where $d$ enters: through the condition $m\ge(d-1)/2$ and the isotropic smoothness $d(m+1)$. The new paragraph ``The role of the neural networks'' makes clear that the exponent does not come from the networks.
+
+\paragraph{M3 (literature).}
+(a) You are right, and we thank you: our priority claim was inaccurate. We now discuss Hoffmann and Ray (PTRF 2025), who prove the minimax rate $N^{-2s/(2s+d)}$ over Hölder balls for a scalar diffusivity of a reflected diffusion observed along one path. We also discuss the rate obtained by Ren et al. for the diffusion tensor. Our claim is now restricted to a matrix-valued coefficient observed along independent paths over a finite horizon, and to a rate with the same power of the logarithm in both bounds attained by a neural network estimator.
+
+(b) We added Genon-Catalot and Jacod (1993), Nickl (2024), and Oga and Koike (SPA 2024).
+
+(c) We added Bölcskei, Grohs, Kutyniok and Petersen (2019), and we state how Theorem~4.3 differs from their result: activation $\tanh$, fixed depth, and control of the derivatives up to order $m-1$. We also added Suzuki (2019), Montanelli and Du (2019), Neumann (2000), and Donoho and Johnstone (1994) as the origin of the $\log(p/s)$ factor. To keep the bibliography focused, we did not add Elbrächter et al., Neumann and von Sachs, Donoho, Johnstone, Kerkyacharian and Picard, Kohler and Langer, or Nakada and Imaizumi.
+
+(d) We agree. Contribution (i) is now presented as a variant of the $LDL^\top$ factorization, in the spirit of Pinheiro and Bates (1996). We also cite the Schur-complement layers of Pouliquen, Massias and Vayer (ICLR 2025).
+
+(e) We could not consult Massart's book either. Lemma~5.4 has a ten-line self-contained proof adapted from Tsybakov's Lemma~2.9, and we retain it in the present revision.
+
+\paragraph{M4 (the estimator).}
+(a) We agree. The estimator of Theorem~3.3 is now defined in Definition~2.23 as a least-squares estimator over the class $\mathcal M_{S,L}$. The sentence on training is corrected: gradient methods do not search over sparsity patterns, and our analysis does not cover the optimization gap. Section~6 lists all the class-dependent constants that the estimator uses.
+
+(b) We agree, and we added the paragraph ``The role of the neural networks''. The proof of Theorem~4.13 uses four properties of $\mathcal M_{S,L}$. Least squares over $S$-term prewavelet combinations whose coefficients satisfy (b) have the same four properties, so this estimator attains the same rate. The neural networks do not improve the rate. What they bring is a single architecture, independent of the basis, in which positions vary continuously through the first-layer shift vectors.
+
+(c) You are right, and we thank you for this simplification. The window constraint and the saturation served only to bound the outputs, and we removed both. $\mathcal A$ is now a bijection onto the open set $\mathcal C^+$ of positive definite matrices whose successive Schur complements exceed $\mathfrak c_{\mathrm{stab}}$; this set contains every matrix $A\succeq\lambda I$. The bound on $\mathcal M_{S,L}$ now follows from the continuity of $\mathcal A$ on a ball (Lemma~2.19). As a result, the proof of Theorem~4.3 is shorter, and the estimator no longer uses $\Lambda$.
+
+(d) We added a comment in Section~6. We do not know a proven replacement by constraints on the weights or by a penalty. When $d=2$, the constraint is not used.
+
+\paragraph{M5 ($d=1$).} We agree, and the statement is no longer presented as a result. Section~6 keeps Proposition~6.1, which is proved. It says that we expect the rate $(NM)^{-2m/(2m+1)}$ when $d=1$, without proving it. The conclusion is now restricted to the lower bound: the logarithm comes from the number of positions, which exceeds the number of bumps only when $d\ge2$.
+
+\paragraph{M6 (the observation window).}
+(a) Rephrased. Proposition~6.3 concerns Lemma~4.10 only, and we now say that it does not imply that Lemma~4.9, Lemma~4.12 or the rate fail outside the window.
+
+(b) We added the monotonicity argument. The excess risk depends on $\Delta$ through the oracle and the design measure, so we go through the $L_2(Q)$ loss of Corollary~3.4 and inequality~(2.10). This leaves a polynomial gap beyond the window, and we state the open question. The sentence in Section~3 now says that the restriction $m\ge(d-1)/2$ comes from our analysis.
+
+(c) We added your interpretation, which we find illuminating.
+
+\paragraph{M7 (length and presentation).} We added an informal statement in the introduction (contribution (ii)). We also added a corollary for the loss $\mathbb E\lVert\widetilde a-\sigma\sigma^\top\rVert^2_{L_2(Q)}$ (Corollary~3.4).
+
+The present revised draft is 76 pages, including the new material. We have not yet shortened its main text. Before resubmission, we plan to add a proof roadmap to the introduction and to move the following proofs to appendices:
+\begin{itemize}
+\item the PDE and Gaussian estimates (Lemmas~2.2 and 5.5--5.9);
+\item the neural network constructions (proofs of Lemma~4.1 and Theorems~4.2--4.3, with the parallelisation and composition facts stated once);
+\item the covering and concentration lemmas (Lemmas~4.5--4.7 and 5.4).
+\end{itemize}
+We plan to retain these proofs instead of replacing them by citations, since we have not verified sources matching the versions we use. For instance, Freedman's inequality is stated for bounded increments, whereas Lemma~4.6 uses a moment condition.
+
+\paragraph{Minor comments.}
+\begin{enumerate}[label=\arabic*.]
+\item The title now reads ``\ldots{} of a multidimensional diffusion process \ldots''.
+\item The abstract is rewritten. It defines $n:=NM$, shows the dependence on $R$, speaks of the ``least-squares estimator over this class'', states the condition $m\ge(d-1)/2$, and gives the Hölder order $d(m+1)$.
+\item The drift is no longer called known (see also item~20).
+\item You are right: the lower bound on $f_\nu$ is not needed. Assumption~2.1 now only bounds $f_\nu$. Lemma~2.3 uses the times $t_n\ge T/2$, with constants that depend on the radius $r_\nu$ of a ball of $\nu$-mass at least $\frac12$.
+\item Done.
+\item The locator is now ``Section~1, Theorem~C, p.~616'' of Aronson (1968). This is the interior Hölder estimate that Aronson quotes from Aronson and Serrin, and it is the exact statement we use.
+\item The basis is now fixed once and for all.
+\item Done. We recall Jia's order convention, and we no longer use Theorem~3.2 of Jia.
+\item We now write ``The parameter class'' and ``approximation order''.
+\item We replaced the unsupported claim by a statement we prove: condition (c) alone does not bound the class, and condition (b) makes it relatively compact in $L_2$.
+\item Remark~2.23 is now part of Definition~2.23.
+\item This is now stated after Theorem~3.3.
+\item We added a table of the window for $2\le d\le7$.
+\item The exponent $\kappa_F=2+\kappa_1(2d+m+1)$ is now explicit in terms of $\kappa_1$, which depends only on $d$, $m$ and $Q$. We did not compute a numerical value of $\kappa_1$.
+\item This estimate was removed (see M4(c)).
+\item Done.
+\item See M6(a).
+\item We renamed $L$ (now $\mathsf D_0$), $\Lambda_k$ (now $\mathsf Y_k$), $\eta$ (now $\varepsilon'$), $J$ (now $\mathsf J$ and $\mathsf P_S$), $s$ in Section~6 (now $s_{\mathrm{iso}}$) and $\rho$ in Lemma~5.5. We kept $p_d$ and $p_a$, which always carry their subscripts, and $\rho_t$, $\rho$ and $\rho_r$, each local to one statement or proof.
+\item This is now Corollary~6.2, with a proof.
+\item The former Discussion paragraph is now Corollary~3.7, announced in the introduction.
+\item We made the following changes to the bibliography:
+\begin{itemize}
+\item ``Paper No.~17'' is corrected;
+\item Donoho and Johnstone (1994) is added, and the version of Johnstone's draft is given;
+\item the application references are reduced to four;
+\item the two Ella-Mintsa articles keep the author's names as published (``Eddy'' in 2024, ``Eddy-Michel'' in 2025);
+\item the citation key with year 2025 is internal only.
+\end{itemize}
+\item We added secondary MSC codes.
+\item We added a table of contents.
+\end{enumerate}
+
+\paragraph{Typos and presentation.} All are accepted except two. We keep the -ize spelling, which is consistent with the British (Oxford) option of the class. In Lemma~5.6 we keep Hörmander's theorem, which gives the smoothness of the transition density in one line; classical interior regularity for uniformly parabolic equations would also do.
+
+We hope that these changes answer your concerns, and we thank you again for a report that substantially improved the paper.
+
+Yours sincerely,
+
+The authors
+\end{otherlanguage}
+
+\section{Points à contrôler avant de coller}
+
+\begin{itemize}
+\item \textbf{Hoffmann--Ray} : numéros de théorèmes lus sur arXiv v3 seulement, et non mis dans le papier.
+\item \textbf{Ren et al.} : taux lu sur arXiv v1 ; la version AAAI peut différer.
+\item \textbf{Neumann 2000} : citation limitée à son résumé, le texte intégral n'ayant pas été consulté.
+\item \textbf{Codes MSC} : non revérifiés en ligne.
+\item \textbf{Uniformité en l'horizon} (bloc G7) : à revérifier.
+\item \textbf{Invariance de (c) quand $d\ge2$} : reste ouverte \etq{gap}.
+\item \textbf{Réorganisation M7} : le plan n'est pas appliqué ; la lettre est un brouillon et ne doit pas être envoyée comme réponse finale avant révision et contrôle du manuscrit.
+\end{itemize}
+
+\end{document}

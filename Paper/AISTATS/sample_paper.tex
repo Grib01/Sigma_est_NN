@@ -1,0 +1,696 @@
+\documentclass[twoside]{article}
+
+\usepackage[preprint]{aistats2026}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[round]{natbib}
+\renewcommand{\bibname}{References}
+\renewcommand{\bibsection}{\subsubsection*{\bibname}}
+\usepackage{subcaption}
+\usepackage{url}
+
+% Support builds launched either from this directory or from the paper root.
+\IfFileExists{Figures/architecture.png}
+  {\graphicspath{{Figures/}}}
+  {\graphicspath{{../Figures/}}}
+\IfFileExists{references.bib}
+  {\newcommand{\referencesfile}{references}}
+  {\newcommand{\referencesfile}{../references}}
+
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\cE}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\DeltaT}{\Delta}
+\newcommand{\fro}[1]{\left\lVert #1 \right\rVert_F}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle_F}
+\newcommand{\widehatrisk}[2]{\widehat{\mathcal R}_{\mathcal D_N}\!\left(#1,#2\right)}
+\newcommand{\risk}[2]{\mathcal R\!\left(#1,#2\right)}
+
+
+
+\theoremstyle{plain}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}[definition]{Assumption}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\bibliographystyle{apalike}
+
+\begin{document}
+
+% If your paper is accepted and the title of your paper is very long,
+% the style will print as headings an error message. Use the following
+% command to supply a shorter title of your paper so that it can be
+% used as headings.
+%
+
+
+% If your paper is accepted and the number of authors is large, the
+% style will print as headings an error message. Use the following
+% command to supply a shorter version of the author names so that
+% they can be used as headings (for example, use only the surnames)
+%
+%\runningauthor{Surname 1, Surname 2, Surname 3, ...., Surname n}
+
+\twocolumn[
+
+\aistatstitle{Non-parametric estimation of the diffusion coefficient via Neural Networks}
+
+\aistatsauthor{ Mathis Ribordy \And  Yating Liu }
+
+\aistatsaddress{ CEREMADE, CNRS,\\ Université Paris-Dauphine, PSL \And  CEREMADE, CNRS,\\ Université Paris-Dauphine, PSL } ]
+
+\begin{abstract}
+The dynamic of a stochastic process $X=(X_t)_{t\in[0,T]}$ is characterized by a drift $b$ and a diffusion coefficient $a_0:=\sigma\sigma^\top$. While the nonparametric estimation of $b$ using neural networks from discretely observed independent paths has already been studied, the estimation of the diffusion coefficient in this setting has not, to our knowledge, been addressed. This paper aims to fill this gap. We study the nonparametric estimation of the diffusion coefficient of a time-homogeneous, multidimensional stochastic process over a compact set $K$, using $N$ independent trajectories observed at high frequency over a finite horizon. We prove a non-asymptotic upper bound for the estimation risk. Specifically, we introduce (i) an architecture adapted to high-dimensional, state-dependent diffusion coefficient; (ii) an upper bound on the estimation risk; and (iii) an upper bound on the best population risk achievable by our architecture for Hölder-smooth diffusion coefficient. We analyze our method in dimensions $d\in\{2,5,10\}$ and compare it with several existing estimators.
+\end{abstract}
+
+\section{INTRODUCTION}
+
+Diffusion processes provide a widely used framework for modeling continuous-time random dynamics in fields such as finance (see \citet{Merton1973}, \citet{Vasicek1977}, \citet{CoxIngersollRoss1985}), biology (see \citet{Fisher1937, Turing1952}, physics (see \citet{Kramers1940}, \citet{Chandrasekhar1943}), engineering (see \citet{KalmanBucy1961}, \citet{Kushner1967}) and, more recently, in generative modeling through diffusion-based generative modeling (see \citet{HoEtAl2020}, see \citet{SongEtAl2021}). The local behavior of the increments of such a process is governed by two state-dependent functions: a drift vector and a diffusion coefficient. Over a short interval of lenght $\Delta$, the drift contributes at order $\Delta$, and the diffusion coefficient contributes at order $\sqrt{\Delta}$. High-frequency increments, that is when $\Delta \to 0$, consequently provide direct information about the diffusion coefficient, which motivates the nonparametric estimation based on discretely observed paths. 
+
+There is two way to recover the information contained in the increment: either one consider a single observed paths often assuming stronger assumption such as ergodicity, either one consider multiple observed paths over a finite time horizon. We set ourselves in this last setting. We consider $N$ independent trajectories of a $d$-dimensional stochastic process, each observed on the same regular time grid over a finite horizon. Our goal is to estimate a diffusion coefficient $a_0$ over a compact set $K \subset \mathbb{R}^d$. This setting combines two difficulties. First, $a_0$ is a $\mathbb{R}^{d \times d}$ function, so estimators becomes expensive as $d$ grows. Second, every prediction must be symmetric positive semidefinite, and adding such a geometric constraint to any estimation algorithm remains a challenge.
+
+To adress this geometric constraint, we split the problem in two. The idea is to incorpate the geometry of the estimator via an operator $\mathcal{A}$ after a neural network produced a $d(d+1)/2$ vector, that is the number of degrees of freedom of a symmetric matrix. The operator $\mathcal{A}$ then builds a sequence of positive definite matrix $A_1, ..., A_d$ which, in particular, ensures that $A_d$ is positive definite. 
+
+Assessing the capacity of a neural network to estimate a function requieres a metric to formulate the difference between an estimator retuned by the neural network over some data unseen during the training, and the the function we want to estimate. We call this metric the population risk $\mathcal{R}$.
+
+In this paper, we formulate and analyse an upper-bound of $\mathcal{R}$. Our first result consist of the formulation of this upper-bound in terms of four contributions: one from the time discretization, one from the error intrinsic of the architecture, one that separates the difference between the estimator returned and the best possible estimator, and an extra convering-number term. Under further assumptions, we aslo formulate an upper-bound for the best achievable estimator for a given precision.
+
+We complement our theoretical results with a numerical study of the convergence of $\mathcal{R}$ as the number of training samples $N$ increase. The goal is to asses wether the population risk respects the theoretical rate. We also compare our method with existing architectures. Code to reproduce all experimental results and figures in this paper can be found at \url{https://anonymous.4open.science/r/sigmaest/}.
+
+\paragraph{Related work.}
+
+The estimation of the diffusion coefficient has been studied under different frameworks. Some early uni-dimensional developments appears in \citet{Dohnal1987}, which considers the estimation of the diffusion coefficient from high-frequency discrete observation of a single trajectory. Afterwards, \citet{GenonCatalot1990} introduced a maximum-contrast approach, which was later develop into asymptotically normal estimators in \citet{Kessler1997}. Within uni-dimensional non-parametric estimation, a distinction is made between approaches based on a single observed trajectory versus those utilizing multiple trajectories. With only one discretely observed trajectory at high-frequency, \citet{FlorensZmirou1993} introduced an estimator based on quadratic variations, and \citet{Hoffmann1999Lp} studied the problem under $L_p$ loss. The multiple observation setting has been studied by \citet{denis2024}, who considered a finite-horizon framework with $N$ independant discretly observed trajectories, and established an estimator of the diffusion coefficient which appends to be consistent with a rate of order $N^{-1/5}$ over the space of Lipschitz functions. More recently, \citet{EllaMintsa2024} proposed a ridge estimator based on least-square contrast, implemented on B-splines basis.
+
+In the multi-dimensional setting, \citet{BandiMoloche2018} proposed a Nadaraya-Watson estimator of the diffusion coefficient. There is also a substancial litterature in financial econometrics devoted to estimating integrated volatility, namely
+\begin{equation*}
+	\int_0^t\sigma(X_s)\sigma(X_s)^\top ds,    
+\end{equation*}
+and covariance objects from market data, see for instance \citet{AndersenEtAl2003}, \citet{BarndorffNielsenShephard2004}, \citet{HayashiYoshida2005}, \citet{AitSahaliaFanXiu2010}, \citet{ZhangMyklandAitSahalia2005}, \citet{ChristensenKinnebrockPodolskij2010}. 
+
+Recent approaches have considered the estimation of the drift function $b$ from $i.i.d.$ observations sampled at high-frequency (see \citet{ZhaoLiuHoffmann2025}). However, neural networks have not been used in this context for the estimation of the diffusion coefficient. This paper aims to fill this gap.
+
+\section{PROBLEM SETTING}
+
+In this section, we review the main settings behind our method. We first formalize the data available for training, as well our estimation target, the labels and loss functions that we will use in order to assess our model. We further define our achitecture from which will be defined our class of estimators.
+
+\paragraph{Notations.} For any integer $q\ge1$, let $\mathbb S_+^q$ and $\mathbb S_{++}^q$ denote the cones of symmetric positive-semidefinite and positive-definite $q\times q$ matrices. For a vector $x$, $|x|$ denotes the Euclidean norm. For a matrix $A$, $\|A\|_F$ and $\|A\|_{\mathrm{op}}$ denote the Frobenius and operator norms. We use $\langle A,B\rangle_F:=\operatorname{Tr}(A^\top B)$. For a measurable set $K$, $\mathbf 1_K$ denotes its indicator function. Finally, $u\lesssim v$ means that $u\le Cv$ for a generic positive constant $C$.
+
+\subsection{Observation model}
+
+Let $(\Omega,\mathcal F,(\mathcal F_t)_{t\in[0,T]},\mathbb P)$ be a filtered probability space satisfying the usual conditions and supporting a $d$-dimensional $(\mathcal F_t)$-Brownian motion $B=(B_t)_{t\in[0,T]}$. We consider an $\mathbb R^d$-valued stochastic process $X=(X_t)_{t\in[0,T]}$ solution of
+\begin{equation}
+	\label{eq:diff}
+	\left\{
+	\begin{array}{ll}
+		\dd X_t = b(X_t)\dd t + \sigma(X_t)\dd B_t,\\
+		X_0 \text{ is such that } \mathbb{E}(\norm{X_0}^4) < \infty
+	\end{array}
+	\right.    
+\end{equation}
+where $b:\mathbb{R}^d \to \mathbb{R}^d$ and $\sigma:\mathbb{R}^d \to \mathbb{R}^{d\times d}$ are Borel measurable functions. In order for \eqref{eq:diff} to admit a unique strong solution, we formulate the following assumption
+\begin{assumption}
+	\label{ass:sde-regularity}
+	The functions $b$ and $\sigma$ are globally Lipschitz: for constants $L_b,L_\sigma>0$ and every $x,y\in\RR^d$,
+	\begin{equation}
+		\begin{aligned}
+			\norm{b(x)-b(y)}
+			&\le L_b\norm{x-y},\\
+			\fro{\sigma(x)-\sigma(y)}
+			&\le L_\sigma\norm{x-y}.
+		\end{aligned}
+	\end{equation}
+	In addition, $\sigma$ is globally bounded:
+	\begin{equation}
+		M_\sigma:=\sup_{x\in\RR^d}\fro{\sigma(x)}<\infty.
+	\end{equation}
+\end{assumption}
+Let $\bar X^{(n)}=(\bar X_t^{(n)})_{t\in[0,T]}$, $1\le n\le N$, be independent copies of $X$, observed on the regular grid $t_m=m\Delta$, $0\le m\le M$, where $\Delta=T/M$. The training dataset is
+\begin{equation}
+	\label{eq:sample}
+	\mathcal D_N
+	:=
+	\left\{
+	\bar X_{t_0:t_M}^{(n)}
+	:=
+	\bigl(\bar X_{t_0}^{(n)},\dots,\bar X_{t_M}^{(n)}\bigr):
+	1\le n\le N
+	\right\}.
+\end{equation}
+The estimation target is the diffusion coefficient
+\begin{equation}
+	\label{eq:def-a0}
+	a_0(x):=\sigma(x)\sigma(x)^\top.
+\end{equation}
+over a compact set $K \subset \mathbb R^d$. 
+
+Under Assumption~\ref{ass:sde-regularity}, which ensures existence and strong uniqueness of the solution to \eqref{eq:diff}, for a given drift $b$ and initial random variable $X_0$, different square root factors of $a_0$ induce the same generator
+\begin{equation*}
+	\mathcal L f(x)
+	=
+	b(x)\cdot\nabla f(x)
+	+
+	\frac12\operatorname{Tr}\!\left(a_0(x)\nabla^2f(x)\right).
+\end{equation*}
+and, consequently, the corresponding solutions have the same law whenever the martingale problem for $(b,a_0)$ is well posed (see \citet[Proposition 4.6, Problem 4.7, Corollaries 4.8,4.9]{karatzas1991brownian}).
+
+\subsection{Estimation target, labels, and loss functions}
+
+\label{subsec:target-data-loss}
+
+We restrict the estimation over a compact set $K$.We then define the labels, which will act as a proxy of the diffusion coefficient and will be the observed objects the neural network will train on. We then define the population risk, the estimation risk, the training procedure and the optimization gap. Fix a nonempty compact set $K\subset\RR^d$ and define
+\begin{equation}
+	a_{0,K}(x):=a_0(x)\ind_K(x).
+\end{equation}
+For $1\le n\le N$ and $0\le m\le M-1$, define
+\begin{align}
+	\label{eq:def-target}
+	\delta_m\bar X^{(n)}
+	&:=
+	\bar X_{t_{m+1}}^{(n)}-\bar X_{t_m}^{(n)},
+	\\
+	Y_m^{(n)}
+	&:=
+	\frac{\delta_m\bar X^{(n)}\delta_m\bar X^{(n)\top}}{\Delta}.
+\end{align}
+which is approximately equal to $a_{0,K}$ plus an error term. For an estimator $\widehat a$ having a compact support $K$, define the population risk by
+\begin{equation}
+	\label{eq:population-risk}
+	\risk{\widehat a}{a_{0,K}}
+	:=
+	\EE\!\left[
+	\frac1M\sum_{m=0}^{M-1}
+	\fro{\widehat a(X_{t_m})-a_{0,K}(X_{t_m})}^2
+	\right].
+\end{equation}
+where $X$ is solution of \eqref{eq:diff} and independent of the training set $\mathcal{D}_N$. The expected empirical risk on the training set $\mathcal{D}_N$ is 
+Its expected in-sample analogue is the estimation risk
+\begin{equation}
+	\label{eq:expected-empirical-risk}
+	\begin{aligned}
+		\widehatrisk{\widehat a}{a_{0,K}}
+		&:=
+		\EE\!\left[
+		\frac1{NM}\sum_{n=1}^N\sum_{m=0}^{M-1}\right.\\[-1mm]
+		&\hspace{16mm}\left.
+		\fro{
+			\widehat a(\bar X^{(n)}_{t_m})
+			-a_{0,K}(\bar X^{(n)}_{t_m})
+		}^2
+		\right].
+	\end{aligned}
+\end{equation}
+The training procedure consists in minimizing the following loss function
+\begin{equation}
+	\label{eq:training-loss}
+	\mathcal L_{N,M}(\widehat a)
+	:=
+	\frac1{NM}\sum_{n=1}^N\sum_{m=0}^{M-1}
+	\fro{\widehat a(\bar X^{(n)}_{t_m})-Y_m^{(n)}}^2.
+\end{equation}
+For a class $\mathcal M$ of estimators, its expected optimization gap is
+\begin{equation}
+	\label{eq:optimization-gap}
+	\Psi_{\mathcal M}(\widehat a)
+	:=
+	\EE\!\left[
+	\mathcal L_{N,M}(\widehat a)
+	-\inf_{\bar a\in\mathcal M}\mathcal L_{N,M}(\bar a)
+	\right].
+\end{equation}
+
+\subsection{Neural network architecture}
+
+This part is devoted to formalize our achitecture, which will serve to construct estimators of the diffusion coefficient $a_0$. The main idea of this architecture is to apply an operator that garantees a geometric constraint to a vector a coefficient produced by a neural network. Figure~\ref{fig:architecture} summarizes the construction.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.93\textwidth]{architecture.png}
+	\caption{Architecture of the proposed estimator. The neural network $G\circ\Phi$ maps an input state $x$ to an output of dimension $d(d+1)/2$, then the operator $\mathcal A$ recursively constructs $A_1,\ldots,A_d$ by Schur complements, yielding an estimator in $\mathbb S_{++}^d$.}
+	\label{fig:architecture}
+\end{figure*}
+
+\paragraph{Neural network.} 
+
+Let $\mathbf h=(h_1,\ldots,h_L)$ be the hidden-layer widths and set $h_0=d$. For $z_0(x)=x$, define
+\begin{equation}
+	z_\ell(x)
+	=
+	\tanh\!\left(W_\ell z_{\ell-1}(x)+b_\ell\right),
+	\qquad \ell=1,\ldots,L,
+\end{equation}
+where $W_\ell\in\RR^{h_\ell\times h_{\ell-1}}$, and $b_\ell\in\RR^{h_\ell}$. We write $\Phi(x):=z_L(x)$. The output of the neural network is defined by a function $G$ such that
+
+\begin{align*}
+	&G:\mathbb{R}^{h_L} \to \mathbb{R}^{\frac{d(d+1)}{2}}\\
+	&G : z \mapsto 
+	\bigl(
+	r_1^\top z+c_1,\dots,r_d^\top z+c_d,\\
+	&\hspace{17mm}
+	R_2z+e_2,\dots,R_dz+e_d
+	\bigr),
+\end{align*}
+where $r_k\in\mathbb{R}^{h_L}$, $c_k\in\mathbb{R}$,
+$R_k\in\mathbb{R}^{(k-1)\times h_L}$, and $e_k\in\mathbb{R}^{k-1}$ for
+$k=2,\dots,d$. Writing
+\begin{align}
+	\alpha_k(x)&=r_k^\top\Phi(x)+c_k\in\RR,
+	&&k=1,\ldots,d,\label{eq:alpha-output}\\
+	\xi_k(x)&=R_k\Phi(x)+e_k\in\RR^{k-1},
+	&&k=2,\ldots,d.\label{eq:xi-output}
+\end{align}
+the output of the neural network is then
+\begin{equation}
+	\begin{aligned}
+		G \circ \Phi(x)
+		&=
+		\bigl(\alpha_1(x),\ldots,\alpha_d(x),\\[-1mm]
+		&\hspace{14mm}
+		\xi_2(x),\ldots,\xi_d(x)\bigr)
+		\in\RR^{d(d+1)/2}.
+	\end{aligned}
+\end{equation}
+the set of trainable parameters of the neural network is denoted by $\theta$, such that
+\begin{equation}
+	\theta
+	=
+	\left(
+	(W_\ell,b_\ell)_{\ell=1}^L,
+	(r_k,c_k)_{k=1}^d,
+	(R_k,e_k)_{k=2}^d
+	\right)
+\end{equation}
+and constrained entrywise to $[-F,F]$ for $F>0$. When a function depends on those parameters, we indent it with $\theta$.
+
+\paragraph{Geometric operator.} In order to transform the output of the neural network of size $d(d+1)/2$ into an estimator of $a_0$, we use Schur complement's criteria (see \citet{zhang2005schur}). Let $k \ge 1$. If $A\in\mathbb S_{++}^{k-1}$ is a  $(k-1) \times (k-1)$ matrix, $u\in\mathbb R^{k-1}$ a vector and $c\in\mathbb R$ a real number, then
+\begin{equation}
+	\label{eq:schur-condition}
+	\begin{pmatrix}
+		A & u\\
+		u^\top & c
+	\end{pmatrix}
+\end{equation}
+is positive definite if and only if its Schur complement is strictly positive, ie
+\begin{equation}
+	\label{eq:schur-complement-condition}
+	c-u^\top A^{-1}u>0.
+\end{equation}
+This criteria gives the mecanism to construct the estimator of $a_0$.
+\begin{definition}
+\label{def:decoder-map}
+Let $\zeta>0$ and $\varepsilon_{\mathrm{stab}}>0$. Let $H=(\alpha_1,\ldots,\alpha_d,\xi_2,\ldots,\xi_d)$ be a function, with $\alpha_k:K\to\mathbb R$ et $\xi_k:K\to\mathbb R^{k-1}$.
+We define $\mathcal A(H)(x):=A_d^H(x)$ such that 
+\begin{equation*}
+	A_1^H(x)=v_1^H(x),
+	\qquad
+	W_1^H(x)=(A_1^H(x))^{-1}.
+\end{equation*}
+and, for $2\le k\le d$
+\begin{align*}
+	v_k^H(x)&:=\operatorname{softplus}(\alpha_k(x))+\varepsilon_{\mathrm{stab}}.\\
+	u_k^{\mathrm{raw},H}(x)&:=\xi_k(x),\\
+	q_k^{\mathrm{raw},H}(x)
+	&=(u_k^{\mathrm{raw},H}(x))^\top
+	W_{k-1}^H(x)u_k^{\mathrm{raw},H}(x),\\
+	s_k^H(x)
+	&=\left(1+\frac{q_k^{\mathrm{raw},H}(x)}{\zeta}\right)^{-1/2},\\
+	\widetilde u_k^H(x)
+	&=s_k^H(x)u_k^{\mathrm{raw},H}(x),\\
+	\widetilde w_k^H(x)
+	&=W_{k-1}^H(x)\widetilde u_k^H(x),\\
+	q_k^H(x)
+	&=(\widetilde u_k^H(x))^\top W_{k-1}^H(x)\widetilde u_k^H(x),
+\end{align*}
+\begin{equation}
+	\label{eq:decoder-block}
+	A_k^H(x)
+	=
+	\begin{pmatrix}
+		A_{k-1}^H(x) & \widetilde u_k^H(x)\\
+		(\widetilde u_k^H(x))^\top & v_k^H(x)+q_k^H(x)
+	\end{pmatrix}.
+\end{equation}
+When $k<d$, the inverse of $A$ is computed thanks to Banachiewicz's inversion formula
+\begin{equation}
+	\label{eq:banachiewicz}
+	W_k^H(x)
+	=
+	\begin{pmatrix}
+		W_{k-1}^H(x)
+		+\frac{\widetilde w_k^H(x)(\widetilde w_k^H(x))^\top}{v_k^H(x)}
+		&
+		-\frac{\widetilde w_k^H(x)}{v_k^H(x)}\\[1mm]
+		-\frac{(\widetilde w_k^H(x))^\top}{v_k^H(x)}
+		&
+		\frac{1}{v_k^H(x)}
+	\end{pmatrix}.
+\end{equation}
+\end{definition}
+The number of trainable parameters is
+\begin{equation}
+	\label{eq:parameter-count}
+	P(\mathbf h)
+	=
+	\sum_{\ell=1}^L h_\ell(h_{\ell-1}+1)
+	+\frac{d(d+1)}2(h_L+1).
+\end{equation}
+The class of estimators is
+\begin{equation}
+	\label{eq:class-mk}
+	\begin{aligned}
+	\cM_K(d,\mathbf h,F,\zeta,\varepsilon_{\mathrm{stab}})
+	&:=
+	\left\{
+	x\mapsto\mathcal A(G \circ \Phi)_\theta(x)\mathbf 1_K(x):
+	\right.\\
+	&\hspace{15mm}\left.
+	\theta\in[-F,F]^{P(\mathbf h)}
+	\right\}.
+	\end{aligned}
+\end{equation}
+We write $\cM_K$ when there is no ambiguity. For
+$P,F\ge1$, we will also use
+\begin{equation}
+	\label{eq:class-mkpf}
+	\cM_{K,P,F}
+	:=
+	\bigcup_{\mathbf h:\,P(\mathbf h)\le P}
+	\cM_K(d,\mathbf h,F,\zeta,\varepsilon_{\mathrm{stab}}),
+\end{equation}
+where $\zeta$ and $\varepsilon_{\mathrm{stab}}$ are fixed.
+\begin{proposition}
+	\label{prop:spd-output}
+	For every $a\in\mathcal M_K$ and every $x\in K$, $a(x)\in\mathbb S_{++}^d$.
+\end{proposition}
+
+\begin{proof}
+	At $k=1$, $A_1(x)=v_1(x)\ge\varepsilon_{\mathrm{stab}}>0$. Suppose $A_{k-1}(x)\in\mathbb S_{++}^{k-1}$ and $W_{k-1}(x)=A_{k-1}(x)^{-1}$. The Schur complement of $A_{k-1}(x)$ in \eqref{eq:decoder-block} is
+	\begin{align*}
+		v_k(x)+q_k(x)
+		-\widetilde u_k(x)^\top
+		A_{k-1}(x)^{-1}\widetilde u_k(x)
+		=v_k(x)>0.
+	\end{align*}
+	The Schur-complement criterion therefore gives $A_k(x)\in\mathbb S_{++}^k$. Equation~\eqref{eq:banachiewicz} is the inverse of this block matrix, so the induction applies through $k=d$.
+\end{proof}
+
+\section{NON-ASYMPTOTIC BOUND FOR POPULATION RISK}
+
+This section is devoted to presenting a non-asymptotic bound for the population risk $\mathcal{R}$. As the number of training samples $N$ grows, we want to make sure that the neural network succeed to better approximate $a_0$ on unseen data.
+
+More precisely, we establish an upper bound on $\mathcal{R}$ and derive from it an explicit convergence rate as a function of $N$. One key step in this derivation is to use the Lipschitz continuity of $\mathcal{A}$ on compact sets. This allows us to transfer the error between an exact representation $H_0$, satisfying $\mathcal{A}(H_0)=a_0$, and its neural network approximation $G\circ\Phi$, into an error between the estimator $\mathcal{A}(G\circ\Phi)$ and the target diffusion coefficient $a_0$.
+
+\subsection{Upper-bound of the population risk}
+
+ For a given $\mathbf h$, let $P = P(\mathbf h)$ and assume $1 \le P \le N$. We now present the bound for the population risk. Let 
+\begin{align}
+	\Gamma_{N,P}
+	&:=
+	\sqrt{\frac1N\left[
+		\log 2+
+		P\log\!\left(
+		1+\frac{2FL_{\mathcal M,K}N}{P}
+		\right)\right]},
+	\label{eq:gamma-complexity}\\
+	\Lambda_{N,P}
+	&:=
+	\log\!\left(
+	1+\frac{4FL_{\mathcal M,K}N}{11B_KP}
+	\right).
+	\label{eq:lambda-complexity}
+\end{align}
+
+\begin{theorem}[Estimation risk]
+	\label{thm:upperbound}
+	Suppose Assumption~\ref{ass:sde-regularity} holds. Let $\widehat a$ be a $\sigma(\mathcal D_N)$-measurable estimator taking values in $\mathcal M_K$. There exist constants $B_K,C_K,L_{\mathcal M,K}>0$, independent of $N$ and $M$, such that
+	\begin{align}
+		\risk{\widehat a}{a_{0,K}}
+		&\le
+		4\Psi_{\mathcal M_K}(\widehat a)
+		+6\inf_{a\in\mathcal M_K}
+		\widehatrisk{a}{a_{0,K}}
+		\nonumber\\
+		&\quad
+		+2C_K\left\{
+		\Delta+\frac PN+\Gamma_{N,P}
+		\right\}
+		\nonumber\\
+		&\quad
+		+\frac{11B_K^2P}{N}
+		\left(4+\Lambda_{N,P}\right).
+		\label{eq:main-risk-bound}
+	\end{align}
+	The constants may depend on $T,d,K,L_b,L_\sigma,M_\sigma$, $\EE[\norm{X_0}^4]$, and the fixed architecture $(L,\mathbf h,F,\zeta,\varepsilon_{\mathrm{stab}})$.
+\end{theorem}
+The full proof is given in the appendix. From this bound, one can see that the convergence depends on three types of contributions: one from the optimization gap, which control how far one estimator is from the best estimator of the class; one dealing with the complexity of the class; and one from  $\inf_{a\in\mathcal M_K}\widehatrisk{a}{a_{0,K}}$, representing the best estimation risk for the considered class of estimators. The next goal is to bound this last contribution. To this end, we formulate an assumption concerning the regularity of $a_0$.
+
+\subsection{Explicit rate of convergence}
+
+\subsubsection{Lipschitz continuity of $\mathcal{A}$}
+
+\subsubsection{Upper-bound of the approximation error}
+
+The proof follows the organization developed in the thesis: one first controls the approximation term, then the stability of the architecture with respect to the parameters, then the passage from the true risk $\mathcal R$ to the expected empirical risk, and finally the control of this empirical risk by the training loss. This decomposition separates deterministic effects, coming from approximation and Lipschitz stability, from stochastic effects, coming from covering and martingale terms. It also explains why the final estimate combines an optimization gap, a best-in-class risk, a discretization contribution, and a finite-sample complexity term.
+
+The approximation argument also comes in three steps. The exact representation $H_0$ is approximated coordinate by coordinate by scalar neural networks, these subnetworks are embedded into a common architecture, and the Lipschitz continuity of the decoder $\mathcal A$ transfers the uniform error to the matrix-valued estimator. Consequently, a uniform error of size $\eta$ on $H_0$ gives an error of the same order on $\mathcal A(H_0)$ and therefore a squared contribution of order $\eta^2$ in the empirical risk. This is the mechanism used below to convert a neural-network approximation theorem into a bound on $\inf_{a\in\mathcal M_K}\widehatrisk{a}{a_{0,K}}$.
+
+The same proof also requires a stability statement for the parametrized architecture. On a compact input set and under the uniform parameter bound, the maps produced by the hidden layers are uniformly bounded and Lipschitz with respect to the network parameters. Since the Schur-complement decoder is continuously differentiable on the compact range reached by these bounded outputs, the whole map $\theta\mapsto \mathcal A((G\circ\Phi)_\theta)$ is Lipschitz for the supremum norm on $K$. This gives the constant $L_{\mathcal M,K}$ used in the entropy term of Theorem~\ref{thm:upperbound}: a cover of the parameter cube in $\ell_\infty$ induces a cover of the estimator class in $\norm{\cdot}_{\mathrm{sup}}$. The thesis also keeps the centers of the covering inside the class, which makes the later comparison with the random estimator $\widehat a$ direct.
+
+The passage from the population risk to the empirical risk is obtained by applying a covering argument to the class of pathwise losses. For each candidate $a$, the corresponding loss maps an observed path to the average squared Frobenius error along the observation grid. The uniform boundedness on $K$ supplies an envelope, while the Lipschitz parametrization supplies a logarithmic covering number proportional to the number of parameters. The expected supremum of the deviation between the population loss and twice its empirical average is therefore controlled by a finite-class inequality after discretizing the class. This is why the final bound contains both a term proportional to $P/N$ and a logarithmic complexity contribution.
+
+The last part of the proof controls the expected empirical risk through the actual training loss. The labels built from quadratic increments are decomposed into the target diffusion coefficient, a discretization remainder, and a martingale fluctuation. The discretization remainder is of order $\Delta$ because the diffusion coefficient is Lipschitz and the increments of the diffusion over a time step have second moments of order $\Delta$. The martingale fluctuation is centered conditionally on the past, but it is multiplied by the data-dependent estimator, so the thesis first replaces the estimator by a nearby element of a finite cover and then controls the resulting finite family of martingales. This produces the logarithmic covering term and leaves the optimization gap as the only algorithmic contribution.
+
+Combining these ingredients gives the interpretation of the non-asymptotic inequality. The approximation theorem identifies how expressive the architecture must be to reach a prescribed tolerance. The stability lemma converts this expressivity into a covering estimate. The risk comparison transfers the empirical control to the population target, and the label decomposition accounts for the fact that the network is trained on high-frequency increments rather than on the unobserved coefficient $a_0$. Thus the theorem separates approximation, estimation, discretization, and optimization effects without changing the positive-definiteness constraint imposed by the architecture.
+
+Let $Q=\prod_{j=1}^d[\underline q_j,\overline q_j]$, $K\subset Q$, with $\underline q_j<\overline q_j$, and let $S_Q:Q\to[0,1]^d$ be the function defined by
+\begin{equation}
+	(S_Qx)_j
+	=
+	\frac{x_j-\underline q_j}
+	{\overline q_j-\underline q_j}.
+\end{equation}
+Fix a noninteger $\beta>0$, let $r_\beta=\lceil\beta\rceil-1$ and $s_\beta=\beta-r_\beta\in(0,1)$. A function $f:Q\to\RR$ belongs to $\mathcal H_R^\beta(Q)$ if $f\circ S_Q^{-1}$ has continuous partial derivatives through order $r_\beta$ and
+\begin{align}
+	&\norm{f}_{\mathcal H^\beta(Q)}
+	:=
+	\sum_{|\nu|\le r_\beta}
+	\norm{\partial^\nu(f\circ S_Q^{-1})}_{L^\infty([0,1]^d)}
+	\nonumber\\
+	&+
+	\sum_{|\nu|=r_\beta}
+	\sup_{\substack{z,z'\in[0,1]^d\\z\ne z'}}
+	\nonumber\\[-1mm]
+	&\hspace{8mm}
+	\frac{
+		\left|
+		\partial^\nu(f\circ S_Q^{-1})(z)
+		-\partial^\nu(f\circ S_Q^{-1})(z')
+		\right|
+	}{
+		\norm{z-z'}_\infty^{s_\beta}
+	}
+	\le R.
+	\label{eq:holder-class}
+\end{align}
+\begin{assumption}
+	\label{ass:decoder-regularity}
+	There is a map
+	\begin{equation}
+		H_0
+		=
+			(\alpha_{01},\ldots,\alpha_{0d},
+			\xi_{02},\ldots,\xi_{0d})
+		:
+		Q\to\RR^{d(d+1)/2}
+	\end{equation}
+	whose coordinates belong to $\mathcal H_R^\beta(Q)$ and for which
+	\begin{equation}
+		\mathcal A(H_0)(x)=a_0(x),
+		\qquad x\in K.
+	\end{equation}
+\end{assumption}
+We can now formulate the bound for $\inf_{a\in\mathcal M_K}\widehatrisk{a}{a_{0,K}}$
+\begin{theorem}
+	\label{thm:approximation}
+	Suppose Assumption~\ref{ass:decoder-regularity} holds. There are constants $C_L,C_W,C_P,C_F,L_{\mathcal A,K}>0$ and $\eta_0\in(0,1/2)$, depending only on $d,\beta,R,Q,\zeta$, and $\varepsilon_{\mathrm{stab}}$, such that for every $\eta\in(0,\eta_0)$ there is a dense $\tanh$ network with
+	\begin{align}
+		L_\eta&=\left\lceil C_L\log(1/\eta)\right\rceil,
+		&
+		W_\eta&=\left\lceil C_W\eta^{-d/\beta}\right\rceil,
+		\nonumber\\
+		\mathbf h_\eta&=(W_\eta,\ldots,W_\eta)\in\mathbb N^{L_\eta},
+		&&
+		\nonumber\\
+		P_\eta&\le C_P\eta^{-2d/\beta}\log(1/\eta),
+		&
+		F_\eta&\le C_F\eta^{-4(d/\beta+1)}
+		\label{eq:approximation-size}
+	\end{align}
+	and a parameter $\theta_\eta\in[-F_\eta,F_\eta]^{P_\eta}$ satisfying
+	\begin{equation}
+		\sup_{x\in Q}
+		\norm{(G \circ \Phi)_{\theta_\eta}(x)-H_0(x)}_\infty
+		\le\eta.
+	\end{equation}
+	Consequently, for the associated class
+	$\mathcal M_{K,\eta}:=\mathcal M_K(d,\mathbf h_\eta,F_\eta,\zeta,\varepsilon_{\mathrm{stab}})$,
+	\begin{equation}
+		\label{eq:approximation-risk}
+		\inf_{a\in\mathcal M_{K,\eta}}
+		\widehatrisk{a}{a_{0,K}}
+		\le L_{\mathcal A,K}^2\eta^2.
+	\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:approximation} follows by applying \citet[Theorem~4.1]{OhnandKim} to each coordinate of $H_0$, embedding the resulting scalar subnetworks into a common architecture, and using the continuous differentiability of $\mathcal A$. The complete proof is deferred to the supplementary material. We now restrict attention to parameters $\theta$ satisfying
+\begin{equation}
+	\sup_{x\in Q}
+	\left\|(G\circ\Phi)_\theta(x)\right\|_\infty
+	\le R+1.
+\end{equation}
+
+\begin{corollary}
+	\label{cor:rate}
+	Suppose Assumptions~\ref{ass:sde-regularity} and \ref{ass:decoder-regularity} hold. For $N\ge3$, define
+	\begin{equation}
+		\label{eq:rate}
+		\phi_N
+		:=
+		\left(\frac{(\log N)^3}{N}\right)^{\beta/(2\beta+d)},
+		\qquad
+		\eta_N:=\phi_N^{1/2},
+	\end{equation}
+	in the sense of Theorem \ref{thm:approximation}. Let $\mathcal M_{K,N}:= \mathcal{M}_{K, P_{\eta_N}}(d, \mathbf{h}_{\eta_N}, F_{\eta_n}, \zeta, \varepsilon_{\mathrm{stab}})$ denote the class associated with $\eta_N$, and let $\widehat a_N$ take values in this class. If, for all sufficiently large $N$,
+	\begin{equation}
+		\Psi_{\mathcal M_{K,N}}(\widehat a_N)
+		\le C_{\mathrm{opt}}\phi_N,
+		\qquad
+		\Delta_N\le C_{\mathrm{disc}}\phi_N,
+	\end{equation}
+	then there is a constant $C>0$, independent of $N$, such that
+	\begin{equation}
+		\risk{\widehat a_N}{a_{0,K}}\le C\phi_N.
+	\end{equation}
+\end{corollary}
+
+\section{EXPERIMENTS}
+
+This section aims to analyse the convergence of our method on a chosen stochastic process. These experiments ask three questions: whether the proposed method can learn nonlinear diffusion coefficients, how the population risk changes with the number of independent paths, and how the estimator compares with alternative estimation methods.
+
+To asses our estimator, we focus on estimating the following diffusion coefficient in dimension $d \in \{1, 2, 5, 10\}$:
+\begin{equation*}
+	a_0(x)=\big(\alpha_0+(\alpha-\beta)h(x)\big)I_d+\beta h(x)\,1_d1_d^\top,
+\end{equation*}
+where $x=(x_1,\dots,x_d) \in \mathbb{R}^d$, $1_d = (1, \dots , 1)^\top \in \mathbb{R}^d$, $I_d$ is the identity matrix, $(\alpha_0,\alpha,\beta)=(1,3,2)$, $s(x):=\sum_{i=1}^d x_i$, $\varphi(u):=2u e^{-u^2}-8u e^{-2u^2}$ and $h(x):=\frac{1}{2}\left(1+\tanh\big(s(x)+\varphi(s(x))\big)\right)$. Equivalently, every diagonal entry is $1+3h(x)$ and every off-diagonal entry is $2h(x)$. Its eigenvalues $\lambda_1=1+h(x)$ (with multiplicity $d-1$) and $\lambda_2=1+(2d+1)h(x)$ are, as $0 \le h(x) \le 1$, positive, so that $a_0(x)$ is always in $\mathbb{S}_{++}^d$.
+
+For each dimension, we simulate $N\in\{100,200,500,1000,2000,5000\}$ trajectories on $[0,1]$ using Euler-Maruyama with $M=100$ steps, so $\Delta=0.01$. The simulation uses the Cholesky square root $\sigma(x):=\operatorname{chol}(a_0(x))$, the drift $b(x)=\mathbf 1_d-x$, and a centered Gaussian initial distribution. The hyperparameters are selected using $N_{\text{valid}}=1000$ trajectories for a number of $50$ independent repetitions.
+
+\subsection{Training and hyperparameters search}
+
+Each training sample is split into a training subset and an early-stopping subset. An independent set of $N_{\mathrm{valid}}=1000$ trajectories is used for hyperparameter selection. Models are optimized with Adam for at most $300$ epochs with early-stopping patience $80$; gradient norm is clipped at $1$ when clipping is enabled. We set $\varepsilon_{\mathrm{stab}}=10^{-3}$ and search
+\begin{align}
+	\mathbf h\in{}&
+	\{(16,16),(16,32,16),(16,32,32,16),
+	\nonumber\\
+	&\quad(32,64,32),(64,64),(64,128,64)\},\\
+	\eta_{\mathrm{lr}}\in{}&
+	\{2\cdot10^{-4},5\cdot10^{-4},10^{-3}\},\\
+	B\in{}&\{128,256\},
+	\qquad
+	\zeta\in\{1,3\}.
+\end{align}
+Each configuration is evaluated over $50$ independent random seeds. Further implementation details and reproducibility information are provided in the supplementary material. All scripts are implemented with the PyTorch library in Python.
+
+\subsection{Study of the convergence rate}
+
+Here, we examine how the population evolves with the number $N$ of trajectories. To do so, we use a proxy of the population risk. Let 
+\begin{equation}
+	\widehat R_{\mathrm{test}}(\widehat a)
+	=
+	\frac1{N_{\mathrm{test}}M}
+	\sum_{n=1}^{N_{\mathrm{test}}}
+	\sum_{m=0}^{M-1}
+	\fro{
+		\widehat a(X_{t_m}^{(n)})
+		-a_0(X_{t_m}^{(n)})
+	}^2.
+\end{equation}
+This quantity is computed on a independant set of $N_{\mathrm{test}}=1000$ trajectories. Under any compact $Q$, a simple computation shows that $a_0$ admits an exact represention $H_0$ in the sense of Assumption \ref{ass:decoder-regularity}. For an Hölder exponant $\beta > d$, we have $\Phi_N = o((\frac{\log(N)}{N})^{1/2}).$. If the assumptions of Corollary \ref{cor:rate} are satisfied, we have $\mathcal{R}(\widehat{a}, a_0) \le C \Phi_N$.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1\columnwidth]{paper_test_true_convergence_all_dimensions.pdf}
+	\caption{Convergence of the estimator for $d\in\{2,5,10\}$. The curves report $\widehat R_{\mathrm{test}}$ as the number of training samples $N$ increases, averaged over $50$ seeds; the shaded bands shows 95\% confidence interval, and the dotted line gives the theoretical rate $C(\log(N)/N)^{1/2}$.}
+	\label{fig:convergence}
+\end{figure}
+
+\subsection{Comparison with other methods}
+
+For comparison, we implement in dimension $d=2$ the kernel estimator derived in \citet{EllaMintsa2024} and in dimension $d=2,5,10$ the \textit{SpodNet} neural network architecture derived in \citet{PouliquenMassiasVayer2025}. 
+
+For the kernel estimator, the bandwidth is fixed to:
+\begin{align*}
+	h = c_{\mathrm{diff}} \left(\frac{\log n_{\mathrm{eff}}}{n_{\mathrm{eff}}}\right)^{1/(d+4)}, 
+\end{align*}
+with $c_{\mathrm{diff}}=1.0$, according to the paper. The \textit{SpodNet} architecture is a neural network architecture that takes as entry a matrix $\Theta \in \mathbb{S}_{++}^d$ and return a matrix $\hat{\Theta} \in \mathbb{S}_{++}^d$. We therefore need to transform each $Y_m^{(n)}$ into a positive definite matrix. To do so, we choose two different initialization, namely the identity matrix
+\begin{equation*}
+\Theta_{\mathrm{id}} := I_d,
+\end{equation*}
+and the time-average of the quadratic increments, averaged over all independent trajectories
+\begin{equation*}
+\Theta_{\mathrm{qv\_average}}:=\frac1{NM}\sum_{n=1}^N\sum_{m=0}^{M-1}Y_m^{(n)}+\varepsilon I_d.
+\end{equation*} 
+
+Figure~\ref{fig:method-comparison} shows the convergence of $\hat{R}_{\mathrm{test}}$ computed over $N_{\mathrm{test}}=1000$ as $N$ grows for all methods in dimension $d=2,5,10$. The kernel implementation evaluates pairwise weights between training and test states, with cost of order
+$NN_{\mathrm{test}}(d+d^2)$. This would have become computationnaly infaisible for dimension $d>2$, and explain why we restrict the kernel comparison to $d = 2$.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1\columnwidth]{method_test_true_convergence_all_dimensions.pdf}
+	\caption{Comparison of the proposed estimator with the kernel estimator and two SPODNet initializations. The panels report $\widehat R_{\mathrm{test}}$ for $d=2,5,10$ as the number of training samples $N$ grows.}
+	\label{fig:method-comparison}
+\end{figure}
+
+
+The comparison in Figure~\ref{fig:method-comparison} shows that the proposed architecture combines statistical accuracy with a favorable computational profile. In dimension $d=2$, it obtains lower test risk than the kernel estimator across all tested sample sizes, while avoiding the noisy behavior visible in the kernel fit. In dimensions $d=5$ and $d=10$, where the kernel estimator is no longer computationally practical, the proposed estimator remains below \textit{SPODNet} and preserves a monotone improvement as $N$ increases. The qualitative visualization in Figure~\ref{fig:prediction-d2-n5000} illustrates the same effect for $d=2$ and $N=5000$: our estimator recovers the structure of the true diffusion coefficient, whereas the kernel estimate exhibits stronger local fluctuations.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1\columnwidth]{plot_prediction_d2_N5000_nn_kernel.pdf}
+	\caption{Qualitative comparison in dimension $d=2$ with $N=5000$ trajectories. We display $a_0-5$ together with the proposed estimator and the kernel estimator.}
+	\label{fig:prediction-d2-n5000}
+\end{figure}
+
+
+\section{DISCUSSION AND CONCLUSION}
+\label{sec:conclusion}
+
+We introduced a non-parametric estimator state-dependent multidimensional diffusion coefficient via neural networks. Its architecture enforces positive definiteness through the operator $\mathcal{A}$ which is based on the Schur's complement. The statistical analysis of the convergence of the population risk as the number of training samples grows makes explicit how optimization, approximation, discretization, and finite-sample complexity contribute to estimation error. Also, we state what regularity is needed for the diffusion coefficient to approximate the target with a given precision.
+
+In the experiments, we demonstrate that our estimation achieves its theoretical convergence rate. We also demonstrate its ability to remains tractable in high dimension, and show that our method outperforms other estimators (\citet{BandiMoloche2018}) and other architecture (\citet{PouliquenMassiasVayer2025}).
+
+\paragraph{Limitations and outlook.}
+The analysis assumes independent paths over a fixed horizon, global boundedness of $\sigma$, and estimation on a compact set. Some applications instead provide one trajectory with long horizon, irregular or noisy observations, or diffusion coefficient that are positive-semidefinite.
+
+The present estimation returns positive-definite matrices, so exact rank deficiency is outside its model class. Extending the theory to single-trajectory ergodic data, microstructure noise, and positive-semidefinite low-rank targets are natural next steps. On the empirical side, real-data validation would allow the practical scope of the method to be extended.
+
+\bibliography{\referencesfile}
+
+\end{document}

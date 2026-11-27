@@ -1,0 +1,317 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\eprint}[2][]{\url{#2}}
+
+\bibitem{AitSahaliaFanXiu2010}
+Y.~A{\"i}t-Sahalia, J.~Fan, and D.~Xiu, High-frequency covariance estimates
+  with noisy and asynchronous financial data. \emph{J. Amer. Statist. Assoc.}
+  \textbf{105} (2010), no. 492, 1504--1517
+
+\bibitem{AliprantisBorder2006}
+C.~D. Aliprantis and K.~C. Border, \emph{Infinite dimensional analysis: A
+  hitchhiker's guide}. 3rd edn., Springer, Berlin, 2006
+
+\bibitem{AndersenEtAl2003}
+T.~G. Andersen, T.~Bollerslev, F.~X. Diebold, and P.~Labys, Modeling and
+  forecasting realized volatility. \emph{Econometrica} \textbf{71} (2003),
+  no.~2, 579--625
+
+\bibitem{Aronson1968}
+D.~G. Aronson, Non-negative solutions of linear parabolic equations. \emph{Ann.
+  Scuola Norm. Sup. Pisa Cl. Sci. (3)} \textbf{22} (1968), no.~4, 607--694
+
+\bibitem{BandiMoloche2018}
+F.~M. Bandi and G.~Moloche, On the functional estimation of multivariate
+  diffusion processes. \emph{Econometric Theory} \textbf{34} (2018), no.~4,
+  896--946
+
+\bibitem{BarndorffNielsenShephard2004}
+O.~E. Barndorff-Nielsen and N.~Shephard, Econometric analysis of realized
+  covariation: High frequency based covariance, regression, and correlation in
+  financial economics. \emph{Econometrica} \textbf{72} (2004), no.~3, 885--925
+
+\bibitem{BirgeMassart2001}
+L.~Birg{\'e} and P.~Massart, Gaussian model selection. \emph{J. Eur. Math. Soc.
+  (JEMS)} \textbf{3} (2001), no.~3, 203--268
+
+\bibitem{BolcskeiGrohsKutyniokPetersen2019}
+H.~B{\"o}lcskei, P.~Grohs, G.~Kutyniok, and P.~Petersen, Optimal approximation
+  with sparsely connected deep neural networks. \emph{SIAM J. Math. Data Sci.}
+  \textbf{1} (2019), no.~1, 8--45
+
+\bibitem{Chandrasekhar1943}
+S.~Chandrasekhar, Stochastic problems in physics and astronomy. \emph{Rev. Mod.
+  Phys.} \textbf{15} (1943), no.~1, 1--89
+
+\bibitem{ChristensenKinnebrockPodolskij2010}
+K.~Christensen, S.~Kinnebrock, and M.~Podolskij, Pre-averaging estimators of
+  the ex-post covariance matrix in noisy diffusion models with non-synchronous
+  data. \emph{J. Econometrics} \textbf{159} (2010), no.~1, 116--133
+
+\bibitem{ChuiQuak1992}
+C.~K. Chui and E.~Quak, Wavelets on a bounded interval. In \emph{Numerical
+  methods in approximation theory, {V}ol. 9}, edited by D.~Braess and L.~L.
+  Schumaker, pp. 53--75, Internat. Ser. Numer. Math. 105, Birkh{\"a}user,
+  Basel, 1992
+
+\bibitem{ChuiWang1992}
+C.~K. Chui and J.-Z. Wang, On compactly supported spline wavelets and a duality
+  principle. \emph{Trans. Amer. Math. Soc.} \textbf{330} (1992), no.~2,
+  903--915
+
+\bibitem{ComteGenonCatalot2020}
+F.~Comte and V.~Genon-Catalot, Nonparametric drift estimation for i.i.d. paths
+  of stochastic differential equations. \emph{Ann. Statist.} \textbf{48}
+  (2020), no.~6, 3336--3365
+
+\bibitem{ComteGenonCatalotRozenholc2007}
+F.~Comte, V.~Genon-Catalot, and Y.~Rozenholc, Penalized nonparametric mean
+  square estimation of the coefficients of diffusion processes.
+  \emph{Bernoulli} \textbf{13} (2007), no.~2, 514--543
+
+\bibitem{CoxIngersollRoss1985}
+J.~C. Cox, J.~E. Ingersoll, Jr., and S.~A. Ross, A theory of the term structure
+  of interest rates. \emph{Econometrica} \textbf{53} (1985), no.~2, 385--407
+
+\bibitem{Deryck2021}
+T.~De~Ryck, S.~Lanthaler, and S.~Mishra, On the approximation of functions by
+  tanh neural networks. \emph{Neural Netw.} \textbf{143} (2021), 732--750
+
+\bibitem{DemkoMossSmith1984}
+S.~Demko, W.~F. Moss, and P.~W. Smith, Decay rates for inverses of band
+  matrices. \emph{Math. Comp.} \textbf{43} (1984), no. 168, 491--499
+
+\bibitem{denis2024}
+C.~Denis, C.~Dion-Blanc, E.~Ella-Mintsa, and V.~C. Tran, Nonparametric plug-in
+  classifier for multiclass classification of {S.D.E.} paths. \emph{Scand. J.
+  Stat.} \textbf{51} (2024), no.~3, 1103--1160
+
+\bibitem{DeVore1998}
+R.~A. DeVore, Nonlinear approximation. \emph{Acta Numer.} \textbf{7} (1998),
+  51--150
+
+\bibitem{Dohnal1987}
+G.~Dohnal, On estimating the diffusion coefficient. \emph{J. Appl. Probab.}
+  \textbf{24} (1987), no.~1, 105--114
+
+\bibitem{DonohoJohnstone1994}
+D.~L. Donoho and I.~M. Johnstone, Minimax risk over {$\ell_p$}-balls for
+  {$\ell_q$}-error. \emph{Probab. Theory Related Fields} \textbf{99} (1994),
+  no.~2, 277--303
+
+\bibitem{DonohoJohnstone1998}
+D.~L. Donoho and I.~M. Johnstone, Minimax estimation via wavelet shrinkage.
+  \emph{Ann. Statist.} \textbf{26} (1998), no.~3, 879--921
+
+\bibitem{EllaMintsa2024}
+E.~Ella-Mintsa, Nonparametric estimation of the diffusion coefficient from
+  i.i.d. {S.D.E.} paths. \emph{Stat. Inference Stoch. Process.} \textbf{27}
+  (2024), no.~3, 585--640
+
+\bibitem{EllaMintsa2025Minimax}
+E.-M. Ella-Mintsa, Minimax rates of convergence for the nonparametric
+  estimation of the diffusion coefficient from time-homogeneous {SDE} paths.
+  \emph{Stat. Inference Stoch. Process.} \textbf{28} (2025), no.~3, Paper No.
+  17
+
+\bibitem{Fisher1937}
+R.~A. Fisher, The wave of advance of advantageous genes. \emph{Ann. Eugenics}
+  \textbf{7} (1937), no.~4, 355--369
+
+\bibitem{FlorensZmirou1993}
+D.~Florens-Zmirou, On estimating the diffusion coefficient from discrete
+  observations. \emph{J. Appl. Probab.} \textbf{30} (1993), no.~4, 790--804
+
+\bibitem{Freedman1975}
+D.~A. Freedman, On tail probabilities for martingales. \emph{Ann. Probab.}
+  \textbf{3} (1975), no.~1, 100--118
+
+\bibitem{GenonCatalot1990}
+V.~Genon-Catalot, Maximum contrast estimation for diffusion processes from
+  discrete observations. \emph{Statistics} \textbf{21} (1990), no.~1, 99--116
+
+\bibitem{GenonCatalotJacod1993}
+V.~Genon-Catalot and J.~Jacod, On the estimation of the diffusion coefficient
+  for multi-dimensional diffusion processes. \emph{Ann. Inst. H. Poincar{\'e}
+  Probab. Statist.} \textbf{29} (1993), no.~1, 119--151
+
+\bibitem{HayakawaSuzuki2020}
+S.~Hayakawa and T.~Suzuki, On the minimax optimality and superiority of deep
+  neural network learning over sparse parameter spaces. \emph{Neural Netw.}
+  \textbf{123} (2020), 343--361
+
+\bibitem{HayashiYoshida2005}
+T.~Hayashi and N.~Yoshida, On covariance estimation of non-synchronously
+  observed diffusion processes. \emph{Bernoulli} \textbf{11} (2005), no.~2,
+  359--379
+
+\bibitem{HoEtAl2020}
+J.~Ho, A.~Jain, and P.~Abbeel, Denoising diffusion probabilistic models. In
+  \emph{Advances in {N}eural {I}nformation {P}rocessing {S}ystems 33}, pp.
+  6840--6851, 2020
+
+\bibitem{Hoffmann1999Lp}
+M.~Hoffmann, {$L_p$} estimation of the diffusion coefficient. \emph{Bernoulli}
+  \textbf{5} (1999), no.~3, 447--481
+
+\bibitem{HoffmannRay2025}
+M.~Hoffmann and K.~Ray, Nonparametric {B}ayesian estimation in a
+  multidimensional diffusion model with high frequency data. \emph{Probab.
+  Theory Related Fields} \textbf{191} (2025), no. 1--2, 103--180
+
+\bibitem{Hormander1967}
+L.~H{\"o}rmander, Hypoelliptic second order differential equations. \emph{Acta
+  Math.} \textbf{119} (1967), 147--171
+
+\bibitem{Jia2006}
+R.-Q. Jia, Stable bases of spline wavelets on the interval. In \emph{Wavelets
+  and splines: {A}thens 2005}, edited by G.~Chen and M.-J. Lai, pp. 244--259,
+  Mod. Methods Math., Nashboro Press, Brentwood, TN, 2006
+
+\bibitem{Johnstone2019}
+I.~M. Johnstone, Gaussian estimation: Sequence and wavelet models. Book
+  manuscript, version of 16 September, 2019
+
+\bibitem{KalmanBucy1961}
+R.~E. Kalman and R.~S. Bucy, New results in linear filtering and prediction
+  theory. \emph{Trans. ASME Ser. D. J. Basic Engrg.} \textbf{83} (1961), no.~1,
+  95--108
+
+\bibitem{karatzas1991brownian}
+I.~Karatzas and S.~E. Shreve, \emph{Brownian motion and stochastic calculus}.
+  2nd edn., Grad. Texts in Math. 113, Springer, New York, 1991
+
+\bibitem{KohlerLanger2021}
+M.~Kohler and S.~Langer, On the rate of convergence of fully connected deep
+  neural network regression estimates. \emph{Ann. Statist.} \textbf{49} (2021),
+  no.~4, 2231--2249
+
+\bibitem{Kramers1940}
+H.~A. Kramers, Brownian motion in a field of force and the diffusion model of
+  chemical reactions. \emph{Physica} \textbf{7} (1940), 284--304
+
+\bibitem{Kushner1967}
+H.~J. Kushner, \emph{Stochastic stability and control}. Math. Sci. Eng. 33,
+  Academic Press, New York, 1967
+
+\bibitem{Langer2021}
+S.~Langer, Approximating smooth functions by deep neural networks with sigmoid
+  activation function. \emph{J. Multivariate Anal.} \textbf{182} (2021), Paper
+  No. 104696
+
+\bibitem{Lieberman1996}
+G.~M. Lieberman, \emph{Second order parabolic differential equations}. World
+  Scientific, River Edge, NJ, 1996
+
+\bibitem{Merton1973}
+R.~C. Merton, Theory of rational option pricing. \emph{Bell J. Econom. and
+  Management Sci.} \textbf{4} (1973), no.~1, 141--183
+
+\bibitem{MontanelliDu2019}
+H.~Montanelli and Q.~Du, New error bounds for deep {ReLU} networks using sparse
+  grids. \emph{SIAM J. Math. Data Sci.} \textbf{1} (2019), no.~1, 78--92
+
+\bibitem{NakadaImaizumi2020}
+R.~Nakada and M.~Imaizumi, Adaptive approximation and generalization of deep
+  neural network with intrinsic dimensionality. \emph{J. Mach. Learn. Res.}
+  \textbf{21} (2020), Paper No. 174
+
+\bibitem{Neumann2000}
+M.~H. Neumann, Multivariate wavelet thresholding in anisotropic function
+  spaces. \emph{Statist. Sinica} \textbf{10} (2000), no.~2, 399--431
+
+\bibitem{Nickl2024}
+R.~Nickl, Consistent inference for diffusions from low frequency measurements.
+  \emph{Ann. Statist.} \textbf{52} (2024), no.~2, 519--549
+
+\bibitem{OgaKoike2024}
+A.~Oga and Y.~Koike, Drift estimation for a multi-dimensional diffusion process
+  using deep neural networks. \emph{Stochastic Process. Appl.} \textbf{170}
+  (2024), Paper No. 104240
+
+\bibitem{OhnandKim}
+I.~Ohn and Y.~Kim, Smooth function approximation by deep neural networks with
+  general activation functions. \emph{Entropy} \textbf{21} (2019), no.~7, Paper
+  No. 627
+
+\bibitem{PinheiroBates1996}
+J.~C. Pinheiro and D.~M. Bates, Unconstrained parametrizations for
+  variance-covariance matrices. \emph{Stat. Comput.} \textbf{6} (1996), no.~3,
+  289--296
+
+\bibitem{PouliquenMassiasVayer2025}
+C.~Pouliquen, M.~Massias, and T.~Vayer, Schur's positive-definite network: Deep
+  learning in the {SPD} cone with structure. In \emph{{International Conference
+  on Learning Representations (ICLR 2025)}}, 2025
+
+\bibitem{RenEtAl2024}
+Y.~Ren, Y.~Lu, L.~Ying, and G.~M. Rotskoff, Statistical spatially inhomogeneous
+  diffusion inference. \emph{Proc. AAAI Conf. Artif. Intell.} \textbf{38}
+  (2024), no.~13, 14820--14828
+
+\bibitem{revuz1999continuous}
+D.~Revuz and M.~Yor, \emph{Continuous martingales and {B}rownian motion}. 3rd
+  edn., Grund\-lehren Math. Wiss. 293, Springer, Berlin, 1999
+
+\bibitem{SchmidtHieber2020}
+J.~Schmidt-Hieber, Nonparametric regression using deep neural networks with
+  {ReLU} activation function. \emph{Ann. Statist.} \textbf{48} (2020), no.~4,
+  1875--1897
+
+\bibitem{SongEtAl2021}
+Y.~Song, J.~Sohl-Dickstein, D.~P. Kingma, A.~Kumar, S.~Ermon, and B.~Poole,
+  Score-based generative modeling through stochastic differential equations. In
+  \emph{{International Conference on Learning Representations (ICLR 2021)}},
+  2021
+
+\bibitem{Stone1982}
+C.~J. Stone, Optimal global rates of convergence for nonparametric regression.
+  \emph{Ann. Statist.} \textbf{10} (1982), no.~4, 1040--1053
+
+\bibitem{StroockVaradhan1979}
+D.~W. Stroock and S.~R.~S. Varadhan, \emph{Multidimensional diffusion
+  processes}. Grund\-lehren Math. Wiss. 233, Springer, Berlin, 1979
+
+\bibitem{Suzuki2019}
+T.~Suzuki, Adaptivity of deep {ReLU} network for learning in {B}esov and mixed
+  smooth {B}esov spaces: Optimal rate and curse of dimensionality. In
+  \emph{{International Conference on Learning Representations (ICLR 2019)}},
+  2019
+
+\bibitem{Tsybakov2009}
+A.~B. Tsybakov, \emph{Introduction to nonparametric estimation}. Springer Ser.
+  Statist., Springer, New York, 2009
+
+\bibitem{Turing1952}
+A.~M. Turing, The chemical basis of morphogenesis. \emph{Philos. Trans. Roy.
+  Soc. London Ser. B} \textbf{237} (1952), no. 641, 37--72
+
+\bibitem{Vasicek1977}
+O.~Vasicek, An equilibrium characterization of the term structure. \emph{J.
+  Financ. Econ.} \textbf{5} (1977), no.~2, 177--188
+
+\bibitem{Vybiral2006}
+J.~Vyb{\'\i}ral, Function spaces with dominating mixed smoothness.
+  \emph{Dissertationes Math.} \textbf{436} (2006), 1--73
+
+\bibitem{Yarotsky2017}
+D.~Yarotsky, Error bounds for approximations with deep {ReLU} networks.
+  \emph{Neural Netw.} \textbf{94} (2017), 103--114
+
+\bibitem{zhang2005schur}
+F.~Zhang (ed.), \emph{The {S}chur complement and its applications}. Numer.
+  Methods Algorithms 4, Springer, New York, 2005
+
+\bibitem{ZhangMyklandAitSahalia2005}
+L.~Zhang, P.~A. Mykland, and Y.~A{\"i}t-Sahalia, A tale of two time scales:
+  Determining integrated volatility with noisy high-frequency data. \emph{J.
+  Amer. Statist. Assoc.} \textbf{100} (2005), no. 472, 1394--1411
+
+\bibitem{ZhaoLiuHoffmann2026}
+Y.~Zhao, Y.~Liu, and M.~Hoffmann, Drift estimation for diffusion processes
+  using neural networks based on discretely observed independent paths.
+  \emph{Proc. AAAI Conf. Artif. Intell.} \textbf{40} (2026), no.~34,
+  28778--28785
+
+\end{thebibliography}

@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Mclass}{\mathcal M}
+\newcommand{\Sigmamix}{\Sigma_{\rm mix}}
+
+\title{Lock L2bis: \texttt{tanh} realization with controlled slope,\\
+and the design window it opens}
+\author{}
+\date{September 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The realization lemma of lock L2 produces a \texttt{tanh} network matching a
+tensorized hierarchical basis function in sup norm, with weights of size
+$\varepsilon^{-\kappa_p}$; its Lipschitz constant is therefore controlled only
+by a power of the sparsity. We prove here that the same construction can be run
+with the slope of its own target, $\Lip(N)\le C_{p,d}2^{\max_jl_j}$, uniformly
+in the accuracy. Two things are needed and both are elementary: the
+\texttt{tanh} primitives are accurate in $C^1$, not only in $C^0$, at the cost
+of larger weights, and the polynomial factor must be clipped outside the
+support of the basis function, which changes nothing to the value and
+everything to the slope. The consequence, Corollary \ref{cor:window}, is that
+the estimator class may be restricted to a Lipschitz ball of admissible radius
+at no cost in approximation, so the improvement of the design term becomes
+unconditional at $j=1$: the observation window of lock L3 is nonempty as soon
+as $d\le8k-2$ instead of $d\le4k$, and the smoothness needed in dimension $d$
+falls from $m\ge2\lceil d/4\rceil$ to $m\ge2\lceil\frac{d+2}8\rceil$.
+\end{abstract}
+
+\section{Slope-controlled realization}
+
+\begin{definition}[\textnormal{[definition]}]
+\label{def:src}
+Let $D\subset\R^n$, $f:D\to\R^q$ and $\delta>0$. A network $N$ is a
+\emph{$\delta$-realization of $f$ with slope control} on $D$ if
+\[
+\sup_{x\in D}|N(x)-f(x)|\le\delta
+\qquad\text{and}\qquad
+\Lip_D(N)\le\Lip_D(f)+\delta .
+\]
+We write $N\in\mathcal S_\delta(f,D)$.
+\end{definition}
+
+The point of the definition is that the second requirement is a bound, not an
+accuracy: it is stable under composition, which derivative accuracy would not
+be at a kink.
+
+\begin{lemma}[\textnormal{[proved]} The \texttt{tanh} primitives, with slope]
+\label{lem:prim}
+Let $B\ge1$ and $\delta\in(0,1)$. There are networks, of depth and width
+bounded by absolute constants and with weights bounded by $C_B\delta^{-4}$,
+realizing
+\begin{enumerate}
+\item the identity on $[-B,B]$: $I(x)$ with $|I(x)-x|\le\delta$ and
+$\Lip(I)\le1$;
+\item the product on $[-B,B]^2$: $P(u,v)$ with
+\[
+|P(u,v)-uv|\le\delta,
+\qquad
+|\nabla P(u,v)-(v,u)|\le\delta,
+\]
+hence $\Lip(P)\le B+\delta$;
+\item the positive part on $[-B,B]$: $\Pi(t)$ with $|\Pi(t)-(t)_+|\le\delta$
+and $\Lip(\Pi)\le\frac74$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Take $I(x)=a^{-1}\tanh(ax)$. Then $|I(x)-x|\le a^2B^3$ and
+$I'(x)=\operatorname{sech}^2(ax)\in(0,1]$, so $\Lip(I)\le1$; choose
+$a^2=\delta B^{-3}$.
+
+(2) Fix $x_0=1$, so that $\tanh''(x_0)=-2\tanh(x_0)\operatorname{sech}^2(x_0)\ne0$,
+and set
+\[
+s_a(x)=\frac{\tanh(x_0+ax)+\tanh(x_0-ax)-2\tanh(x_0)}{a^2\,\tanh''(x_0)} .
+\]
+Taylor expansion to third order gives $|s_a(x)-x^2|\le C a|x|^3$, and
+expansion of $\tanh'$ to second order gives
+\[
+s_a'(x)=\frac{\tanh'(x_0+ax)-\tanh'(x_0-ax)}{a\,\tanh''(x_0)},
+\qquad
+|s_a'(x)-2x|\le Ca x^2 .
+\]
+Both hold with $C$ absolute, since all derivatives of $\tanh$ are bounded. Put
+$P(u,v)=\frac14\bigl(s_a(u+v)-s_a(u-v)\bigr)$, which targets
+$\frac14[(u+v)^2-(u-v)^2]=uv$; the two displays give
+$|P-uv|\le CaB^3$ and $|\nabla P-(v,u)|\le CaB^2$. Choose $a=\delta C^{-1}B^{-3}$.
+The weights are $O(a^{-2})$.
+
+(3) Let $\tau(t)=\tanh(t/\eta)$ and $\Pi(t)=\frac12\bigl(t+P(t,\tau(t))\bigr)$
+with $P$ from (2). Since $\frac12(t+t\tanh(t/\eta))-(t)_+=-\frac12|t|\bigl(1-\tanh(|t|/\eta)\bigr)$
+and $\sup_{v\ge0}v(1-\tanh v)\le\frac15$, the value satisfies
+$|\Pi(t)-(t)_+|\le\frac\eta{10}+\frac12|P(t,\tau)-t\tau|$. For the slope,
+\[
+\Pi'(t)=\tfrac12\Bigl[1+\partial_uP+\partial_vP\cdot\tfrac1\eta\operatorname{sech}^2(t/\eta)\Bigr],
+\]
+and by (2), $\partial_uP=\tau(t)+O(\delta')$, $\partial_vP=t+O(\delta')$ with
+$\delta'=CaB^2$, so
+\[
+|\Pi'(t)|\le\tfrac12\Bigl[1+|\tau(t)|+\bigl|\tfrac t\eta\operatorname{sech}^2(t/\eta)\bigr|\Bigr]
++\tfrac{\delta'}2\Bigl(1+\tfrac1\eta\Bigr)
+\le\tfrac12\bigl[1+1+\tfrac12\bigr]+\tfrac{\delta'}\eta ,
+\]
+using $\sup_v|v|\operatorname{sech}^2v\le\frac12$. Choosing $\eta=\delta$ and
+then $a$ so small that $\delta'\le\delta\eta$ gives
+$\Lip(\Pi)\le\frac54+\delta\le\frac74$ and value accuracy $\delta$, with
+weights $O(a^{-2}+\eta^{-1})=O_B(\delta^{-4})$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Calculus of slope-controlled realizations]
+\label{lem:calc}
+Let $N_i\in\mathcal S_{\delta_i}(f_i,D_i)$.
+\begin{enumerate}
+\item \emph{Affine.} If $A$ is affine then
+$N\circ A\in\mathcal S_\delta(f\circ A,A^{-1}D)$ with the same $\delta$ and
+$\Lip$ multiplied by $\Lip(A)$.
+\item \emph{Sum.} With $\Delta=\sum_i|\lambda_i|\delta_i$,
+\[
+\sum_i\lambda_iN_i\in\mathcal S_{\Delta}\Bigl(\sum_i\lambda_if_i\Bigr),
+\qquad
+\Lip\Bigl(\sum_i\lambda_iN_i\Bigr)\le\sum_i|\lambda_i|\Lip(f_i)+\Delta .
+\]
+\item \emph{Composition.} If $f_1(D_1)\cup N_1(D_1)\subset D_2$ then, with
+$\Lambda_i=\Lip(f_i)+\delta_i$,
+\[
+N_2\circ N_1\in\mathcal S_{\delta_2+\Lambda_2\delta_1}(f_2\circ f_1,D_1),
+\qquad
+\Lip(N_2\circ N_1)\le\Lambda_2\Lambda_1 .
+\]
+\item \emph{Product of $d$ factors.} If $\norm{f_j}_\infty\le\beta$ and
+$\Lip(f_j)\le\Lambda_j$, the binary tree of products of Lemma \ref{lem:prim}(2)
+gives a realization of $\prod_jf_j$ with error
+$C_d\beta^{d-1}(\delta+\max_j\delta_j)$ and
+$\Lip\le C_d\beta^{d-1}\sum_j\Lambda_j$.
+\end{enumerate}
+All four operations are realized by the parallelization and concatenation
+operators of lock L2, so the sparsity count of that lock applies unchanged.
+\end{lemma}
+
+\begin{proof}
+(1) and (2) are immediate. For (3), $|N_2(N_1x)-f_2(f_1x)|\le
+|N_2(N_1x)-N_2(f_1x)|+|N_2(f_1x)-f_2(f_1x)|\le\Lip(N_2)\delta_1+\delta_2$, and
+$\Lip$ of a composition is at most the product of the $\Lip$'s. (4) is (3)
+applied along the tree, with the elementary bound
+$\Lip(\prod_jf_j)\le\sum_j\Lip(f_j)\prod_{i\ne j}\norm{f_i}_\infty$ and with
+the box parameter $B=\beta^{d}$ at each node.
+\end{proof}
+
+\section{The basis function}
+
+Recall the factorization of lock L2: the univariate hierarchical basis function
+of degree $p$ at level $l$, supported on $[\alpha,\beta]$ with
+$\beta-\alpha=2h_l$, $h_l=2^{-l}$, is
+\[
+\phi^{(p)}_{l,i}(x)=\bigl((x-\alpha)(\beta-x)\bigr)_+\,r_{l,i}(x),
+\qquad \deg r_{l,i}=p-2 .
+\]
+In the rescaled variable $\widehat x=(x-\alpha)/(2h_l)$ this reads
+$\phi^{(p)}_{l,i}(x)=\widehat\phi(\widehat x)$ with
+$\widehat\phi(t)=\bigl(t(1-t)\bigr)_+\widehat r(t)$, $\widehat r$ a polynomial
+of degree $p-2$ depending only on $p$ and on the position of $i$ among the
+$O_d(1)$ boundary cases. In particular $\norm{\widehat\phi}_\infty\le c_p$ and
+$\Lip(\widehat\phi)\le c_p$, both independent of $l$ and $i$.
+
+\begin{remark}[\textnormal{[proved]} Why the polynomial must be clipped]
+\label{rem:clip}
+On $[0,1]$ the rescaled variable ranges over $|\widehat x|\le2^{l-1}$, where
+$|\widehat r(\widehat x)|$ may be as large as $c_p2^{l(p-2)}$. The truncation
+$\bigl(t(1-t)\bigr)_+$ vanishes there, so the \emph{value} of the product is
+unaffected; but a realization of the truncation is only $\delta$-close to zero,
+and its slope is of order one, so the realized product inherits a slope of
+order $\norm{\widehat r}_{\infty}\asymp2^{l(p-2)}$. This, and not the size of
+the weights, is what destroys the slope bound in the construction as written.
+The remedy is to replace $\widehat r$ by $\widehat r\circ\gamma$, where
+$\gamma(t)=\min\{\max\{t,-1\},2\}$; since
+$\bigl(t(1-t)\bigr)_+=0$ off $[0,1]$ and $\gamma=\mathrm{id}$ on $[0,1]$, the
+target is unchanged, while $\norm{\widehat r\circ\gamma}_\infty\le c_p$ and
+$\Lip(\widehat r\circ\gamma)\le c_p$. The clip is
+\[
+\gamma(t)=t+(-1-t)_+-(t-2)_+ ,
+\]
+which is $\min\{\max\{t,-1\},2\}$ because the two thresholds do not interact,
+so it is built from two positive parts and is $1$-Lipschitz.
+\end{remark}
+
+\begin{theorem}[\textnormal{[proved]} Realization with the slope of the target]
+\label{thm:slope}
+Let $p\ge2$ and $0<\varepsilon<1$. Every tensorized hierarchical basis function
+of degree $p$,
+$\Psi^{(p)}_{l,i}(x)=\prod_{j=1}^d\phi^{(p)}_{l_j,i_j}(x_j)$, admits a pure
+\texttt{tanh} realization $N(\cdot\mid\theta)$ on $[0,1]^d$, with the depth,
+width and sparsity of lock L2 and with weights $O\bigl(\varepsilon^{-\kappa_p}2^{c_pl}\bigr)$,
+$l=\max_jl_j$, such that
+\[
+\sup_{x\in[0,1]^d}\bigl|\Psi^{(p)}_{l,i}(x)-N(x\mid\theta)\bigr|\le\varepsilon
+\qquad\text{and}\qquad
+\Lip\bigl(N(\cdot\mid\theta)\bigr)\ \le\ C_{p,d}\,2^{\max_jl_j} .
+\]
+\end{theorem}
+
+\begin{proof}
+Work first in one coordinate and in the rescaled variable. The target
+$\widehat\phi=\bigl(t(1-t)\bigr)_+\cdot(\widehat r\circ\gamma)$ is a
+composition and product of: two affine maps; the product primitive, applied to
+$t$ and $1-t$, both bounded by $c$ on the domain $|t|\le2^{l-1}$, hence with
+box parameter $B=2^{l}$; the positive part; the clip $\gamma$, itself two
+positive parts; and the monomials $t^2,\ldots,t^{p-2}$, obtained by nested
+products on $[-1,2]$, hence with box parameter $B=2^p$. By Lemma
+\ref{lem:prim} each of these is in $\mathcal S_\delta$ of its target with
+weights $O_B(\delta^{-4})$, and by Lemma \ref{lem:calc} the assembled network
+is in $\mathcal S_{\delta'}(\widehat\phi,\R)$ with
+$\delta'\le C_p\delta$ and
+\[
+\Lip\le C_p\bigl(\Lip(\widehat\phi)+\delta\bigr)\le C_p .
+\]
+Only the first product carries the large box parameter $B=2^l$, and it enters
+the weights, through $O_B(\delta^{-4})$, not the slope: the slope bound of
+Lemma \ref{lem:prim}(2) at that node is $\norm{\cdot}_\infty$ of the
+\emph{other} factor after clipping, which is $O(1)$. Undoing the rescaling
+multiplies the slope by $\Lip(\widehat x\mapsto x)^{-1}=(2h_l)^{-1}=2^{l-1}$,
+giving $\Lip\le C_p2^{l_j}$ for the $j$-th univariate block, and leaves the
+value untouched.
+
+For the tensor product, apply Lemma \ref{lem:calc}(4) with
+$\beta=c_p$ and $\Lambda_j=C_p2^{l_j}$:
+\[
+\Lip(N)\le C_dc_p^{d-1}\sum_{j=1}^dC_p2^{l_j}\le C_{p,d}\,2^{\max_jl_j},
+\]
+and the value error is $C_{p,d}\delta$; take $\delta\asymp\varepsilon/C_{p,d}$.
+Every operation used is a primitive of Lemma \ref{lem:prim} combined through
+the operators of lock L2, so depth, width and the sparsity recount are those of
+that lock, with $p$-dependent constants.
+\end{proof}
+
+\section{The class is Lipschitz}
+
+\begin{corollary}[\textnormal{[proved]} Slope of the realized interpolant]
+\label{cor:interp}
+Let $m\ge2$ and let $h\in S_2^mW(Q;\R^{p_d})$ with $\norm h_{S_2^mW}\le C_{\rm inv}$.
+The network $H_\theta$ of lock L2 realizing the sparse-grid expansion of $h$ at
+level $n$ may be taken, in addition to its $L_2$ accuracy, with
+\[
+\Lip(H_\theta)\ \le\
+\begin{cases}
+C\,C_{\rm inv}, & m>2,\\
+C\,C_{\rm inv}\,n^{d/2}, & m=2 .
+\end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Write $H_\theta=\sum_{|l|_1\le n}\sum_{i\in I_l}v_{l,i}N_{l,i}$ with $N_{l,i}$
+from Theorem \ref{thm:slope}, so that by Lemma \ref{lem:calc}(2)
+\[
+\Lip(H_\theta)\le C_{p,d}\sum_{|l|_1\le n}2^{\max_jl_j}\sum_{i\in I_l}|v_{l,i}| .
+\]
+At a fixed level the supports are disjoint and
+$\norm{\Psi_{l,i}}^2_{L_2}\asymp2^{-|l|_1}$, so
+$\norm{v_l}_{\ell_2}\asymp2^{|l|_1/2}\norm{\sum_iv_{l,i}\Psi_{l,i}}_{L_2}
+\le2^{|l|_1/2}2^{-m|l|_1}c_l$ with $\norm{(c_l)}_{\ell_2}\lesssim\norm h_{S_2^mW}$,
+the level bound of lock L2. Cauchy--Schwarz over $i$, with $\#I_l\asymp2^{|l|_1}$,
+gives $\sum_i|v_{l,i}|\le2^{|l|_1/2}\norm{v_l}_{\ell_2}\le2^{(1-m)|l|_1}c_l$.
+Using $\max_jl_j\le|l|_1$ and Cauchy--Schwarz over $l$,
+\[
+\Lip(H_\theta)\le C\sum_{|l|_1\le n}2^{(2-m)|l|_1}c_l
+\le C\Bigl(\sum_{r\le n}r^{d-1}2^{2(2-m)r}\Bigr)^{1/2}\norm{(c_l)}_{\ell_2},
+\]
+since $\#\{l:|l|_1=r\}\asymp r^{d-1}$. For $m>2$ the series converges; for
+$m=2$ the sum is $\sum_{r\le n}r^{d-1}\asymp n^d$, whose square root is
+$n^{d/2}$.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} The design window, unconditionally at $j=1$]
+\label{cor:window}
+Let $\Mclass_L=\{a\in\Mclass:\Lip(a)\le L\}$ with
+$L=C\,L_{\mathcal A}C_{\rm inv}\max\{1,(\log S)^{d/2}\}$. Then
+\begin{enumerate}
+\item $\Mclass_L$ contains the approximant of lock L2, so the approximation
+term of the oracle inequality is unchanged;
+\item its covering numbers are at most those of $\Mclass$, so the noise term is
+unchanged;
+\item $L$ is admissible up to a power of $\log S$, so Theorem
+\emph{Occupation exponent under a $C^j$ bound} applies with $j=1$ and the
+design term becomes $CL^2\bigl(S\log(NM)/(TN)\bigr)^{\frac{d+2}{d-2}}$.
+\end{enumerate}
+Consequently the observation window of lock L3 is nonempty if and only if
+$d\le8k-2$, and the smoothness required in dimension $d$ is
+$m\ge2\lceil\frac{d+2}8\rceil$.
+\end{corollary}
+
+\begin{proof}
+(1) is Corollary \ref{cor:interp} composed with the local Lipschitz property of
+the decoder $\mathcal A$ on the latent ball of radius $B_H$, which gives
+$\Lip(\mathcal A\circ H_\theta)\le L_{\mathcal A}\Lip(H_\theta)$. (2) is
+monotonicity of covering numbers under inclusion. For (3), a factor
+$(\log S)^{d}$ in front of a term compared with a polynomial rate does not move
+the endpoints of the window, which are determined by the exponents of $N$;
+the nonemptiness condition is $\theta_1\ge\frac1{2k}$ with
+$\theta_1=\frac4{d+2}$, that is $d+2\le8k$. The smoothness condition
+$m\ge2k$ of lock L3 then gives $m\ge2\lceil\frac{d+2}8\rceil$.
+\end{proof}
+
+\section{What this does not yet give}
+
+\begin{remark}[\textnormal{[gap]} Higher $j$, and why it wants another basis]
+\label{rem:higherj}
+The exponent $\theta_j=\frac{2(j+1)}{d+2j}$ improves with $j$, and $j=m-1$
+would give $m\gtrsim\sqrt{d/2}$ in place of $m\gtrsim d/4$. Two obstructions,
+and they are the same obstruction.
+
+First, the \emph{target} must be $C^j$. The hierarchical Lagrange basis
+$\phi^{(p)}_{l,i}$ is not: the factorization
+$\bigl((x-\alpha)(\beta-x)\bigr)_+r(x)$ exhibits a kink at each endpoint of the
+support, so $\Lip$ is the most one can ask of it, whatever the degree $p$.
+Second, the \emph{realization} must be $C^j$-bounded, and the positive part of
+Lemma \ref{lem:prim}(3) is bounded in $\Lip$ only; its second derivative is of
+order $\eta^{-1}=\delta^{-1}$.
+
+Both are repaired by the same change: a compactly supported spline prewavelet
+system of order $m$ is $C^{m-2}$, being built from B-splines of degree
+$p=m-1$, and B-splines are realized from truncated powers $(t)_+^p$, whose
+$j$-th derivatives are bounded for $j\le p-1$. A $C^j$ version of Lemma
+\ref{lem:prim}(3) for $(t)_+^p$ would then give $j=m-2$, hence
+$d\le4k+2(m-2)(2k-1)$ and $m\gtrsim\sqrt{d/2}$. That is the same system that
+removes the logarithmic excess, for the independent reason that it is a Riesz
+basis of $L_2$; the two levers of the assembly note therefore converge on one
+construction.
+\end{remark}
+
+\end{document}

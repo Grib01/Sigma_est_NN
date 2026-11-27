@@ -21,10 +21,48 @@ def _non_finite_metrics() -> dict[str, float]:
     }
 
 
+def _validate_matching_shapes(pred_shape: tuple[int, ...] | torch.Size, target_shape: tuple[int, ...] | torch.Size) -> None:
+    if tuple(pred_shape) != tuple(target_shape):
+        raise ValueError(f"pred and target must have matching shapes, got {tuple(pred_shape)} and {tuple(target_shape)}.")
+
+
+def _torch_min_eigvals_symmetric(pred_sym: torch.Tensor) -> torch.Tensor:
+    matrix_dim = pred_sym.shape[-1]
+    if matrix_dim == 1:
+        return pred_sym[:, 0, 0]
+    if matrix_dim == 2:
+        a = pred_sym[:, 0, 0]
+        b = pred_sym[:, 0, 1]
+        c = pred_sym[:, 1, 1]
+        half_trace = 0.5 * (a + c)
+        radius = torch.sqrt(torch.clamp(0.25 * (a - c) ** 2 + b**2, min=0.0))
+        return half_trace - radius
+
+    if pred_sym.device.type == "cuda":
+        cpu_chunks = pred_sym.detach().cpu().split(8192)
+        return torch.cat([torch.linalg.eigvalsh(chunk)[:, 0] for chunk in cpu_chunks], dim=0)
+    return torch.linalg.eigvalsh(pred_sym)[:, 0]
+
+
+def _numpy_min_eigvals_symmetric(pred_sym: np.ndarray) -> np.ndarray:
+    matrix_dim = pred_sym.shape[-1]
+    if matrix_dim == 1:
+        return pred_sym[:, 0, 0]
+    if matrix_dim == 2:
+        a = pred_sym[:, 0, 0]
+        b = pred_sym[:, 0, 1]
+        c = pred_sym[:, 1, 1]
+        half_trace = 0.5 * (a + c)
+        radius = np.sqrt(np.maximum(0.25 * (a - c) ** 2 + b**2, 0.0))
+        return half_trace - radius
+    return np.linalg.eigvalsh(pred_sym)[:, 0]
+
+
 def compute_metrics(pred: Array, target: Array) -> dict[str, float]:
     if _is_torch_array(pred) or _is_torch_array(target):
         pred_tensor = pred if isinstance(pred, torch.Tensor) else torch.as_tensor(pred, dtype=torch.float32)
         target_tensor = target if isinstance(target, torch.Tensor) else torch.as_tensor(target, dtype=torch.float32)
+        _validate_matching_shapes(pred_tensor.shape, target_tensor.shape)
         if not torch.isfinite(pred_tensor).all() or not torch.isfinite(target_tensor).all():
             return _non_finite_metrics()
         pred_sym = 0.5 * (pred_tensor + pred_tensor.transpose(1, 2))
@@ -38,15 +76,9 @@ def compute_metrics(pred: Array, target: Array) -> dict[str, float]:
             ).item()
         )
         max_abs = float(torch.max(torch.abs(err)).item())
-        if pred_sym.shape[-1] == 1:
-            min_eigs = pred_sym[:, 0, 0]
-        else:
-            try:
-                min_eigs = torch.linalg.eigvalsh(pred_sym)[:, 0]
-            except RuntimeError:
-                min_eigs = torch.linalg.eigvalsh(pred_sym.detach().cpu())[:, 0].to(pred_sym.device)
+        min_eigs = _torch_min_eigvals_symmetric(pred_sym)
         mean_min_eig = float(torch.mean(min_eigs).item())
-        spd_rate = float(torch.mean((min_eigs > 1e-10).to(dtype=pred_tensor.dtype)).item())
+        spd_rate = float(torch.mean((min_eigs > 1e-10).to(dtype=min_eigs.dtype)).item())
         return {
             "mse": mse,
             "rmse": rmse,
@@ -56,6 +88,7 @@ def compute_metrics(pred: Array, target: Array) -> dict[str, float]:
             "spd_rate": spd_rate,
         }
 
+    _validate_matching_shapes(pred.shape, target.shape)
     if not np.isfinite(pred).all() or not np.isfinite(target).all():
         return _non_finite_metrics()
     pred_sym = 0.5 * (pred + np.swapaxes(pred, 1, 2))
@@ -69,10 +102,7 @@ def compute_metrics(pred: Array, target: Array) -> dict[str, float]:
         )
     )
     max_abs = float(np.max(np.abs(err)))
-    if pred_sym.shape[-1] == 1:
-        min_eigs = pred_sym[:, 0, 0]
-    else:
-        min_eigs = np.linalg.eigvalsh(pred_sym)[:, 0]
+    min_eigs = _numpy_min_eigvals_symmetric(pred_sym)
     mean_min_eig = float(np.mean(min_eigs))
     spd_rate = float(np.mean(min_eigs > 1e-10))
     return {

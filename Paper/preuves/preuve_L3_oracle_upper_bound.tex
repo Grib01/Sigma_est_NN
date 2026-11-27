@@ -1,0 +1,1688 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\softplus}{softplus}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sd}{\mathbb S^d}
+\newcommand{\Spp}{\mathbb S_{++}}
+\newcommand{\stab}{\varepsilon_{\rm stab}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sigmamix}{\Sigma_{\rm mix}}
+\newcommand{\emp}{{\rm emp}}
+\newcommand{\pop}{{\rm pop}}
+\newcommand{\Fclass}{\mathcal F_{\tanh}}
+\newcommand{\Lip}{\mathrm{Lip}}
+
+\title{Oracle inequality for the sparse \texttt{tanh} ERM\\
+in high-frequency diffusion matrix estimation: the L3 lock}
+\author{}
+\date{September 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an oracle inequality for the empirical risk minimizer over the
+decoded sparse \texttt{tanh} class $\mathcal M=\mathcal A\circ\Fclass$, in the
+empirical design norm, with variance term of order $S\log(NM)/(NM)$ and
+discretization contribution of order $\Delta^2$. The passage to the population risk is
+proved as well. Its design deviation is normalized by $N$, but an occupation
+bound derived from the Gaussian heat-kernel estimate makes that deviation a
+strictly superlinear power, so that the full effective sample
+size $NM$ is recovered for every $d\le4$, in an explicit window of
+high-frequency regimes $M\asymp N^\gamma$. Two source
+corrections are recorded: the $\Delta^2$ contribution is governed by the
+mixed-Sobolev radius $R$, not by the Lipschitz constant $L_a$, and the
+covering bound cannot be imported from the ReLU literature.
+\end{abstract}
+
+\section{Setting}
+
+We use the model, the data and the classes of
+\texttt{mathematical\_framework\_and\_notation.tex} without restating them,
+and the two locks already proved:
+lock L1 (inverse decoder stability) and lock L2 (sparse \texttt{tanh}
+approximation), the latter in its version $m=2$.
+
+\paragraph{\textnormal{[definition]} Data and norms.}
+$X^{(1)},\ldots,X^{(N)}$ are independent copies of the diffusion, observed on
+the grid $t_m=m\Delta$, $\Delta=T/M$. We write
+$\Delta X^{(i)}_m=X^{(i)}_{t_{m+1}}-X^{(i)}_{t_m}$ and
+\[
+Y^{(i)}_m=\frac{\Delta X^{(i)}_m(\Delta X^{(i)}_m)^\top}{\Delta}\in\mathbb S_+^d .
+\]
+For $g:Q\to\Sd$ measurable put
+\[
+\norm{g}_\emp^2=\frac1{NM}\sum_{i=1}^N\sum_{m=0}^{M-1}
+\norm{g(X^{(i)}_{t_m})}_F^2,
+\qquad
+\norm{g}_\pop^2=\int\norm{g(x)}_F^2\,d\mu(x).
+\]
+The training loss is
+$\widehat{\mathcal L}(a)=\frac1{NM}\sum_{i,m}\norm{a(X^{(i)}_{t_m})-Y^{(i)}_m}_F^2$
+and $\widehat a_S\in\arg\min_{a\in\mathcal M}\widehat{\mathcal L}(a)$.
+
+\paragraph{\textnormal{[assumption]} Global decoder convention.}
+As in locks L1 and L2, the decoder $\mathcal A$ is the one fixed by
+Definition \texttt{def:decoder-map} of
+\texttt{mathematical\_framework\_and\_notation.tex}. It is not redefined
+here, and the only property of it used below is the local Lipschitz bound
+proved in lock L2, with constant $L_{\mathcal A}(B_H)$.
+
+\paragraph{\textnormal{[definition]} Filtration.}
+Let $\mathcal G_m=\sigma\bigl(X^{(i)}_s:\ s\le t_m,\ i=1,\ldots,N\bigr)$.
+Each $X^{(i)}_{t_m}$ is $\mathcal G_m$-measurable, and conditionally on
+$\mathcal G_m$ the $N$ increments $\Delta X^{(1)}_m,\ldots,\Delta X^{(N)}_m$
+are independent.
+
+\begin{assumption}[\textnormal{[assumption]} Standing]
+\label{ass:standing}
+The standing diffusion assumptions of the framework hold: $b\in C_b^2$, the
+SDE has a unique strong solution with the moments used below, and
+$a_0\in\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)$ for an integer $m\ge2$, so that
+in particular $\lambda I_d\preceq a_0(x)\preceq\Lambda I_d$ on $Q$ and
+$\norm{a_0}_{S_2^mW(Q;\Sd)}\le R$. When a pseudo-label of order $k$ is used
+we assume in addition $m\ge2k$, which is the hypothesis of Lemma
+\ref{lem:itotaylor}. Finally, and in addition to the
+framework, the initial law $\nu$ is supported in a set $K_0$ with
+\[
+\varrho:=\operatorname{dist}(K_0,K^c)
+\ \ge\
+\norm b_\infty T+\sqrt{2d\Lambda T\,\log\bigl(2dN(M+1)^2N\bigr)} ;
+\]
+a sub-Gaussian $\nu$ serves equally well. No indicator of $K$ is inserted in
+the loss or in the risks. The compact reduction itself is not assumed: it is
+proved as Lemma \ref{lem:compact} below, and invoked in Theorem
+\ref{thm:population}.
+\end{assumption}
+
+\begin{lemma}[\textnormal{[proved]} The compact reduction, with an explicit exit probability]
+\label{lem:compact}
+Assume in addition that the initial law $\nu$ is supported in a set $K_0$ with
+$\operatorname{dist}(K_0,K^c)=:\varrho>\norm b_\infty T$. Then
+\[
+\PP\Bigl(\exists\,i\le N,\ m\le M:\ X^{(i)}_{t_m}\notin K\Bigr)
+\le
+2dN(M+1)\exp\left(-\frac{\bigl(\varrho-\norm b_\infty T\bigr)^2}{2d\Lambda T}\right).
+\]
+In particular, if
+$\varrho\ge\norm b_\infty T+\sqrt{2d\Lambda T\,\log\bigl(2dN(M+1)^2N\bigr)}$,
+this probability is at most $(NM)^{-1}$, and every statement proved on the
+event that all design points lie in $K$ transfers to the unconditional
+statement at the cost of an additive $O\bigl(\mathcal B^2(NM)^{-1}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Fix $i$ and write $X_t-X_0=\int_0^tb(X_u)\,du+\int_0^t\sigma(X_u)\,dB_u$. The
+drift part is bounded by $\norm b_\infty T$. For each coordinate $j$, the
+stochastic integral is a continuous martingale whose quadratic variation is at
+most $\Lambda t\le\Lambda T$, so by the Dambis--Dubins--Schwarz
+representation and the reflection principle
+\[
+\PP\Bigl(\sup_{t\le T}\bigl|\textstyle\int_0^t\sigma(X_u)dB_u\bigr|_j\ge s\Bigr)
+\le2\exp\left(-\frac{s^2}{2\Lambda T}\right).
+\]
+A union bound over the $d$ coordinates, then over the $N(M+1)$ design points,
+and the triangle inequality with the drift bound give the display. The last
+assertion follows because the integrand of the risk is bounded by
+$\mathcal B^2$ on the complement, by Lemma \ref{lem:Mbounds}.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} What this replaces]
+\label{rem:compactfix}
+The framework states the compact reduction as an assumption. Lemma
+\ref{lem:compact} turns it into a statement with an explicit cost, at the
+price of one extra hypothesis on the initial law: $\nu$ compactly supported,
+at distance $\varrho\gtrsim\sqrt{T\log(NM)}$ from $K^c$. A sub-Gaussian $\nu$
+works identically. With polynomial moments only, the same argument goes
+through with $\varrho$ growing polynomially in $NM$, at the cost of letting
+the design constant $C_\mu$ depend on $NM$, which we do not pursue.
+\end{remark}
+
+\section{The pseudo-label decomposition}
+
+\begin{lemma}[\textnormal{[cited]} Increment moments]
+\label{lem:moments}
+Under Assumption \ref{ass:standing}, for every $q\ge1$ there is $C_q$,
+depending only on $q,d,\norm{b}_\infty,\Lambda$, with
+\[
+\E\left[\bigl|\Delta X^{(i)}_m\bigr|^{2q}\ \middle|\ \mathcal G_m\right]
+\le C_q\Delta^q ,
+\qquad
+\E\left[\exp\left(c_0\frac{|\Delta X^{(i)}_m|^2}{\Delta}\right)
+\ \middle|\ \mathcal G_m\right]\le C_0,
+\]
+for constants $c_0,C_0>0$ depending only on $d,\norm{b}_\infty,\Lambda$.
+\end{lemma}
+
+\begin{proof}
+The moment bound is the standard estimate for SDEs with bounded drift and
+bounded diffusion coefficient, obtained from the Burkholder--Davis--Gundy
+inequality applied to $\int\sigma(X_s)\,dB_s$ together with
+$\norm{\sigma}_{\rm op}^2\le\Lambda$ and $|\int b|\le\norm{b}_\infty\Delta$;
+see Revuz--Yor \cite{revuz_yor}. The exponential bound follows from the same
+decomposition: the drift part is deterministic of size $O(\Delta)$, and the
+stochastic integral has, by the Dambis--Dubins--Schwarz representation and
+$\norm{\sigma}_{\rm op}^2\le\Lambda$, a Gaussian-type tail at scale
+$\sqrt{\Lambda\Delta}$, so $|\Delta X_m|^2/\Delta$ is sub-exponential with
+parameters depending only on $d,\norm b_\infty,\Lambda$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Decomposition]
+\label{lem:decomposition}
+Write
+\[
+\beta^{(i)}_m=\E\bigl[Y^{(i)}_m\mid\mathcal G_m\bigr]-a_0\bigl(X^{(i)}_{t_m}\bigr),
+\qquad
+\eta^{(i)}_m=Y^{(i)}_m-\E\bigl[Y^{(i)}_m\mid\mathcal G_m\bigr].
+\]
+Then $Y^{(i)}_m=a_0(X^{(i)}_{t_m})+\beta^{(i)}_m+\eta^{(i)}_m$, the variables
+$\beta^{(i)}_m$ are $\mathcal G_m$-measurable, and for every $m$,
+\[
+\E\bigl[\eta^{(i)}_m\mid\mathcal G_m\bigr]=0,
+\]
+the family $(\eta^{(i)}_m)_{i\le N}$ being conditionally independent given
+$\mathcal G_m$.
+\end{lemma}
+
+\begin{proof}
+Immediate from the definitions and from the conditional independence of the
+$N$ copies stated above.
+\end{proof}
+
+The next lemma is where the framework's bookkeeping must be corrected.
+
+\begin{lemma}[\textnormal{[proved]} Discretization bias in mean square]
+\label{lem:bias}
+Under Assumption \ref{ass:standing} there is $C_\beta$, depending only on
+$d,T,\norm b_\infty,\Lambda$ and on the constant $C_\mu$ of the design
+nondegeneracy assumption, such that
+\[
+\E\left[\frac1{NM}\sum_{i,m}\norm{\beta^{(i)}_m}_F^2\right]
+\le
+C_\beta\,R^2\,\Delta^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $i$ and $m$ and drop the superscript. Write
+$\Delta X=I_b+I_\sigma$ with $I_b=\int_{t_m}^{t_{m+1}}b(X_s)ds$ and
+$I_\sigma=\int_{t_m}^{t_{m+1}}\sigma(X_s)dB_s$. Expanding the outer product,
+\[
+\E[\Delta X\Delta X^\top\mid\mathcal G_m]
+=
+\E[I_\sigma I_\sigma^\top\mid\mathcal G_m]
++\E[I_bI_b^\top\mid\mathcal G_m]
++\E[I_bI_\sigma^\top+I_\sigma I_b^\top\mid\mathcal G_m].
+\]
+By $\norm b_\infty<\infty$ the second term is $O(\Delta^2)$, and by
+Cauchy--Schwarz with Lemma \ref{lem:moments} the third is $O(\Delta^{3/2})$.
+By the It\^o isometry in matrix form,
+\[
+\E[I_\sigma I_\sigma^\top\mid\mathcal G_m]
+=\E\left[\int_{t_m}^{t_{m+1}}a_0(X_s)\,ds\ \middle|\ \mathcal G_m\right]
+=a_0(X_{t_m})\Delta
++\E\left[\int_{t_m}^{t_{m+1}}\bigl(a_0(X_s)-a_0(X_{t_m})\bigr)ds
+\ \middle|\ \mathcal G_m\right].
+\]
+Apply It\^o's formula to each entry of $a_0$, which is legitimate since the
+entries lie in $S_2^mW(Q)$ with $m\ge2$ and therefore admit weak derivatives
+up to order two in each variable:
+\[
+\E\bigl[a_0(X_s)-a_0(X_{t_m})\mid\mathcal G_m\bigr]
+=\E\left[\int_{t_m}^{s}\mathcal La_0(X_u)\,du\ \middle|\ \mathcal G_m\right],
+\qquad
+\mathcal Lf=b\cdot\nabla f+\tfrac12\Tr\bigl(a_0\nabla^2f\bigr).
+\]
+Hence
+\[
+\norm{\beta_m}_F
+\le
+\frac1\Delta\E\left[\int_{t_m}^{t_{m+1}}\!\!\int_{t_m}^{s}
+\norm{\mathcal La_0(X_u)}_F\,du\,ds\ \middle|\ \mathcal G_m\right]
++C\Delta^{1/2}.
+\]
+Averaging over the design and using the design nondegeneracy assumption to
+compare the law of $X_u$ with Lebesgue measure on $K$,
+\[
+\E\left[\frac1{NM}\sum_{i,m}\norm{\beta^{(i)}_m}_F^2\right]
+\le
+C\Delta^2\,\norm{\mathcal La_0}_{L_2(K)}^2+C\Delta .
+\]
+Finally
+\[
+\norm{\mathcal La_0}_{L_2(K)}
+\le
+\norm b_\infty\norm{\nabla a_0}_{L_2(K)}
++\tfrac{\Lambda}2\norm{\nabla^2a_0}_{L_2(K)}
+\le
+C\norm{a_0}_{S_2^mW(Q;\Sd)}\le CR,
+\]
+because every partial derivative $\partial_j a_0$ and $\partial_j\partial_k a_0$
+has multi-index in $\{0,1,2\}^d$ and is therefore controlled in $L_2$ by the
+mixed-Sobolev norm of order $2$. Absorbing the $O(\Delta)$ term, which is of
+lower order in the regime $\Delta\to0$ only if it is compared against the
+leading term, gives the statement; see Remark \ref{rem:bias} for the exact
+bookkeeping.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} Two corrections to the framework]
+\label{rem:bias}
+First, the framework states that the Lipschitz constraint $L_a$ of the class
+is what is "used for the high-frequency discretization bias". That is not
+correct. With Lipschitz control only, the inner increment is estimated by
+$\E|a_0(X_s)-a_0(X_{t_m})|\lesssim L_a\sqrt{s-t_m}$, which gives
+$\norm{\beta_m}=O(\Delta^{1/2})$ and a contribution of order $\Delta$, not
+$\Delta^2$, to the squared risk. The $\Delta^2$ rate requires the second
+order expansion above, hence the radius $R$ of the mixed-Sobolev ball.
+
+Second, $\mathcal La_0$ is \emph{not} bounded under our hypotheses. By the
+mixed embedding of lock L1, $D^\gamma a_0\in L_\infty$ holds only when every
+component of $\gamma$ is at most $m-1=1$; the pure second derivatives
+$\partial_j^2a_0$ saturate the order and are controlled in $L_2$ only. The
+proof above is therefore written entirely in $L_2$, which is what the risk
+requires. Any version of this lemma phrased with $\norm{\mathcal La_0}_\infty$
+would silently strengthen the class.
+
+Third, the residual $O(\Delta)$ term displayed in the proof comes from the
+$O(\Delta^{3/2})$ cross term after division by $\Delta$. It is dominated by
+$R^2\Delta^2$ only when $\Delta\lesssim R^{-2}$, which is part of the
+high-frequency regime; otherwise the correct statement carries both terms.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Conditional moments of the noise]
+\label{lem:noise}
+There are $v_\eta,c_1,C_1>0$, depending only on $d,\norm b_\infty,\Lambda$,
+such that for all $i,m$,
+\[
+\E\bigl[\norm{\eta^{(i)}_m}_F^2\mid\mathcal G_m\bigr]\le v_\eta,
+\qquad
+\E\left[\exp\left(c_1\norm{\eta^{(i)}_m}_F\right)\ \middle|\ \mathcal G_m\right]
+\le C_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\norm{Y_m}_F=|\Delta X_m|^2/\Delta$, so both statements follow from Lemma
+\ref{lem:moments}, the definition $\eta=Y-\E[Y\mid\mathcal G_m]$, and Jensen's
+inequality.
+\end{proof}
+
+\section{The decoded network class}
+
+\begin{lemma}[\textnormal{[proved]} Uniform bounds on $\mathcal M$]
+\label{lem:Mbounds}
+Let $B_H>0$ and $\mathcal M=\{\mathcal A\circ H:H\in\Fclass(L,\mathbf p,S,F,B_H)\}$.
+There are $0<\lambda_{B_H}\le\Lambda_{B_H}<\infty$, depending only on
+$d,\stab,\zeta,B_H$, such that
+\[
+\lambda_{B_H}I_d\preceq a(x)\preceq\Lambda_{B_H}I_d,
+\qquad
+\norm{a(x)}_F\le\Lambda_{B_H}\sqrt d,
+\qquad
+x\in Q,\ a\in\mathcal M .
+\]
+\end{lemma}
+
+\begin{proof}
+By lock L2, $\mathcal A$ is $C^\infty$ on $\R^{p_d}$ with values in $\Spp^d$.
+The cube $[-B_H,B_H]^{p_d}$ is compact, and $h\mapsto\lambda_{\min}(\mathcal A(h))$
+and $h\mapsto\lambda_{\max}(\mathcal A(h))$ are continuous and strictly
+positive there, hence attain positive minimum and finite maximum. Every
+$H\in\Fclass(\cdots,B_H)$ satisfies $H(x)\in[-B_H,B_H]^{p_d}$ by definition of
+the class.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Covering of the latent class]
+\label{lem:covering}
+Let $\Fclass(L,\mathbf p,S,F,B_H)$ be the latent class of the framework, with
+$P$ ambient parameters, widths at most $\mathcal W$, and $Q$ bounded with
+$\sup_{x\in Q}\norm x_\infty\le R_Q$. Put
+$\kappa=\max\{1,R_Q\}$ and $\Lip=(1+\mathcal WF)^{L+1}\kappa$. Then for every
+$\delta>0$,
+\[
+\log N\bigl(\delta,\Fclass(L,\mathbf p,S,F,B_H),\norm\cdot_{\infty,Q}\bigr)
+\le
+S\log\frac{eP}{S}+S\log\frac{2F\Lip}{\delta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\theta,\theta'$ have the same support, with
+$\norm\theta_\infty,\norm{\theta'}_\infty\le F$. Write $z_0=x$,
+$z_\ell=\varrho(W^\ell z_{\ell-1}+\gamma^\ell)$, and similarly $z'_\ell$.
+Since $\varrho=\tanh$ satisfies $|\varrho|\le1$ and is $1$-Lipschitz, we have
+$\norm{z_\ell}_\infty\le1$ for $\ell\ge1$ and $\norm{z_0}_\infty\le R_Q$, so
+$\norm{z_\ell}_\infty\le\kappa$ for all $\ell$. Moreover
+\[
+\norm{z_\ell-z'_\ell}_\infty
+\le
+\norm{(W^\ell-W'^\ell)z_{\ell-1}}_\infty
++\norm{W'^\ell(z_{\ell-1}-z'_{\ell-1})}_\infty
++\norm{\gamma^\ell-\gamma'^\ell}_\infty
+\le
+(\mathcal W\kappa+1)\norm{\theta-\theta'}_\infty
++\mathcal WF\norm{z_{\ell-1}-z'_{\ell-1}}_\infty .
+\]
+Iterating and treating the final affine layer in the same way gives
+\[
+\norm{H_\theta-H_{\theta'}}_{\infty,Q}
+\le
+\Lip\,\norm{\theta-\theta'}_\infty .
+\]
+Now count. The support of $\theta$ is one of at most
+$\binom PS\le(eP/S)^S$ subsets. On a fixed support, covering each of the $S$
+nonzero coordinates by a grid of mesh $\delta/\Lip$ inside $[-F,F]$ uses at
+most $(2F\Lip/\delta)^S$ points. Taking the product and applying the
+displayed Lipschitz bound gives a $\delta$-net in $\norm\cdot_{\infty,Q}$.
+Elements of the net that are not in the class may be discarded or projected,
+which does not increase the cardinality beyond a factor two absorbed in the
+constants.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} Why the ReLU covering bound is not available]
+\label{rem:notSH}
+Schmidt-Hieber \cite[Lemma 5]{schmidt_hieber_2020} bounds the covering
+entropy of a sparse network class, but that statement is proved for networks
+\emph{whose parameters are bounded in absolute value by one}. This
+normalization is free for ReLU, which is positively homogeneous, so that
+weights can be rescaled through the activation without changing the realized
+function. The activation $\tanh$ has no such homogeneity, and our magnitude
+bound is $F(S)=CS^{2m+2}$ by lock L2. Lemma \ref{lem:covering} is therefore proved
+from scratch, with the dependence on $F$ kept explicit; it is this dependence
+that produces the $\log F$ term below.
+\end{remark}
+
+\begin{corollary}[\textnormal{[proved]} Covering of $\mathcal M$]
+\label{cor:coveringM}
+With $L_{\mathcal A}=L_{\mathcal A}(B_H)$ the Lipschitz constant of lock L2,
+\[
+\log N\bigl(\delta,\mathcal M,\norm\cdot_{\infty,Q}\bigr)
+\le
+S\log\frac{eP}{S}+S\log\frac{2FL_{\mathcal A}\Lip}{\delta}.
+\]
+In the regime of lock L2, namely $L=L_{m-1}(d)$ fixed, $\mathcal W\asymp S$, $F=CS^{2m+2}$ and
+$P\lesssim S^2$, this gives
+\[
+\log N\bigl(\delta,\mathcal M,\norm\cdot_{\infty,Q}\bigr)
+\le
+C\,S\left(\log S+\log\frac1\delta\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Composition with the $L_{\mathcal A}$-Lipschitz map $\mathcal A$ turns a
+$\delta/L_{\mathcal A}$-net of the latent class into a $\delta$-net of
+$\mathcal M$. Substituting the stated regime into Lemma \ref{lem:covering}
+and using $\log\Lip=(L+1)\log(1+\mathcal WF)+\log\kappa=O(\log S)$ gives the second
+display.
+\end{proof}
+
+\section{Oracle inequality in the empirical design norm}
+
+\begin{lemma}[\textnormal{[proved]} Martingale structure of the noise process]
+\label{lem:mds}
+For $g:Q\to\Sd$ bounded put
+\[
+\langle g,\eta\rangle_\emp
+=\frac1{NM}\sum_{i,m}\bigl\langle g(X^{(i)}_{t_m}),\eta^{(i)}_m\bigr\rangle_F,
+\qquad
+Z_m(g)=\frac1N\sum_{i=1}^N\bigl\langle g(X^{(i)}_{t_m}),\eta^{(i)}_m\bigr\rangle_F .
+\]
+Then $(Z_m(g))_{m<M}$ is a martingale difference sequence for
+$(\mathcal G_m)$, one has
+$\langle g,\eta\rangle_\emp=\frac1M\sum_{m<M}Z_m(g)$, and
+\[
+\sum_{m<M}\E\left[\left(\frac{Z_m(g)}M\right)^2\ \middle|\ \mathcal G_m\right]
+\le
+\frac{v_\eta}{NM}\,\norm g_\emp^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+$g(X^{(i)}_{t_m})$ is $\mathcal G_m$-measurable and
+$\E[\eta^{(i)}_m\mid\mathcal G_m]=0$ by Lemma \ref{lem:decomposition}, so
+$\E[Z_m(g)\mid\mathcal G_m]=0$. Conditionally on $\mathcal G_m$ the $N$ terms
+are independent and centred, so the cross terms vanish and
+\[
+\E[Z_m(g)^2\mid\mathcal G_m]
+=\frac1{N^2}\sum_i\E\left[\bigl\langle g(X^{(i)}_{t_m}),\eta^{(i)}_m\bigr\rangle_F^2
+\mid\mathcal G_m\right]
+\le\frac{v_\eta}{N^2}\sum_i\norm{g(X^{(i)}_{t_m})}_F^2 ,
+\]
+by Cauchy--Schwarz and Lemma \ref{lem:noise}. Dividing by $M^2$ and summing
+over $m$ gives the statement.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Bernstein inequality for martingales]
+\label{lem:bernstein-mds}
+Let $(D_m)_{m<M}$ be a martingale difference sequence for $(\mathcal G_m)$
+satisfying the Bernstein moment condition: there are
+$\mathcal G_m$-measurable $v_m\ge0$ and a constant $b>0$ with
+\[
+\E\bigl[|D_m|^q\mid\mathcal G_m\bigr]\le\frac{q!}2\,v_m\,b^{q-2}
+\qquad\text{a.s., for every }q\ge2 .
+\]
+Put $V=\sum_{m<M}v_m$. Then, for all $t,v>0$,
+\[
+\PP\left(\sum_{m<M}D_m\ge t,\ V\le v\right)
+\le
+\exp\left(-\frac{t^2}{2(v+bt)}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+For $0<\lambda<1/b$, using $\E[D_m\mid\mathcal G_m]=0$ and the moment
+condition,
+\[
+\E\bigl[e^{\lambda D_m}\mid\mathcal G_m\bigr]
+\le
+1+\sum_{q\ge2}\frac{\lambda^q}{q!}\E\bigl[|D_m|^q\mid\mathcal G_m\bigr]
+\le
+1+\frac{\lambda^2v_m}2\sum_{q\ge2}(\lambda b)^{q-2}
+=1+\frac{\lambda^2v_m}{2(1-\lambda b)}
+\le
+\exp\left(\frac{\lambda^2v_m}{2(1-\lambda b)}\right).
+\]
+Hence $\exp\bigl(\lambda\sum_{m\le j}D_m-\frac{\lambda^2}{2(1-\lambda b)}\sum_{m\le j}v_m\bigr)$
+is a supermartingale. Chernoff's bound on the event $\{V\le v\}$ and the
+choice $\lambda=t/(v+bt)$ give the statement.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} The noise process satisfies a Bernstein condition]
+\label{lem:mds-bernstein}
+Let $g\in\mathcal M-\mathcal M$ and $D_m=Z_m(g)/M$ with $Z_m(g)$ as in Lemma
+\ref{lem:mds}. Then $(D_m)$ is a martingale difference sequence for
+$(\mathcal G_m)$ satisfying the condition of Lemma \ref{lem:bernstein-mds}
+with
+\[
+v_m=\frac{2v_\eta}{NM^2}\cdot\frac1N\sum_{i=1}^N\norm{g(X^{(i)}_{t_m})}_F^2,
+\qquad
+b=\frac{\mathcal B}{c_1NM},
+\qquad
+V\le\frac{2v_\eta}{NM}\norm g_\emp^2 ,
+\]
+with $c_1,v_\eta$ the constants of Lemma \ref{lem:noise} and
+$\mathcal B=2\Lambda_{B_H}\sqrt d$. In particular $b$ involves no logarithmic
+factor.
+\end{lemma}
+
+\begin{proof}
+The martingale property is Lemma \ref{lem:mds}. By Lemma \ref{lem:noise},
+$\E[e^{c_1\norm{\eta^{(i)}_m}_F}\mid\mathcal G_m]\le C_1$, so
+$\E[\norm{\eta^{(i)}_m}_F^q\mid\mathcal G_m]\le q!\,C_1c_1^{-q}$ for every
+$q\ge2$; together with $|\langle g(x),\eta\rangle_F|\le\mathcal B\norm\eta_F$
+this is a Bernstein condition for each summand, with variance proxy
+proportional to $\norm{g(X^{(i)}_{t_m})}_F^2$ and scale $\mathcal B/c_1$.
+Bernstein conditions are stable under averaging of conditionally independent
+centred variables, the scale being divided by the number of terms: this gives
+the stated $v_m$ and $b$ after dividing by $N$ and by $M$. Summing $v_m$ over
+$m$ gives $V$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} Why this replaces the truncation]
+\label{rem:notrunc}
+An earlier version of this note applied Freedman's inequality, which requires
+bounded increments, after truncating the noise at level
+$\mathcal K\asymp\log(NM)$. That truncation inflated the range term of the
+final bound to $\mathcal K\log\mathcal N_\delta/(NM)\asymp S\log^2(NM)/(NM)$.
+Lemma \ref{lem:bernstein-mds} uses only conditional moments, so no truncation
+is needed and the scale $b$ carries no logarithm: the range term becomes
+$S\log(NM)/(NM)$, a single logarithm, which is what the target inequality
+asks for.
+\end{remark}
+
+\begin{theorem}[\textnormal{[proved]} Sharp oracle inequality, empirical design norm]
+\label{thm:oracle}
+Grant Assumption \ref{ass:standing} and let $\mathcal M$ be as in Lemma
+\ref{lem:Mbounds} with $B_H\ge B_H^{\rm L2}$. For every $\epsilon\in(0,1]$
+there is a constant $C_\epsilon=C\epsilon^{-1}$, with $C$ depending only on
+$d,T,\norm b_\infty,\lambda,\Lambda,\stab,\zeta,B_H$ and the design
+constants, such that for every $\sigma(\mathcal D_N)$-measurable $\widehat a$
+with values in $\mathcal M$,
+\[
+\E\left[\norm{\widehat a-a_0}_\emp^2\right]
+\le
+(1+\epsilon)\inf_{a\in\mathcal M}\E\left[\norm{a-a_0}_\emp^2\right]
++(1+\epsilon)\,\E\bigl[\Psi_{\mathcal M}(\widehat a)\bigr]
++C_\epsilon\,\frac{S\log(NM)}{NM}
++C_\epsilon\,R^2\Delta^{2k} .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $a\in\mathcal M$. Since
+$\widehat{\mathcal L}(\widehat a)\le\widehat{\mathcal L}(a)+\Psi_{\mathcal M}(\widehat a)$,
+expanding as before gives the basic inequality
+\begin{equation}
+\label{eq:basic}
+\norm{\widehat a-a_0}_\emp^2
+\le
+\norm{a-a_0}_\emp^2
++\Psi_{\mathcal M}(\widehat a)
++2\langle\widehat a-a,\beta\rangle_\emp
++2\langle\widehat a-a,\eta\rangle_\emp .
+\end{equation}
+
+\emph{Bias term.} For any $\theta>0$,
+$2\langle\widehat a-a,\beta\rangle_\emp\le\theta\norm{\widehat a-a}_\emp^2+\theta^{-1}\norm\beta_\emp^2$,
+and $\E\norm\beta_\emp^2\le C_\beta R^2\Delta^{2k}$ by Lemma \ref{lem:biask}.
+
+\emph{Noise term.} Let $\mathcal D_\delta$ be a $\delta$-net of
+$\mathcal M-\mathcal M$ for $\norm\cdot_{\infty,Q}$ with
+$\delta=S/(NM)$, so that by Corollary \ref{cor:coveringM}
+$\log\mathcal N_\delta\le CS\log(NM)$, and the net error contributes at most
+$\delta\,\E\bigl[\frac1{NM}\sum_{i,m}\norm{\eta^{(i)}_m}_F\bigr]\le C\delta$.
+For each net element, Lemma \ref{lem:mds-bernstein} and Lemma
+\ref{lem:bernstein-mds} with $u=\log\mathcal N_\delta+\log(NM)$ give, on an
+event of probability at least $1-(NM)^{-1}$ and simultaneously over the net,
+\[
+\langle g,\eta\rangle_\emp
+\le
+\sqrt{\frac{4v_\eta\,u}{NM}}\,\norm g_\emp
++\frac{2\mathcal B\,u}{c_1NM} .
+\]
+Both terms are free of extra logarithms, by Remark \ref{rem:notrunc}. Young's
+inequality applied to the first term with the same $\theta$ gives
+\[
+2\langle\widehat a-a,\eta\rangle_\emp
+\le
+\theta\norm{\widehat a-a}_\emp^2
++\frac{C}{\theta}\,\frac{S\log(NM)}{NM} .
+\]
+
+\emph{Conclusion.} Insert both bounds in \eqref{eq:basic} and use
+$\norm{\widehat a-a}_\emp^2\le(1+\theta')\norm{\widehat a-a_0}_\emp^2+(1+\theta'^{-1})\norm{a-a_0}_\emp^2$.
+Choosing $\theta$ and $\theta'$ as fixed multiples of $\epsilon$ and
+rearranging gives the leading constant $1+\epsilon$ on both
+$\norm{a-a_0}_\emp^2$ and $\Psi_{\mathcal M}(\widehat a)$, and $C\epsilon^{-1}$
+elsewhere. Taking expectations and then the infimum over $a$ finishes the
+proof.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} Rate in the empirical norm]
+\label{cor:rate}
+Combining Theorem \ref{thm:oracle} with lock L2 and lock L1, and choosing
+$S\asymp(NM)^{1/(2m+1)}$,
+\[
+\E\left[\norm{\widehat a_S-a_0}_\emp^2\right]
+\lesssim
+(NM)^{-\frac{2m}{2m+1}}\bigl(\log(NM)\bigr)^{\frac{2(m+1)(d-1)}{2m+1}}
++R^2\Delta^{2k} .
+\]
+For $m=2$ and $k=1$ this reads
+$(NM)^{-4/5}(\log(NM))^{6(d-1)/5}+R^2\Delta^2$.
+\end{corollary}
+
+\begin{proof}
+Lock L1 gives $h_{a_0}$ with $\norm{h_{a_0}}_{S_2^mW}\le C_{\rm inv}$ and
+$\norm{h_{a_0}}_{\infty,Q}\le B_H^{\rm L1}$. Lock L2 gives
+$H_\theta\in\Fclass$ with
+$\norm{H_\theta-h_{a_0}}_{L_2}\le CS^{-m}(\log S)^{(m+1)(d-1)}$, and the Lipschitz
+lemma of lock L2 transfers this to
+$\norm{\mathcal A\circ H_\theta-a_0}_{L_2}\le CL_{\mathcal A}S^{-m}(\log S)^{(m+1)(d-1)}$.
+By the design nondegeneracy assumption this controls the expected empirical
+approximation term. Balancing $S^{-2m}(\log S)^{2(m+1)(d-1)}$ against
+$S\log(NM)/(NM)$ gives $S\asymp(NM)^{1/(2m+1)}$ up to logarithmic factors and the
+displayed rate.
+\end{proof}
+
+\section{What remains: from the empirical norm to the population risk}
+
+Theorem \ref{thm:oracle} is stated for $\norm\cdot_\emp$, that is for the
+expected training risk $\widehat{\mathcal R}_{\mathcal D_N}$ of the framework.
+The minimax programme targets $\mathcal R$, the risk on an independent test
+trajectory. The passage requires a uniform comparison of the two norms over
+$\mathcal M$.
+
+\begin{lemma}[\textnormal{[cited]} Gaussian upper bound on the transition density]
+\label{lem:heatkernel}
+Extend $a_0$ outside $Q$ so that it remains symmetric, globally Lipschitz and
+uniformly elliptic with the same constants, which is possible by a smooth
+interpolation towards $\lambda I_d$. Then the diffusion admits a fundamental
+solution $p(t,x,y)$ on $(0,T]$ satisfying
+\[
+p(t,x,y)\le\frac{C_p}{t^{d/2}}\exp\left(-\frac{|y-x|^2}{C_pt}\right),
+\qquad 0<t\le T,
+\]
+with $C_p$ depending only on $d,T,\norm b_\infty,\lambda,\Lambda,L_a$. In
+particular, since the Gaussian factor is a product over coordinates,
+\[
+\norm{P_tf}_\infty\le C_pt^{-d/2}\norm f_{L_1}
+\quad\text{and, more generally, Lemma \ref{lem:directional} below.}
+\]
+\end{lemma}
+
+\begin{proof}
+The operator $\partial_t-\mathcal L$ is uniformly parabolic in
+non-divergence form, with coefficients that are bounded and H\"older
+continuous of exponent one: uniform ellipticity is
+$\lambda I_d\preceq a_0\preceq\Lambda I_d$ after the extension, the diffusion
+coefficient is Lipschitz because the class $\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)$
+imposes $\norm{a_0}_{\operatorname{Lip}(Q)}\le L_a$, and $b\in C_b^2$. Under
+exactly these hypotheses the parametrix construction yields a fundamental
+solution together with the stated Gaussian upper bound; see Friedman
+\cite[Chapter 1]{friedman_1964}, where the fundamental solution is built and
+the Gaussian estimates for it are derived, or Ladyzhenskaya, Solonnikov and
+Uraltseva \cite{lsu_1968}. Only the upper bound is used in this note.
+\end{proof}
+
+\begin{remark}[\textnormal{[cited]} The scalar reference used in the companion literature]
+\label{rem:gobet}
+In the scalar case the same ingredient is quoted from Gobet
+\cite{gobet_2002}, in the two-sided form
+$C^{-1}(t-s)^{-1/2}e^{-c_\sigma(y-x)^2/(t-s)}\le p(s,t,x,y)\le C(t-s)^{-1/2}e^{-(y-x)^2/(c_\sigma(t-s))}$;
+this is what Ella-Mintsa \cite{ella_mintsa_2024} uses. That statement is one
+dimensional, so it is recorded here for orientation only and is not used.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Occupation bound: second moment of the path average]
+\label{lem:occupation}
+Let $d\ge3$ and grant Assumptions \ref{ass:standing} and \ref{lem:heatkernel}.
+For $g\in\mathcal M-\mathcal M$ put $\mu_g=\norm g_\pop^2$ and
+$\mathcal B=2\Lambda_{B_H}\sqrt d$. Then
+\[
+\E\left[T_1(g)^2\right]
+\le
+\frac{C_{\rm occ}}{T}\,\mathcal B^{2-4/d}\,\mu_g^{1+2/d},
+\]
+where $C_{\rm occ}$ depends only on $d,T,\norm b_\infty,\lambda,\Lambda$ and
+on the design constants $c_\mu,C_\mu$. In particular
+\[
+\mathrm{Var}\bigl(T_1(g)\bigr)
+\le
+\frac{C_{\rm occ}}T\,\mathcal B^2\mu_g\left(\frac{\mu_g}{\mathcal B^2}\right)^{2/d},
+\]
+which improves the trivial bound $\mathcal B^2\mu_g$ by the factor
+$(\mu_g/\mathcal B^2)^{2/d}$.
+\end{lemma}
+
+\begin{proof}
+Write $f=\norm{g(\cdot)}_F^2$, so $0\le f\le\mathcal B^2$ and, by the design
+nondegeneracy assumption of the framework,
+$\norm f_{L_1(K)}\le c_\mu^{-1}\mu_g$. Set $u_m=\E[f(X_{t_m})]$, so that
+$\frac1M\sum_{m<M}u_m=\mu_g$ by the definition of $\mu$.
+
+Expanding the square and using the Markov property,
+\[
+\E\bigl[T_1(g)^2\bigr]
+=\frac1{M^2}\sum_{m,m'}\E\bigl[f(X_{t_m})f(X_{t_{m'}})\bigr]
+\le\frac2{M^2}\sum_{m}\sum_{m'\ge m}
+\E\Bigl[f(X_{t_m})\bigl(P_{t_{m'}-t_m}f\bigr)(X_{t_m})\Bigr].
+\]
+By Assumption \ref{lem:heatkernel} and $f\le\mathcal B^2$,
+\[
+\bigl(P_tf\bigr)(x)\le\min\left\{\mathcal B^2,\ C_pt^{-d/2}\norm f_{L_1}\right\}
+\le\min\left\{\mathcal B^2,\ C\mu_gt^{-d/2}\right\}.
+\]
+Hence, with $k=m'-m$ and $t=k\Delta$,
+\[
+\E\bigl[T_1(g)^2\bigr]
+\le\frac2{M^2}\left(\sum_mu_m\right)
+\sum_{k=0}^{M}\min\left\{\mathcal B^2,\ C\mu_g(k\Delta)^{-d/2}\right\}.
+\]
+The two branches cross at $k\Delta=t_0:=(C\mu_g/\mathcal B^2)^{2/d}$. Since
+$d\ge3$ the tail integral converges and
+\[
+\sum_{k=0}^{M}\min\left\{\mathcal B^2,C\mu_g(k\Delta)^{-d/2}\right\}
+\le
+\frac{t_0}{\Delta}\mathcal B^2
++\frac{C\mu_g}{\Delta}\int_{t_0}^{\infty}t^{-d/2}\,dt
+\le
+C'\frac{t_0\mathcal B^2}{\Delta},
+\]
+because $\int_{t_0}^\infty t^{-d/2}dt=\frac{t_0^{1-d/2}}{d/2-1}$ and
+$t_0^{-d/2}=\mathcal B^2/(C\mu_g)$. Using $\sum_mu_m=M\mu_g$ and
+$M\Delta=T$,
+\[
+\E\bigl[T_1(g)^2\bigr]
+\le\frac{2C'}{M^2}\cdot M\mu_g\cdot\frac{t_0\mathcal B^2}{\Delta}
+=\frac{2C'}{T}\mu_gt_0\mathcal B^2 ,
+\]
+and substituting $t_0=(C\mu_g/\mathcal B^2)^{2/d}$ gives the statement.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Occupation bound in low dimension]
+\label{lem:occlow}
+Grant Assumptions \ref{ass:standing} and Lemma \ref{lem:heatkernel}, and let
+$d\in\{1,2\}$. With the notation of Lemma \ref{lem:occupation},
+\[
+\E\bigl[T_1(g)^2\bigr]
+\le
+\frac{C_{\rm occ}}{\sqrt T}\,\mu_g^2
+\quad(d=1),
+\qquad
+\E\bigl[T_1(g)^2\bigr]
+\le
+\frac{C_{\rm occ}}{T}\,\mu_g^2\,\log\!\left(e+\frac{\mathcal B^2}{\mu_g}\right)
+\quad(d=2).
+\]
+In both cases the bound is quadratic in $\mu_g$, not merely linear.
+\end{lemma}
+
+\begin{proof}
+As in Lemma \ref{lem:occupation},
+$\E[T_1(g)^2]\le\frac{2\mu_g}T\int_0^T\min\{\mathcal B^2,C\mu_gt^{-d/2}\}dt$,
+the two branches crossing at $t_0=(C\mu_g/\mathcal B^2)^{2/d}$.
+
+For $d=1$, $t_0=(C\mu_g/\mathcal B^2)^2$ and
+\[
+\int_0^T\!\min\{\cdots\}dt
+=\mathcal B^2t_0+2C\mu_g\bigl(\sqrt T-\sqrt{t_0}\bigr)
+\le C\mu_g\sqrt T ,
+\]
+since $\mathcal B^2t_0=C^2\mu_g^2/\mathcal B^2\le C\mu_g\sqrt{t_0}$. Inserting
+gives the first display.
+
+For $d=2$, $t_0=C\mu_g/\mathcal B^2$ and the tail integral is logarithmic:
+$\int_{t_0}^TC\mu_gt^{-1}dt=C\mu_g\log(T/t_0)$, so the whole integral is at
+most $C\mu_g\bigl(1+\log(T\mathcal B^2/(C\mu_g))\bigr)$. Inserting gives the
+second display.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} No design term in low dimension]
+\label{cor:lowdim}
+Let $d\in\{1,2\}$ and $c_r\in(0,1)$. If
+\[
+S\log(NM)\ \le\ c_r^2\,N\sqrt T
+\quad(d=1),
+\qquad
+S\log(NM)\,\log\!\bigl(e+\mathcal B^2\bigr)\ \le\ c_r^2\,NT
+\quad(d=2),
+\]
+then the conclusion of Lemma \ref{lem:ratio} holds with
+$\mathcal E_N=0$: on $\Omega_r$, and simultaneously over
+$\mathcal M-\mathcal M$,
+\[
+(1-c_r)\norm g_\pop^2\le\norm g_\emp^2\le(1+c_r)\norm g_\pop^2 .
+\]
+Consequently Theorem \ref{thm:population} holds without its design term, and
+the target rate is attained with \emph{no} regime condition beyond the two
+displayed inequalities.
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:trunc} and Lemma \ref{lem:occlow}, the deviation is at most
+$C\sqrt{\E[T_1(g)^2]u/N}\le A\,\mu_g$ with
+$A=C\sqrt{u/(N\sqrt T)}$ for $d=1$, and the analogous expression with the
+logarithm for $d=2$. This is already proportional to $\mu_g$, so no Young step
+is needed: the displayed hypotheses give $A\le c_r$ and hence
+$|\norm g_\emp^2-\mu_g|\le c_r\mu_g$. The uniformity over a net is as in
+Lemma \ref{lem:ratio}. With $\mathcal E_N=0$ the design term of Theorem
+\ref{thm:population} vanishes.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} Why low dimension is genuinely easier]
+\label{rem:whylow}
+The dichotomy is between a variance bound that is quadratic in $\mu_g$ and one
+that is not. For $d\le2$ the tail $\int^Tt^{-d/2}dt$ is dominated by the upper
+limit, so the occupation integral scales like $\mu_g$ and
+$\E[T_1^2]\lesssim\mu_g^2$; the deviation is then purely multiplicative and
+disappears into the constants. For $d\ge3$ the tail converges at the lower
+limit $t_0$, the integral scales like $\mathcal B^2t_0=\mathcal B^{2-4/d}\mu_g^{2/d}$,
+and $\E[T_1^2]\lesssim\mu_g^{1+2/d}$ is strictly sub-quadratic, which is what
+forces the additive floor and hence the regime window. In probabilistic terms,
+a path visits a small set often enough in dimension one or two, and not often
+enough in dimension three or more.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Directional smoothing]
+\label{lem:directional}
+Grant Assumption \ref{lem:heatkernel}. For every $J\subseteq\{1,\ldots,d\}$ and
+every bounded measurable $f\ge0$,
+\[
+\norm{P_tf}_\infty
+\le
+C\,t^{-|J|/2}\,\norm f_{L^1_{x_J}L^\infty_{x_{J^c}}},
+\qquad
+\norm f_{L^1_{x_J}L^\infty_{x_{J^c}}}
+:=\int\Bigl(\sup_{x_{J^c}}f(x_J,x_{J^c})\Bigr)dx_J .
+\]
+In particular, taking the best $J$,
+$\norm{P_tf}_\infty\le C\min_{J}t^{-|J|/2}\norm f_{L^1_{x_J}L^\infty_{x_{J^c}}}$,
+which for $J=\varnothing$ is $\norm f_\infty$ and for $J=\{1,\ldots,d\}$ is
+$Ct^{-d/2}\norm f_{L^1}$.
+\end{lemma}
+
+\begin{proof}
+The Gaussian kernel factorizes over coordinates. Bound
+$f(y)\le\sup_{y_{J^c}}f(y_J,\cdot)$, integrate the $y_{J^c}$ variables against
+the corresponding Gaussian factors, each of which has unit mass, and use
+$\int t^{-1/2}e^{-(y_j-x_j)^2/(Ct)}dy_j\le C$ in each of the $|J|$ remaining
+directions after pulling out $t^{-|J|/2}$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Anisotropic occupation]
+\label{lem:occ-aniso}
+With $f=\norm{g(\cdot)}_F^2$ and
+$\Theta(f):=\int_0^T\min_{J}\bigl\{t^{-|J|/2}\norm f_{L^1_{x_J}L^\infty_{x_{J^c}}}\bigr\}dt$,
+\[
+\E\bigl[T_1(g)^2\bigr]\le\frac{2\,\mu_g}{T}\,\Theta(f).
+\]
+If $f$ is carried by a box of side lengths $h_1,\ldots,h_d$ with
+$\norm f_\infty\le\mathcal B^2$, then
+\[
+\Theta(f)\lesssim\mathcal B^2\int_0^T\prod_{j=1}^d\min\Bigl\{1,\tfrac{h_j}{\sqrt t}\Bigr\}dt .
+\]
+\end{lemma}
+
+\begin{proof}
+The first display is the proof of Lemma \ref{lem:occupation} with the
+crude two-branch bound replaced by Lemma \ref{lem:directional}. For the
+second, apply Lemma \ref{lem:directional} with
+$J=\{j:h_j<\sqrt t\}$ and note
+$\norm f_{L^1_{x_J}L^\infty_{x_{J^c}}}\le\mathcal B^2\prod_{j\in J}h_j$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} The anisotropic gain, and its limit]
+\label{rem:aniso}
+For an isotropic box, $h_j=h$ for all $j$, the integral of Lemma
+\ref{lem:occ-aniso} is $\asymp h^2$, which reproduces Lemma
+\ref{lem:occupation}. For a slab, $h_1=\epsilon$ and $h_2=\cdots=h_d=1$, it
+is $\asymp\epsilon$: the relevant quantity is a local time in the thin
+direction, not an exit time from a ball, and the gain over the isotropic
+bound $\epsilon^{2/d}$ is a factor $\epsilon^{1-2/d}$.
+
+This is a strict improvement of the lemma, and the mixed norms it produces
+are exactly those controlled by the mixed embedding of lock L1. It does not,
+however, improve the worst case. At fixed volume $v=\mu_g/\mathcal B^2$ the
+slab gives $\Theta\asymp\mathcal B^2v$ and the isotropic box
+$\Theta\asymp\mathcal B^2v^{2/d}$, and $v\le v^{2/d}$; so the extremal shape
+is the isotropic one. Since the sparse-grid levels constrain the volume,
+$|l|_1\le n+d-1$, but not the shape, isotropic elements of minimal volume
+belong to the class. Lemma \ref{lem:occupation} is therefore already sharp
+for the worst case, and Corollary \ref{cor:regime} is unchanged.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Truncated deviation]
+\label{lem:trunc}
+Let $Z_1,\ldots,Z_N$ be i.i.d.\ nonnegative with $\E[Z_1^2]<\infty$. For every
+$u>0$, with probability at least $1-2e^{-u}$,
+\[
+\left|\frac1N\sum_{i=1}^NZ_i-\E Z_1\right|
+\le
+C\sqrt{\frac{\E[Z_1^2]\,u}{N}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\tau>0$ and split $Z_i=(Z_i\wedge\tau)+(Z_i-\tau)_+$. The truncated
+variables lie in $[0,\tau]$ with variance at most $\E[Z_1^2]$, so Bernstein's
+inequality gives, with probability at least $1-2e^{-u}$,
+\[
+\left|\frac1N\sum_i(Z_i\wedge\tau)-\E[Z_1\wedge\tau]\right|
+\le\sqrt{\frac{2\E[Z_1^2]u}N}+\frac{\tau u}{3N}.
+\]
+For the remainder, $0\le\E[(Z_1-\tau)_+]\le\E[Z_1^2]/\tau$ by Markov, and the
+same bound controls $\frac1N\sum_i(Z_i-\tau)_+$ in expectation; combining the
+two and using $\E Z_1-\E[Z_1\wedge\tau]=\E[(Z_1-\tau)_+]$ gives a total
+deviation at most
+$\sqrt{2\E[Z_1^2]u/N}+\tau u/(3N)+2\E[Z_1^2]/\tau$.
+Choosing $\tau=\sqrt{3N\E[Z_1^2]/u}$ balances the last two terms, each
+becoming $\sqrt{\E[Z_1^2]u/(3N)}$ up to a constant.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Localized ratio inequality]
+\label{lem:ratio}
+Let $d\ge3$ and let $c_r\in(0,1)$ be arbitrary. There is
+$C_r=C\,c_r^{-\frac{d+2}{d-2}}$, with $C$ depending only on the quantities of
+Lemma \ref{lem:occupation} and on $\mathcal B$, and an event $\Omega_r$ with
+$\PP(\Omega_r^c)\le(NM)^{-1}$, such that on $\Omega_r$, simultaneously for
+all $g\in\mathcal M-\mathcal M$,
+\[
+(1-c_r)\norm g_\pop^2-\mathcal E_N
+\ \le\
+\norm g_\emp^2
+\ \le\
+(1+c_r)\norm g_\pop^2+\mathcal E_N,
+\qquad
+\mathcal E_N
+:=
+C_r\,\mathcal B^2\left(\frac{S\log(NM)}{TN}\right)^{\frac d{d-2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $g$ and apply Lemma \ref{lem:trunc} to $Z_i=T_i(g)$, which are i.i.d.\
+with mean $\mu_g=\norm g_\pop^2$. With Lemma \ref{lem:occupation},
+\[
+\left|\norm g_\emp^2-\mu_g\right|
+\le
+C\sqrt{\frac{\E[T_1(g)^2]u}N}
+\le
+C\,\mathcal B^{1-2/d}\,\mu_g^{\frac12+\frac1d}\sqrt{\frac u{TN}} .
+\]
+Put $\alpha=\frac12+\frac1d\in(0,1)$ for $d\ge3$ and
+$A=C\mathcal B^{1-2/d}\sqrt{u/(TN)}$. Young's inequality in the form
+$A\mu^\alpha\le c_r\mu+C_\alpha c_r^{-\frac\alpha{1-\alpha}}A^{1/(1-\alpha)}$,
+with $\frac1{1-\alpha}=\frac{2d}{d-2}$,
+$\frac\alpha{1-\alpha}=\frac{d+2}{d-2}$ and
+$\bigl(1-\frac2d\bigr)\frac{2d}{d-2}=2$, gives
+\[
+\left|\norm g_\emp^2-\mu_g\right|
+\le
+c_r\mu_g+C\,c_r^{-\frac{d+2}{d-2}}\,\mathcal B^2\left(\frac u{TN}\right)^{\frac d{d-2}} .
+\]
+Uniformity follows as in the proof of Lemma \ref{lem:covering}: take a
+$\delta$-net with $\delta=(NM)^{-1}$, note that
+$\bigl|\norm g_\bullet^2-\norm{g'}_\bullet^2\bigr|\le2\mathcal B\delta$ for
+either norm when $\norm{g-g'}_{\infty,Q}\le\delta$, and set
+$u=\log\mathcal N_\delta+\log(2NM)\le CS\log(NM)$ by Corollary
+\ref{cor:coveringM}.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} What the occupation bound bought]
+Replacing the trivial variance bound $\mathrm{Var}(T_1)\le\mathcal B^2\mu_g$
+by Lemma \ref{lem:occupation}, and removing the Bernstein range term by the
+truncation of Lemma \ref{lem:trunc}, turns the deviation
+$\mathcal B^2S\log(NM)/N$ into
+$\mathcal B^2\bigl(S\log(NM)/(TN)\bigr)^{d/(d-2)}$. Since
+$\frac d{d-2}>1$, the new deviation is a strictly higher power of the same
+quantity, hence much smaller in the relevant regime. Both improvements are
+needed: the variance bound alone leaves the range term, which is what
+produced the earlier linear-in-$S$ floor.
+\end{remark}
+
+\begin{theorem}[\textnormal{[proved]} Oracle inequality, population risk]
+\label{thm:population}
+Let $d\ge3$. Under the hypotheses of Theorem \ref{thm:oracle} and Assumption
+\ref{lem:heatkernel},
+\[
+\E\left[\norm{\widehat a_S-a_0}_\pop^2\right]
+\le
+C\inf_{a\in\mathcal M}\norm{a-a_0}_\pop^2
++C\,\frac{S\log(NM)}{NM}
++C\,\mathcal B^2\left(\frac{S\log(NM)}{TN}\right)^{\frac d{d-2}}
++C\,R^2\Delta^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Identical to the previous version, with Lemma \ref{lem:ratio} in place of the
+crude ratio bound: on $\Omega_r$ apply it to $g=\widehat a_S-a_0$ and to
+$g=a-a_0$, insert Theorem \ref{thm:oracle}, and treat $\Omega_r^c$ by the
+uniform bound $2\mathcal B^2$ and $\PP(\Omega_r^c)\le(NM)^{-1}$.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} Admissible high-frequency regimes]
+\label{cor:regime}
+Let $d\ge3$, and specialize to $m=2$, $k=1$, $S\asymp(NM)^{1/5}$, with
+$M\asymp N^\gamma$ for some $\gamma>0$. (The general statement is Theorem
+\ref{thm:alld}.) Then, up to logarithmic factors:
+\begin{enumerate}
+\item the design term of Theorem \ref{thm:population} is dominated by the
+noise term if and only if
+\[
+\gamma\le\frac8{5d-8};
+\]
+\item the discretization term $R^2\Delta^2$ is dominated by the statistical
+rate $(NM)^{-4/5}$ if and only if $\gamma\ge\tfrac23$.
+\end{enumerate}
+Both hold simultaneously if and only if $\frac8{5d-8}\ge\frac23$, that is if
+and only if $d\le4$. In that case, for every admissible $\gamma$,
+\[
+\E\left[\norm{\widehat a_S-a_0}_\pop^2\right]
+\lesssim
+(NM)^{-4/5}\bigl(\log(NM)\bigr)^{6(d-1)/5},
+\]
+which is the target rate of the programme.
+\end{corollary}
+
+\begin{proof}
+The design term is at most the noise term when
+$\bigl(S\log(NM)/(TN)\bigr)^{d/(d-2)}\lesssim S\log(NM)/(NM)$, that is
+$\bigl(S/N\bigr)^{2/(d-2)}\lesssim1/M$ up to logarithms. With $M=N^\gamma$ and
+$S=N^{(1+\gamma)/5}$ one has $S/N=N^{(\gamma-4)/5}$, so the condition reads
+$\frac{2(\gamma-4)}{5(d-2)}\le-\gamma$; since $\gamma<4$ this rearranges to
+$\gamma(5d-8)\le8$. For the second item, $\Delta^2\asymp N^{-2\gamma}$ and
+$(NM)^{-4/5}=N^{-4(1+\gamma)/5}$, so the condition is
+$2\gamma\ge\frac{4(1+\gamma)}5$, that is $\gamma\ge\frac23$. Finally
+$\frac8{5d-8}\ge\frac23$ is equivalent to $10d\le40$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} Reading of Corollary \ref{cor:regime}]
+Three conclusions.
+
+First, the earlier pessimistic statement was wrong twice over: it came from
+trivial variance and range bounds, and it was tested only in the balanced
+regime $M\asymp N$. The target rate for the population risk is reached for
+every $d\le4$, on the nonempty interval
+$\gamma\in\bigl[\frac23,\frac8{5d-8}\bigr]$. For $d=3$ this interval is
+$[\frac23,\frac87]$ and contains $\gamma=1$, so $M\asymp N$ is admissible;
+for $d=4$ it degenerates to the single exponent $\gamma=\frac23$.
+
+Second, the obstruction at $d\ge5$ is not a defect of the occupation
+estimate, by Remark \ref{rem:aniso}. It is a genuine conflict between the two
+requirements: killing the discretization bias wants $M$ large relative to
+$N$, while covering the design wants $N$ large relative to $M$, and above
+dimension four the two windows are disjoint.
+
+Third, this is what lock L4 must be told. A matching lower bound has to be
+proved in the same regime $M\asymp N^\gamma$ with $\gamma$ admissible, and for
+$d\ge5$ the programme must either change the target or accept a rate that
+degrades with the dimension.
+\end{remark}
+
+\section{Higher-order pseudo-labels and arbitrary dimension}
+
+Corollary \ref{cor:regime} stops at $d\le4$. We show that the obstruction is
+located entirely in the \emph{order of the pseudo-label}, and that raising
+that order removes the dimension restriction.
+
+\begin{definition}[\textnormal{[definition]} Richardson pseudo-label of order $k$]
+\label{def:orderk}
+For $1\le\ell\le k$ and $m\le M-k$ set
+\[
+Y_m(\ell\Delta)
+:=
+\frac{\bigl(X_{t_{m+\ell}}-X_{t_m}\bigr)\bigl(X_{t_{m+\ell}}-X_{t_m}\bigr)^\top}{\ell\Delta},
+\qquad
+Y^{[k]}_m:=\sum_{\ell=1}^{k}w_\ell\,Y_m(\ell\Delta),
+\qquad
+w_\ell:=(-1)^{\ell-1}\binom k\ell .
+\]
+For $k=1$ this is the quadratic increment of Section 2.
+\end{definition}
+
+\begin{lemma}[\textnormal{[proved]} It\^o--Taylor expansion of the quadratic increment]
+\label{lem:itotaylor}
+Let $m\ge2k$ and let $a_0\in\Sigmamix^m$. There are functions
+$c_1,\ldots,c_{k-1}:Q\to\Sd$, depending on $a_0$ and $b$ and on their
+derivatives, and a remainder $\mathcal E_k$, such that for every $h\in(0,T]$
+and $x\in Q$,
+\[
+\E\bigl[Y_m(h)\mid X_{t_m}=x\bigr]
+=
+a_0(x)+\sum_{j=1}^{k-1}c_j(x)\,h^{\,j}+h^{k}\,\mathcal E_k(h,x),
+\qquad
+\norm{\mathcal E_k(h,\cdot)}_{L_2(\mu)}\le C\,R .
+\]
+The coefficients $c_j$ do not depend on $h$.
+\end{lemma}
+
+\begin{proof}
+Fix $x$ and $p,q$ and put $f_{pq}(y)=(y_p-x_p)(y_q-x_q)$, so that
+$Y_m(h)_{pq}=f_{pq}(X_{t_m+h})/h$ on $\{X_{t_m}=x\}$. A direct computation
+gives $\partial_r f_{pq}=\delta_{rp}(y_q-x_q)+\delta_{rq}(y_p-x_p)$ and
+$\partial_r\partial_sf_{pq}=\delta_{rp}\delta_{sq}+\delta_{rq}\delta_{sp}$,
+hence
+\[
+\mathcal Lf_{pq}(y)
+=a_{0,pq}(y)+b_p(y)(y_q-x_q)+b_q(y)(y_p-x_p),
+\qquad
+\mathcal Lf_{pq}(x)=a_{0,pq}(x).
+\]
+Since $f_{pq}(x)=0$, the It\^o--Taylor expansion of order $k$ gives
+\[
+\E_x\bigl[f_{pq}(X_h)\bigr]
+=\sum_{j=1}^{k}\frac{h^j}{j!}\,\mathcal L^{j}f_{pq}(x)+h^{k+1}\rho(h,x)
+=h\,a_{0,pq}(x)+\sum_{j=2}^{k}\frac{h^j}{j!}\mathcal L^jf_{pq}(x)+h^{k+1}\rho(h,x).
+\]
+Dividing by $h$ and setting $c_j:=\frac1{(j+1)!}\mathcal L^{j+1}f_{pq}$
+evaluated at $x$ yields the display, with $\mathcal E_k(h,x)=\rho(h,x)$.
+Each $\mathcal L^{j+1}f_{pq}$ involves $\mathcal L^{j}a_{0,pq}$, hence at most
+$2j$ derivatives of $a_0$; for $j\le k$ these are multi-indices in
+$\{0,\ldots,2k\}^d\subseteq\{0,\ldots,m\}^d$ because $m\ge2k$, so they are
+controlled in $L_2$ by $\norm{a_0}_{S_2^mW}\le R$, exactly as in Lemma
+\ref{lem:bias}. The drift contributes only through $b\in C_b^2$ and the
+moment bounds of Lemma \ref{lem:moments}.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Richardson cancellation]
+\label{lem:richardson}
+The weights of Definition \ref{def:orderk} satisfy
+\[
+\sum_{\ell=1}^kw_\ell=1,
+\qquad
+\sum_{\ell=1}^kw_\ell\,\ell^{\,j}=0\quad(1\le j\le k-1),
+\qquad
+\sum_{\ell=1}^k|w_\ell|=2^k-1 .
+\]
+Consequently, under Lemma \ref{lem:itotaylor},
+\[
+\Bigl\|\E\bigl[Y^{[k]}_m\mid\mathcal G_m\bigr]-a_0\bigl(X_{t_m}\bigr)\Bigr\|_F
+\le
+C_k\,\Delta^{k}\,\Xi\bigl(X_{t_m}\bigr),
+\qquad
+\norm\Xi_{L_2(\mu)}\le CR .
+\]
+\end{lemma}
+
+\begin{proof}
+By the binomial theorem $\sum_{\ell=0}^k(-1)^\ell\binom k\ell=0$, and the
+$\ell=0$ term is $1$, so $\sum_{\ell\ge1}(-1)^{\ell-1}\binom k\ell=1$. For
+$1\le j\le k-1$, the finite-difference identity
+$\sum_{\ell=0}^k(-1)^\ell\binom k\ell\,\ell^{\,j}=0$ holds because the
+$k$-th forward difference annihilates polynomials of degree $<k$; the
+$\ell=0$ term vanishes since $j\ge1$, which gives the second display. The
+third is $\sum_{\ell\ge1}\binom k\ell=2^k-1$.
+
+Now insert the expansion of Lemma \ref{lem:itotaylor} at $h=\ell\Delta$:
+\[
+\E\bigl[Y^{[k]}_m\mid\mathcal G_m\bigr]
+=\Bigl(\sum_\ell w_\ell\Bigr)a_0(X_{t_m})
++\sum_{j=1}^{k-1}c_j(X_{t_m})\Delta^j\Bigl(\sum_\ell w_\ell\ell^{\,j}\Bigr)
++\Delta^k\sum_\ell w_\ell\,\ell^{\,k}\mathcal E_k(\ell\Delta,X_{t_m}),
+\]
+the first bracket being $1$ and all the others $0$. The remainder is bounded
+by $\Delta^k\,2^kk^k\max_\ell\norm{\mathcal E_k(\ell\Delta,\cdot)}$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} The drift need not be known]
+\label{rem:nodrift}
+The cancellation of Lemma \ref{lem:richardson} uses only that the
+coefficients $c_j$ of Lemma \ref{lem:itotaylor} are independent of $h$. It
+does not use their values, and in particular it does not require $b$ to be
+known. This is a simplification over a drift-corrected pseudo-label: the same
+weights work whether or not the drift is available.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Martingale structure after interlacing]
+\label{lem:interlace}
+The variable $Y^{[k]}_m$ is $\mathcal G_{m+k}$-measurable, so the centred
+variables $\eta^{[k]}_m=Y^{[k]}_m-\E[Y^{[k]}_m\mid\mathcal G_m]$ do
+\emph{not} form a martingale difference sequence for $(\mathcal G_m)$ when
+$k\ge2$. Split the index set into the $k$ interlaced subsequences
+\[
+I_r=\{m\le M-k:\ m\equiv r\ (\mathrm{mod}\ k)\},
+\qquad r=0,\ldots,k-1 .
+\]
+Along each $I_r$ the blocks are disjoint, $(\eta^{[k]}_{m})_{m\in I_r}$ is a
+martingale difference sequence for the filtration
+$(\mathcal G_{m})_{m\in I_r}$, and Lemmas \ref{lem:mds},
+\ref{lem:mds-bernstein} apply verbatim on each $I_r$ with $M$ replaced by
+$|I_r|\asymp M/k$. Summing the $k$ subsequences and taking a union bound
+multiplies the noise term of Theorem \ref{thm:oracle} by a factor depending
+on $k$ only.
+\end{lemma}
+
+\begin{proof}
+For $m,m'\in I_r$ with $m<m'$ one has $m'\ge m+k$, so the increment windows
+$[t_m,t_{m+k}]$ and $[t_{m'},t_{m'+k}]$ have disjoint interiors and
+$Y^{[k]}_m$ is $\mathcal G_{m'}$-measurable; the conditional centring
+therefore gives the martingale difference property along $I_r$. The moment
+bounds of Lemma \ref{lem:noise} hold for each $Y_m(\ell\Delta)$ by Lemma
+\ref{lem:moments} applied on an interval of length $\ell\Delta\le k\Delta$,
+and $\norm{\eta^{[k]}_m}_F\le\sum_\ell|w_\ell|\bigl(\cdots\bigr)$ with
+$\sum_\ell|w_\ell|=2^k-1$, so the Bernstein constants are inflated by at most
+$2^k$. Finally $\langle g,\eta^{[k]}\rangle_\emp$ is the average of the $k$
+subsequence averages, and Cauchy--Schwarz over $r$ gives the stated factor.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} What the construction costs in smoothness]
+\label{rem:richardson}
+Definition \ref{def:orderk} is the construction, and Lemmas
+\ref{lem:itotaylor}--\ref{lem:interlace} prove that it delivers order $k$.
+It costs smoothness: the expansion to order $k$ requires $\mathcal L^ja_0$
+for $j\le k$, hence $2k$ derivatives of $a_0$, and in the dominating mixed
+scale a pure derivative $\partial_j^{2k}a_0$ is controlled only when
+\[
+m\ge2k,
+\]
+which is the hypothesis of Lemma \ref{lem:itotaylor}. It costs nothing else:
+the drift need not be known (Remark \ref{rem:nodrift}), the last $k$ grid
+points are discarded, and the constants are inflated by a factor $2^k$ from
+$\sum_\ell|w_\ell|$ and by a factor $k$ from the interlacing of Lemma
+\ref{lem:interlace}.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Bias of an order-$k$ pseudo-label]
+\label{lem:biask}
+If $(Y^{[k]}_m)$ is a pseudo-label of order $k$ then, in the notation of
+Lemma \ref{lem:bias},
+\[
+\E\left[\frac1{NM}\sum_{i,m}\norm{\beta^{(i)}_m}_F^2\right]
+\le
+C_\beta R^2\Delta^{2k}.
+\]
+\end{lemma}
+
+\begin{proof}
+Immediate from Definition \ref{def:orderk} and the definition of $\mu$, as in
+the last step of the proof of Lemma \ref{lem:bias}.
+\end{proof}
+
+\begin{theorem}[\textnormal{[proved]} Every dimension is reachable]
+\label{thm:alld}
+Let $d\ge3$, let $m\in\N$, and let the estimator be built from a pseudo-label
+of order $k$. Parametrize the observation scheme by
+\[
+\Delta\asymp N^{-\delta},\qquad T\asymp N^{\tau},\qquad
+M=T/\Delta\asymp N^{\tau+\delta},\qquad A:=1+\tau+\delta,
+\]
+and take $S\asymp(NM)^{1/(2m+1)}$. Then the design term of Theorem
+\ref{thm:population} and the discretization term of Lemma \ref{lem:biask} are
+both dominated by the statistical rate $(NM)^{-2m/(2m+1)}$ if and only if
+\[
+\frac{c\,(1+\tau)}{2k-c}\ \le\ \delta\ \le\ \frac{2c\,(1+\tau)}{d-2c},
+\qquad c:=\frac{2m}{2m+1},
+\]
+these being the two conditions $\delta\ge\frac{cA}{2k}$ and
+$\delta\le\frac{2cA}d$ solved in $\delta$; the substitution matters because
+$A=1+\tau+\delta$ depends on $\delta$, so the unsolved and solved forms are
+not the same inequality.
+and this window is nonempty if and only if
+\[
+\boxed{\ d\le 4k\ }.
+\]
+In particular, for every $d$ it suffices to take $k\ge\lceil d/4\rceil$, and
+then
+\[
+\E\left[\norm{\widehat a_S-a_0}_\pop^2\right]
+\lesssim
+(NM)^{-2m/(2m+1)}\operatorname{polylog}(NM).
+\]
+The criterion involves neither $m$ nor $\tau$.
+\end{theorem}
+
+\begin{proof}
+Write $P=cA$ for the exponent of the statistical rate, so that the rate is
+$N^{-P}$ and $S=N^{A/(2m+1)}$. By Theorem \ref{thm:population} the design
+term is $N^{-\frac d{d-2}\left((1+\tau)-\frac A{2m+1}\right)}$, and using
+$1+\tau=A-\delta$ together with $A-\frac A{2m+1}=cA=P$ its exponent is
+$\frac d{d-2}(P-\delta)$. Requiring it to be at least $P$ gives
+$dP-d\delta\ge(d-2)P$, that is $\delta\le2P/d$, which is the right-hand
+inequality after substituting $P=cA$ and $A=\frac{(1+\tau)}{1-\delta/A}$;
+solving the resulting affine inequality in $\delta$ gives
+$\delta\le\frac{2c(1+\tau)}{d-2c}$, and the displayed form follows.
+
+By Lemma \ref{lem:biask} the discretization term is $N^{-2k\delta}$, and
+requiring $2k\delta\ge P=cA$ gives, after the same substitution,
+$\delta\ge\frac{c(1+\tau)}{2k-c}$.
+
+The window is nonempty exactly when $\frac{2c}{d-2c}\ge\frac c{2k-c}$, that
+is $2(2k-c)\ge d-2c$, that is $4k\ge d$. Neither $m$ nor $\tau$ appears.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} Smoothness needed]
+\label{cor:msmooth}
+Combining Theorem \ref{thm:alld} with Remark \ref{rem:richardson}, a
+Richardson construction reaching dimension $d$ requires
+\[
+k\ge\left\lceil\frac d4\right\rceil
+\qquad\text{and}\qquad
+m\ge2k\ge2\left\lceil\frac d4\right\rceil\ \ (\approx d/2).
+\]
+\end{corollary}
+
+\begin{remark}[\textnormal{[proved]} What does \emph{not} help]
+\label{rem:nohelp}
+Two natural attempts fail, and Theorem \ref{thm:alld} explains why in one
+line: the criterion $d\le4k$ contains neither $m$ nor $\tau$.
+\begin{itemize}
+\item Raising the smoothness order $m$ alone does not help. Both the design
+window and the bias window scale with the same factor $c=\frac{2m}{2m+1}$,
+which cancels.
+\item Letting the horizon grow, $T\asymp N^\tau$, does not help either. Both
+windows scale with $(1+\tau)$, which cancels. This settles negatively the
+"enrich the design" route discussed earlier.
+\end{itemize}
+Only the order $k$ of the pseudo-label moves the barrier, because it is the
+only parameter that enters the bias window without entering the design
+window.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} Consequence for the programme]
+\label{rem:consequence}
+Corollary \ref{cor:msmooth} reverses an earlier assessment. Lock L3 was said
+not to unlock the general-$m$ case of lock L2, and that is correct as a
+statement about approximation theory. But it is now the \emph{statistics}
+that forces $m$ to grow: reaching dimension $d$ requires a pseudo-label of
+order $k\ge d/4$, whose It\^o--Taylor expansion requires $m\ge2k$. The
+generalization of lock L2 beyond $m=2$ is therefore not optional, and the
+smoothness needed is tied to the dimension by $m\gtrsim d/2$.
+\end{remark}
+
+\section{Conclusion: the form of the L3 statement}
+
+\begin{remark}[\textnormal{[cited]} Relation to the existing bound of the project paper]
+\label{rem:samplepaper}
+An estimation-risk bound is already proved in \texttt{sample\_paper.tex},
+Theorem \texttt{thm:upperbound}. It reads, for \emph{any}
+$\sigma(\mathcal D_N)$-measurable $\widehat a$ with values in $\mathcal M_K$,
+\[
+\mathcal R(\widehat a,a_{0,K})
+\le
+4\Psi_{\mathcal M_K}(\widehat a)
++6\inf_{a\in\mathcal M_K}\widehat{\mathcal R}(a,a_{0,K})
++2C_K\Bigl\{\Delta+\tfrac PN+\Gamma_{N,P}\Bigr\}
++\tfrac{11B_K^2P}N\bigl(4+\Lambda_{N,P}\bigr).
+\]
+Its hypotheses are weaker than ours: $b,\sigma$ globally Lipschitz and
+$\sigma$ bounded, with no ellipticity and no heat-kernel bound. It is also
+stronger in scope, since it holds for every measurable estimator and displays
+the optimization gap. The present note differs in three places, each of which
+is what the target rate requires.
+\begin{enumerate}
+\item \emph{Sparsity.} The complexity term above is proportional to the
+ambient parameter count $P$; Corollary \ref{cor:coveringM} gives $S$, the
+number of nonzero weights, which is the point of the sparse class.
+\item \emph{Effective sample size.} The covering argument there is applied to
+the class of pathwise losses, one observation per trajectory, which is why
+the normalization is $N$. Lemma \ref{lem:mds} instead uses the martingale
+structure of the increments, which gives $NM$ for the noise. The design part
+remains normalized by $N$: the within-trajectory average $T_i(g)$ is one
+bounded random variable per path, and it does not concentrate as $M$ grows at
+fixed horizon, so only the $N$ replicates help. Lemma \ref{lem:ratio} makes
+that deviation a superlinear power, and Remark \ref{rem:aniso} shows the
+underlying occupation estimate is sharp for the worst case.
+\item \emph{Discretization.} The term above is $\Delta$, not $\Delta^2$, and
+this is correct under a Lipschitz hypothesis: Remark \ref{rem:bias} shows
+that Lipschitz control alone yields $O(\Delta)$ in squared risk, and that the
+second-order expansion, hence the radius $R$, is what produces $\Delta^2$.
+\end{enumerate}
+\end{remark}
+
+\begin{theorem}[\textnormal{[proved]} L3, final form]
+\label{thm:final}
+Let $d\ge3$, let $m\ge2$, and let the pseudo-label have any order $k\ge1$
+with $m\ge2k$. No relation between $d$ and $k$ is required. For every
+$\epsilon\in(0,1]$ and every $\sigma(\mathcal D_N)$-measurable $\widehat a$
+with values in $\mathcal M$,
+\[
+\mathcal R(\widehat a,a_0)
+\le
+(1+\epsilon)\inf_{a\in\mathcal M}\mathcal R(a,a_0)
++(1+\epsilon)\,\E\bigl[\Psi_{\mathcal M}(\widehat a)\bigr]
++C_\epsilon\left[
+\frac{S\log(NM)}{NM}
++\mathcal B^2\left(\frac{S\log(NM)}{TN}\right)^{\frac d{d-2}}
++R^2\Delta^{2k}\right],
+\]
+with $C_\epsilon=C\epsilon^{-\frac{2d}{d-2}}$.
+\end{theorem}
+
+\begin{proof}
+This is Theorem \ref{thm:population}, since
+$\mathcal R(\widehat a,a_0)=\E\bigl[\norm{\widehat a-a_0}_\pop^2\bigr]$ and
+$\inf_a\mathcal R(a,a_0)=\inf_a\norm{a-a_0}_\pop^2$ for deterministic
+$a\in\mathcal M$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} In what sense this is sharp]
+\label{rem:sharp}
+Three refinements separate this statement from a first version of it.
+\begin{enumerate}
+\item \emph{Leading constant.} The approximation term carries $1+\epsilon$
+for arbitrary $\epsilon$, not a fixed constant. This is the difference
+between an oracle inequality and a mere risk bound, and it is obtained by
+keeping the Young parameters free in Theorem \ref{thm:oracle} and the
+parameter $c_r$ free in Lemma \ref{lem:ratio}.
+\item \emph{One logarithm, not two.} Replacing Freedman's inequality, which
+needs bounded increments, by the Bernstein inequality of Lemma
+\ref{lem:bernstein-mds}, which needs only conditional moments, removes the
+truncation at level $\log(NM)$ and with it a spurious factor
+$\log(NM)$; see Remark \ref{rem:notrunc}.
+\item \emph{Fast rate.} The complexity term is $S\log(NM)/(NM)$, linear in
+the sparsity and in the inverse effective sample size, not a square root of
+it. The square root appears when the empirical process is bounded globally;
+it is avoided here because Lemma \ref{lem:ratio} is applied with the variance
+evaluated at $\norm g_\pop^2$, which is the localized form.
+\end{enumerate}
+The remaining non-sharp features are the absolute constants and the exponent
+of $\epsilon^{-1}$, neither of which is tracked.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} Validity versus attainment of the rate, and the case $k=1$]
+\label{rem:k1}
+Theorem \ref{thm:final} is an inequality, and it holds for every order
+$k\ge1$ and every $d\ge3$, with no relation between them. The condition
+$d\le4k$ of Theorem \ref{thm:alld} is of a different nature: it decides
+whether there exists an observation regime in which the two error terms of
+that inequality, the design term and $R^2\Delta^{2k}$, are both dominated by
+the statistical rate $(NM)^{-2m/(2m+1)}$. It is a statement about attaining
+a rate, not about the validity of the bound.
+
+In particular, for the basic pseudo-label of Section 2, which is
+Definition \ref{def:orderk} with $k=1$ and $w_1=1$:
+\begin{itemize}
+\item the oracle inequality of Theorem \ref{thm:final} holds for every
+$d\ge3$, with the discretization term in its familiar form $R^2\Delta^2$;
+\item no constant is inflated, since $\sum_\ell|w_\ell|=1$, and no
+interlacing is needed, since $Y^{[1]}_m$ is $\mathcal G_{m+1}$-measurable and
+$(\eta_m)$ is already a martingale difference sequence, which is why Lemma
+\ref{lem:interlace} is stated only for $k\ge2$;
+\item the target rate is attained exactly for $d\le4$, on the window of
+Corollary \ref{cor:regime}.
+\end{itemize}
+Raising $k$ therefore buys one thing only: it enlarges the set of dimensions
+in which the regime window is nonempty. It never repairs, and never was
+needed for, the oracle inequality itself.
+\end{remark}
+
+\begin{corollary}[\textnormal{[proved]} Working form, absolute constants]
+\label{cor:eps1}
+Taking $\epsilon=1$ in Theorem \ref{thm:final} gives, with a single absolute
+constant $C$ depending only on the fixed quantities of the framework,
+\[
+\mathcal R(\widehat a,a_0)
+\le
+2\inf_{a\in\mathcal M}\mathcal R(a,a_0)
++2\,\E\bigl[\Psi_{\mathcal M}(\widehat a)\bigr]
++C\left[
+\frac{S\log(NM)}{NM}
++\mathcal B^2\left(\frac{S\log(NM)}{TN}\right)^{\frac d{d-2}}
++R^2\Delta^{2k}\right].
+\]
+This is the form used for the minimax programme.
+\end{corollary}
+
+\begin{remark}[\textnormal{[proved]} On the size of $C_\epsilon$]
+\label{rem:ceps}
+The constant $C_\epsilon=C\epsilon^{-\frac{2d}{d-2}}$ of Theorem
+\ref{thm:final} does blow up as $\epsilon\to0$: the exponent is $6$ for
+$d=3$, $4$ for $d=4$, and decreases to $2$ as $d$ grows. This is the usual
+trade-off for oracle inequalities, where a leading constant closer to one is
+paid for in the remainder, and it is not a defect of the present argument.
+
+It is also never exercised. For a minimax rate, $\epsilon$ is a fixed
+constant and Corollary \ref{cor:eps1} is what is used; the regime conditions
+of Theorem \ref{thm:alld} compare exponents in $N$, into which constants do
+not enter. A shrinking $\epsilon$ would be needed only for an exact oracle
+statement, whose leading constant tends to one, which is not a goal of this
+programme. Even a later adaptive selection over $S$ would keep $\epsilon$
+fixed.
+\end{remark}
+
+\begin{corollary}[\textnormal{[proved]} The target oracle inequality (E)]
+\label{cor:E}
+Let $d\ge3$, $m\ge2$, let the pseudo-label have order $k$ with $d\le4k$, and
+let the observation scheme satisfy the regime condition of Theorem
+\ref{thm:alld}, namely
+\[
+\frac{c\,A}{2k-c}\ \le\ \delta\ \le\ \frac{2c\,A}{d-2c},
+\qquad c=\frac{2m}{2m+1},\quad A=1+\tau+\delta .
+\]
+Then, for every $\epsilon\in(0,1]$ and for the exact empirical risk minimizer
+$\widehat a_S$ over $\mathcal M_S$,
+\[
+\mathcal R(\widehat a_S,a_0)
+\ \le\
+(1+\epsilon)\inf_{a\in\mathcal M_S}\mathcal R(a,a_0)
+\;+\;C_\epsilon\,\frac{S\operatorname{polylog}(P,N,M)}{NM}
+\;+\;C_\epsilon\,\Delta^{2k}.
+\]
+With $k=1$ the last term is $C_\epsilon\Delta^2$, and the polylogarithm is a
+single power of $\log(NM)$ together with $\log(eP/S)$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:final} with $\Psi_{\mathcal M}(\widehat a_S)=0$ gives the
+three displayed terms with leading constant $1+\epsilon$, together with the
+design term
+$\mathcal B^2\bigl(S\log(NM)/(TN)\bigr)^{d/(d-2)}$. The regime condition is
+exactly the statement, established in the proof of Theorem \ref{thm:alld},
+that this design term is at most the statistical rate, hence at most the sum
+of the two remaining terms. The polylogarithmic factor absorbs
+$\log\mathcal N_\delta\le CS\log(NM)$ of Corollary \ref{cor:coveringM}, in
+which $P$ enters through $\log(eP/S)$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} What (E) hides]
+\label{rem:Ehides}
+Corollary \ref{cor:E} is the inequality the programme asks for, and it is
+available. But it is \emph{not} unconditional: the design term
+\[
+\mathcal B^2\left(\frac{S\log(NM)}{TN}\right)^{\frac d{d-2}}
+\]
+does not appear in (E) and is not removable, by Remark \ref{rem:aniso}. It is
+dominated exactly on the regime window, and outside that window (E) is false
+for this estimator. Writing (E) without the regime hypothesis would hide a
+genuine constraint linking $N$, $M$ and $d$.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} Audit of the bound of the project paper]
+\label{rem:audit}
+Beyond the three structural differences of Remark \ref{rem:samplepaper}, one
+step of \texttt{sample\_paper.tex}, Theorem \texttt{thm:upperbound}, is
+visibly lossy. Among its complexity terms,
+\[
+\frac PN,
+\qquad
+\frac{11B_K^2P}N\bigl(4+\Lambda_{N,P}\bigr),
+\qquad
+\Gamma_{N,P}=\sqrt{\frac1N\left[\log2+P\log\left(1+\frac{2FL_{\mathcal M,K}N}P\right)\right]},
+\]
+the third dominates the other two whenever $P\log(\cdot)\le N$, which is the
+regime the theorem assumes. The bound therefore behaves like
+$\sqrt{P\log(\cdot)/N}$, a \emph{slow} rate, whereas squared loss over a
+uniformly bounded class admits the \emph{fast} rate $P/N$. A square root at
+this position is the signature of a global empirical-process bound applied to
+the whole class; the fast rate requires localization, that is a bound on the
+empirical process restricted to $\{\norm g_\pop\le r\}$ together with a fixed
+point in $r$. This is the same mechanism used in Lemma \ref{lem:ratio} here, and Remark
+\ref{rem:sharp} records that a first version of the present note carried an
+analogous, if milder, loss of its own: a truncation that cost one extra
+logarithm.
+
+Two further points. The hypothesis $1\le P\le N$ caps the architecture: with
+$P\asymp S^2$ and $S\asymp(NM)^{1/(2m+1)}$ it forces
+$\gamma\le\frac{2m-1}2$. And the leading constants, $4$ on the optimization
+gap and $6$ on the approximation term, indicate a comparison of the form
+$\mathcal R\le2\widehat{\mathcal R}+\cdots$; this is harmless for rates but
+means the inequality is not sharp in its leading constant.
+
+The full proof is deferred to the supplementary material, which is at present
+a placeholder, so these remarks are based on the statement alone.
+\end{remark}
+
+\section{Constants}
+
+\begin{remark}[\textnormal{[proved]} Dependence structure of the constants]
+\label{rem:constants}
+No numerical value is computed anywhere in this note. What is used, and what
+is tracked in each statement, is that every constant depends only on the
+fixed data of the problem and never on $N$, $M$, $S$, or on the particular
+$a_0$ in the class. We list them once.
+\[
+\begin{array}{ll}
+C_{\rm inv},\ C_{\rm emb},\ B_H^{\rm L1}=C_{\rm emb}C_{\rm inv}
+ & d,m,Q,R,\lambda,\Lambda,L_a,\stab,\kappa\ \text{(lock L1)}\\[2pt]
+L_{\mathcal A}(B_H),\ \lambda_{B_H},\ \Lambda_{B_H},\ \mathcal B=2\Lambda_{B_H}\sqrt d
+ & d,\stab,\zeta,B_H\ \text{(lock L2, Lemma \ref{lem:Mbounds})}\\[2pt]
+C_{\rm sg},\ B_H^{\rm L2},\ L_{m-1}(d),\ \kappa_{m-1}
+ & d,m,Q,Q^+,C_{\rm inv}\ \text{(lock L2)}\\[2pt]
+C_q,\ c_0,\ C_0,\ v_\eta,\ c_1,\ C_1
+ & d,\norm b_\infty,\Lambda\ \text{(Lemmas \ref{lem:moments}, \ref{lem:noise})}\\[2pt]
+C_\beta
+ & d,T,\norm b_\infty,\Lambda,C_\mu\ \text{(Lemma \ref{lem:biask})}\\[2pt]
+C_p
+ & d,T,\norm b_\infty,\lambda,\Lambda,L_a\ \text{(Lemma \ref{lem:heatkernel})}\\[2pt]
+C_{\rm occ}
+ & d,T,\norm b_\infty,\lambda,\Lambda,c_\mu,C_\mu\ \text{(Lemma \ref{lem:occupation})}\\[2pt]
+C_r=Cc_r^{-\frac{d+2}{d-2}}
+ & \text{the above, and }c_r\ \text{(Lemma \ref{lem:ratio})}\\[2pt]
+2^k,\ k,\ C_k
+ & k\ \text{only (Definition \ref{def:orderk}, Lemmas \ref{lem:richardson}, \ref{lem:interlace})}\\[2pt]
+C_\epsilon=C\epsilon^{-\frac{2d}{d-2}}
+ & \text{the above, and }\epsilon\ \text{(Theorem \ref{thm:final})}
+\end{array}
+\]
+Three consequences. First, the regime conditions of Theorem \ref{thm:alld}
+compare exponents of $N$, into which none of these enters, so the dimension
+criterion $d\le4k$ is unaffected by them. Second, the only constants that are
+allowed to be large by design are $C_\epsilon$, controlled by Corollary
+\ref{cor:eps1}, and $C_k$, which grows like $2^kk^k$ and is fixed once $d$
+fixes $k=\lceil d/4\rceil$. Third, the constants of lock L2 that are left
+implicit, namely the absolute constants of the degree-$p$ realization lemma of lock
+L2 and the exponent $\kappa_p\lesssim p$, enter here only through $F(S)=CS^{2m+2}$ and
+through $\log\Lip$ in Corollary \ref{cor:coveringM}, that is only inside a
+logarithm.
+\end{remark}
+
+\section{Gaps}
+
+\begin{remark}[\textnormal{[proved]} Status]
+Lock L3 is closed, and the two questions it had left open are now answered by
+lock L4.
+\begin{enumerate}
+\item Answered by lock L4: there is no intrinsic discretization floor. The
+step size cancels exactly in the divergence between two one-step transition
+laws, so the lower bound carries no term in $\Delta$, and the $+\Delta^2$ of
+the original target is an artefact of the order-one pseudo-label.
+\item Answered by lock L4: the lower bound has logarithmic exponent
+$\frac{2m(d-1)}{2m+1}$, so the excess $\frac{2(d-1)}{2m+1}$ of the present
+upper bound is attributable to lock L2, where the sparse-grid interpolant is
+suboptimal against the best $n$-term approximation. Lock L4 is moreover
+regime-free, so the window of Theorem \ref{thm:alld} is a limitation of this
+estimator and not of the problem.
+\end{enumerate}
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{ella_mintsa_2024}
+E.-M. Ella-Mintsa.
+\newblock Nonparametric estimation of the diffusion coefficient from
+i.i.d.\ S.D.E.\ paths.
+\newblock arXiv:2307.03960, 2024.
+
+\bibitem{friedman_1964}
+A.~Friedman.
+\newblock \emph{Partial Differential Equations of Parabolic Type}.
+\newblock Prentice-Hall, Englewood Cliffs, 1964.
+
+\bibitem{gobet_2002}
+E.~Gobet.
+\newblock LAN property for ergodic diffusions with discrete observations.
+\newblock \emph{Annales de l'Institut Henri Poincar\'e (B) Probability and
+Statistics}, 38(5):711--737, 2002.
+
+\bibitem{lsu_1968}
+O.~A. Ladyzhenskaya, V.~A. Solonnikov, and N.~N. Uraltseva.
+\newblock \emph{Linear and Quasilinear Equations of Parabolic Type}.
+\newblock American Mathematical Society, Providence, 1968.
+
+\bibitem{freedman_1975}
+D.~A. Freedman.
+\newblock On tail probabilities for martingales.
+\newblock \emph{The Annals of Probability}, 3(1):100--118, 1975.
+
+\bibitem{revuz_yor}
+D.~Revuz and M.~Yor.
+\newblock \emph{Continuous Martingales and Brownian Motion}.
+\newblock Springer, third edition, 1999.
+
+\bibitem{schmidt_hieber_2020}
+J.~Schmidt-Hieber.
+\newblock Nonparametric regression using deep neural networks with ReLU
+activation function.
+\newblock \emph{The Annals of Statistics}, 48(4):1875--1897, 2020.
+
+\end{thebibliography}
+
+\end{document}

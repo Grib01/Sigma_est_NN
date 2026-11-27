@@ -1,0 +1,67 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: bj-template copie.aux
+The style file: imsart-nameyear.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: bj-references.bib
+Warning--I didn't find a database entry for "devore_1998"
+Warning--I didn't find a database entry for "donoho_johnstone_1994"
+Warning--I didn't find a database entry for "jia_2006"
+Warning--I didn't find a database entry for "aliprantis_border_2006"
+Warning--I didn't find a database entry for "aronson_serrin_1967"
+Warning--I didn't find a database entry for "karatzas_shreve_1991"
+Warning--I didn't find a database entry for "hormander_1967"
+Warning--I didn't find a database entry for "lieberman_1996"
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 16 entries,
+            5204 wiz_defined-function locations,
+            974 strings with 8344 characters,
+and the built_in function-call counts, 66119 in all, are:
+= -- 11503
+> -- 184
+< -- 24
++ -- 5064
+- -- 72
+* -- 2784
+:= -- 10772
+add.period$ -- 61
+call.type$ -- 16
+change.case$ -- 89
+chr.to.int$ -- 16
+cite$ -- 16
+duplicate$ -- 448
+empty$ -- 2286
+format.name$ -- 210
+if$ -- 16622
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 0
+newline$ -- 191
+num.names$ -- 78
+pop$ -- 284
+preamble$ -- 1
+purify$ -- 56
+quote$ -- 0
+skip$ -- 6827
+stack$ -- 0
+substring$ -- 7221
+swap$ -- 138
+text.length$ -- 144
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 404
+warning$ -- 0
+while$ -- 224
+width$ -- 0
+write$ -- 382
+(There were 8 warnings)

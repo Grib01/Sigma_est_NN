@@ -1,0 +1,1760 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\KL}{KL}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sd}{\mathbb S^d}
+\newcommand{\Spp}{\mathbb S_{++}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sigmamix}{\Sigma_{\rm mix}}
+\newcommand{\pop}{{\rm pop}}
+
+\title{Minimax lower bound for the diffusion matrix\\
+in mixed Sobolev classes: the L4 lock}
+\author{}
+\date{September 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct the packing and carry out the Fano calculus for the lower bound.
+The packing, the Kullback--Leibler computation and the assembly are proved,
+and they return exactly the logarithmic exponent conjectured by the
+programme, $\frac{2m(d-1)}{2m+1}$. The one step information is treated here:
+the pointwise comparison with the frozen Gaussian information that an earlier
+version assumed is shown to be \emph{false}, and it is replaced by an
+integrated comparison, Lemma \ref{lem:fisher}, which is what the argument
+actually consumes and which is proved. The proof isolates a remainder
+$\Delta\norm{\nabla\psi_{l,i}}_{L_2}^2$ --- the $L_2$, not the sup, norm of
+the gradient --- and we show that restricting the packing to levels
+$\max_jl_j\le\beta n$ makes that remainder harmless throughout the regime
+window of lock L3, at no cost in the cardinality of the packing. The kernel estimates
+that the argument consumes, Assumption \ref{hyp:kernel}, are then established:
+the same bound with the Gaussian frozen at $\bar a(y)$ is shown to be
+\emph{false} at long range and is replaced by the Riemannian distance of
+$\bar a^{-1}$, the derivative and oscillation estimates are deduced from the two
+sided bound, and that bound is proved, Theorem \ref{thm:hk1}, by a parametrix
+expansion at the Gaussian scale, a chaining argument along near geodesics for
+the lower bound at long range, and Davies' exponential twist for the upper
+bound. Nothing in locks L1 to L4 is left assumed; we record exactly why the
+crude two sided bound of Aronson, verified on primary source, is not by itself
+sufficient. Two structural consequences are also recorded: the step size
+$\Delta$ cancels in the Kullback--Leibler divergence, so there is no intrinsic
+discretization floor; and the remaining logarithmic gap with the upper bound
+of lock L3 is attributable to lock L2.
+\end{abstract}
+
+\section{Statement and standing conventions}
+
+We use the model, data and classes of the framework note
+\[
+\mbox{\texttt{mathematical\_framework\_and\_notation.tex}},
+\]
+and the notation of locks L1--L3. Recall
+\[
+\mathfrak R\bigl(\Sigmamix^m\bigr)
+=\inf_{\widetilde a}\sup_{a_0\in\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)}
+\mathcal R(\widetilde a,a_0),
+\qquad
+\mathcal R(\widetilde a,a_0)=\E\bigl[\norm{\widetilde a-a_0}_\pop^2\bigr],
+\]
+the infimum being over all measurable estimators built from $\mathcal D_N$.
+
+\section{The packing}
+
+\begin{definition}[\textnormal{[definition]} Tensor-product wavelets]
+\label{def:bumps}
+Fix a compactly supported univariate orthonormal wavelet $\eta$ of smoothness
+greater than $m$, for instance a Daubechies wavelet of sufficiently high
+order, and let
+\[
+\psi_{l,i}(x)=\prod_{j=1}^d2^{l_j/2}\eta\bigl(2^{l_j}x_j-i_j\bigr),
+\qquad l\in\N^d,\ i\in\Z^d,
+\]
+retaining only those indices for which $\operatorname{supp}\psi_{l,i}\subset Q^\circ$.
+The family $\{\psi_{l,i}\}$ is orthonormal in $L_2$, and there are
+$\asymp2^{|l|_1}$ admissible translates for each $l$.
+\end{definition}
+
+\begin{remark}[\textnormal{[proved]} Why wavelets, not smooth bumps]
+\label{rem:whywavelets}
+With smooth bumps, two translates that share a level $l$ have disjoint
+supports; but two bumps with the same $|l|_1$ and different anisotropies do
+overlap, and the separation step then needs a lower bound on a Gram matrix. Orthonormal tensor
+wavelets remove that step entirely: the separation below is an identity, not
+an estimate. They also come with the characterization of the mixed norm used
+in Lemma \ref{lem:bumpnorms}.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Norms of a wavelet depend only on $|l|_1$]
+\label{lem:bumpnorms}
+With $C_\eta$ depending only on $\eta,d,m$,
+\[
+\norm{\psi_{l,i}}_{L_2(Q)}=1,
+\qquad
+\norm{\psi_{l,i}}_{\infty}\le C_\eta\,2^{|l|_1/2},
+\qquad
+\norm{\psi_{l,i}}_{S_2^mW(Q)}\le C_\eta\,2^{|l|_1m},
+\]
+and $\norm{\nabla\psi_{l,i}}_\infty\le C_\eta2^{|l|_1/2}2^{\max_jl_j}$.
+Moreover, for coefficients $(c_{l,i})$ supported on $|l|_1=n$,
+\[
+\Bigl\|\sum_{l,i}c_{l,i}\psi_{l,i}\Bigr\|_{S_2^mW(Q)}^2
+\ \asymp\
+2^{2nm}\sum_{l,i}|c_{l,i}|^2 .
+\]
+The first three quantities depend on $l$ only through $|l|_1$.
+\end{lemma}
+
+\begin{proof}
+Orthonormality gives the $L_2$ identity. The product structure and the
+normalization $2^{l_j/2}$ give
+$\norm{\psi_{l,i}}_\infty=\prod_j2^{l_j/2}\norm\eta_\infty^d=C2^{|l|_1/2}$, and
+\[
+\norm{D^\alpha\psi_{l,i}}_{L_2}
+=\prod_j2^{l_j\alpha_j}\norm{\eta^{(\alpha_j)}}_{L_2},
+\]
+which for $\alpha=(m,\ldots,m)$ is $C2^{|l|_1m}$ and dominates the finitely
+many other multi-indices. Both expressions involve $l$ only through
+$|l|_1=\sum_jl_j$. The displayed equivalence is the wavelet characterization
+of the dominating mixed norm, valid for a wavelet of smoothness exceeding $m$;
+see Vyb\'iral \cite{vybiral_2006}. The gradient bound follows from
+$\norm{\partial_j\psi_{l,i}}_\infty\le C2^{|l|_1/2}2^{l_j}$.
+\end{proof}
+
+\begin{definition}[\textnormal{[definition]} The hypothesis family]
+\label{def:family}
+Fix once and for all an \emph{anisotropy cap} $\beta$ with
+$\frac1d<\beta\le1$. Fix a level $n\in\N$ and set
+\[
+\mathcal J_n=\bigl\{(l,i):\ |l|_1=n,\ \max_jl_j\le\beta n,\
+\operatorname{supp}\psi_{l,i}\subset Q^\circ\bigr\},
+\qquad
+K_n:=|\mathcal J_n| .
+\]
+Fix a symmetric $E\in\Sd$ with $\norm E_{\rm op}=1$, put
+$a_\star=\frac{\lambda+\Lambda}2I_d$, and for $\theta\in\{0,1\}^{\mathcal J_n}$
+set
+\[
+a_\theta=a_\star+c\sum_{(l,i)\in\mathcal J_n}\theta_{l,i}\,\psi_{l,i}\,E ,
+\]
+where $c>0$ is a single amplitude, fixed in Lemma \ref{lem:inclass}.
+\end{definition}
+
+\begin{remark}[\textnormal{[proved]} Why the cap]
+\label{rem:whycap}
+The cap $\max_jl_j\le\beta n$ is new, and it is forced by Lemma
+\ref{lem:fisher}: the one step information carries a remainder proportional to
+$\Delta\norm{\nabla\psi_{l,i}}_{L_2}^2\asymp\Delta\,4^{\max_jl_j}$, and the cap
+is what makes it harmless in the regime window of lock L3, by Corollary
+\ref{cor:capregime}. It costs nothing: Lemma \ref{lem:levelcount} shows that
+$K_n$ keeps the order $2^nn^{d-1}$ it had without the cap, which is the only
+property of $\mathcal J_n$ used anywhere below. The extreme case $\beta=1$ is
+the uncapped family.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} The cap does not change the order of the packing]
+\label{lem:levelcount}
+For every fixed $\beta\in(\frac1d,1]$ there are $0<c_\beta\le C_\beta<\infty$,
+depending only on $d,\beta,\eta,Q$, such that for all $n$ large
+\[
+c_\beta\,2^nn^{d-1}\ \le\ K_n\ \le\ C_\beta\,2^nn^{d-1}.
+\]
+Moreover $\norm{\nabla\psi_{l,i}}_{L_2}\le\sqrt d\,\norm{\eta'}_{L_2}2^{\beta n}$
+for every $(l,i)\in\mathcal J_n$.
+\end{lemma}
+
+\begin{proof}
+The upper bound is the uncapped count. For the lower bound, write
+$\delta=\beta-\frac1d>0$ and consider the multi-indices of the form
+$l_j=\lfloor n/d\rfloor+r_j$ with $r_1,\ldots,r_{d-1}$ arbitrary integers
+subject to $|r_j|\le\delta n/(2d)$ and $r_d=n-d\lfloor n/d\rfloor-\sum_{j<d}r_j$
+determined by them. Then $|r_d|\le d+\delta n/2$ and, for $n$ large,
+$\max_jl_j\le n/d+\delta n/2+d\le\beta n$, while $|l|_1=n$ by construction.
+There are at least $(\delta n/d)^{d-1}$ such choices of $(r_1,\ldots,r_{d-1})$,
+so at least that many admissible levels. For each level $l$ the number of
+translates $i$ with $\operatorname{supp}\psi_{l,i}\subset Q^\circ$ is
+$\asymp\prod_j2^{l_j}=2^n$, the implied constants depending only on the
+diameter of the support of $\eta$ and on $Q$. Multiplying gives the lower
+bound.
+
+For the gradient,
+\[
+\partial_k\psi_{l,i}(x)
+=2^{l_k}\prod_j2^{l_j/2}\eta^{(\mathbb 1_{j=k})}\bigl(2^{l_j}x_j-i_j\bigr),
+\]
+so $\norm{\partial_k\psi_{l,i}}_{L_2}=2^{l_k}\norm{\eta'}_{L_2}$ by the
+normalization $\norm\eta_{L_2}=1$, whence
+\[
+\norm{\nabla\psi_{l,i}}_{L_2}^2
+=\norm{\eta'}_{L_2}^2\sum_k4^{l_k}
+\le d\,\norm{\eta'}^2_{L_2}\,4^{\max_jl_j}.
+\]
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} The family lies in the class]
+\label{lem:inclass}
+There are constants $c_1,c_2,c_3$ depending only on
+$\eta,d,m,E,\lambda,\Lambda$ such that, if
+\begin{gather*}
+c\le c_1(\Lambda-\lambda)\,2^{-n/2}n^{-(d-1)},
+\qquad
+c\le c_2\,R\,K_n^{-1/2}2^{-nm},\\
+c\le c_3\,L_a\,2^{-3n/2}n^{-(d-1)},
+\end{gather*}
+then $a_\theta\in\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)$ for every $\theta$.
+For $m\ge2$ the second condition implies the other two once $n$ is large.
+\end{lemma}
+
+\begin{proof}
+\emph{Ellipticity.} At a point $x$, at most $C_\eta$ translates per level $l$
+are nonzero, the support of $\eta$ having length $O(1)$ in units of
+$2^{-l_j}$ in each coordinate, and there are $\asymp n^{d-1}$ levels with
+$|l|_1=n$, so by Lemma \ref{lem:bumpnorms}
+$\norm{a_\theta(x)-a_\star}_{\rm op}\le c\,C_\eta2^{n/2}n^{d-1}$. The first
+condition bounds this by $(\Lambda-\lambda)/2$, whence
+$\lambda I_d\preceq a_\theta\preceq\Lambda I_d$.
+
+\emph{Mixed Sobolev radius.} By the wavelet characterization of Lemma
+\ref{lem:bumpnorms} applied to the coefficient array
+$c\,\theta_{l,i}$ supported on $|l|_1=n$,
+\[
+\norm{a_\theta-a_\star}_{S_2^mW(Q;\Sd)}^2
+\ \asymp\
+2^{2nm}\,c^2\sum_{l,i}\theta_{l,i}^2
+\ \le\
+c^2K_n2^{2nm},
+\]
+which the second condition bounds by $R^2/4$.
+
+\emph{Lipschitz bound.} By the gradient estimate of Lemma
+\ref{lem:bumpnorms} and the same counting, one gets
+$\norm{\nabla(a_\theta-a_\star)}_\infty\le c\,C_\eta2^{n/2}2^nn^{d-1}$,
+which the third condition bounds by $L_a$.
+
+\emph{Comparison, valid for large $n$ only.} Substituting
+$c=c_2RK_n^{-1/2}2^{-nm}$ and $K_n\asymp2^nn^{d-1}$ gives
+$c\asymp Rn^{-(d-1)/2}2^{-n/2}2^{-nm}$. The first condition then reads
+\[
+Rn^{(d-1)/2}2^{-nm}\lesssim\Lambda-\lambda ,
+\]
+true for large $n$, and the third reads
+$Rn^{(d-1)/2}2^{n(1-m)}\lesssim L_a$, true for large $n$ as soon as $m\ge2$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} The comparison reverses at a fixed level]
+\label{rem:whichbinds}
+The last paragraph of the proof is asymptotic and must not be used at a fixed
+level $n$. Read as comparisons of $2^{nm}$ with $n^{(d-1)/2}$, the three
+conditions of Lemma \ref{lem:inclass} order themselves as follows: the second
+dominates the first if and only if
+\[
+2^{nm}\ \ge\ C\,\frac R{\Lambda-\lambda}\,n^{(d-1)/2},
+\]
+and it dominates the third if and only if
+$\frac{L_a}R\ge C\,n^{(d-1)/2}2^{-n(m-1)}$. Both hold for $n$ large, which is
+what the proof uses; neither need hold at small $n$. For $m=2$ and $d=10$ the
+first fails at $n\in\{2,3,4\}$ unless $R\le(\Lambda-\lambda)$, so it is the
+ellipticity condition, not the mixed radius, that caps the amplitude there; for
+$m=2$ and $d=2$ the third fails at those levels as soon as $L_a\lesssim R/3$.
+
+Consequently, at a fixed level the amplitude is $c=\min$ of the three bounds,
+and which one binds depends on $d$, on $n$, and on the ratios
+$R/(\Lambda-\lambda)$ and $L_a/R$. The separation it produces differs
+accordingly: saturating the second gives $c^2K_n\asymp R^22^{-2nm}$, whereas
+saturating the first gives $c^2K_n\asymp(\Lambda-\lambda)^2n^{-(d-1)}$ and the
+third $L_a^22^{-2n}n^{-(d-1)}$, three different dependences on $n$. Only
+Theorem \ref{thm:lower}, which lets $n$ grow with the sample size, may use the
+reduction to the second condition alone; any statement at a fixed level must
+carry the minimum.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Separation, as an identity]
+\label{lem:separation}
+Take $c$ saturating the second condition of Lemma \ref{lem:inclass}. Then for
+all $\theta,\theta'\in\{0,1\}^{\mathcal J_n}$,
+\[
+\norm{a_\theta-a_{\theta'}}_{L_2(Q)}^2
+=
+c^2\,\norm E_F^2\,\rho(\theta,\theta'),
+\qquad
+\rho(\theta,\theta')=\#\{(l,i):\theta_{l,i}\ne\theta'_{l,i}\},
+\]
+and consequently
+$\norm{a_\theta-a_{\theta'}}_\pop^2\ge c_\mu c^2\norm E_F^2\rho(\theta,\theta')$.
+In particular, for $\rho\asymp K_n$ one gets
+$\norm{a_\theta-a_{\theta'}}_\pop^2\asymp R^22^{-2nm}$.
+\end{lemma}
+
+\begin{proof}
+Orthonormality of $\{\psi_{l,i}\}$ in $L_2(Q)$ turns the squared norm of the
+difference into the sum of squared coefficients, which is
+$c^2\norm E_F^2\rho(\theta,\theta')$. No Gram estimate is involved. The last
+assertion follows from $c^2K_n\asymp R^22^{-2nm}$, by the choice of $c$.
+\end{proof}
+
+\section{The Kullback--Leibler divergence}
+
+\begin{lemma}[\textnormal{[proved]} The step size cancels]
+\label{lem:klgauss}
+Let $A,B\in\Spp^d$ with $\lambda I_d\preceq A,B\preceq\Lambda I_d$ and let
+$\Delta>0$. Then
+\[
+\KL\bigl(\mathcal N(\mu,A\Delta)\,\|\,\mathcal N(\mu,B\Delta)\bigr)
+=\frac12\Bigl[\Tr(B^{-1}A)-d+\log\frac{\det B}{\det A}\Bigr],
+\]
+which does not depend on $\Delta$, and
+\[
+c(\lambda,\Lambda)\,\norm{A-B}_F^2
+\ \le\
+\KL\bigl(\mathcal N(\mu,A\Delta)\,\|\,\mathcal N(\mu,B\Delta)\bigr)
+\ \le\
+C(\lambda,\Lambda)\,\norm{A-B}_F^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The displayed formula is the standard Gaussian divergence. Both $B^{-1}A$ and
+$\det B/\det A$ are invariant under $A\mapsto A\Delta$, $B\mapsto B\Delta$, so
+$\Delta$ cancels. Put $H=B^{-1/2}(A-B)B^{-1/2}$, so that
+$B^{-1/2}AB^{-1/2}=I+H$ and, with $h_1,\ldots,h_d$ the eigenvalues of $H$,
+\[
+\KL=\frac12\bigl[\Tr(H)-\log\det(I+H)\bigr]
+=\frac12\sum_{r=1}^d\bigl[h_r-\log(1+h_r)\bigr].
+\]
+Ellipticity gives $I+H=B^{-1/2}AB^{-1/2}\succeq(\lambda/\Lambda)I$, hence
+$h_r\ge\lambda/\Lambda-1>-1$, and $h_r\le\Lambda/\lambda-1$. On the compact
+interval $[\lambda/\Lambda-1,\Lambda/\lambda-1]$ the function
+$h\mapsto h-\log(1+h)$ is nonnegative, vanishes only at $0$, and is comparable
+to $h^2/2$; therefore $\KL\asymp\norm H_F^2$. Finally
+$\Lambda^{-1}\norm{A-B}_F\le\norm H_F\le\lambda^{-1}\norm{A-B}_F$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Chain rule]
+\label{lem:chain}
+Let $\PP_a$ denote the law of $\mathcal D_N$ under coefficient $a$, the $N$
+trajectories being independent Markov chains with transition density
+$p_a(\Delta,\cdot,\cdot)$ and common initial law $\nu$. Then
+\[
+\KL\bigl(\PP_a\,\|\,\PP_{\tilde a}\bigr)
+=
+N\sum_{m=0}^{M-1}
+\E_a\Bigl[\KL\bigl(p_a(\Delta,X_{t_m},\cdot)\,\|\,p_{\tilde a}(\Delta,X_{t_m},\cdot)\bigr)\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Independence across trajectories gives the factor $N$, and the chain rule for
+the Kullback--Leibler divergence along a Markov chain with a common initial
+law gives the sum over $m$, the initial laws contributing nothing.
+\end{proof}
+
+Write, for $t\in[-1,1]$ and a fixed index $(l,i)$,
+\[
+a_t:=a+t\,c\,\psi_{l,i}E,
+\qquad
+p_t:=p_{a_t}(\Delta,x,\cdot),
+\qquad
+\Phi_x(t):=\KL\bigl(p_0\,\|\,p_t\bigr).
+\]
+All $a_t$ are uniformly elliptic and Lipschitz with the constants of the class,
+uniformly in $t$, by Lemma \ref{lem:inclass}.
+
+\begin{lemma}[\textnormal{[proved]} The first order vanishes]
+\label{lem:firstorder}
+The map $\Phi_x$ is twice continuously differentiable on $[-1,1]$, with
+$\Phi_x(0)=0$, $\Phi_x\ge0$ and $\Phi_x'(0)=0$. Consequently
+\[
+\Phi_x(1)=\tfrac12\,\Phi_x''(\xi)
+\qquad\text{for some }\xi\in(0,1),
+\]
+and $\Phi_x''(0)=c^2\,\mathcal I_\Delta(x)$, where
+\[
+\mathcal I_\Delta(x)
+:=
+\int\frac{\bigl(\partial_t p_t(y)|_{t=0}\bigr)^2}{p_0(y)}\,dy\ \Big/\ c^2
+\]
+is the Fisher information at $x$ of the one-parameter family in the direction
+$\psi_{l,i}E$.
+\end{lemma}
+
+\begin{proof}
+Smoothness in $t$ holds because $t\mapsto a_t$ is affine with values in a set
+of uniformly elliptic Lipschitz coefficients, and the transition density of
+such a family depends smoothly on the coefficient, with derivatives given by
+the Duhamel formula of Lemma \ref{lem:score} below. Next, $\Phi_x(0)=0$ since
+the two arguments coincide, and $\Phi_x\ge0$ since a Kullback--Leibler
+divergence is nonnegative. Therefore $t=0$ is an interior minimum of $\Phi_x$
+on $[-1,1]$, whence $\Phi_x'(0)=0$. Taylor's formula with the Lagrange
+remainder at order two gives the displayed identity. Finally, differentiating
+$\Phi_x(t)=\int p_0\log p_0-\int p_0\log p_t$ twice under the integral sign,
+\[
+\Phi_x''(t)
+=
+\int p_0\left[\frac{(\partial_tp_t)^2}{p_t^2}-\frac{\partial_t^2p_t}{p_t}\right],
+\]
+which at $t=0$, where $p_t=p_0$ and $\int\partial_t^2p_t=0$ by conservation of
+mass, reduces to $\int(\partial_tp_t|_0)^2/p_0$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} What this removes]
+\label{rem:whatremoved}
+Lemma \ref{lem:firstorder} disposes of the obstruction that defeats the
+elementary routes of Remark \ref{rem:deadends}. Those routes bound
+$\norm{p_0-p_1}_{L_1}$ or a total variation, which are quantities of order
+$c$, whereas the divergence is of order $c^2$; a first-order bound is
+therefore off by a factor $1/c$ and no amount of care in the Duhamel estimate
+can recover it. The cancellation of the first order is not an accident to be
+proved by computation: it is forced by the fact that a divergence has an
+interior minimum where its two arguments agree. What must be estimated is the
+second derivative, that is a Fisher information.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} Duhamel representation of the score]
+\label{lem:score}
+With $\mathcal L_h f=\frac12\Tr\bigl(h\nabla^2f\bigr)$ for $h\in\Sd$,
+\[
+\partial_tp_t(y)\big|_{t=0}
+=
+c\int_0^\Delta\!\!\int
+p_a(s,x,z)\,
+\mathcal L_{\psi_{l,i}(z)E}\,
+p_a(\Delta-s,z,y)\,dz\,ds .
+\]
+\end{lemma}
+
+\begin{proof}
+Duhamel's principle applied to the two semigroups generated by
+$\mathcal L_{a_t}$ and $\mathcal L_{a}$, differentiated at $t=0$; the
+generators differ by $\mathcal L_{a_t}-\mathcal L_a=t\,c\,\mathcal L_{\psi E}$,
+which is linear in $t$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} The frozen Fisher information, exactly]
+\label{lem:frozen}
+Let $\mathcal I^{\rm fr}_\Delta(x)$ denote the Fisher information of the
+Gaussian family $\mathcal N\bigl(0,a_t(x)\Delta\bigr)$ at $t=0$, in the
+direction $\psi_{l,i}E$. Then
+\[
+\mathcal I^{\rm fr}_\Delta(x)
+=
+\frac{\psi_{l,i}(x)^2}{2}\,\Tr\bigl[(a(x)^{-1}E)^2\bigr]
+\ \le\
+\frac{d}{2\lambda^2}\,\psi_{l,i}(x)^2 ,
+\]
+which does not depend on $\Delta$. Consequently
+\[
+\int\mathcal I^{\rm fr}_\Delta\,d\mu
+\ \le\
+\frac d{2\lambda^2}\norm{\psi_{l,i}}_{L_2(\mu)}^2
+\ \le\
+\frac{dC_\mu}{2\lambda^2},
+\]
+by the orthonormality of Definition \ref{def:bumps} and design
+nondegeneracy.
+\end{lemma}
+
+\begin{proof}
+For a centred Gaussian family with covariance $\Sigma_t$, the Fisher
+information at $t=0$ is $\frac12\Tr\bigl[(\Sigma_0^{-1}\dot\Sigma)^2\bigr]$.
+Here $\Sigma_t=a_t(x)\Delta$, so $\Sigma_0=a(x)\Delta$ and
+$\dot\Sigma=\psi_{l,i}(x)E\Delta$, whence
+\[
+\Sigma_0^{-1}\dot\Sigma
+=
+\bigl(a(x)\Delta\bigr)^{-1}\psi_{l,i}(x)E\Delta
+=
+\psi_{l,i}(x)\,a(x)^{-1}E ,
+\]
+in which $\Delta$ cancels. Squaring and taking the trace gives the identity,
+and $\norm{a^{-1}}_{\rm op}\le\lambda^{-1}$, $\norm E_{\rm op}=1$ give the
+bound.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} The score is a bridge average]
+\label{lem:bridge}
+Let $S_x(y)$ denote the score, that is $\partial_t\log p_t(y)$ at $t=0$.
+Then
+\[
+S_x(y)
+=
+c\int_0^\Delta
+\E^{x\to y}_{\Delta}\!\left[
+\frac{\bigl(\mathcal L_{\psi_{l,i}E}\,p_a(\Delta-s,\cdot,y)\bigr)(X_s)}
+{p_a(\Delta-s,X_s,y)}
+\right]ds ,
+\]
+where $\E^{x\to y}_\Delta$ denotes expectation under the diffusion bridge from
+$x$ at time $0$ to $y$ at time $\Delta$. In particular
+$\mathcal I_\Delta(x)=c^{-2}\int S_x(y)^2\,p_0(y)\,dy$.
+\end{lemma}
+
+\begin{proof}
+Divide the representation of Lemma \ref{lem:score} by
+$p_0(y)=p_a(\Delta,x,y)$ and insert the factor
+$p_a(\Delta-s,z,y)/p_a(\Delta-s,z,y)$:
+\[
+S_x(y)
+=
+c\int_0^\Delta\!\!\int
+\frac{p_a(s,x,z)\,p_a(\Delta-s,z,y)}{p_a(\Delta,x,y)}\cdot
+\frac{\bigl(\mathcal L_{\psi E}p_a(\Delta-s,\cdot,y)\bigr)(z)}{p_a(\Delta-s,z,y)}
+\,dz\,ds .
+\]
+By the Markov property and Bayes' formula, the first factor is exactly the
+density at $z$ of $X_s$ under the bridge from $x$ to $y$ over $[0,\Delta]$,
+which gives the display.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} The frozen score, in closed form]
+\label{lem:frozenscore}
+If $a\equiv A$ is constant and $\psi_{l,i}\equiv1$, then $p_t$ is the density
+of $\mathcal N\bigl(x,(A+tcE)\Delta\bigr)$ and
+\begin{gather*}
+S_x(y)
+=
+\frac{c}{2\Delta}\,
+\Tr\Bigl[A^{-1}EA^{-1}\bigl((y-x)(y-x)^\top-A\Delta\bigr)\Bigr]\\
+=
+\frac c2\left[\frac{(y-x)^\top A^{-1}EA^{-1}(y-x)}{\Delta}-\Tr(A^{-1}E)\right].
+\end{gather*}
+It is centred under $p_0$, and $\int S_x^2p_0=\frac{c^2}2\Tr[(A^{-1}E)^2]$, in
+agreement with Lemma \ref{lem:frozen}.
+\end{lemma}
+
+\begin{proof}
+Differentiate
+\[
+\log p_t(y)=-\tfrac d2\log(2\pi\Delta)-\tfrac12\log\det(A+tcE)
+-\frac{(y-x)^\top(A+tcE)^{-1}(y-x)}{2\Delta}
+\]
+at $t=0$, using $\partial_t\log\det(A+tcE)|_0=c\Tr(A^{-1}E)$ and
+$\partial_t(A+tcE)^{-1}|_0=-cA^{-1}EA^{-1}$. Centring follows from
+\[
+\E\bigl[(y-x)^\top A^{-1}EA^{-1}(y-x)\bigr]=\Delta\Tr(A^{-1}E),
+\]
+and the second moment from the Gaussian fourth-moment identity.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} The shape of what remains]
+\label{rem:shape}
+Lemmas \ref{lem:bridge} and \ref{lem:frozenscore} put the residual question in
+its sharpest form. The frozen score is an \emph{excess of quadratic
+variation}, $(y-x)(y-x)^\top-A\Delta$, weighted by $A^{-1}EA^{-1}$ and
+normalized by $\Delta$; it is centred, and its second moment is the frozen
+information. The true score is the bridge average of the corresponding local
+quantities along the path. Both the centring and the size of the true score
+therefore come from the same cancellation, between the realized and the
+predicted local covariance, now averaged over the bridge rather than taken at
+a single frozen point. Establishing that this averaging costs only a constant,
+non-asymptotically and after integration against the design, is precisely the
+content of Lemma \ref{lem:fisher}.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} A pointwise comparison with the frozen information is false]
+\label{rem:pointwisefails}
+An earlier version of this note assumed the pointwise comparison
+\[
+\mathcal I^{(t)}_\Delta(x)
+\ \le\
+C_{\rm fr}\sup_{|y-x|\le\varsigma_\Delta}\mathcal I^{\rm fr}_\Delta(y),
+\qquad
+\varsigma_\Delta=\sqrt{\Lambda\Delta\log(1/\Delta)} .
+\]
+It cannot hold, for a structural and not a quantitative reason: by Lemma
+\ref{lem:frozen} the right side vanishes identically as soon as $x$ lies at
+distance more than $\varsigma_\Delta$ from $\operatorname{supp}\psi_{l,i}$,
+whereas the left side is a Fisher information, which is positive there.
+
+We prove this. Assume the display for all $\Delta\le\Delta_0$, and specialize
+to $b\equiv0$, which the framework permits, to $t=0$ and $a\equiv a_\star$,
+which is the value $\theta=0$ of Definition \ref{def:family}, and to $E=I_d$,
+which is admissible since $\norm{I_d}_{\rm op}=1$ and $\Tr I_d=d\ne0$. Shrinking $\Delta_0$ we may assume
+$\Delta_0<e^{-1}$, so that $\Delta\mapsto\varsigma_\Delta$ is increasing. Fix
+$\Delta\le\Delta_0$ and put
+\[
+U_\Delta=\bigl\{x\in\R^d:\operatorname{dist}(x,\operatorname{supp}\psi_{l,i})>\varsigma_\Delta\bigr\},
+\]
+a nonempty open set. For $x\in U_\Delta$ the right side is $0$, so
+$\mathcal I_\Delta(x)=0$, so $D(x,\cdot):=c^{-1}\partial_tp_t(\Delta,x,\cdot)|_{t=0}$
+vanishes almost everywhere, the transition density being positive.
+
+Integrate $D(x,\cdot)$ against $|y-x|^2$. Under the coefficient $a_t$ and with
+$b\equiv0$, It\^o's formula applied to $|X_s-x|^2$ gives
+$\E^t_x[|X_\Delta-x|^2]=\E^t_x\int_0^\Delta\Tr a_t(X_s)\,ds$, that is
+\[
+\E^t_x\bigl[|X_\Delta-x|^2\bigr]
+=
+\Tr(a_\star)\,\Delta+t\,c\,\Tr(E)\,\E^t_x\Bigl[\int_0^\Delta\psi_{l,i}(X_s)\,ds\Bigr].
+\]
+Differentiating at $t=0$, where the second factor is evaluated at $t=0$
+because it is multiplied by $t$, and where differentiation under the integral
+sign is legitimate because the densities $p_t$ obey Gaussian bounds uniform in
+$t$ by \cite[Theorem 7]{aronson_1968},
+\[
+\int D(x,y)\,|y-x|^2\,dy
+=
+\Tr(E)\int_0^\Delta\bigl(g_{a_\star s}\ast\psi_{l,i}\bigr)(x)\,ds
+=:\Theta_\Delta(x),
+\]
+$g_{a_\star s}$ being the centred Gaussian density of covariance $a_\star s$.
+Hence $\Theta_\Delta(x)=0$ for every $x\in U_\Delta$. Since $U_{\Delta'}\supset
+U_\Delta$ for $\Delta'\le\Delta$, the identity $\Theta_{\Delta'}(x)=0$ holds
+for every $\Delta'\in(0,\Delta]$ at fixed $x\in U_\Delta$; differentiating in
+$\Delta'$ and letting $\Delta'\uparrow\Delta$,
+\[
+\bigl(g_{a_\star\Delta}\ast\psi_{l,i}\bigr)(x)=0
+\qquad\text{for every }x\in U_\Delta .
+\]
+But $g_{a_\star\Delta}\ast\psi_{l,i}$ is real analytic on $\R^d$, being the
+convolution of a compactly supported integrable function with a Gaussian, and
+$\R^d$ is connected; vanishing on the nonempty open set $U_\Delta$ forces it to
+vanish identically, hence $\widehat{\psi_{l,i}}\equiv0$ and
+$\psi_{l,i}\equiv0$. This contradicts $\norm{\psi_{l,i}}_{L_2}=1$.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} What the argument actually consumes]
+\label{rem:whatisneeded}
+The pointwise bound was never used pointwise: in Proposition \ref{prop:kl} it
+is integrated against the design measure immediately. The correct object is
+therefore the integrated comparison of Lemma \ref{lem:fisher}. Conceptually,
+the repair is to replace the \emph{supremum} of the frozen information over a
+window of width $\varsigma_\Delta$ by a \emph{Gaussian average} of it over a
+window of width $\sqrt\Delta$: the one step information at $x$ is controlled by
+$\psi_{l,i}^2$ smoothed at scale $\sqrt\Delta$, which is positive everywhere,
+as it must be, and whose integral against the design is $\asymp\norm{\psi_{l,i}}^2_{L_2}$,
+which is all that is needed. With that reading the window $\varsigma_\Delta$
+disappears from the statement, and with it the question, left open in the
+previous version, of whether the window is negligible against the wavelet
+scale in every regime of lock L3. It is not, in general; see Corollary
+\ref{cor:capregime}.
+\end{remark}
+
+\section{The one step information}
+
+Throughout this section $\mathcal A$ denotes the set of coefficients
+$(\bar a,b)$ with $\lambda I_d\preceq\bar a\preceq\Lambda I_d$,
+$\norm{\bar a}_{\operatorname{Lip}}\le2L_a$, and $b\in C_b^2$ with the bound
+$\norm b_\infty$ of the framework; $p=p_{\bar a}$ is the transition density,
+and all constants called \emph{admissible} depend only on
+$d,T,\norm b_\infty,\lambda,\Lambda,L_a$. By Lemma \ref{lem:inclass} the
+coefficients $a_t=a+tc\,\psi_{l,i}E$ lie in $\mathcal A$ for every
+$t\in[-1,1]$, every $\theta$ and every admissible $(l,i)$, with no dependence
+on $t$, $\theta$ or $(l,i)$; this is why the statements below are uniform in
+$t$ at no cost, which is what the unknown Lagrange point $\xi$ of Lemma
+\ref{lem:firstorder} requires.
+
+We write, for $\vartheta>0$,
+\[
+q_\vartheta(u,w)=(2\pi\vartheta u)^{-d/2}e^{-|w|^2/(2\vartheta u)},
+\]
+and we let $\mathsf d=\mathsf d_{\bar a}$ be the Riemannian distance of the
+metric $\bar a^{-1}$,
+\[
+\mathsf d(z,y)=\inf\Bigl\{\int_0^1\bigl(\dot\gamma^\top\bar a(\gamma)^{-1}\dot\gamma\bigr)^{1/2}dr
+\ :\ \gamma\ \text{Lipschitz},\ \gamma(0)=z,\ \gamma(1)=y\Bigr\}.
+\]
+Ellipticity gives, for all $z,y$,
+\begin{equation}
+\label{eq:dcomp}
+\frac{|y-z|^2}\Lambda\ \le\ \mathsf d(z,y)^2\ \le\ \frac{|y-z|^2}\lambda ,
+\end{equation}
+the second bound by the straight path; and, $\bar a$ being Lipschitz, the
+distance is the frozen quadratic form $Q_y(w):=w^\top\bar a(y)^{-1}w$ at short
+range,
+\begin{equation}
+\label{eq:dlocal}
+\Bigl|\frac{\mathsf d(z,y)^2}{Q_y(y-z)}-1\Bigr|
+\ \le\ \frac{C_\flat L_a}\lambda\,|y-z| ,
+\end{equation}
+with $C_\flat$ absolute. We then set, for $\rho>0$,
+\[
+\mathfrak g^y_\rho(u,w)=(2\pi\rho u)^{-d/2}\det\bar a(y)^{-1/2}
+\exp\Bigl(-\frac{\mathsf d(y-w,y)^2}{2\rho u}\Bigr),
+\]
+so that $\mathfrak g^y_\rho(u,y-z)$ carries $\mathsf d(z,y)$ and, by
+\eqref{eq:dlocal}, is the Gaussian $\mathcal N\bigl(0,\rho\,\bar a(y)u\bigr)$
+frozen at the arrival point $y$, up to a further dilation of $\rho$ by
+$1\pm\epsilon$, as soon as $|y-z|\le\epsilon\lambda/(C_\flat L_a)$. Beyond that
+range the frozen form and the distance part company, and only the distance
+survives: Remark \ref{rem:frozenglobalfails}.
+
+\begin{assumption}[\textnormal{[proved]} Gaussian estimates for the kernel, in Riemannian distance]
+\label{hyp:kernel}
+There is $\alpha_0\in(0,1]$, admissible, and for every $\epsilon\in(0,\frac12]$
+there are $C_\epsilon<\infty$ and $\Delta_\epsilon>0$, depending only on
+$\epsilon$ and on the admissible constants, such that for every
+$(\bar a,b)\in\mathcal A$, every $0<u\le\Delta_\epsilon$ and all $x,y,z\in\R^d$:
+\begin{align}
+C_\epsilon^{-1}\,\mathfrak g^y_{1-\epsilon}(u,y-z)
+\ &\le\ p(u,z,y)\ \le\
+C_\epsilon\,\mathfrak g^y_{1+\epsilon}(u,y-z);
+\tag{HK1}\label{hk1}\\
+\bigl|\nabla_zp(u,z,y)\bigr|
+&\le\frac{C_\epsilon}{\sqrt u}\Bigl(1+\frac{|y-z|}{\sqrt u}\Bigr)
+\mathfrak g^y_{1+\epsilon}(u,y-z),
+\notag\\
+\bigl|\nabla^2_zp(u,z,y)\bigr|
+&\le\frac{C_\epsilon}{u}\Bigl(1+\frac{|y-z|^2}{u}\Bigr)
+\mathfrak g^y_{1+\epsilon}(u,y-z);
+\tag{HK2}\label{hk2}\\
+\bigl|p(u,x,z)-p(u,x,y)\bigr|
+&\le C_\epsilon\Bigl(\frac{|z-y|}{\sqrt u}\Bigr)^{\alpha_0}
+\Bigl[\mathfrak g^z_{1+\epsilon}(u,z-x)
+\notag\\
+&\qquad\qquad
++\Bigl(1+\frac{|y-x|^2}{u}\Bigr)\mathfrak g^y_{1+\epsilon}(u,y-x)\Bigr].
+\tag{HK3}\label{hk3}
+\end{align}
+Only \eqref{hk1} is assumed, and it is proved in Theorem \ref{thm:hk1};
+\eqref{hk2} and \eqref{hk3} are deduced from it in Proposition
+\ref{prop:hk23}. The name is kept for the cross references, but nothing below
+is conditional. The distance $\mathsf d$ cannot be replaced by the
+frozen form $Q_y$ here, Remark \ref{rem:frozenglobalfails}.
+\end{assumption}
+
+\begin{remark}[\textnormal{[proved]} The frozen form is local; globally it is false]
+\label{rem:frozenglobalfails}
+An earlier version of \eqref{hk1} carried the frozen quadratic form
+$Q_y(y-z)$ in place of $\mathsf d(z,y)^2$, at all $z,y$. Write
+$\mathfrak g^{y,{\rm froz}}_\rho$ for that variant of $\mathfrak g^y_\rho$. In
+that form the lower bound is false as soon as $\bar a$ is non constant, and no
+choice of $C_\epsilon$ repairs it.
+
+By Varadhan's formula \cite{varadhan_1967}, at fixed $z\ne y$,
+$2u\log p(u,z,y)\to-\mathsf d(z,y)^2$ as $u\downarrow0$, so the frozen lower
+bound would force $\mathsf d(z,y)^2\le Q_y(y-z)/(1-\epsilon)$ at every $z$.
+Take $d=1$, $\lambda=1$, $\Lambda=4$ and
+$\bar a(y')=\lambda+(\Lambda-\lambda)\bigl(1-|y'-y|/r\bigr)_+$, Lipschitz with
+constant $(\Lambda-\lambda)/r$, hence in $\mathcal A$ for
+$r\ge(\Lambda-\lambda)/(2L_a)$. Then $\bar a(y)=\Lambda$, so
+$Q_y(y-z)=|y-z|^2/\Lambda$, while $\bar a=\lambda$ off the ball of radius $r$,
+so $\mathsf d(z,y)\ge(|y-z|-r)/\sqrt\lambda$. For $|y-z|\ge4r$,
+\[
+\frac{\mathsf d(z,y)^2}{Q_y(y-z)}
+\ \ge\ \Bigl(1-\frac r{|y-z|}\Bigr)^2\frac\Lambda\lambda
+\ \ge\ \frac9{16}\cdot4\ =\ \frac94\ >\ 2\ \ge\ \frac1{1-\epsilon}
+\]
+for every $\epsilon\le\frac12$; the defect is a factor $e^{c|y-z|^2/u}$, not a
+constant. Solving the backward equation numerically for this coefficient, with
+$r=0.3$, $y=0$, $\epsilon=\frac12$, the ratio
+$p(u,z,y)/\mathfrak g^{y,{\rm froz}}_{1-\epsilon}(u,y-z)$ at $z=1.2$ is
+$2.5\cdot10^{-6}$, $1.4\cdot10^{-11}$, $1.0\cdot10^{-21}$ at
+$u=2\cdot10^{-2},10^{-2},5\cdot10^{-3}$, while $-2u\log p$ is $1.209$, $1.200$,
+$1.192$, against $\mathsf d(z,y)^2=1.21$ and $Q_y(y-z)=0.36$.
+
+Two consequences. First, the two forms do agree where the Gaussian mass sits,
+by \eqref{eq:dlocal}: on $|y-z|\lesssim\lambda/L_a$, a fortiori on the scale
+$|y-z|\asymp\sqrt u$. Second, that is not enough for Lemma \ref{lem:fisher},
+which uses \eqref{hk1} at every $z$, through the ratio bound of its Step 0: the
+far field is divided by $p(\Delta,x,y)$, and truncating it reinstates exactly
+the mismatch of unrelated exponents that already defeats Aronson's bound,
+Remark \ref{rem:deadends}. Carrying $\mathsf d$ instead costs nothing in that
+proof --- Step 0 and the absorptions use only \eqref{eq:dcomp}, and item (c)
+only that the two densities carry the same $\mathsf d(x,y)$ --- and it is the
+form in which the two sided bound is true.
+\end{remark}
+
+\begin{proposition}[\textnormal{[proved]} \eqref{hk2} and \eqref{hk3} follow from \eqref{hk1}]
+\label{prop:hk23}
+Let $(\bar a,b)\in\mathcal A$ and suppose \eqref{hk1} holds for every
+$\epsilon\in(0,\frac12]$ with admissible $C_\epsilon$, $\Delta_\epsilon$. Then
+\eqref{hk2} and \eqref{hk3} hold, with admissible constants and with $\alpha_0$
+the De Giorgi--Nash--Moser exponent of the structure.
+\end{proposition}
+
+\begin{proof}
+\emph{\eqref{hk2}.} Fix $y$ and $\eta\in(0,\frac14]$. On $u>0$ the function
+$(v,z)\mapsto p(v,z,y)$ solves the backward equation
+$\partial_vp=\frac12\Tr[\bar a(z)\nabla^2_zp]+b(z)\cdot\nabla_zp$, whose
+coefficients are H\"older continuous with admissible norms, $\bar a$ being
+Lipschitz and $b\in C^2_b$. Interior Schauder estimates on the parabolic
+cylinder $Q_\eta=\{(v,z'):|z'-z|\le\sqrt{\eta u},\ (1-\eta)u\le v\le u\}$,
+after the parabolic rescaling of radius $\sqrt{\eta u}$, which preserves the
+structure constants, give
+\[
+|\nabla_zp(u,z,y)|\le\frac{C_\eta}{\sqrt u}\sup_{Q_{2\eta}}p,
+\qquad
+|\nabla^2_zp(u,z,y)|\le\frac{C_\eta}u\sup_{Q_{2\eta}}p ,
+\]
+$C_\eta$ admissible \cite[Chapter 3]{friedman_1964}. By \eqref{hk1}, the
+triangle inequality $\mathsf d(z',y)\ge\mathsf d(z,y)-|z'-z|/\sqrt\lambda$ of
+\eqref{eq:dcomp}, and $(\mathsf d-h)^2\ge(1-\eta)\mathsf d^2-\eta^{-1}h^2$ with
+$h=\sqrt{2\eta u/\lambda}$, whose second term contributes the bounded factor
+$e^{2/\lambda}$, while $v\ge(1-2\eta)u$ costs $(1-2\eta)^{-1}$ in the exponent,
+\[
+\sup_{Q_{2\eta}}p\ \le\ C\,\mathfrak g^y_{1+\epsilon'}(u,y-z),
+\qquad
+1+\epsilon'=\frac{1+\epsilon}{(1-2\eta)(1-\eta)} .
+\]
+Choosing $\eta$ so that $\epsilon'\le2\epsilon$ and renaming $2\epsilon$ as
+$\epsilon$ gives \eqref{hk2}, the polynomial prefactors $1+|y-z|/\sqrt u$ and
+$1+|y-z|^2/u$ being available a fortiori, by \eqref{eq:dcomp} and the first
+absorption of Step 0 of Lemma \ref{lem:fisher}.
+
+\emph{\eqref{hk3}.} Fix $x$ and $u$. In the forward pair $(u,y)$ the density
+solves the adjoint equation
+$\partial_u\rho=\nabla\cdot\bigl(\frac12\bar a\nabla\rho+B\rho\bigr)$ with
+$B=\frac12\nabla\cdot\bar a-b$ bounded, a divergence form equation with bounded
+measurable coefficients. If $|z-y|\le\sqrt u$, the De Giorgi--Nash--Moser
+interior estimate in the form recorded by Aronson as his Theorem C,
+\cite[p.~616]{aronson_1968}, applied on the parabolic cylinder of radius
+$\sqrt u$ at $(u,y)$ and rescaled as in Remark \ref{rem:kernelstatus}, gives
+$|p(u,x,z)-p(u,x,y)|\le C(|z-y|/\sqrt u)^{\alpha_0}\sup p$, the supremum being
+over that cylinder, which \eqref{hk1} bounds by the bracket of \eqref{hk3}
+exactly as in the previous paragraph. If $|z-y|>\sqrt u$ then
+$(|z-y|/\sqrt u)^{\alpha_0}>1$ and the claim follows from
+$|p(u,x,z)-p(u,x,y)|\le p(u,x,z)+p(u,x,y)$ and \eqref{hk1} applied to each term
+separately.
+\end{proof}
+
+\begin{theorem}[\textnormal{[proved]} \eqref{hk1} holds]
+\label{thm:hk1}
+Let $(\bar a,b)\in\mathcal A$. For every $\epsilon\in(0,\frac12]$ there are
+$C_\epsilon<\infty$ and $\Delta_\epsilon>0$, admissible, such that for every
+$0<u\le\Delta_\epsilon$ and all $z,y\in\R^d$,
+\[
+C_\epsilon^{-1}\,\mathfrak g^y_{1-\epsilon}(u,y-z)
+\ \le\ p(u,z,y)\ \le\
+C_\epsilon\,\mathfrak g^y_{1+\epsilon}(u,y-z).
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\det\bar a(y)^{-1/2}\in[\Lambda^{-d/2},\lambda^{-d/2}]$, the prefactor of
+$\mathfrak g^y_\rho$ is admissible and may be absorbed in $C_\epsilon$; write
+$\mathsf d=\mathsf d(z,y)$.
+
+\emph{Step 1: near the diagonal, both bounds, by the parametrix.} We claim that
+for every $K<\infty$ there are admissible $c_K$ and $\Delta_{\epsilon,K}$ such
+that
+\begin{equation}
+\label{eq:neardiag}
+c_K^{-1}\,\mathfrak g^y_{1-\epsilon}(u,y-z)\ \le\ p(u,z,y)
+\ \le\ c_K\,\mathfrak g^y_{1+\epsilon}(u,y-z)
+\end{equation}
+whenever $\mathsf d\le K\sqrt u$ and $u\le\Delta_{\epsilon,K}$.
+Indeed $\bar a$ is Lipschitz and $b\in C^2_b$, so both are H\"older with
+exponent one and admissible norms, and Levi's parametrix construction
+\cite[Chapter 1]{friedman_1964} represents $p$ as $Z+Z\otimes\Phi$, where
+\[
+Z(u,z,y)=(2\pi u)^{-d/2}\det\bar a(y)^{-1/2}e^{-Q_y(y-z)/(2u)}
+\]
+is the Gaussian frozen at the pole $y$ and
+$|\Phi(u,z,y)|\le Cu^{-(d+1)/2}e^{-c|y-z|^2/u}$, whence
+\[
+\bigl|p(u,z,y)-Z(u,z,y)\bigr|\ \le\ C\,u^{(1-d)/2}e^{-c|y-z|^2/u}.
+\]
+On the range of \eqref{eq:neardiag} we have $|y-z|^2\le\Lambda K^2u$ by
+\eqref{eq:dcomp}, so that
+\[
+Z(u,z,y)\ \ge\ (2\pi u)^{-d/2}\Lambda^{-d/2}e^{-\Lambda K^2/(2\lambda)} ,
+\]
+and therefore $|p/Z-1|\le C_K\sqrt u\le\epsilon/2$ once $u$ is small enough. It
+remains to pass from $Q_y(y-z)$ to $\mathsf d^2$, which \eqref{eq:dlocal} does
+with relative error $C_\flat L_a|y-z|/\lambda\le C_\flat L_aK\sqrt{\Lambda u}/\lambda$,
+again at most $\epsilon/2$ for $u\le\Delta_{\epsilon,K}$. This gives
+\eqref{eq:neardiag}.
+
+\emph{Step 2: the lower bound at long range, by chaining on Step 1.} Let
+$\mathsf d>K\sqrt u$, put $n=\lceil\mathsf d^2/(K^2u)\rceil\ge2$ and $s=u/n$, so
+that $\mathsf d/\sqrt{nu}\le K$. Choose a path from $z$ to $y$ of
+$\mathsf d$-length at most $(1+\epsilon)\mathsf d$ and points
+$x_0=z,x_1,\ldots,x_n=y$ on it, equally spaced in arclength, so that
+$\mathsf d(x_{i-1},x_i)\le(1+\epsilon)\mathsf d/n$; let
+$B_i=\{w:\mathsf d(w,x_i)\le\sqrt s\}$ for $1\le i\le n-1$. By \eqref{eq:dcomp}
+each $B_i$ contains a Euclidean ball of radius $\sqrt{\lambda s}$, so
+$|B_i|\ge\omega_d\lambda^{d/2}s^{d/2}$. For $w\in B_{i-1}$ and $w'\in B_i$ the
+triangle inequality gives $\mathsf d(w,w')\le K'\sqrt s$ with
+$K'=(1+\epsilon)K+2$, so Step 1 at scale $K'$ applies to each factor of
+\[
+p(u,z,y)\ \ge\ \int_{B_1}\!\!\cdots\!\int_{B_{n-1}}\ \prod_{i=1}^np(s,w_{i-1},w_i)
+\,dw_1\cdots dw_{n-1}
+\]
+with $w_0=z$ and $w_n=y$, which is Chapman--Kolmogorov with the integration
+restricted to the tube. Using
+$(a+b)^2\le(1+\epsilon)a^2+(1+\epsilon^{-1})b^2$,
+\[
+\sum_{i=1}^n\mathsf d(w_{i-1},w_i)^2
+\le n\Bigl(\frac{(1+\epsilon)\mathsf d}n+2\sqrt s\Bigr)^2
+\le(1+\epsilon)^3\frac{\mathsf d^2}n+4(1+\epsilon^{-1})ns ,
+\]
+so, dividing by $2(1-\epsilon)s=2(1-\epsilon)u/n$, the product of the
+exponential factors of \eqref{eq:neardiag} is at least
+\[
+\exp\Bigl(-\frac{(1+\epsilon)^3\mathsf d^2}{2(1-\epsilon)u}
+-\frac{2(1+\epsilon^{-1})}{1-\epsilon}n\Bigr).
+\]
+The product of the prefactors and of the volumes is at least
+$c_{K'}s^{-d/2}\beta^{n-1}$ with $\beta:=\min\{c_{K'}\omega_d\lambda^{d/2},\frac12\}$,
+and $s^{-d/2}\ge u^{-d/2}$. Since $n\le1+\mathsf d^2/(K^2u)$, collecting the
+three exponential contributions gives
+\[
+p(u,z,y)\ \ge\ c\,u^{-d/2}
+\exp\Bigl(-\Bigl[\frac{(1+\epsilon)^3}{2(1-\epsilon)}
++\frac1{K^2}\Bigl(\frac{2(1+\epsilon^{-1})}{1-\epsilon}+\log\frac1\beta\Bigr)\Bigr]
+\frac{\mathsf d^2}u\Bigr),
+\]
+with $c$ admissible. Given a target loss, choose first $\epsilon$ small enough
+that $(1+\epsilon)^3/(2(1-\epsilon))$ is within half the target of $\frac12$,
+and then $K$ large enough that the second bracket is within the other half:
+the lower bound of the statement follows, for that $K$, from \eqref{eq:neardiag}
+when $\mathsf d\le K\sqrt u$ and from the display when $\mathsf d>K\sqrt u$.
+
+\emph{Step 3: the upper bound, by Davies' exponential twist.} Here
+$L=\frac12\nabla\cdot(\bar a\nabla\,\cdot\,)+B\cdot\nabla$ with
+$B=b-\frac12\nabla\cdot\bar a$ bounded, as in Remark \ref{rem:kernelstatus};
+$p$ is the kernel of the semigroup $P_u$ it generates on $L_2$, and coincides
+with the fundamental solution of Step 1 by uniqueness in law of the diffusion.
+Let $\psi$ be bounded and Lipschitz with
+$\Gamma(\psi):=\nabla\psi^\top\bar a\nabla\psi\le1$ almost everywhere, let
+$\alpha>0$, and put $P^\psi_u=e^{-\alpha\psi}P_ue^{\alpha\psi}$ and
+$f_u=P^\psi_uf$, $g_u=e^{\alpha\psi}f_u$. The cross terms cancel identically:
+with $f=e^{-\alpha\psi}g$,
+\[
+\int\nabla\bigl(e^{-2\alpha\psi}g\bigr)^\top\bar a\,\nabla g
+=\int|\nabla f|^2_{\bar a}-\alpha^2\!\int f^2\,\Gamma(\psi) ,
+\]
+both sides being
+$\int e^{-2\alpha\psi}\bigl[|\nabla g|^2_{\bar a}-2\alpha g\,\nabla\psi^\top\bar a\nabla g\bigr]$.
+Hence, bounding the drift term by
+$\norm B_\infty\bigl(\norm f_2\norm{\nabla f}_2+\alpha\lambda^{-1/2}\norm f_2^2\bigr)$
+and using Young's inequality together with $|\nabla f|^2_{\bar a}\ge\lambda|\nabla f|^2$,
+\[
+\frac12\frac d{du}\norm{f_u}_2^2
+\ \le\ -\frac14\int|\nabla f_u|^2_{\bar a}
++\Bigl(\frac{\alpha^2}2+\frac{\alpha\norm B_\infty}{\sqrt\lambda}
++\frac{\norm B_\infty^2}\lambda\Bigr)\norm{f_u}_2^2 .
+\]
+The coefficient of $\norm{f_u}^2_2$ carries the sharp $\alpha^2/2$; the retained
+Dirichlet term, with Nash's inequality, gives the ultracontractivity of the
+twisted semigroup, $\norm{P^\psi_t}_{1\to2}+\norm{P^\psi_t}_{2\to\infty}\le
+Ct^{-d/4}e^{K(1+\alpha^2)t}$ for some admissible $K$
+\cite{davies_1987}. Splitting
+$P^\psi_u=P^\psi_{\delta u}P^\psi_{(1-2\delta)u}P^\psi_{\delta u}$, using that
+bound on the outer factors and the displayed $L_2$ estimate on the middle one,
+and choosing $\delta$ small depending on $\epsilon$ and $K$,
+\[
+\norm{P^\psi_u}_{1\to\infty}\le C_\epsilon u^{-d/2}
+\exp\Bigl(\frac{(1+\epsilon)\alpha^2u}2+c_\epsilon\alpha u+c_\epsilon u\Bigr).
+\]
+Since $p(u,z,y)\le e^{\alpha(\psi(z)-\psi(y))}\norm{P^\psi_u}_{1\to\infty}$, it
+remains to take $\psi=\mathsf d(\cdot,z)\wedge R$ with $R\to\infty$, which is
+admissible because $\Gamma(\mathsf d(\cdot,z))\le1$ almost everywhere and which
+gives $\psi(y)-\psi(z)=\mathsf d$, and then to optimise in $\alpha$, namely
+$\alpha=\mathsf d/((1+\epsilon)u)$:
+\[
+p(u,z,y)\le C_\epsilon u^{-d/2}
+\exp\Bigl(-\frac{\mathsf d^2}{2(1+\epsilon)u}+c_\epsilon\mathsf d+c_\epsilon u\Bigr).
+\]
+Finally $c_\epsilon\mathsf d\le\epsilon\,\mathsf d^2/(2u)+c_\epsilon^2u/(2\epsilon)$
+by Young, and $u\le\Delta_\epsilon$, so the two remainders are absorbed by
+renaming $\epsilon$ and $C_\epsilon$. This is the upper bound of the statement.
+\end{proof}
+
+\begin{remark}[\textnormal{[cited]} and \textnormal{[gap]} Status of Assumption \ref{hyp:kernel}]
+\label{rem:kernelstatus}
+Assumption \ref{hyp:kernel} is a theorem: \eqref{hk1} is Theorem
+\ref{thm:hk1}, and \eqref{hk2}, \eqref{hk3} follow by Proposition
+\ref{prop:hk23}. Three points on what that proof imports and what it does not.
+
+\emph{(i) What is imported, and where.} Exactly two classical inputs, each used
+once. Levi's parametrix bound \cite[Chapter 1]{friedman_1964}, in Step 1 of
+Theorem \ref{thm:hk1}, and only on the range $\mathsf d(z,y)\le K\sqrt u$,
+where the frozen Gaussian is legitimate by \eqref{eq:dlocal}; this is the step
+that uses the Lipschitz regularity of $\bar a$, through the H\"older exponent
+one. And the ultracontractivity bookkeeping for Davies' twisted semigroup
+\cite{davies_1987}, in Step 3. Everything else is proved here: the exact
+cancellation of the cross terms in the twist, which is what carries the sharp
+$\alpha^2/2$; the chaining of Step 2, which turns the near diagonal bound into
+the long range lower bound; and the passage from the frozen form to the
+distance.
+
+\emph{(ii) What is not needed, and what is left to check.} The sharp long range
+lower bound for \emph{measurable} coefficients, which is the deep part of
+\cite{norris_1997} and \cite{fabes_stroock_1986}, is not an input: for
+Lipschitz $\bar a$ the chaining of Step 2 recovers it from the parametrix, so
+those two references, and Varadhan's formula \cite{varadhan_1967}, are used
+here only in Remark \ref{rem:frozenglobalfails}, to show that the frozen form
+is the wrong statement. No drift transfer is needed either: the drift is
+carried through Step 1 by the parametrix, and through Step 3 by the term
+$\alpha\norm B_\infty\lambda^{-1/2}$, which Young's inequality absorbs.
+[gap] What is left to check: the locators for
+\cite{davies_1987,fabes_stroock_1986,norris_1997,varadhan_1967} are recorded
+from the statements, not read off the volumes, unlike \cite{aronson_1968},
+which was verified on primary source.
+
+\emph{(iii) What Aronson gives, and what he does not.} Aronson
+\cite[Theorem 7]{aronson_1968} proves, for an operator
+\[
+Lu=u_t-\{A_{ij}u_{x_i}+A_ju\}_{x_j}-B_ju_{x_j}-Cu
+\]
+satisfying his hypothesis (H), that there are positive $\alpha_1,\alpha_2$ and
+$\mathcal C$, depending only on $T$ and on the structure of $L$, with
+\[
+\mathcal C^{-1}g_{\alpha_1}(\chi-\zeta,t-\tau)
+\ \le\ \Gamma(\chi,t;\zeta,\tau)\ \le\
+\mathcal C\,g_{\alpha_2}(\chi-\zeta,t-\tau),
+\]
+$g_{\alpha_i}$ being the fundamental solution of $\alpha_i\Delta v=v_t$. Our
+generator has that structure: from
+$\frac12\Tr(\bar a\nabla^2f)=\frac12\nabla\cdot(\bar a\nabla f)-\frac12(\nabla\cdot\bar a)\cdot\nabla f$
+we read off $A_{ij}=\frac12\bar a_{ij}$, $A_j=0$,
+$B_i=b_i-\frac12\partial_j\bar a_{ij}$ and $C=0$, all bounded, with
+$\norm B_\infty\le\norm b_\infty+\frac{\sqrt d}2L_a$ because $\bar a$ is
+Lipschitz, and with $A_{ij}\zeta_i\zeta_j\ge\frac\lambda2|\zeta|^2$ for every
+$\zeta$. Aronson notes after his (H.3) that (H) holds whenever the operator is
+uniformly parabolic with bounded coefficients, which is our case, his $R_0$
+being infinite and his integrability exponents both infinite. Theorem 7 assumes
+in addition that the coefficients are smooth, the constants being independent
+of that smoothness; applying it to $\bar a\ast\rho_\delta$, $b\ast\rho_\delta$,
+which have the same structure constants, and letting $\delta\downarrow0$
+transfers the bound to $(\bar a,b)\in\mathcal A$.
+
+That bound is verified, and it is not sufficient, for the reason recorded in
+Remark \ref{rem:deadends}: $\alpha_1<\alpha_2$ are unrelated, the ratio
+$g_{\alpha_2}/g_{\alpha_1}$ grows like $e^{\gamma|w|^2/u}$ with $\gamma>0$
+fixed, and Step 0 of Lemma \ref{lem:fisher} needs that exponent proportional to
+$\epsilon$. What \emph{is} used, and suffices, is the same paper's Theorem C,
+\cite[p.~616]{aronson_1968}, the De Giorgi--Nash--Moser estimate: a weak
+solution $v$ of $Lv=0$ on a cylinder $Q$, bounded there by $\kappa$, satisfies
+$|v(y')-v(\chi')|\le\mathcal C\,\kappa\,(|y'-\chi'|/R)^{\alpha}$ for space-time
+points $\chi',y'$ of $Q$, with $\mathcal C$ and $\alpha$ depending only on the
+structure, $R$ the pseudo-distance from $\chi'$ to the parabolic boundary of
+$Q$ truncated at one, and the inhomogeneity absent because the equation is
+homogeneous. Parabolic rescaling $z\mapsto y+\sqrt u\,\hat z$, $s\mapsto u\hat s$
+preserves the structure constants, since it multiplies $B$ by $\sqrt u$, so the
+exponent $\alpha_0$ of Proposition \ref{prop:hk23} is admissible.
+
+In short: Assumption \ref{hyp:kernel} is a statement about the heat kernel of a
+uniformly elliptic operator with Lipschitz diffusion matrix and bounded drift,
+with no statistics, no wavelets and no information theory in it, independent of
+$n$, $c$, $t$ and $(l,i)$; and it is proved. Secondary literature to compare
+the proof against, not relied upon: Konakov and Mammen, and Delarue and
+Menozzi, on the parametrix for H\"older coefficients.
+\end{remark}
+
+\begin{lemma}[\textnormal{[proved]} The one step information, integrated]
+\label{lem:fisher}
+There are $\Delta_0>0$ and
+$C_{\rm fi}<\infty$, both admissible, such that for every $\Delta\le\Delta_0$,
+every $\theta$ and every $(l,i)\in\mathcal J_n$,
+\[
+\int_K\ \sup_{t\in[-1,1]}\mathcal I^{(t)}_\Delta(x)\,d\mu(x)
+\ \le\
+C_{\rm fi}\,C_\mu\Bigl(
+\norm{\psi_{l,i}}_{L_2(\R^d)}^2
++\Delta\,\norm{\nabla\psi_{l,i}}_{L_2(\R^d)}^2\Bigr),
+\]
+where $\mathcal I^{(t)}_\Delta$ is the one step Fisher information of Lemma
+\ref{lem:firstorder} computed at the base point $a_t$, and $C_\mu$ is the
+design constant of the framework. The supremum is inside the integral: the
+proof produces a majorant of $\mathcal I^{(t)}_\Delta(x)$ that is pointwise in
+$x$ and does not depend on $t$.
+\end{lemma}
+
+\begin{proof}
+Write $\bar a=a_t\in\mathcal A$, $p=p_{\bar a}$, $\psi=\psi_{l,i}$, and fix
+$x$. Put $u=\Delta-s$ and, by Lemma \ref{lem:score},
+\begin{gather*}
+D(x,y):=c^{-1}\partial_tp_t(\Delta,x,y)
+=\int_0^\Delta\!\!\int p(s,x,z)\,\psi(z)\,
+\tfrac12\Tr\bigl[E\nabla^2_zp(u,z,y)\bigr]\,dz\,ds ,\\
+\mathcal I_\Delta(x)=\int\frac{D(x,y)^2}{p(\Delta,x,y)}\,dy .
+\end{gather*}
+
+\emph{Step 0: conventions on the Gaussian bookkeeping.} For $\epsilon\le\frac12$
+and every $y$, by \eqref{eq:dcomp},
+\[
+\frac{\mathfrak g^y_{1+\epsilon}(u,w)}{\mathfrak g^y_{1-\epsilon}(u,w)}
+=\Bigl(\frac{1-\epsilon}{1+\epsilon}\Bigr)^{d/2}
+\exp\Bigl(\frac{\mathsf d(y-w,y)^2}{2u}\cdot\frac{2\epsilon}{1-\epsilon^2}\Bigr)
+\le
+e^{\varpi|w|^2/u},
+\]
+where $\varpi:=\frac{4\epsilon}{3\lambda}$, and moreover, again by
+\eqref{eq:dcomp},
+\begin{gather*}
+\mathfrak g^y_{1+\epsilon}(u,w)\le(\Lambda/\lambda)^{d/2}q_{(1+\epsilon)\Lambda}(u,w),\\
+\mathfrak g^y_{1-\epsilon}(u,w)\ge(\lambda/\Lambda)^{d/2}q_{(1-\epsilon)\lambda}(u,w).
+\end{gather*}
+We shall use repeatedly the two absorptions
+\begin{gather*}
+(1+r)^ke^{\gamma r^2}\le C_{k,\gamma}e^{2\gamma r^2},\\
+e^{\gamma|w|^2/u}q_\vartheta(u,w)
+\le\Bigl(\frac{\vartheta'}{\vartheta}\Bigr)^{d/2}q_{\vartheta'}(u,w)
+\quad\text{with }\frac1{2\vartheta'}=\frac1{2\vartheta}-\gamma,
+\end{gather*}
+the second requiring $\gamma<\frac1{2\vartheta}$, together with
+$\int q_\vartheta(u,w)e^{\gamma|w|^2/u}dw=(1-2\gamma\vartheta)^{-d/2}$ under the
+same condition. The number of such absorptions performed below is finite and
+does not depend on $\Delta$, $x$, $t$ or $(l,i)$, and each of them produces an
+exponent $\gamma$ bounded by an absolute multiple of $\epsilon/\lambda$. We may
+therefore fix once and for all $\epsilon=\epsilon_\star$, admissible, so small
+that every $\gamma$ occurring satisfies $\gamma\le\frac1{8\Lambda}$, and then
+every absorption and every Gaussian moment above is legitimate with admissible
+constants. We take $\Delta_0=\Delta_{\epsilon_\star}$ and write $C$ for an
+admissible constant that may change from line to line, and $\varpi$ for an
+admissible multiple of $\epsilon_\star/\lambda$ that may likewise change.
+
+\emph{Step 1: the exact cancellation.} By \eqref{hk2} the function
+$z\mapsto\nabla_zp(u,z,y)$ is integrable and tends to $0$ at infinity, and
+$z\mapsto\nabla^2_zp(u,z,y)$ is integrable; hence
+\[
+\int_{\R^d}\nabla^2_zp(u,z,y)\,dz=0 .
+\tag{$\ast$}
+\]
+This is the exact form, for the true kernel, of the centring that Lemma
+\ref{lem:frozenscore} exhibits for the frozen Gaussian: it is the reason the
+integrand, of size $u^{-1}$, has an integrable $s$ integral, and it replaces
+the integration by parts that the naive route of Remark \ref{rem:deadends}
+performs at the cost of $\norm{\nabla\psi}_\infty$.
+
+\emph{Step 2: decomposition.} Write
+$\frac{D(x,y)}{p(\Delta,x,y)}=\int_0^\Delta\Theta_s(y)\,ds$ with
+\[
+\Theta_s(y)=\frac1{p(\Delta,x,y)}\int p(s,x,z)\,\psi(z)\,
+\tfrac12\Tr\bigl[E\nabla^2_zp(u,z,y)\bigr]\,dz .
+\]
+Recall that $z\mapsto\frac{p(s,x,z)p(u,z,y)}{p(\Delta,x,y)}$ is the density of
+$X_s$ under the bridge from $x$ to $y$, by Lemma \ref{lem:bridge}; we write
+$\E^{x\to y}$ for that probability. On $[0,\Delta/2]$ we use no cancellation.
+On $[\Delta/2,\Delta]$ we subtract from $p(s,x,z)\psi(z)$ its value at $z=y$ in
+two stages, first in $p(s,x,\cdot)$ and then in $\psi$; the leftover term
+carries the factor $p(s,x,y)\psi(y)\int\frac12\Tr[E\nabla^2_zp(u,z,y)]dz$,
+which vanishes by $(\ast)$. What is left is
+\begin{align*}
+\Theta^{(1)}_s(y)&:=\frac1{p(\Delta,x,y)}\int\bigl[p(s,x,z)-p(s,x,y)\bigr]
+\,\psi(z)\,\tfrac12\Tr[E\nabla^2_zp(u,z,y)]\,dz,\\
+\Theta^{(2)}_s(y)&:=\frac{p(s,x,y)}{p(\Delta,x,y)}\int\bigl[\psi(z)-\psi(y)\bigr]
+\,\tfrac12\Tr[E\nabla^2_zp(u,z,y)]\,dz,
+\end{align*}
+so that $\Theta_s=\Theta^{(1)}_s+\Theta^{(2)}_s$ there.
+
+\emph{Step 3: the four bounds.} Throughout, $\norm E_{\rm op}=1$.
+
+(a) For $s\le\Delta/2$, so $u\ge\Delta/2$: by \eqref{hk2}, then \eqref{hk1} to
+turn $\mathfrak g^y_{1+\epsilon}(u,y-z)$ into $p(u,z,y)$ at the cost of
+$e^{\varpi|y-z|^2/u}$, then the first absorption,
+\[
+|\Theta_s(y)|\le\frac Cu\,
+\E^{x\to y}\Bigl[e^{\varpi|y-X_s|^2/u}\,|\psi(X_s)|\Bigr].
+\]
+
+(b) For $s\ge\Delta/2$, the part $\Theta^{(1a)}_s$ of $\Theta^{(1)}_s$ coming
+from the first bracket of \eqref{hk3}, the second bracket giving
+$\Theta^{(1b)}_s$ in item (c): using \eqref{hk3} with $u$ replaced by $s$, then \eqref{hk1} to turn $\mathfrak g^z_{1+\epsilon}(s,z-x)$ into
+$p(s,x,z)$ and $\mathfrak g^y_{1+\epsilon}(u,y-z)$ into $p(u,z,y)$, then
+$|z-y|^{\alpha_0}e^{\varpi|y-z|^2/u}\le Cu^{\alpha_0/2}e^{2\varpi|y-z|^2/u}$
+and $s^{-\alpha_0/2}\le(2/\Delta)^{\alpha_0/2}$,
+\[
+|\Theta^{(1a)}_s(y)|
+\le C\,\frac{u^{\alpha_0/2-1}}{\Delta^{\alpha_0/2}}\,
+\E^{x\to y}\Bigl[
+e^{\varpi\left(\frac{|X_s-x|^2}{s}+\frac{|y-X_s|^2}{u}\right)}|\psi(X_s)|\Bigr].
+\]
+
+(c) For $s\ge\Delta/2$, the part $\Theta^{(1b)}_s$ of $\Theta^{(1)}_s$ coming
+from the second bracket of \eqref{hk3}. That bracket does not depend on $z$ and
+comes out of the $z$ integral; by \eqref{hk1} and the first absorption it is at
+most $Ce^{2\varpi|y-x|^2/s}p(s,x,y)$, so what has to be compared with
+$p(\Delta,x,y)$ is $p(s,x,y)$. By \eqref{hk1}, both exponents carrying the same
+distance $\mathsf d(x,y)$,
+\begin{gather*}
+\frac{p(s,x,y)}{p(\Delta,x,y)}
+\le C(\Delta/s)^{d/2}
+\exp\Bigl(-\frac{\mathsf d(x,y)^2}2
+\Bigl[\frac1{(1+\epsilon)s}-\frac1{(1-\epsilon)\Delta}\Bigr]\Bigr)\\
+\le C\,e^{\varpi|y-x|^2/\Delta},
+\end{gather*}
+valid for $s\ge\Delta/2$
+because $\frac1{(1+\epsilon)s}\ge\frac1{(1+\epsilon)\Delta}$ and
+$\frac1{1-\epsilon}-\frac1{1+\epsilon}\le\frac{8\epsilon}3$. The remaining $z$ integral is
+\[
+\int|z-y|^{\alpha_0}\Bigl(1+\frac{|y-z|^2}u\Bigr)
+\mathfrak g^y_{1+\epsilon}(u,y-z)\,|\psi(z)|\,dz
+\le Cu^{\alpha_0/2}\,(N_u|\psi|)(y),
+\]
+where
+$N_v f(y):=\int q_{\vartheta_\star}(v,y-z)f(z)\,dz$ for a fixed admissible
+$\vartheta_\star$. Hence
+\[
+|\Theta^{(1b)}_s(y)|\le C\,\frac{u^{\alpha_0/2-1}}{\Delta^{\alpha_0/2}}\,
+e^{\varpi|y-x|^2/\Delta}\,(N_u|\psi|)(y).
+\]
+
+(d) For $s\ge\Delta/2$, the term $\Theta^{(2)}_s$: by the same two steps, with
+$\Psi_v(y):=\int q_{\vartheta_\star}(v,y-z)\,|\psi(z)-\psi(y)|\,dz$,
+\[
+|\Theta^{(2)}_s(y)|\le\frac Cu\,e^{\varpi|y-x|^2/\Delta}\,\Psi_u(y).
+\]
+
+\emph{Step 4: transfer.} Let $\nu$ be a finite measure on $[0,\Delta]$, let
+$\phi\ge0$ be measurable, and put
+\begin{gather*}
+\Upsilon_s(z,y)=\exp\Bigl(\varpi\frac{|z-x|^2}{s}+\varpi\frac{|y-z|^2}{u}\Bigr),\\
+\Xi_s(z):=\int p(u,z,y)\,\Upsilon_s(z,y)^2\,dy,\\
+F(y)=\int\E^{x\to y}\bigl[\Upsilon_s(X_s,y)\phi(X_s)\bigr]\,\nu(ds).
+\end{gather*}
+By Cauchy--Schwarz in $\nu\otimes\E^{x\to y}$, then unfolding the bridge,
+\begin{align*}
+\int p(\Delta,x,y)F(y)^2dy
+&\le\norm\nu\int\!\nu(ds)\!\int\! p(s,x,z)\,\phi(z)^2\,\Xi_s(z)\,dz\\
+&\le C\norm\nu\int\!\nu(ds)\,\bigl(\phi^2\ast q_{\vartheta_\star}(s,\cdot)\bigr)(x),
+\end{align*}
+the inner $y$ integral being bounded by an admissible constant by \eqref{hk1}
+and the choice of $\epsilon_\star$, and the surviving factor
+$e^{2\varpi|z-x|^2/s}p(s,x,z)$ being absorbed into $Cq_{\vartheta_\star}(s,z-x)$
+in the same way. Integrating in $x$ against $\mu$, which has density at most
+$C_\mu$ on $K$ by the design nondegeneracy assumption of the framework, and
+extending the $x$ integral to $\R^d$,
+\[
+\int_K\int p(\Delta,x,y)F(y)^2dy\,d\mu(x)
+\ \le\
+C\,C_\mu\,\norm\nu^2\,\norm\phi^2_{L_2}.
+\tag{$\dagger$}
+\]
+
+\emph{Step 5: conclusion.} Apply $(\dagger)$ to (a) and to (b), in both cases
+with $\phi=|\psi|$ and with
+\[
+\nu_a(ds)=\tfrac Cu\mathbb 1_{[0,\Delta/2]}\,ds,
+\qquad
+\nu_b(ds)=C\Delta^{-\alpha_0/2}u^{\alpha_0/2-1}\mathbb 1_{[\Delta/2,\Delta]}\,ds .
+\]
+Their masses are
+\[
+\norm{\nu_a}\le C\tfrac2\Delta\cdot\tfrac\Delta2=C,
+\qquad
+\norm{\nu_b}=C\Delta^{-\alpha_0/2}\int_0^{\Delta/2}v^{\alpha_0/2-1}dv
+=\tfrac{2C}{\alpha_0}2^{-\alpha_0/2},
+\]
+both admissible. Both items therefore contribute at most
+$CC_\mu\norm\psi^2_{L_2}$.
+
+For (c), by Cauchy--Schwarz in $\nu_b$ and Jensen for the probability kernel
+$N_u$, $(N_u|\psi|)^2\le N_u(\psi^2)$, so
+\begin{multline*}
+\int_K\int p(\Delta,x,y)\Bigl(\int|\Theta^{(1b)}_s|\,ds\Bigr)^2dy\,d\mu(x)\\
+\le\norm{\nu_b}\int\nu_b(ds)\int_K\int p(\Delta,x,y)\,
+e^{2\varpi|y-x|^2/\Delta}\,N_u(\psi^2)(y)\,dy\,d\mu(x).
+\end{multline*}
+By \eqref{hk1} and absorption the inner factor is at most
+$Cq_{\vartheta_\star}(\Delta,y-x)$, and integrating first in $x$ gives $C_\mu$,
+then in $y$ gives $\norm{N_u(\psi^2)}_{L_1}=\norm\psi^2_{L_2}$. Hence (c)
+contributes at most $CC_\mu\norm\psi^2_{L_2}$.
+
+For (d), Cauchy--Schwarz with the weight $u^{-1/2}ds$ on $[\Delta/2,\Delta]$,
+whose mass is $\int_0^{\Delta/2}v^{-1/2}dv=\sqrt{2\Delta}$, gives
+\[
+\Bigl(\int_{\Delta/2}^\Delta\frac{\Psi_u(y)}u\,ds\Bigr)^2
+\le\sqrt{2\Delta}\int_0^{\Delta/2}\frac{\Psi_v(y)^2}{v^{3/2}}\,dv ,
+\]
+and, as in (c), integrating against $p(\Delta,x,y)e^{2\varpi|y-x|^2/\Delta}dy$
+and then $d\mu(x)$ replaces $\Psi_v(y)^2$ by $C_\mu\norm{\Psi_v}^2_{L_2}$. By
+Minkowski's integral inequality and
+$\norm{\psi(\cdot-w)-\psi}_{L_2}\le|w|\,\norm{\nabla\psi}_{L_2}$,
+\[
+\norm{\Psi_v}_{L_2}\le\int q_{\vartheta_\star}(v,w)\,\norm{\psi(\cdot-w)-\psi}_{L_2}\,dw
+\le C\sqrt v\,\norm{\nabla\psi}_{L_2},
+\]
+so (d) contributes at most
+\[
+C\,C_\mu\sqrt{2\Delta}\,\norm{\nabla\psi}^2_{L_2}\int_0^{\Delta/2}v^{-1/2}dv
+=C\,C_\mu\,\Delta\,\norm{\nabla\psi}^2_{L_2}.
+\]
+
+Summing the four contributions, with $(\sum_{i\le4}A_i)^2\le4\sum_iA_i^2$,
+gives the statement. Two observations close the proof. First, nothing in the
+argument used $t$, $\theta$, $n$ or $c$ beyond $a_t\in\mathcal A$, so all
+constants are admissible. Second, each of the four contributions was bounded,
+\emph{before} the integration in $x$, by an explicit functional of $x$ and
+$\psi$ alone: item (a) and item (b) by
+$C\norm\nu\int\nu(ds)(\psi^2\ast q_{\vartheta_\star}(s,\cdot))(x)$, item (c) by
+$C\norm{\nu_b}\int\nu_b(ds)\int q_{\vartheta_\star}(\Delta,y-x)N_u(\psi^2)(y)dy$,
+and item (d) by
+$C\sqrt\Delta\int_0^{\Delta/2}v^{-3/2}\int q_{\vartheta_\star}(\Delta,y-x)\Psi_v(y)^2dy\,dv$.
+Call $\mathcal G(x)$ four times the sum of these four functionals. None depends
+on $t$, so $\sup_{t\in[-1,1]}\mathcal I^{(t)}_\Delta(x)\le\mathcal G(x)$ for
+every $x$, and the computation above is exactly the bound on
+$\int_K\mathcal G\,d\mu$. The supremum is measurable because $t\mapsto
+\mathcal I^{(t)}_\Delta(x)$ is continuous, by Lemma \ref{lem:firstorder}.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} The pointwise form that is true]
+\label{rem:pointwisetrue}
+Step 4 applied before the integration in $x$ gives the pointwise statement
+that replaces the false one of Remark \ref{rem:pointwisefails}: with
+admissible $C,\vartheta_\star$,
+\[
+\mathcal I^{(t)}_\Delta(x)
+\ \le\
+C\sup_{0<v\le\vartheta_\star\Delta}
+\bigl(\psi_{l,i}^2\ast q_{\vartheta_\star}(v,\cdot)\bigr)(x)
+\ +\ (\text{the remainder of item (d)}),
+\]
+that is, the frozen information $\asymp\psi_{l,i}^2$ \emph{averaged against a
+Gaussian of width $\sqrt\Delta$}, not maximized over a window. The remainder of
+item (d) is genuinely an $L_2$ quantity and has no pointwise counterpart of the
+same strength: pointwise it would cost $\norm{\nabla\psi_{l,i}}_\infty$, which
+is the factor $2^{|l|_1/2}2^{\max_jl_j}$ that the naive route produces. The
+gain of the argument above is precisely that the derivative of $\psi_{l,i}$
+enters through its $L_2$ norm $\asymp2^{\max_jl_j}$, not its sup norm.
+\end{remark}
+
+\begin{corollary}[\textnormal{[proved]} When the remainder is harmless]
+\label{cor:capregime}
+Let $(l,i)\in\mathcal J_n$. By Lemma \ref{lem:levelcount},
+$\Delta\norm{\nabla\psi_{l,i}}^2_{L_2}\le d\norm{\eta'}^2_{L_2}\,\Delta\,4^{\beta n}$,
+so the remainder of Lemma \ref{lem:fisher} is at most a constant multiple of
+$\norm{\psi_{l,i}}^2_{L_2}=1$ as soon as
+\[
+\Delta\ \le\ 4^{-\beta n}.
+\tag{R}\label{regimecond}
+\]
+With $\Delta=T/M$ and the level $n$ of Theorem \ref{thm:lower}, for which
+$2^n\asymp(NM)^{1/(2m+1)}$ up to logarithmic factors, and with $M\asymp N^\gamma$,
+condition \eqref{regimecond} reads
+\[
+\gamma\ \ge\ \frac{2\beta}{2m+1-2\beta}
+\]
+up to logarithmic factors. The threshold $\frac{2\beta}{2m+1-2\beta}$ decreases
+with $\beta$ and tends to $\frac2{d(2m+1)-2}$ as $\beta\downarrow\frac1d$, so it
+can be made that small at the price of the constant $c_\beta$ of Lemma
+\ref{lem:levelcount}. In particular the condition holds throughout the window
+$\gamma\in[\frac23,\frac8{5d-8}]$ of the regime corollary of lock L3, which is
+stated for $m=2$ and $d\ge3$: there the threshold is at most
+$\frac2{5d-2}\le\frac2{13}$, well below $\frac23$. For the uncapped family
+$\beta=1$ the condition is $\gamma\ge\frac2{2m-1}$, which for $m=2$ is exactly
+$\gamma\ge\frac23$, the discretization condition of lock L3; the cap is what
+decouples the two.
+\end{corollary}
+
+\begin{proof}
+Substituting $\Delta=T/M$, $M=N^\gamma$ and $2^n=(NM)^{1/(2m+1)}=N^{(1+\gamma)/(2m+1)}$
+into \eqref{regimecond} gives $N^{-\gamma}\lesssim N^{-2\beta(1+\gamma)/(2m+1)}$,
+that is $\gamma(2m+1)\ge2\beta(1+\gamma)$, that is
+$\gamma\ge\frac{2\beta}{2m+1-2\beta}$. The map $\beta\mapsto\frac{2\beta}{2m+1-2\beta}$
+is increasing, and at $\beta=1/d$ it equals $\frac{2}{d(2m+1)-2}$; at $\beta=1$
+it equals $\frac2{2m-1}$.
+\end{proof}
+
+\begin{proposition}[\textnormal{[proved]} The Kullback--Leibler divergence of the experiment]
+\label{prop:kl}
+Let $a=a_\theta$, $\tilde a=a_{\theta'}$
+differ in the single coordinate $(l,i)\in\mathcal J_n$. Then, for
+$\Delta\le\Delta_0$,
+\[
+\KL\bigl(\PP_a\,\|\,\PP_{\tilde a}\bigr)
+\ \le\
+C\,\bigl(1+\Delta\,4^{\beta n}\bigr)\,NM\,\norm{a-\tilde a}_\pop^2 ,
+\]
+with $C$ admissible and depending in addition on $c_\mu,C_\mu,\eta,d$. Under
+the regime condition \eqref{regimecond} of Corollary \ref{cor:capregime} the
+factor $1+\Delta4^{\beta n}$ is at most $2$ and
+\[
+\KL\bigl(\PP_a\,\|\,\PP_{\tilde a}\bigr)\ \le\ C\,NM\,\norm{a-\tilde a}_\pop^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma \ref{lem:firstorder},
+$\KL\bigl(p_a(\Delta,x,\cdot)\|p_{\tilde a}(\Delta,x,\cdot)\bigr)
+=\frac{c^2}2\mathcal I^{(\xi_x)}_\Delta(x)$ for some $\xi_x\in(0,1)$ that
+depends on $x$ and is unknown. This is exactly why the bound must hold for all
+$t$ and why the supremum in Lemma \ref{lem:fisher} stands inside the integral.
+By that lemma and Lemma \ref{lem:levelcount},
+\begin{multline*}
+\int_K\KL\bigl(p_a(\Delta,x,\cdot)\,\|\,p_{\tilde a}(\Delta,x,\cdot)\bigr)d\mu(x)\\
+\ \le\
+\tfrac{c^2}2C_{\rm fi}C_\mu\bigl(1+d\norm{\eta'}^2_{L_2}\Delta\,4^{\beta n}\bigr)
+\norm{\psi_{l,i}}^2_{L_2(\R^d)} .
+\end{multline*}
+Now $a-\tilde a=\pm c\,\psi_{l,i}E$, so by the design nondegeneracy assumption
+of the framework applied to $g=\psi_{l,i}E$,
+\begin{gather*}
+\norm{a-\tilde a}_\pop^2
+=c^2\norm E_F^2\int\psi_{l,i}^2\,d\mu
+\ \ge\ c^2\norm E_F^2\,c_\mu\,\norm{\psi_{l,i}}_{L_2(\R^d)}^2\\
+\ \ge\ c^2c_\mu\,\norm{\psi_{l,i}}_{L_2(\R^d)}^2 ,
+\end{gather*}
+using $\norm E_F\ge\norm E_{\rm op}=1$. Substituting and applying Lemma
+\ref{lem:chain}, which supplies the factor $NM$, gives the statement.
+\end{proof}
+
+\section{The Fano assembly}
+
+\begin{theorem}[\textnormal{[proved]} Minimax lower bound]
+\label{thm:lower}
+Let $m\ge2$ and $d\ge1$, fix an anisotropy cap $\beta\in(\frac1d,1]$, and
+assume the step size satisfies
+$\Delta\le\Delta_0$ and the regime condition \eqref{regimecond},
+$\Delta\le4^{-\beta n}$, at the level $n$ selected in the proof; by Corollary
+\ref{cor:capregime} this holds in particular whenever $M\asymp N^\gamma$ with
+$\gamma\ge\frac{2\beta}{2m+1-2\beta}$, hence throughout the regime window of
+lock L3. Then there is $c>0$, depending only on the fixed quantities of the
+framework and on $\beta$, such that for $NM$ large enough
+\[
+\mathfrak R\bigl(\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)\bigr)
+\ \ge\
+c\,R^{\frac2{2m+1}}\,
+(NM)^{-\frac{2m}{2m+1}}\,
+\bigl(\log(NM)\bigr)^{\frac{2m(d-1)}{2m+1}} .
+\]
+Without the regime condition the same proof gives the bound with $NM$ replaced
+by $NM(1+\Delta4^{\beta n})$, that is, with the rate degraded by the factor
+$(1+\Delta4^{\beta n})^{-2m/(2m+1)}$.
+\end{theorem}
+
+\begin{proof}
+Take the family of Definition \ref{def:family} with $c$ saturating the second
+condition of Lemma \ref{lem:inclass}, so that the hypotheses lie in the class
+and, by Lemma \ref{lem:separation}, the $L_2(\mu)$ distance is exactly
+proportional to the Hamming distance. We apply Assouad's lemma in the form of
+Tsybakov \cite[Theorem 2.12]{tsybakov_2009} to the hypercube
+$\{0,1\}^{\mathcal J_n}$.
+
+Assouad requires two inputs. The first is the per-coordinate separation, which
+Lemma \ref{lem:separation} gives as $c_\mu c^2\norm E_F^2$ with no constant to
+estimate. The second is that for each coordinate $(l,i)$, the laws
+$\PP_{a_\theta}$ and $\PP_{a_{\theta^{(l,i)}}}$ obtained by flipping that
+coordinate are not asymptotically separated. By Proposition \ref{prop:kl},
+applied to a pair differing in a single wavelet,
+\[
+\KL\bigl(\PP_{a_\theta}\,\|\,\PP_{a_{\theta^{(l,i)}}}\bigr)
+\le
+C\,NM\,c^2\norm E_F^2 ,
+\]
+so by Pinsker the total variation stays below a fixed level as soon as
+$NMc^2\le c''$. Assouad then gives
+\[
+\mathfrak R\ \ge\ c\,K_n\,c^2 ,
+\]
+where $K_n\asymp2^nn^{d-1}$ by Lemma \ref{lem:levelcount}, the anisotropy cap
+costing only the constant $c_\beta$;
+and $K_nc^2\asymp R^22^{-2nm}=:\varepsilon^2$ by the choice of $c$. The
+constraint $NMc^2\le c''$ reads, with $c^2\asymp R^2K_n^{-1}2^{-2nm}$,
+\[
+NM\,R^2\,2^{-2nm}\ \le\ c''\,K_n\ \asymp\ 2^nn^{d-1},
+\]
+which is the same condition a Fano argument would impose. Choose $n$ to be the
+largest integer satisfying it. Then
+$2^{n(2m+1)}n^{d-1}\asymp NMR^2$, hence
+$n=\frac{\log(NM)}{2m+1}\bigl(1+o(1)\bigr)$ and
+\[
+2^{-2nm}
+\asymp\left(\frac{NMR^2}{n^{d-1}}\right)^{-\frac{2m}{2m+1}} .
+\]
+Therefore
+$\varepsilon^2\asymp R^22^{-2nm}\asymp R^{\frac2{2m+1}}(NM)^{-\frac{2m}{2m+1}}n^{\frac{2m(d-1)}{2m+1}}$,
+and substituting $n\asymp\log(NM)$ gives the statement.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}[\textnormal{[proved]} Matching, and the residual logarithmic gap]
+\label{cor:matching}
+Combining Theorem \ref{thm:lower} with lock L3, in any admissible regime of
+that lock,
+\begin{gather*}
+c\,(NM)^{-\frac{2m}{2m+1}}\bigl(\log(NM)\bigr)^{\frac{2m(d-1)}{2m+1}}
+\ \le\
+\mathfrak R\bigl(\Sigmamix^m\bigr)\\
+\ \le\
+C\,(NM)^{-\frac{2m}{2m+1}}\bigl(\log(NM)\bigr)^{\frac{2(m+1)(d-1)}{2m+1}} .
+\end{gather*}
+The polynomial orders agree. The logarithmic exponents differ by
+\[
+\frac{2(d-1)}{2m+1},
+\]
+which decreases in $m$ and vanishes in dimension one.
+\end{corollary}
+
+\begin{remark}[\textnormal{[proved]} The packing is of optimal order]
+\label{rem:optimalpacking}
+The exponent obtained here is not an artefact of the particular bumps. For the
+mixed-smoothness scale the entropy numbers satisfy
+$\varepsilon_k\asymp k^{-m}(\log k)^{m(d-1)}$ in the Hilbert case, by
+Temlyakov \cite[eq.\ (1.2)]{temlyakov_2016}, where that order is attributed to
+Smolyak for $q=p=2$ and extended by Belinskii; equivalently
+$\log N(\epsilon)\asymp\epsilon^{-1/m}(\log(1/\epsilon))^{d-1}$. Feeding this
+into the Fano calculus returns exactly the exponent of Theorem
+\ref{thm:lower}, so the explicit family of Definition \ref{def:family}
+realizes the optimal packing order. We construct it explicitly rather than
+invoke the entropy result, because the latter is stated for the periodic
+classes $\mathbf W^r_{q,\alpha}$ on the torus, not for $S_2^mW(Q)$.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} The gap is on the upper-bound side]
+\label{rem:whosegap}
+The exponent $\frac{2m(d-1)}{2m+1}$ of Theorem \ref{thm:lower} is the one the
+programme conjectured. The excess in the upper bound comes from lock L2,
+where the sparse-grid hat interpolant achieves
+$M^{-m}(\log M)^{(m+1)(d-1)}$ whereas the optimal $n$-term approximation in
+the mixed scale achieves $M^{-m}(\log M)^{m(d-1)}$; this was already recorded
+there. Closing the gap therefore means improving the realization in lock L2,
+not the packing here.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} There is no intrinsic discretization floor]
+\label{rem:nodelta}
+By Lemma \ref{lem:klgauss} the step size $\Delta$ cancels exactly in the
+divergence between two one-step transition laws: at the level of the frozen
+Gaussian, observing more finely does not degrade the information per
+observation. Consequently the lower bound of Theorem \ref{thm:lower} carries
+no term in $\Delta$.
+
+The term $+\Delta^2$ appearing in the original target of the programme is
+therefore not informational. It is an artefact of the order-one pseudo-label,
+and lock L3 already shows that a Richardson pseudo-label of order $k$ replaces
+it by $\Delta^{2k}$, which the regime conditions make negligible. The target
+should be restated without a discretization term, the role of $\Delta$ being
+confined to the regime window.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} How regime-free the lower bound is, exactly]
+\label{rem:regimefree}
+The packing of Section 2 does not see the observation scheme, and the
+divergence of Proposition \ref{prop:kl} involves $N$ and $M$ only through
+their product, so no balance between $N$ and $M$ enters through those two
+ingredients. The previous version concluded from this that the lower bound is
+regime-free. That conclusion was premature, and the present analysis says
+exactly where a regime condition does enter and how weak it is.
+
+It enters through one term and one only, the remainder
+$\Delta\norm{\nabla\psi_{l,i}}^2_{L_2}$ of Lemma \ref{lem:fisher}, and it is
+the condition \eqref{regimecond}, $\Delta\le4^{-\beta n}$: the step must be
+short enough that the diffusion does not cross the oscillations of the
+perturbing wavelet within one step. With the anisotropy cap of Definition
+\ref{def:family} it reads $\gamma\ge\frac{2\beta}{2m+1-2\beta}$ for
+$M\asymp N^\gamma$, which for $\beta$ close to $1/d$ is
+$\gamma\gtrsim\frac2{d(2m+1)-2}$ and is strictly weaker than every condition of
+lock L3; see Corollary \ref{cor:capregime}. Outside it the lower bound still
+holds, in the degraded form recorded in Theorem \ref{thm:lower}.
+
+Whether the condition is an artefact is a well-posed question with a clear
+expected answer. When $\sqrt\Delta$ exceeds the oscillation scale of
+$\psi_{l,i}$, the one step information should be governed by the \emph{average}
+of $\psi_{l,i}$ along the path, which for an oscillating wavelet is far smaller
+than $\psi_{l,i}$ itself; the truth is therefore better than
+$\norm{\psi_{l,i}}^2_{L_2}$, not worse. The remainder above is the cost of a
+proof that does not exploit that cancellation, and removing it requires an
+argument at second order in the oscillation, which is not attempted here.
+\end{remark}
+
+\section{Gaps}
+
+\begin{remark}[\textnormal{[proved]} Routes that do not work, and why]
+\label{rem:deadends}
+Six routes were examined and rejected, four before Lemma \ref{lem:fisher} was
+proved and two in the course of proving it. They are recorded so that they are
+not attempted again.
+
+\emph{Lamperti.} In dimension one the log-likelihood ratio is explicit after
+$S(x)=\int^x\!du/\sigma(u)$, which is how \cite{ella_mintsa_2024} proceeds. No
+such transform exists for $d\ge2$, where reducing $\sigma$ to the identity
+would amount to flattening a Riemannian metric. The scalar argument, and with
+it Gobet \cite{gobet_2002}, must therefore not be quoted here;
+\cite{gobet_2001} is the multidimensional replacement.
+
+\emph{Coupling on the bump.} Since $a$ and $\tilde a$ differ only on
+$B=\operatorname{supp}\psi_{l,i}$, driving both diffusions with the same
+Brownian motion makes them agree up to the hitting time of $B$, whence
+$\mathrm{TV}\bigl(p_a(\Delta,x,\cdot),p_{\tilde a}(\Delta,x,\cdot)\bigr)\le\PP_x(\tau_B\le\Delta)$.
+This is correct but far too lossy at the level of the full data: the total
+variation between $\PP_{a_\theta}$ and $\PP_{a_{\theta^{(l,i)}}}$ is then
+bounded by the probability that \emph{some} of the $N$ paths meets $B$, which
+for a ball of radius $\rho$ in $d\ge3$ is of order $N\rho^{d-2}$ and is not
+small in any regime where estimation is possible. Hitting $B$ does not mean
+the two laws differ appreciably there, and the bound discards exactly that.
+
+\emph{Naive Duhamel.} The exact first-order representation
+\begin{multline*}
+p_{\tilde a}(\Delta,x,y)-p_a(\Delta,x,y)\\
+=\int_0^\Delta\!\!\int p_a(s,x,z)\,
+\tfrac12\Tr\bigl[(\tilde a-a)(z)\nabla_z^2p_{\tilde a}(\Delta-s,z,y)\bigr]\,dz\,ds
+\end{multline*}
+holds, but the second-derivative estimate
+$\int\norm{\nabla_z^2p(t,z,y)}dy\le Ct^{-1}$ makes the $s$-integral divergent
+at $s=\Delta$. One integration by parts in $z$ moves a derivative onto
+$\psi_{l,i}$ and restores integrability, at the price of a factor
+$\norm{\nabla\psi_{l,i}}_\infty\asymp2^{|l|_1/2}2^{\max_jl_j}$, which is
+precisely the factor the frozen-Gaussian heuristic says should not be there.
+Recovering the correct order requires the cancellation that the full
+parametrix iteration provides, not a single Duhamel step.
+
+\emph{Girsanov.} Unavailable: laws of diffusions with different diffusion
+coefficients are mutually singular in continuous time, which is why the
+discrete structure is essential and why the problem is genuinely about the
+one-step transition density.
+
+\emph{Aronson's two sided bound alone.} It is verified, and it is not enough.
+The proof of Lemma \ref{lem:fisher} divides quantities controlled from above by
+the density itself, since $\mathcal I_\Delta(x)=\int D(x,y)^2/p(\Delta,x,y)dy$
+and the bridge is the only device that keeps that ratio finite. With Aronson's
+constants the upper and lower Gaussians are $g_{\alpha_2}$ and $g_{\alpha_1}$
+with $\alpha_1<\alpha_2$ unrelated, and the ratio $g_{\alpha_2}/g_{\alpha_1}$
+grows like $e^{\gamma|w|^2/u}$ with $\gamma>0$ fixed, which no available
+Gaussian tail can absorb. The same obstruction reappears at the comparison
+$p(s,x,y)/p(\Delta,x,y)$ for $s\in[\Delta/2,\Delta]$, where the true ratio is
+bounded by a constant but the crude one is not. Sharpening the exponents
+towards their frozen values does not repair it either: the sharp upper exponent
+is $1/(2\Lambda)$ and the sharp lower one $1/(2\lambda)$, and they differ
+unless $\lambda=\Lambda$. What repairs it is a two sided bound whose two
+exponents carry the \emph{same} function of $(z,y)$, namely the Riemannian
+distance $\mathsf d(z,y)$ of $\bar a^{-1}$, which is Assumption
+\ref{hyp:kernel}; freezing both bounds at the matrix $\bar a(y)$ achieves that
+only for $|y-z|\lesssim\lambda/L_a$ and is false beyond, Remark
+\ref{rem:frozenglobalfails}. This is not a matter of care in the estimates but
+of which theorem one starts from.
+
+\emph{Convexity of the Fisher information under conditioning.} The Fisher
+information is convex, so writing the one step law as a mixture over a
+$t$-independent randomness bounds it by the average of the conditional
+informations. Conditioning on the driving Brownian path up to time $s$ gives
+the recursion
+$\mathcal I_\Delta(x)\le(1+\epsilon)\E[\mathcal I_{\Delta-s}(X_s)]+(1+\epsilon^{-1})
+\E[|\partial_tX_s|^2]/(\lambda(\Delta-s))$, the second term being the cost of a
+base point that moves with $t$. It is correct, it needs no kernel estimate at
+all, and it is useless: the derivative process satisfies
+$\E|\partial_tX_s|^2\asymp c^2\psi^2s$, so each halving of $\Delta$ costs an
+additive $c^2\psi^2$ and the iteration accumulates a factor $\log(1/\Delta)$ at
+best, on top of requiring a base case at small $\Delta$ that is the original
+problem. The obstruction is structural: the information in the whole path is
+infinite while the information in the endpoint is $O(1)$, so any argument that
+adds up along the path is lost before it starts. This is why the endpoint
+marginal must be attacked directly, and why kernel estimates are unavoidable.
+\end{remark}
+
+\begin{remark}[\textnormal{[proved]} Nothing is left assumed, and what the chain rests on]
+\label{rem:singleopen}
+Every statement in this note, and in the three preceding ones, is now either
+proved or is a hypothesis of the framework. The item that was open until the
+last revision was Assumption \ref{hyp:kernel}, and it is worth recording how it
+moved.
+
+It began as an information-theoretic statement about a one-parameter family of
+diffusion coefficients, for which the only reference was the asymptotic local
+asymptotic mixed normality theorem of Gobet \cite{gobet_2001}; turning an
+asymptotic statement into a uniform non-asymptotic one was the whole
+difficulty. Lemma \ref{lem:fisher} reduced it to three estimates on the heat
+kernel of a single uniformly elliptic operator with Lipschitz diffusion matrix
+and bounded drift, with no parameter, no wavelet and no statistics in them. One
+of the three was then found to be \emph{false} as stated, Remark
+\ref{rem:frozenglobalfails}, and was repaired by carrying the Riemannian
+distance of $\bar a^{-1}$ instead of the quadratic form frozen at $\bar a(y)$,
+which costs nothing in the proof of Lemma \ref{lem:fisher}. The other two were
+then deduced from it, Proposition \ref{prop:hk23}, and it was proved, Theorem
+\ref{thm:hk1}.
+
+Beyond the framework, the chain rests on four external results: Assouad's lemma
+in the form of \cite{tsybakov_2009}; Aronson's Theorem C
+\cite[p.~616]{aronson_1968}, verified on primary source; Levi's parametrix
+bound \cite[Chapter 1]{friedman_1964}, used only at the Gaussian scale; and the
+ultracontractivity bookkeeping of \cite{davies_1987}. [gap] The locators of the
+last one, and of the references used in Remark \ref{rem:frozenglobalfails},
+were recorded from the statements rather than read off the volumes; see Remark
+\ref{rem:kernelstatus}.
+
+Two further items are recorded honestly rather than closed. The remainder
+$\Delta\norm{\nabla\psi_{l,i}}^2_{L_2}$ of Lemma \ref{lem:fisher} is handled by
+the anisotropy cap and the regime condition \eqref{regimecond}, not removed;
+Remark \ref{rem:regimefree} says what removing it would require. And the
+restriction $m\ge2$ in Theorem \ref{thm:lower} is a hypothesis inherited from
+the Lipschitz constraint of the class, not a gap.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{ella_mintsa_2024}
+E.-M. Ella-Mintsa.
+\newblock Nonparametric estimation of the diffusion coefficient from
+i.i.d.\ S.D.E.\ paths.
+\newblock arXiv:2307.03960, 2024.
+
+\bibitem{gobet_2002}
+E.~Gobet.
+\newblock LAN property for ergodic diffusions with discrete observations.
+\newblock \emph{Annales de l'Institut Henri Poincar\'e (B) Probability and
+Statistics}, 38(5):711--737, 2002.
+
+\bibitem{gobet_2001}
+E.~Gobet.
+\newblock Local asymptotic mixed normality property for elliptic diffusion:
+a Malliavin calculus approach.
+\newblock \emph{Bernoulli}, 7(6):899--912, 2001.
+
+\bibitem{vybiral_2006}
+J.~Vyb\'iral.
+\newblock Function spaces with dominating mixed smoothness.
+\newblock \emph{Dissertationes Mathematicae}, 436:1--73, 2006.
+
+\bibitem{temlyakov_2016}
+V.~Temlyakov.
+\newblock On the entropy numbers of the mixed smoothness function classes.
+\newblock arXiv:1602.08712, 2016.
+
+\bibitem{tsybakov_2009}
+A.~B. Tsybakov.
+\newblock \emph{Introduction to Nonparametric Estimation}.
+\newblock Springer, New York, 2009.
+
+\bibitem{aronson_1968}
+D.~G. Aronson.
+\newblock Non-negative solutions of linear parabolic equations.
+\newblock \emph{Annali della Scuola Normale Superiore di Pisa, Classe di
+Scienze} (3), 22(4):607--694, 1968.
+
+\bibitem{friedman_1964}
+A.~Friedman.
+\newblock \emph{Partial Differential Equations of Parabolic Type}.
+\newblock Prentice-Hall, Englewood Cliffs, 1964.
+
+\bibitem{varadhan_1967}
+S.~R.~S. Varadhan.
+\newblock On the behavior of the fundamental solution of the heat equation with
+variable coefficients.
+\newblock \emph{Communications on Pure and Applied Mathematics},
+20:431--455, 1967.
+\newblock [locator not verified in session]
+
+\bibitem{davies_1987}
+E.~B. Davies.
+\newblock Explicit constants for Gaussian upper bounds on heat kernels.
+\newblock \emph{American Journal of Mathematics}, 109:319--333, 1987.
+\newblock [locator not verified in session]
+
+\bibitem{fabes_stroock_1986}
+E.~B. Fabes and D.~W. Stroock.
+\newblock A new proof of Moser's parabolic Harnack inequality using the old
+ideas of Nash.
+\newblock \emph{Archive for Rational Mechanics and Analysis},
+96:327--338, 1986.
+\newblock [locator not verified in session]
+
+\bibitem{norris_1997}
+J.~R. Norris.
+\newblock Heat kernel asymptotics and the distance function for measurable
+Riemannian metrics.
+\newblock \emph{Acta Mathematica}, 179:79--103, 1997.
+\newblock [locator not verified in session]
+
+\end{thebibliography}
+
+\end{document}

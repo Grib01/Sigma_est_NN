@@ -1,0 +1,168 @@
+\begin{thebibliography}{}
+
+\bibitem[A{\"i}t-Sahalia et~al., 2010]{AitSahaliaFanXiu2010}
+A{\"i}t-Sahalia, Y., Fan, J., and Xiu, D. (2010).
+\newblock High-frequency covariance estimates with noisy and asynchronous
+  financial data.
+\newblock {\em J. Amer. Statist. Assoc.}, 105(492):1504--1517.
+
+\bibitem[Andersen et~al., 2003]{AndersenEtAl2003}
+Andersen, T.~G., Bollerslev, T., Diebold, F.~X., and Labys, P. (2003).
+\newblock Modeling and forecasting realized volatility.
+\newblock {\em Econometrica}, 71(2):579--625.
+
+\bibitem[Bandi and Moloche, 2018]{BandiMoloche2018}
+Bandi, F.~M. and Moloche, G. (2018).
+\newblock On the functional estimation of multivariate diffusion processes.
+\newblock {\em Econometric Theory}, 34(4):896--946.
+
+\bibitem[Barndorff-Nielsen and Shephard, 2004]{BarndorffNielsenShephard2004}
+Barndorff-Nielsen, O.~E. and Shephard, N. (2004).
+\newblock Econometric analysis of realized covariation: High frequency based
+  covariance, regression, and correlation in financial economics.
+\newblock {\em Econometrica}, 72(3):885--925.
+
+\bibitem[Chandrasekhar, 1943]{Chandrasekhar1943}
+Chandrasekhar, S. (1943).
+\newblock Stochastic problems in physics and astronomy.
+\newblock {\em Rev. Mod. Phys.}, 15(1):1--89.
+
+\bibitem[Christensen et~al., 2010]{ChristensenKinnebrockPodolskij2010}
+Christensen, K., Kinnebrock, S., and Podolskij, M. (2010).
+\newblock Pre-averaging estimators of the ex-post covariance matrix in noisy
+  diffusion models with non-synchronous data.
+\newblock {\em J. Econometrics}, 159(1):116--133.
+
+\bibitem[Cox et~al., 1985]{CoxIngersollRoss1985}
+Cox, J.~C., Ingersoll, J. E.~J., and Ross, S.~A. (1985).
+\newblock A theory of the term structure of interest rates.
+\newblock {\em Econometrica}, 53(2):385--407.
+
+\bibitem[Denis et~al., 2024]{denis2024}
+Denis, C., Dion-Blanc, C., Ella-Mintsa, E., and Tran, V.~C. (2024).
+\newblock Nonparametric plug-in classifier for multiclass classification of
+  {S}.{D}.{E}. paths.
+\newblock {\em Scand. J. Stat.}, 51(3):1103--1160.
+
+\bibitem[Dohnal, 1987]{Dohnal1987}
+Dohnal, G. (1987).
+\newblock On estimating the diffusion coefficient.
+\newblock {\em J. Appl. Probab.}, 24(1):105--114.
+
+\bibitem[Ella-Mintsa, 2024]{EllaMintsa2024}
+Ella-Mintsa, E. (2024).
+\newblock Nonparametric estimation of the diffusion coefficient from i.i.d.
+  {SDE} paths.
+\newblock {\em Stat. Inference Stoch. Process.}, 27(3):585--640.
+
+\bibitem[Fisher, 1937]{Fisher1937}
+Fisher, R.~A. (1937).
+\newblock The wave of advance of advantageous genes.
+\newblock {\em Ann. Eugenics}, 7(4):355--369.
+
+\bibitem[Florens-Zmirou, 1993]{FlorensZmirou1993}
+Florens-Zmirou, D. (1993).
+\newblock On estimating the diffusion coefficient from discrete observations.
+\newblock {\em J. Appl. Probab.}, 30(4):790--804.
+
+\bibitem[Genon-Catalot, 1990]{GenonCatalot1990}
+Genon-Catalot, V. (1990).
+\newblock Maximum contrast estimation for diffusion processes from discrete
+  observations.
+\newblock {\em Statistics}, 21(1):99--116.
+
+\bibitem[Hayashi and Yoshida, 2005]{HayashiYoshida2005}
+Hayashi, T. and Yoshida, N. (2005).
+\newblock On covariance estimation of non-synchronously observed diffusion
+  processes.
+\newblock {\em Bernoulli}, 11(2):359--379.
+
+\bibitem[Ho et~al., 2020]{HoEtAl2020}
+Ho, J., Jain, A., and Abbeel, P. (2020).
+\newblock Denoising diffusion probabilistic models.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~33, pages 6840--6851.
+
+\bibitem[Hoffmann, 1999]{Hoffmann1999Lp}
+Hoffmann, M. (1999).
+\newblock {$L_p$} estimation of the diffusion coefficient.
+\newblock {\em Bernoulli}, 5(3):447--481.
+
+\bibitem[Kalman and Bucy, 1961]{KalmanBucy1961}
+Kalman, R.~E. and Bucy, R.~S. (1961).
+\newblock New results in linear filtering and prediction theory.
+\newblock {\em J. Basic Eng.}, 83(1):95--108.
+
+\bibitem[Karatzas and Shreve, 1991]{karatzas1991brownian}
+Karatzas, I. and Shreve, S.~E. (1991).
+\newblock {\em Brownian Motion and Stochastic Calculus}.
+\newblock Springer, New York, NY, 2nd edition.
+
+\bibitem[Kessler, 1997]{Kessler1997}
+Kessler, M. (1997).
+\newblock Estimation of an ergodic diffusion from discrete observations.
+\newblock {\em Scand. J. Stat.}, 24(2):211--229.
+
+\bibitem[Kramers, 1940]{Kramers1940}
+Kramers, H.~A. (1940).
+\newblock Brownian motion in a field of force and the diffusion model of
+  chemical reactions.
+\newblock {\em Physica}, 7:284--304.
+
+\bibitem[Kushner, 1967]{Kushner1967}
+Kushner, H.~J. (1967).
+\newblock {\em Stochastic Stability and Control}.
+\newblock Academic Press, New York, NY.
+
+\bibitem[Merton, 1973]{Merton1973}
+Merton, R.~C. (1973).
+\newblock Theory of rational option pricing.
+\newblock {\em Bell J. Econ. Manag. Sci.}, 4(1):141--183.
+
+\bibitem[Ohn and Kim, 2019]{OhnandKim}
+Ohn, I. and Kim, Y. (2019).
+\newblock Smooth function approximation by deep neural networks with general
+  activation functions.
+\newblock {\em Entropy}, 21(7):627.
+
+\bibitem[Pouliquen et~al., 2025]{PouliquenMassiasVayer2025}
+Pouliquen, C., Massias, M., and Vayer, T. (2025).
+\newblock Schur's positive-definite network: Deep learning in the {SPD} cone
+  with structure.
+\newblock International Conference on Learning Representations.
+
+\bibitem[Song et~al., 2021]{SongEtAl2021}
+Song, Y., Sohl-Dickstein, J., Kingma, D.~P., Kumar, A., Ermon, S., and Poole,
+  B. (2021).
+\newblock Score-based generative modeling through stochastic differential
+  equations.
+\newblock International Conference on Learning Representations.
+
+\bibitem[Turing, 1952]{Turing1952}
+Turing, A.~M. (1952).
+\newblock The chemical basis of morphogenesis.
+\newblock {\em Philos. Trans. R. Soc. Lond. Ser. B Biol. Sci.},
+  237(641):37--72.
+
+\bibitem[Vasicek, 1977]{Vasicek1977}
+Vasicek, O. (1977).
+\newblock An equilibrium characterization of the term structure.
+\newblock {\em J. Financ. Econ.}, 5(2):177--188.
+
+\bibitem[Zhang, 2005]{zhang2005schur}
+Zhang, F., editor (2005).
+\newblock {\em The Schur Complement and Its Applications}.
+\newblock Springer, New York, NY.
+
+\bibitem[Zhang et~al., 2005]{ZhangMyklandAitSahalia2005}
+Zhang, L., Mykland, P.~A., and A{\"i}t-Sahalia, Y. (2005).
+\newblock A tale of two time scales: Determining integrated volatility with
+  noisy high-frequency data.
+\newblock {\em J. Amer. Statist. Assoc.}, 100(472):1394--1411.
+
+\bibitem[Zhao et~al., 2025]{ZhaoLiuHoffmann2025}
+Zhao, Y., Liu, Y., and Hoffmann, M. (2025).
+\newblock Drift estimation for diffusion processes using neural networks based
+  on discretely observed independent paths.
+
+\end{thebibliography}

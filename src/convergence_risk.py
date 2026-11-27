@@ -370,7 +370,7 @@ def _write_overlay_outputs(
     return figure_path, summary_path
 
 
-def _config_key(row: dict[str, str]) -> tuple[str, str, str, str, str, str]:
+def _config_key(row: dict[str, str]) -> tuple[str, ...]:
     non_config_fields = {
         "d",
         "n_train_paths",
@@ -382,6 +382,8 @@ def _config_key(row: dict[str, str]) -> tuple[str, str, str, str, str, str]:
         "valid_label_mse_mean",
         "test_label_mse_mean",
         "best_epoch_mean",
+        "active_parameter_count",
+        "total_parameter_count",
         "checkpoint_path",
         "seed_offset",
         "seed",
@@ -409,6 +411,8 @@ def _config_field_values(row: dict[str, str]) -> dict[str, str]:
         "valid_label_mse_mean",
         "test_label_mse_mean",
         "best_epoch_mean",
+        "active_parameter_count",
+        "total_parameter_count",
         "checkpoint_path",
         "seed_offset",
         "seed",
@@ -514,6 +518,8 @@ def _summarize_seed_config_rows(
         "n_valid_paths": exemplar.get("n_valid_paths", ""),
         "n_test_paths": exemplar.get("n_test_paths", ""),
         **config_fields,
+        "active_parameter_count": exemplar.get("active_parameter_count", ""),
+        "total_parameter_count": exemplar.get("total_parameter_count", ""),
         "n_success": str(len(valid_true_values)),
         "valid_true_mse_mean": str(float(np.mean(np.asarray(valid_true_values, dtype=np.float64)))),
         "test_true_mse_mean": ""

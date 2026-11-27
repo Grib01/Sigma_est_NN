@@ -1,0 +1,1051 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\softplus}{softplus}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sd}{\mathbb S^d}
+\newcommand{\Spp}{\mathbb S_{++}}
+\newcommand{\stab}{\varepsilon_{\rm stab}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sigmamix}{\Sigma_{\rm mix}}
+
+\title{Complete proof of the inverse SPD decoder stability in mixed Sobolev spaces}
+\author{}
+\date{September 11, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+
+\begin{definition}[\textnormal{[definition]} Mixed Sobolev space on a box]
+Let
+$$
+Q=\prod_{j=1}^d[\ell_j,u_j]
+$$
+be a fixed non-degenerate box. For $m\in\N$, set
+$$
+S_2^mW(Q)
+=
+\left\{
+f\in L_2(Q):
+D^\alpha f\in L_2(Q)
+\text{ for all }\alpha\in\{0,\ldots,m\}^d
+\right\},
+$$
+with norm
+$$
+\norm{f}_{m,2,Q}^2
+=
+\sum_{\alpha\in\{0,\ldots,m\}^d}
+\norm{D^\alpha f}_{L_2(Q)}^2 .
+$$
+This norm is equivalent to the restriction quotient norm used for
+$S_2^mW(Q)$.
+\end{definition}
+
+\begin{assumption}[\textnormal{[assumption]} Coefficient class and margins]
+Let $m\in\N$, $m\ge1$. Fix
+$$
+R>0,\qquad 0<\lambda<\Lambda<\infty,\qquad
+0<\stab<\lambda,\qquad \kappa>0,
+$$
+and set
+$$
+\zeta=(1+\kappa)(\Lambda-\lambda).
+$$
+Let $a:Q\to\Spp^d$ be symmetric and satisfy
+$$
+\norm{a}_{S_2^mW(Q;\mathbb S^d)}\le R,
+\qquad
+\lambda I_d\preceq a(x)\preceq\Lambda I_d,
+\qquad x\in Q,
+$$
+where
+$$
+\norm{a}_{S_2^mW(Q;\mathbb S^d)}^2
+=
+\sum_{1\le i\le j\le d}\norm{a_{ij}}_{S_2^mW(Q)}^2 .
+$$
+Equivalently, in the notation of the main paper,
+$$
+a\in\Sigmamix^m(Q;R,\lambda,\Lambda,L_a).
+$$
+The Lipschitz bound $L_a$ belongs to the statistical coefficient class but is
+not used in this geometric lemma.
+\end{assumption}
+
+\paragraph{\textnormal{[definition]} Latent dimension.}
+Throughout this note,
+$$
+p_d=d(d+1)/2.
+$$
+\paragraph{\textnormal{[assumption]} Global decoder convention.}
+We assume $\mathcal A$ has already been fixed by the global SPD decoder in
+Definition \texttt{def:decoder-map} of the project framework. No local
+definition of $\mathcal A$ is introduced here. We only use the notation
+attached to the global definition: for a latent input
+$h=(\alpha_1,\ldots,\alpha_d,\xi_2,\ldots,\xi_d)$, the recursive scalar,
+off-diagonal, and block outputs are denoted by
+$\boldsymbol v_k(h)$, $\boldsymbol u_k(h)$, and $\boldsymbol A_k(h)$. The
+boldface scalar $\boldsymbol v_k(h)$ is the scalar $v_k$ from the global
+definition, written in boldface here only to distinguish decoder output from
+the Schur complement $v_k=c_k-q_k$ of the target matrix.
+
+\begin{theorem}[\textnormal{[proved]} Inverse decoder stability in $S_2^mW$]
+There exists a constant
+$$
+C_{\rm inv}
+=
+C_{\rm inv}(d,m,Q,R,\lambda,\Lambda,L_a,\stab,\kappa)
+$$
+such that every
+$$
+a\in\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)
+$$
+has a unique latent inverse
+$$
+h_a=\mathcal A^{-1}(a)
+$$
+for the global decoder, and
+$$
+h_a\in S_2^mW(Q;\R^{p_d}),
+\qquad
+\norm{h_a}_{S_2^mW(Q;\R^{p_d})}\le C_{\rm inv}.
+$$
+\end{theorem}
+
+\section{Mixed calculus lemmas}
+
+\begin{lemma}[\textnormal{[cited/proved]} Norm equivalence on a box]
+The derivative norm $\norm{\cdot}_{m,2,Q}$ is equivalent to the usual
+restriction norm of $S_2^mW(Q)$, with constants depending only on $d,m,Q$.
+\end{lemma}
+
+\begin{proof}
+Nguyen--Sickel \cite[Lemma 3.15]{nguyen_sickel_2017} prove the statement on
+$[0,1]^d$: with $\Omega=[0,1]^d$ and the quotient norm of their Definition
+3.14, that lemma identifies $S_p^mW(\Omega)$ with the set of $f\in L_p(\Omega)$
+such that $\sum_{|\alpha|_\infty\le m}\norm{D^\alpha f}_{L_p(\Omega)}<\infty$,
+which is the asserted equivalence. (Verified against the source.) It remains only to check that replacing the unit cube by the
+fixed box $Q$ changes constants but not the space.
+
+Set
+$$
+L_j=u_j-\ell_j>0,\qquad
+T(y)=\bigl(\ell_j+L_jy_j\bigr)_{j=1}^d,
+\qquad y\in[0,1]^d.
+$$
+If $f$ is defined on $Q$ and $g=f\circ T$, then, for every
+$\alpha\in\{0,\ldots,m\}^d$,
+$$
+D_y^\alpha g(y)
+=
+\left(\prod_{j=1}^dL_j^{\alpha_j}\right)(D_x^\alpha f)(T(y)).
+$$
+Changing variables gives
+$$
+\norm{D_y^\alpha g}_{L_2([0,1]^d)}^2
+=
+\left(\prod_{j=1}^dL_j^{2\alpha_j-1}\right)
+\norm{D_x^\alpha f}_{L_2(Q)}^2 .
+$$
+The set of multi-indices is finite. Since each $L_j$ is fixed, positive, and
+finite, the last display implies two-sided estimates
+$$
+c(d,m,Q)\norm{f}_{m,2,Q}
+\le
+\norm{f\circ T}_{m,2,[0,1]^d}
+\le
+C(d,m,Q)\norm{f}_{m,2,Q}.
+$$
+Applying Nguyen--Sickel's unit-cube equivalence to $g=f\circ T$ and then
+pulling back by $T^{-1}$ proves the claimed equivalence on $Q$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Mixed Sobolev embedding with saturated variables]
+For $\beta\in\{0,\ldots,m\}^d$, let
+$$
+J(\beta)=\{j:\beta_j=m\}.
+$$
+Then
+$$
+\norm{D^\beta f}_{L_2(x_{J(\beta)};L_\infty(x_{J(\beta)^c}))}
+\le
+C_{\rm emb}(d,m,Q)\norm{f}_{S_2^mW(Q)}.
+$$
+In particular, $S_2^mW(Q)\hookrightarrow C(\overline Q)$.
+\end{lemma}
+
+\begin{proof}
+First assume $f\in C^\infty(\overline Q)$; the general case follows by
+density in the norm of Lemma 1. We use the following standard
+one-dimensional estimate. If $I$ is a bounded interval and $E$ is a Hilbert
+space, then
+$$
+H^1(I_j;E)\hookrightarrow L_\infty(I_j;E)
+$$
+more explicitly
+$$
+\norm{w}_{L_\infty(I;E)}
+\le
+C_I\bigl(\norm{w}_{L_2(I;E)}+\norm{\partial_tw}_{L_2(I;E)}\bigr).
+$$
+This follows from the fundamental theorem of calculus applied to
+$\norm{w(t)}_E^2$ and the Cauchy--Schwarz inequality.
+
+List the non-saturated variables as
+$$
+J(\beta)^c=\{j_1,\ldots,j_r\}.
+$$
+For $j_\nu\notin J(\beta)$ we have $\beta_{j_\nu}\le m-1$, hence every
+mixed derivative
+$$
+D^{\beta+\gamma}f,\qquad
+\gamma\in\{0,1\}^{J(\beta)^c},
+$$
+is still among the derivatives defining $S_2^mW(Q)$. Apply the Hilbert-valued
+embedding first in $x_{j_1}$, then in $x_{j_2}$, and so on. At the $\nu$-th
+step the Hilbert space $E$ is the $L_2$ space in all variables not yet placed
+in $L_\infty$, in particular in the saturated variables $x_{J(\beta)}$. The
+iteration gives
+$$
+\norm{D^\beta f}_{L_2(x_{J(\beta)};L_\infty(x_{J(\beta)^c}))}
+\le
+C(d,m,Q)
+\sum_{\gamma\in\{0,1\}^{J(\beta)^c}}
+\norm{D^{\beta+\gamma}f}_{L_2(Q)}.
+$$
+The right-hand side is bounded by
+$C_{\rm emb}(d,m,Q)\norm{f}_{S_2^mW(Q)}$.
+
+For nonsmooth $f$, choose smooth $f_n\to f$ in $S_2^mW(Q)$. The displayed
+estimate shows that $D^\beta f_n$ is Cauchy in the mixed norm on the left,
+so the estimate passes to $f$ by completeness.
+
+Taking $\beta=0$ gives uniform convergence of smooth approximants whenever
+they converge in $S_2^mW(Q)$. Therefore each $f\in S_2^mW(Q)$ has a
+representative that is the uniform limit of continuous functions on
+\(\overline Q\), hence belongs to $C(\overline Q)$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Product lemma]
+Let $r\ge1$, $\alpha\in\{0,\ldots,m\}^d$, and
+$\beta^1,\ldots,\beta^r\in\{0,\ldots,m\}^d$ satisfy
+$$
+\beta^1+\cdots+\beta^r=\alpha .
+$$
+Then, for $f_1,\ldots,f_r\in S_2^mW(Q)$,
+$$
+\norm{\prod_{\ell=1}^rD^{\beta^\ell}f_\ell}_{L_2(Q)}
+\le
+C_{\rm prod}(d,m,Q,r)
+\prod_{\ell=1}^r\norm{f_\ell}_{S_2^mW(Q)}.
+$$
+\end{lemma}
+
+\begin{proof}
+Again start with smooth functions; density and continuity then give the
+general case. For each coordinate $j$, at most one index $\ell$ can satisfy
+$\beta^\ell_j=m$, because
+$$
+\sum_{\ell=1}^r\beta^\ell_j=\alpha_j\le m.
+$$
+Thus the sets
+$$
+J_\ell:=J(\beta^\ell)
+$$
+are pairwise disjoint. Put
+$$
+J_0=\{1,\ldots,d\}\setminus\bigcup_{\ell=1}^rJ_\ell .
+$$
+By Lemma 2,
+$$
+\norm{D^{\beta^\ell}f_\ell}
+_{L_2(x_{J_\ell};L_\infty(x_{J_\ell^c}))}
+\le
+C\norm{f_\ell}_{S_2^mW(Q)} .
+$$
+
+We spell out the mixed Holder step. Since the $J_\ell$ are disjoint, each
+coordinate belongs to at most one $J_\ell$. Integrate
+$$
+\prod_{\ell=1}^r|D^{\beta^\ell}f_\ell(x)|^2
+$$
+first over the variables in $J_1$. The first factor is measured in $L_2$ in
+those variables; every other factor is measured in $L_\infty$ in those same
+variables. Then integrate over variables in $J_2$, and continue. Variables
+belonging to no $J_\ell$ are $L_\infty$ variables for every factor and only
+contribute the finite volume of the corresponding side of $Q$. Fubini and
+Holder therefore give the explicit estimate
+$$
+\int_Q\prod_{\ell=1}^r|D^{\beta^\ell}f_\ell(x)|^2\,dx
+\le
+|Q_{J_0}|\prod_{\ell=1}^r
+\norm{D^{\beta^\ell}f_\ell}
+_{L_2(x_{J_\ell};L_\infty(x_{J_\ell^c}))}^2 .
+$$
+Here
+$$
+Q_{J_0}:=\prod_{j\in J_0}[\ell_j,u_j],
+\qquad
+|Q_\varnothing|:=1.
+$$
+Combining this with the previous estimate proves the inequality for smooth
+functions. If $f_{\ell,n}\to f_\ell$ in $S_2^mW(Q)$, the same inequality
+applied multilinearly to differences shows that the products converge in
+$L_2(Q)$. Indeed, for two smooth $r$-tuples
+$(f_1,\ldots,f_r)$ and $(g_1,\ldots,g_r)$, the telescoping identity
+$$
+\prod_{\ell=1}^rD^{\beta^\ell}f_\ell
+-
+\prod_{\ell=1}^rD^{\beta^\ell}g_\ell
+=
+\sum_{j=1}^r
+\left(\prod_{\ell<j}D^{\beta^\ell}f_\ell\right)
+D^{\beta^j}(f_j-g_j)
+\left(\prod_{\ell>j}D^{\beta^\ell}g_\ell\right)
+$$
+holds pointwise. Applying the already proved product estimate to each
+summand gives
+$$
+\begin{aligned}
+\left\|
+\prod_{\ell=1}^rD^{\beta^\ell}f_\ell
+-
+\prod_{\ell=1}^rD^{\beta^\ell}g_\ell
+\right\|_{L_2(Q)}
+\le{}&
+C
+\sum_{j=1}^r
+\norm{f_j-g_j}_{S_2^mW(Q)}
+\\
+&\times
+\prod_{\ell<j}\norm{f_\ell}_{S_2^mW(Q)}
+\prod_{\ell>j}\norm{g_\ell}_{S_2^mW(Q)}.
+\end{aligned}
+$$
+Taking smooth approximants for each $f_\ell$ proves convergence of the
+products and extends the estimate to all $f_\ell\in S_2^mW(Q)$.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved/cited]} Algebra property]
+For $f,g\in S_2^mW(Q)$,
+$$
+\norm{fg}_{S_2^mW(Q)}
+\le
+C_{\rm alg}(d,m,Q)
+\norm{f}_{S_2^mW(Q)}
+\norm{g}_{S_2^mW(Q)}.
+$$
+\end{corollary}
+
+\begin{proof}
+For $\alpha\in\{0,\ldots,m\}^d$, Leibniz' rule gives
+$$
+D^\alpha(fg)
+=
+\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+D^\beta f\,D^{\alpha-\beta}g.
+$$
+For every summand, the two derivative multi-indices add up to $\alpha$.
+Lemma 3 therefore yields
+$$
+\norm{D^\beta f\,D^{\alpha-\beta}g}_{L_2(Q)}
+\le
+C(d,m,Q)\norm{f}_{S_2^mW(Q)}\norm{g}_{S_2^mW(Q)}.
+$$
+There are only finitely many pairs $(\alpha,\beta)$, with number depending
+only on $d,m$. Summing over all pairs proves the estimate. This is consistent
+with Nguyen--Sickel \cite[Theorem 3.16(i)]{nguyen_sickel_2017}, which states
+that $S_p^mW(\Omega)$ is a multiplication algebra for $m\in\N$ and
+$1<p<\infty$ on $\Omega=[0,1]^d$. (Verified against the source.)
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Scalar mixed composition, CL-mix]
+Let $B>0$, let $I\subset\R$ be compact, let $U\subset\R$ be open with
+$I\Subset U$, and let $\phi\in C^{dm}(U)$. Choose
+$U_0$ compact with $I\Subset U_0\Subset U$. Then there is
+$$
+C=C\left(d,m,Q,B,I,U_0,
+\max_{0\le r\le dm}\norm{\phi^{(r)}}_{L_\infty(U_0)}\right)
+$$
+such that, if $f\in S_2^mW(Q)$, $\norm{f}_{S_2^mW(Q)}\le B$, and
+$f(Q)\subset I$, then
+$$
+\phi\circ f\in S_2^mW(Q),
+\qquad
+\norm{\phi\circ f}_{S_2^mW(Q)}\le C.
+$$
+\end{lemma}
+
+\begin{proof}
+Choose $U_0$ so that
+$$
+\operatorname{dist}(I,\R\setminus U_0)>0.
+$$
+By the restriction definition of $S_2^mW(Q)$, extend $f$ to some
+$F\in S_2^mW(\R^d)$. Standard mollification in $\R^d$, followed by
+restriction to $Q$, gives functions $f_n\in C^\infty(\overline Q)$ with
+$$
+f_n\to f\quad\text{in }S_2^mW(Q).
+$$
+Lemma 2 implies $f_n\to f$ uniformly on $\overline Q$. Since $f(Q)\subset I$
+and $I$ has positive distance from $\R\setminus U_0$, we have
+$f_n(Q)\subset U_0$ for all large $n$. Discarding finitely many terms, assume
+this holds for every $n$.
+
+Let $\alpha\in\{0,\ldots,m\}^d$. If $|\alpha|_1=0$, then
+$\phi(f_n)$ is bounded in $L_2(Q)$ by
+$|Q|^{1/2}\norm{\phi}_{L_\infty(U_0)}$. Suppose now that
+$|\alpha|_1\ge1$. Since $\alpha_j\le m$ for every $j$, one has
+$|\alpha|_1\le dm$. The multi-index Faa di Bruno formula gives
+$$
+D^\alpha(\phi\circ f_n)
+=
+\sum_{r=1}^{|\alpha|_1}\phi^{(r)}(f_n)
+\sum_{\substack{\beta^1+\cdots+\beta^r=\alpha\\|\beta^\ell|_1\ge1}}
+c_{\alpha,\beta}
+\prod_{\ell=1}^rD^{\beta^\ell}f_n .
+$$
+Here each $\beta^\ell$ is a nonzero multi-index, each component of
+$\beta^\ell$ is bounded by the corresponding component of $\alpha$, and the
+number of admissible tuples is finite with dependence only on $d,m$. Since
+$f_n(Q)\subset U_0$,
+$$
+\norm{\phi^{(r)}(f_n)}_{L_\infty(Q)}
+\le
+\norm{\phi^{(r)}}_{L_\infty(U_0)},
+\qquad 0\le r\le dm.
+$$
+For every product term, Lemma 3 applies because
+$$
+\beta^1+\cdots+\beta^r=\alpha\le(m,\ldots,m).
+$$
+Thus
+$$
+\norm{D^\alpha(\phi\circ f_n)}_{L_2(Q)}
+\le
+C(d,m,Q,B)
+\max_{0\le r\le dm}\norm{\phi^{(r)}}_{L_\infty(U_0)}.
+$$
+Summing over the finitely many $\alpha$ gives the asserted uniform
+$S_2^mW(Q)$ bound for $\phi(f_n)$.
+
+It remains to identify the limit. For each $r\le dm$, uniform convergence
+$f_n\to f$ and uniform continuity of $\phi^{(r)}$ on $U_0$ imply
+$$
+\phi^{(r)}(f_n)\to\phi^{(r)}(f)
+\quad\text{in }L_\infty(Q),\qquad 0\le r\le dm.
+$$
+Also, the product map in Lemma 3 is continuous and multilinear from
+$(S_2^mW(Q))^r$ into $L_2(Q)$. More explicitly, write
+$g_{\ell,n}=D^{\beta^\ell}f_n$ and $g_\ell=D^{\beta^\ell}f$. The telescoping
+identity
+$$
+\prod_{\ell=1}^rg_{\ell,n}-\prod_{\ell=1}^rg_\ell
+=
+\sum_{j=1}^r
+\left(\prod_{\ell<j}g_{\ell,n}\right)
+(g_{j,n}-g_j)
+\left(\prod_{\ell>j}g_\ell\right)
+$$
+reduces convergence of the product to the product estimate of Lemma 3
+applied to each summand. Consequently
+$$
+\prod_{\ell=1}^rD^{\beta^\ell}f_n
+\to
+\prod_{\ell=1}^rD^{\beta^\ell}f
+\quad\text{in }L_2(Q).
+$$
+Multiplying by the $L_\infty$-convergent coefficient
+$\phi^{(r)}(f_n)$, each Faa di Bruno summand converges in $L_2(Q)$ to the
+corresponding summand with $f$.
+
+Since $\phi(f_n)\to\phi(f)$ uniformly, hence in $L_2(Q)$, and
+$D^\alpha(\phi(f_n))$ has an $L_2$ limit for each $\alpha$, the closedness of
+weak differentiation identifies that limit with $D^\alpha(\phi(f))$. Thus
+$\phi\circ f\in S_2^mW(Q)$ and the same uniform estimate passes to the limit.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} Inverse-closedness]
+If $h\in S_2^mW(Q)$, $\norm{h}_{S_2^mW(Q)}\le B$, and
+$$
+0<c\le h(x)\le C_0<\infty,\qquad x\in Q,
+$$
+then
+$$
+h^{-1}\in S_2^mW(Q),
+\qquad
+\norm{h^{-1}}_{S_2^mW(Q)}
+\le C(d,m,Q,B,c,C_0).
+$$
+\end{corollary}
+
+\begin{proof}
+Choose, for instance,
+$$
+c_-=\frac c2,
+\qquad
+C_+=C_0+1,
+\qquad
+U=(c_-,C_+),
+\qquad
+I=[c,C_0].
+$$
+Then $I\Subset U$ and the pointwise bounds give $h(Q)\subset I$. On $U$ the
+function $\phi(t)=1/t$ is $C^\infty$. For $0\le r\le dm$,
+$$
+\phi^{(r)}(t)=(-1)^r r!\,t^{-r-1},
+$$
+so
+$$
+\norm{\phi^{(r)}}_{L_\infty([c_-,C_+])}
+\le
+r!\,c_-^{-r-1}.
+$$
+These bounds depend only on $c,d,m$. Lemma 5 applied to
+$f=h$ and $\phi(t)=1/t$ therefore gives the stated estimate, with the
+additional dependence on $B,Q,C_0$ coming from the hypotheses of Lemma 5.
+The pointwise lower bound $h\ge c$ is exactly what keeps the composition away
+from the pole at $0$.
+\end{proof}
+
+\section{Schur recursion using the global decoder}
+
+\begin{lemma}[\textnormal{[proved]} Uniform Schur margin]
+Let
+$$
+M=
+\begin{pmatrix}
+G & u\\
+u^\top & c
+\end{pmatrix}
+\in\Spp^k,
+\qquad
+G\in\Spp^{k-1},
+\qquad
+q=u^\top G^{-1}u,
+\qquad
+v=c-q .
+$$
+If
+$$
+\lambda I_k\preceq M\preceq \Lambda I_k,
+$$
+then
+$$
+v\ge\lambda,\qquad v\le c\le\Lambda,\qquad
+0\le q\le\Lambda-\lambda<\zeta,
+$$
+and
+$$
+1-\frac{q}{\zeta}\ge\frac{\kappa}{1+\kappa}.
+$$
+\end{lemma}
+
+\begin{proof}
+Since $G\succ0$,
+$$
+q=u^\top G^{-1}u\ge0.
+$$
+To lower-bound the Schur complement, fix $y\in\R$ and test the quadratic
+form of $M$ at
+$$
+z=(-G^{-1}uy,y)\in\R^k.
+$$
+Then
+$$
+z^\top Mz
+=
+y^2u^\top G^{-1}u
+-2y^2u^\top G^{-1}u
++y^2c
+=
+y^2v.
+$$
+The lower ellipticity bound gives
+$$
+y^2v=z^\top Mz\ge\lambda |z|^2\ge\lambda y^2,
+$$
+so $v\ge\lambda$. The upper ellipticity bound tested at $e_k$ gives
+$c=e_k^\top Me_k\le\Lambda$. Hence
+$$
+q=c-v\le\Lambda-\lambda.
+$$
+Also $v=c-q\le c\le\Lambda$. Since $\kappa>0$, one has
+$\Lambda-\lambda<\zeta$, so $q<\zeta$.
+Since $\zeta=(1+\kappa)(\Lambda-\lambda)$,
+$$
+1-\frac{q}{\zeta}
+\ge
+1-\frac{\Lambda-\lambda}{(1+\kappa)(\Lambda-\lambda)}
+=
+\frac{\kappa}{1+\kappa}.
+$$
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+Write $X=S_2^mW(Q)$. For $k=1,\ldots,d$, let $A_k(x)$ be the leading
+$k\times k$ principal block of $a(x)$. For $k\ge2$, write
+$$
+A_k=
+\begin{pmatrix}
+A_{k-1} & u_k\\
+u_k^\top & c_k
+\end{pmatrix}.
+$$
+Since
+$$
+\lambda I_d\preceq a(x)\preceq \Lambda I_d,
+$$
+every principal block satisfies
+$$
+\lambda I_k\preceq A_k(x)\preceq \Lambda I_k.
+$$
+Indeed, this is the restriction of the quadratic form to the first $k$
+coordinates.
+
+We prove by induction the following stronger assertion. For every $k$, the
+latent coordinates
+$$
+\alpha_1,\ldots,\alpha_k,\xi_2,\ldots,\xi_k
+$$
+needed to reconstruct $A_k$ belong to $X$, with bounds depending only on the
+fixed parameters, and the entries of $A_k^{-1}$ also belong to $X$ with such
+bounds.
+In this proof, $A_k,u_k,c_k,q_k,v_k$ without boldface always refer to the
+target matrix $a$. The boldface symbols
+$\boldsymbol A_k,\boldsymbol u_k$ are reserved for the blocks produced by
+the decoder from the latent vector being constructed.
+
+For $k=1$, define
+$$
+\alpha_1(x)
+=
+\log\!\left(\exp(a_{11}(x)-\stab)-1\right).
+$$
+This formula is forced by the scalar decoder relation
+$$
+\boldsymbol v_1(h_a)=\stab+\softplus(\alpha_1)=a_{11}.
+$$
+Indeed, for any $y>0$,
+$$
+\softplus\bigl(\log(e^y-1)\bigr)
+=
+\log\bigl(1+e^{\log(e^y-1)}\bigr)
+=
+\log(e^y)
+=y.
+$$
+Because $\lambda\le a_{11}\le\Lambda$ and $\stab<\lambda$, the argument
+$a_{11}-\stab$ lies in the compact interval
+$$
+[\lambda-\stab,\Lambda-\stab]\Subset(0,\infty).
+$$
+The constant function $\stab$ belongs to $X$ because $Q$ is bounded; hence
+$a_{11}-\stab\in X$, with a bound depending only on $R,\stab,Q$. Apply
+Lemma 5 to
+$$
+f=a_{11}-\stab,
+\qquad
+\phi(t)=\log(e^t-1),
+\qquad
+I=[\lambda-\stab,\Lambda-\stab].
+$$
+The function $\phi$ is smooth on a fixed neighborhood of $I$, since
+$I$ is separated from the singular endpoint $0$. Therefore
+$\alpha_1=\phi(a_{11}-\stab)\in X$ with a uniform bound. Also $a_{11}\in X$
+and
+$$
+\lambda\le a_{11}(x)\le\Lambda.
+$$
+Corollary 6 applied to $h=a_{11}$ gives $A_1^{-1}=a_{11}^{-1}\in X$ with a
+uniform bound. Thus the induction starts at $k=1$.
+
+Assume now that $2\le k\le d$ and that the induction assertion is true at
+level $k-1$.
+
+First control $A_{k-1}^{-1}$. The entries of $\operatorname{adj}(A_{k-1})$
+and $\det(A_{k-1})$ are finite polynomials in the entries of $A_{k-1}$.
+Indeed, $\det(A_{k-1})$ is a finite sum of products of $k-1$ entries, and
+each cofactor is a finite sum of products of at most $k-2$ entries. Repeated
+use of Corollary 4 therefore puts all these polynomials in $X$, with bounds
+depending only on $d,m,Q,R$. Pointwise, the eigenvalues of $A_{k-1}(x)$ lie
+in $[\lambda,\Lambda]$, hence
+$$
+\lambda^{k-1}\le\det(A_{k-1})(x)\le\Lambda^{k-1}.
+$$
+Corollary 6 yields $1/\det(A_{k-1})\in X$ with a uniform bound. Hence
+$$
+A_{k-1}^{-1}
+=
+\frac{\operatorname{adj}(A_{k-1})}{\det(A_{k-1})}
+$$
+has entries in $X$, again with a uniform bound. This closes the inverse-block
+part of the induction.
+
+Next define
+$$
+q_k=u_k^\top A_{k-1}^{-1}u_k,
+\qquad
+v_k=c_k-q_k.
+$$
+The vector $u_k$ and the scalar $c_k$ are entries of $a$, hence belong to
+$X$. In coordinates,
+$$
+q_k
+=
+\sum_{i,j=1}^{k-1}u_{k,i}(A_{k-1}^{-1})_{ij}u_{k,j}.
+$$
+This is a finite sum of triple products of elements of $X$. Corollary 4 and
+the already established control of $A_{k-1}^{-1}$ imply
+$$
+q_k\in X,\qquad v_k\in X,
+$$
+with uniform bounds. Lemma 7 gives
+$$
+\lambda\le v_k\le\Lambda,
+\qquad
+0\le q_k\le\Lambda-\lambda<\zeta.
+$$
+
+Define the latent diagonal coordinate by
+$$
+\alpha_k
+=
+\log\!\left(\exp(v_k-\stab)-1\right).
+$$
+The same scalar identity used at $k=1$ gives
+$$
+\boldsymbol v_k(h_a)=\stab+\softplus(\alpha_k)=v_k.
+$$
+Since
+$$
+v_k-\stab\in[\lambda-\stab,\Lambda-\stab]\Subset(0,\infty),
+$$
+and constants belong to $X$, we have $v_k-\stab\in X$. Apply Lemma 5 to
+$$
+f=v_k-\stab,
+\qquad
+\phi(t)=\log(e^t-1),
+\qquad
+I=[\lambda-\stab,\Lambda-\stab].
+$$
+This gives $\alpha_k=\phi(v_k-\stab)\in X$ with a uniform bound. The
+constant is uniform because the interval $[\lambda-\stab,\Lambda-\stab]$ is
+fixed and separated from the singular point $0$ of $t\mapsto\log(e^t-1)$.
+
+The choice of the latent off-diagonal coordinate is dictated by the
+off-diagonal rule in the global decoder. If a tentative latent vector
+produces
+$$
+\widetilde q_k
+=
+\xi_k^\top A_{k-1}^{-1}\xi_k,
+$$
+then the global definition gives
+$$
+\boldsymbol u_k(h_a)
+=
+\xi_k\left(1+\frac{\widetilde q_k}{\zeta}\right)^{-1/2}.
+$$
+If the decoder is to reproduce the target off-diagonal block $u_k$, then
+the resulting Schur quadratic must satisfy
+$$
+q_k
+=
+u_k^\top A_{k-1}^{-1}u_k
+=
+\frac{\widetilde q_k}{1+\widetilde q_k/\zeta}.
+$$
+Solving this scalar equation gives
+$$
+\widetilde q_k
+=
+\frac{q_k}{1-q_k/\zeta}.
+$$
+Substituting this value into the vector relation forces
+$$
+\xi_k
+=
+u_k\left(1-\frac{q_k}{\zeta}\right)^{-1/2}.
+$$
+Thus the formula below is not an extra definition of $\mathcal A$; it is the
+inverse of the off-diagonal transformation already fixed in the global
+decoder.
+
+Define the inverse rescaled off-diagonal coordinate by
+$$
+\xi_k
+=
+u_k\left(1-\frac{q_k}{\zeta}\right)^{-1/2}.
+$$
+By Lemma 7,
+$$
+1-\frac{q_k}{\zeta}\in
+\left[\frac{\kappa}{1+\kappa},1\right].
+$$
+Lemma 5 applied to $\phi(t)=(1-t/\zeta)^{-1/2}$ on
+$[0,\Lambda-\lambda]$ gives
+$$
+\left(1-\frac{q_k}{\zeta}\right)^{-1/2}\in X
+$$
+with a uniform bound. Here the function $t\mapsto(1-t/\zeta)^{-1/2}$ is
+smooth on a fixed neighborhood of $[0,\Lambda-\lambda]$, because
+$\Lambda-\lambda<\zeta$. Corollary 4 then gives $\xi_k\in X^{k-1}$ with a
+uniform bound.
+
+The argument above also gives entries of $A_k^{-1}$ in $X$: apply the
+already proved inverse-block argument with $A_k$ in place of $A_{k-1}$. Its
+determinant is bounded between $\lambda^k$ and $\Lambda^k$, and its
+adjugate entries are polynomials in the entries of $A_k$. Hence the induction
+closes.
+
+The uniformity can be read as an explicit recursion. Let $B_k$ dominate the
+$X$-norms of all latent coordinates up to level $k$, all entries of $A_k$,
+and all entries of $A_k^{-1}$. At level $1$, $B_1$ is controlled by
+$R,\lambda,\Lambda,\stab$ through Corollary 6 and Lemma 5. If $B_{k-1}$ is
+known, then the adjugate and determinant bounds are polynomial functions of
+$B_{k-1}$ and $R$, while the reciprocal step uses only the fixed determinant
+margin $\lambda^{k-1}$. The $q_k$ and $v_k$ bounds are polynomial in
+$B_{k-1}$ and $R$. The two composition steps use only the fixed intervals
+$$
+[\lambda-\stab,\Lambda-\stab]
+\quad\text{and}\quad
+[0,\Lambda-\lambda],
+$$
+with separation margins $\lambda-\stab>0$ and $\zeta-(\Lambda-\lambda)>0$.
+Thus
+$$
+B_k\le \Phi_k(B_{k-1};d,m,Q,R,\lambda,\Lambda,\stab,\kappa)
+$$
+for a deterministic finite function $\Phi_k$. Since $k\le d$, iterating this
+recursion gives a bound independent of the particular coefficient $a$.
+
+This constructs
+$$
+h_a=(\alpha_1,\ldots,\alpha_d,\xi_2,\ldots,\xi_d)
+\in S_2^mW(Q;\R^{p_d})
+$$
+and the bound depends only on
+$$
+d,m,Q,R,\lambda,\Lambda,L_a,\stab,\kappa.
+$$
+In fact the proof does not use $L_a$; it is listed to match the notation of
+$\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)$.
+
+It remains to verify that this latent vector reconstructs $a$ and is unique.
+We verify reconstruction block by block. The base block satisfies
+$$
+\boldsymbol A_1(h_a)
+=
+[\boldsymbol v_1(h_a)]
+=
+[\stab+\softplus(\alpha_1)]
+=
+[a_{11}]
+=A_1.
+$$
+Assume that the decoder has already produced
+$$
+\boldsymbol A_{k-1}(h_a)=A_{k-1}.
+$$
+The decoder then computes
+$$
+\boldsymbol u_k(h_a)
+=
+\left(
+1+\frac{\xi_k^\top A_{k-1}^{-1}\xi_k}{\zeta}
+\right)^{-1/2}\xi_k.
+$$
+For the $\xi_k$ constructed above,
+$$
+\xi_k^\top A_{k-1}^{-1}\xi_k
+=
+\left(1-\frac{q_k}{\zeta}\right)^{-1}
+u_k^\top A_{k-1}^{-1}u_k
+=
+\frac{q_k}{1-q_k/\zeta}.
+$$
+Therefore
+$$
+\left(
+1+\frac{\xi_k^\top A_{k-1}^{-1}\xi_k}{\zeta}
+\right)^{-1/2}
+=
+\left(1-\frac{q_k}{\zeta}\right)^{1/2},
+$$
+because
+$$
+1+\frac{1}{\zeta}\frac{q_k}{1-q_k/\zeta}
+=
+\frac{1}{1-q_k/\zeta}.
+$$
+Multiplying by
+$$
+\xi_k=u_k\left(1-\frac{q_k}{\zeta}\right)^{-1/2}
+$$
+shows that $\boldsymbol u_k(h_a)=u_k$. Moreover,
+$$
+\boldsymbol v_k(h_a)=\stab+\softplus(\alpha_k)=v_k,
+$$
+and the decoded lower-right entry is
+$$
+\boldsymbol v_k(h_a)+\boldsymbol u_k(h_a)^\top A_{k-1}^{-1}\boldsymbol u_k(h_a)
+=
+v_k+u_k^\top A_{k-1}^{-1}u_k
+=
+v_k+q_k
+=c_k.
+$$
+Thus $\boldsymbol A_k(h_a)=A_k$. By induction over $k$, the decoder returns every
+principal block $A_k$, hence $\mathcal A(h_a)=a$.
+
+Uniqueness follows from the same formulas. The scalar map
+$\alpha\mapsto\stab+\softplus(\alpha)$ from $\R$ to $(\stab,\infty)$ is
+strictly increasing and bijective,
+because
+$$
+\begin{aligned}
+\frac{d}{d\alpha}\{\stab+\softplus(\alpha)\}
+&=
+\frac{e^\alpha}{1+e^\alpha}>0,\\
+\lim_{\alpha\to-\infty}\{\stab+\softplus(\alpha)\}
+&=\stab,\\
+\lim_{\alpha\to\infty}\{\stab+\softplus(\alpha)\}
+&=\infty.
+\end{aligned}
+$$
+For fixed $A_{k-1}$, the off-diagonal part of the global decoder uses the
+radial map
+$$
+\xi\mapsto
+\left(1+\frac{\xi^\top A_{k-1}^{-1}\xi}{\zeta}\right)^{-1/2}\xi
+$$
+This map is bijective from $\R^{k-1}$ onto
+$$
+\{u\in\R^{k-1}:u^\top A_{k-1}^{-1}u<\zeta\},
+$$
+with inverse
+$$
+u\mapsto u\left(1-\frac{u^\top A_{k-1}^{-1}u}{\zeta}\right)^{-1/2}.
+$$
+To see this, write $A_{k-1}^{-1/2}\xi=\eta$ and
+$A_{k-1}^{-1/2}u=w$. In these variables the map is
+$$
+\eta\mapsto\frac{\eta}{(1+|\eta|^2/\zeta)^{1/2}}.
+$$
+It preserves direction and sends radius $r\in[0,\infty)$ to
+$$
+\rho(r)=\frac{r}{(1+r^2/\zeta)^{1/2}}\in[0,\sqrt\zeta).
+$$
+The function $\rho$ is strictly increasing because
+$$
+\rho'(r)=(1+r^2/\zeta)^{-3/2}>0,
+$$
+and its inverse radius is
+$$
+r=\frac{\rho}{(1-\rho^2/\zeta)^{1/2}}.
+$$
+Returning to the original variables gives exactly the inverse displayed
+above.
+Lemma 7 ensures that the observed block satisfies
+$u_k^\top A_{k-1}^{-1}u_k=q_k\le\Lambda-\lambda<\zeta$. Thus each recursive
+coordinate is forced uniquely. This proves the theorem.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} Uniform latent $L_\infty$ bound]
+Under the assumptions of Theorem 1, define
+$$
+\norm{h}_{\infty,Q}
+:=
+\sup_{x\in Q}\norm{h(x)}_\infty,
+\qquad h:Q\to\R^{p_d}.
+$$
+Then
+$$
+\norm{h_a}_{\infty,Q}
+\le
+B_H^{\rm L1},
+\qquad
+B_H^{\rm L1}:=C_{\rm emb}(d,m,Q)C_{\rm inv}.
+$$
+Consequently, the latent network class in the main framework may be chosen
+with any
+$$
+B_H\ge B_H^{\rm L1}
+$$
+without excluding the inverse target $h_a$.
+\end{corollary}
+
+\begin{proof}
+Write
+$$
+h_a=(h_{a,1},\ldots,h_{a,p_d}).
+$$
+For each component, Lemma 2 with $\beta=0$ gives
+$$
+\norm{h_{a,\ell}}_{L_\infty(Q)}
+\le
+C_{\rm emb}(d,m,Q)\norm{h_{a,\ell}}_{S_2^mW(Q)}.
+$$
+The vector Sobolev norm dominates every component norm, hence Theorem 1
+implies
+$$
+\norm{h_{a,\ell}}_{L_\infty(Q)}
+\le
+C_{\rm emb}(d,m,Q)C_{\rm inv},
+\qquad \ell=1,\ldots,p_d.
+$$
+Taking the maximum over $\ell$ yields the displayed bound for
+$\norm{h_a}_{\infty,Q}$. This is exactly the sup-norm constraint used for
+latent networks in the project framework.
+\end{proof}
+
+\begin{remark}[\textnormal{[assumption]} Scope: integer smoothness]
+The proof above is complete for integer smoothness $s=m\in\N$, $m\ge1$, which
+is the entire range used by the programme: locks L2, L3 and L4 all work with
+an integer $m$, and lock L3 in addition requires $m\ge2k$ for an integer $k$.
+The statement is therefore not left incomplete; it is stated on the scale that
+is used.
+
+For the record, the corresponding statement on the fractional dominating mixed
+scale is not proved here, and would need a genuine mixed
+Nemytskij or inverse-closedness theorem for that scale, or a separate proof by
+differences. Nothing downstream depends on it.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{nguyen_sickel_2017}
+V.~K. Nguyen and W.~Sickel.
+\newblock Pointwise multipliers for Sobolev and Besov spaces of dominating
+mixed smoothness.
+\newblock \emph{Journal of Mathematical Analysis and Applications},
+452(1):62--90, 2017.
+\newblock arXiv:1608.03414, doi:10.1016/j.jmaa.2017.02.046.
+
+\bibitem{nguyen_sickel_ii_2017}
+V.~K. Nguyen and W.~Sickel.
+\newblock Pointwise multipliers for Besov spaces of dominating mixed
+smoothness -- II.
+\newblock \emph{Science China Mathematics}, 60:2241--2262, 2017.
+\newblock arXiv:1704.08938, doi:10.1007/s11425-017-9140-9.
+
+\end{thebibliography}
+
+\end{document}

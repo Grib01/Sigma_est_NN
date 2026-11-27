@@ -324,6 +324,16 @@ def result_to_summary(
             "min_delta": train_config.min_delta,
             "zeta": train_config.zeta,
             "eps": train_config.eps,
+            "activation": train_config.activation,
+            "weight_sparsity": train_config.weight_sparsity,
+            "mask_seed": train_config.mask_seed,
+            "model_seed": train_config.model_seed,
+            "active_parameter_count": (
+                None if result.train_artifacts is None else result.train_artifacts.active_parameter_count
+            ),
+            "total_parameter_count": (
+                None if result.train_artifacts is None else result.train_artifacts.total_parameter_count
+            ),
             "device": train_config.device,
             "amp_dtype": train_config.amp_dtype,
             "compile_model": train_config.compile_model,

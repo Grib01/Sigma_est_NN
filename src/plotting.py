@@ -39,12 +39,14 @@ CONVERGENCE_FIGSIZE = (5.15, 5.15)
 OVERLAY_CONVERGENCE_FIGSIZE = (8.2, 6.8)
 CONVERGENCE_X_TICKS = np.asarray([100.0, 200.0, 500.0, 1000.0, 2000.0, 5000.0], dtype=np.float64)
 CONVERGENCE_X_LIMITS_LINEAR = (0.0, 5200.0)
-CONVERGENCE_X_LIMITS_LOG = (70.0, 8000.0)
+CONVERGENCE_X_LIMITS_LOG = (85.0, 6500.0)
 CONVERGENCE_Y_LIMITS_LINEAR = (0.0, 0.75)
 CONVERGENCE_Y_LIMITS_LOG = (1.0e-3, 0.75)
 PREDICTION_1D_FIGSIZE = (5.8, 5.5)
 PREDICTION_1D_X_LIMITS = (-3.0, 3.0)
 PREDICTION_1D_LINEWIDTH = 2.2
+PREDICTION_2D_TICK_LABELSIZE = 22
+PREDICTION_2D_LEGEND_FONTSIZE = 30
 METHOD_LINESTYLES = {
     "nn": "--",
     "ridge": "-.",
@@ -67,6 +69,13 @@ def resolve_convergence_x_ticks(n_array: Array) -> Array:
     if _uses_default_convergence_grid(n_array):
         return CONVERGENCE_X_TICKS
     return np.unique(np.asarray(n_array, dtype=np.float64))
+
+
+def _format_compact_count_tick(value: float) -> str:
+    value_int = int(round(float(value)))
+    if value_int >= 1000 and value_int % 1000 == 0:
+        return f"{value_int // 1000}k"
+    return str(value_int)
 
 
 def resolve_convergence_x_limits(n_array: Array, *, log_x: bool) -> tuple[float, float]:
@@ -139,10 +148,40 @@ def _style_prediction_axis_1d(ax, *, n_series: int) -> None:
     )
 
 
-def _add_prediction_legend_2d(fig, legend_entries: list[tuple[str, str]]) -> None:
+def _style_prediction_axis_2d(
+    ax,
+    *,
+    tick_labelsize: float = PREDICTION_2D_TICK_LABELSIZE,
+    show_tick_labels: bool = True,
+) -> None:
+    ax.grid(False)
+    ax.tick_params(axis="both", which="major", labelsize=tick_labelsize, pad=2)
+    ax.tick_params(axis="z", which="major", labelsize=tick_labelsize, pad=2)
+    for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+        axis.pane.fill = False
+        axis.pane.set_facecolor((1.0, 1.0, 1.0, 0.0))
+        axis.pane.set_edgecolor((1.0, 1.0, 1.0, 0.0))
+        axis.line.set_color("black")
+        axis._axinfo["grid"]["linewidth"] = 0.0
+        axis._axinfo["grid"]["color"] = (1.0, 1.0, 1.0, 0.0)
+        if not show_tick_labels:
+            for label in axis.get_ticklabels():
+                label.set_visible(False)
+            axis.offsetText.set_visible(False)
+
+
+def _add_prediction_legend_2d(
+    fig,
+    legend_entries: list[tuple[str, str]],
+    *,
+    fontsize: float | None = None,
+) -> None:
     from matplotlib.patches import Patch
 
     handles = [Patch(facecolor=color, edgecolor="none", label=label) for label, color in legend_entries]
+    legend_kwargs = {}
+    if fontsize is not None:
+        legend_kwargs["fontsize"] = fontsize
     fig.legend(
         handles=handles,
         loc="upper center",
@@ -155,6 +194,7 @@ def _add_prediction_legend_2d(fig, legend_entries: list[tuple[str, str]]) -> Non
         columnspacing=1.1,
         handlelength=1.6,
         bbox_to_anchor=(0.5, 0.985),
+        **legend_kwargs,
     )
 
 
@@ -361,11 +401,12 @@ def plot_prediction_2d_multi(
     plt = ensure_matplotlib()
     entries = [(0, 0)]
     method_names = list(pred_tensors_by_method)
-    fig = plt.figure(figsize=(6.8 * len(method_names), 5.8), constrained_layout=True)
+    fig = plt.figure(figsize=(6.8 * len(method_names), 6.2), constrained_layout=True)
     n_columns = len(method_names)
     _add_prediction_legend_2d(
         fig,
         [("True", TRUE_COLOR)] + [(method_labels[method_name], method_colors[method_name]) for method_name in method_names],
+        fontsize=PREDICTION_2D_LEGEND_FONTSIZE,
     )
 
     for method_index, method_name in enumerate(method_names):
@@ -397,7 +438,7 @@ def plot_prediction_2d_multi(
                 antialiased=True,
             )
             ax.view_init(elev=28, azim=-45)
-            ax.grid(False)
+            _style_prediction_axis_2d(ax, show_tick_labels=False)
 
     _save_figure(fig, save_path)
     plt.close(fig)
@@ -725,21 +766,37 @@ def plot_convergence_grid(
         raise ValueError("At least one dimension is required.")
 
     dimensions = sorted(data_by_dimension)
+    legend_axis = None
     if len(dimensions) == 3:
-        n_rows, n_cols = 1, 3
+        fig = plt.figure(
+            figsize=(figsize_per_axis[0] * 2.2, figsize_per_axis[1] * 2.55),
+            constrained_layout=True,
+        )
+        grid = fig.add_gridspec(4, 4, height_ratios=[1.0, 0.16, 1.0, 0.32])
+        plot_axes = [
+            fig.add_subplot(grid[0, 0:2]),
+            fig.add_subplot(grid[0, 2:4]),
+            fig.add_subplot(grid[2, 1:3]),
+        ]
+        if legend_dimension in dimensions:
+            legend_axis = fig.add_subplot(grid[3, :])
+            legend_axis.axis("off")
+        unused_axes = []
     else:
         n_rows = int(np.ceil(len(dimensions) / 2.0))
         n_cols = 2 if len(dimensions) > 1 else 1
-    fig, axes = plt.subplots(
-        n_rows,
-        n_cols,
-        figsize=(figsize_per_axis[0] * n_cols, figsize_per_axis[1] * n_rows),
-        constrained_layout=True,
-        squeeze=False,
-    )
+        fig, axes = plt.subplots(
+            n_rows,
+            n_cols,
+            figsize=(figsize_per_axis[0] * n_cols, figsize_per_axis[1] * n_rows),
+            constrained_layout=True,
+            squeeze=False,
+        )
+        plot_axes = list(axes.flat[: len(dimensions)])
+        unused_axes = list(axes.flat[len(dimensions) :])
     legend_handles_by_label: dict[str, object] = {}
 
-    for ax, d in zip(axes.flat, dimensions):
+    for ax, d in zip(plot_axes, dimensions):
         curves = data_by_dimension[d]
         all_points = [point for points in curves.values() for point in points]
         if not all_points:
@@ -792,8 +849,12 @@ def plot_convergence_grid(
         if show_grid:
             ax.set_axisbelow(True)
             ax.grid(True, which="major", color=REFERENCE_BAND_COLOR, linewidth=1.35, alpha=0.85)
-        ax.set_xticks(resolve_convergence_x_ticks(ref_n))
-        ax.get_xaxis().set_major_formatter(plt.matplotlib.ticker.ScalarFormatter())
+        x_ticks = resolve_convergence_x_ticks(ref_n)
+        ax.set_xticks(x_ticks)
+        if tick_labelsize is not None and tick_labelsize >= 40:
+            ax.set_xticklabels([_format_compact_count_tick(tick) for tick in x_ticks])
+        else:
+            ax.get_xaxis().set_major_formatter(plt.matplotlib.ticker.ScalarFormatter())
         ax.xaxis.set_minor_locator(NullLocator())
         ax.yaxis.set_minor_locator(NullLocator())
         ax.set_title(f"Dimension $d={d}$", fontsize=title_fontsize)
@@ -808,6 +869,14 @@ def plot_convergence_grid(
         if legend_dimension is None or d == legend_dimension:
             if legend_dimension is None:
                 ax.legend(fontsize=legend_fontsize, loc="best")
+            elif legend_axis is not None:
+                legend_axis.legend(
+                    list(legend_handles_by_label.values()),
+                    list(legend_handles_by_label),
+                    fontsize=legend_fontsize,
+                    loc="center",
+                    ncol=2,
+                )
             else:
                 ax.legend(
                     list(legend_handles_by_label.values()),
@@ -816,7 +885,7 @@ def plot_convergence_grid(
                     loc="best",
                 )
 
-    for ax in axes.flat[len(dimensions) :]:
+    for ax in unused_axes:
         ax.set_visible(False)
 
     save_figure(fig, save_path)
@@ -939,7 +1008,7 @@ SEED_SELECTION_FIELDS = {
     "kernel": "valid_true_mse",
 }
 CONFIG_FIELDS = {
-    "nn": ("hidden_dims", "lr", "weight_decay", "batch_size", "zeta", "eps"),
+    "nn": ("hidden_dims", "activation", "weight_sparsity", "lr", "weight_decay", "batch_size", "zeta", "eps"),
     "ridge": (
         "interval_radius",
         "interval_radius_rule",
@@ -1005,6 +1074,30 @@ def normalize_hidden_dims(value: str) -> str:
     return ",".join(part.strip() for part in str(value).split(",") if part.strip())
 
 
+def normalize_activation_value(value: str) -> str:
+    normalized = str(value).strip().lower()
+    if normalized not in {"tanh", "relu"}:
+        raise ValueError(f"Unsupported activation: {value}")
+    return normalized
+
+
+def parse_sparsity_value(value: float | str) -> float:
+    token = str(value).strip()
+    if token.endswith("%"):
+        parsed = float(token[:-1].strip()) / 100.0
+    else:
+        parsed = float(token)
+        if parsed > 1.0:
+            parsed /= 100.0
+    if parsed < 0.0 or parsed >= 1.0:
+        raise ValueError(f"weight_sparsity must be in [0, 1), got {value!r}.")
+    return parsed
+
+
+def normalize_sparsity(value: float | str) -> str:
+    return normalize_float(parse_sparsity_value(value))
+
+
 def parse_methods(raw: str, *, d: int) -> list[str]:
     requested = []
     seen: set[str] = set()
@@ -1049,6 +1142,8 @@ def method_config_key(method: str, row: dict[str, str]) -> tuple[str, ...]:
     if method == "nn":
         return (
             normalize_hidden_dims(row["hidden_dims"]),
+            normalize_activation_value(row.get("activation") or "tanh"),
+            normalize_sparsity(row.get("weight_sparsity") or 0.0),
             normalize_float(row["lr"]),
             normalize_float(row["weight_decay"]),
             str(int(float(row["batch_size"]))),
@@ -1301,6 +1396,7 @@ def load_nn_prediction_numpy(checkpoint_path: Path, *, grid: np.ndarray) -> tupl
         train_config = metadata["train_config"]
         zeta = float(train_config["zeta"])
         eps = float(train_config["eps"])
+        activation = normalize_activation_value(train_config.get("activation") or "tanh")
         x_mean = np.asarray(payload["x_mean"], dtype=np.float64)
         x_std = np.asarray(payload["x_std"], dtype=np.float64)
         x = (np.asarray(grid, dtype=np.float64) - x_mean) / x_std
@@ -1311,27 +1407,35 @@ def load_nn_prediction_numpy(checkpoint_path: Path, *, grid: np.ndarray) -> tupl
             for index, name in enumerate(param_names)
         }
 
+    def linear(name: str, features: np.ndarray) -> np.ndarray:
+        weight = params[f"{name}.weight"]
+        mask = params.get(f"{name}.weight_mask")
+        if mask is not None:
+            weight = weight * mask
+        return features @ weight.T + params[f"{name}.bias"]
+
+    def activate(values: np.ndarray) -> np.ndarray:
+        if activation == "tanh":
+            return np.tanh(values)
+        if activation == "relu":
+            return np.maximum(values, 0.0)
+        raise ValueError(f"Unsupported activation: {activation}")
+
     with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
         features = x
         layer_index = 0
         while f"backbone.layers.{layer_index}.weight" in params:
-            weight = params[f"backbone.layers.{layer_index}.weight"]
-            bias = params[f"backbone.layers.{layer_index}.bias"]
-            features = np.tanh(features @ weight.T + bias)
+            features = activate(linear(f"backbone.layers.{layer_index}", features))
             layer_index += 2
 
         batch_size = features.shape[0]
-        v1 = softplus(features @ params["v_heads.0.weight"].T + params["v_heads.0.bias"]).reshape(batch_size, 1, 1) + eps
+        v1 = softplus(linear("v_heads.0", features)).reshape(batch_size, 1, 1) + eps
         a = v1
         w = 1.0 / v1
 
         for size in range(2, d + 1):
-            u_raw = (features @ params[f"u_heads.{size - 2}.weight"].T + params[f"u_heads.{size - 2}.bias"]).reshape(
-                batch_size, size - 1, 1
-            )
-            v = softplus(features @ params[f"v_heads.{size - 1}.weight"].T + params[f"v_heads.{size - 1}.bias"]).reshape(
-                batch_size, 1, 1
-            ) + eps
+            u_raw = linear(f"u_heads.{size - 2}", features).reshape(batch_size, size - 1, 1)
+            v = softplus(linear(f"v_heads.{size - 1}", features)).reshape(batch_size, 1, 1) + eps
             wu_raw = np.matmul(w, u_raw)
             quad_raw = np.matmul(np.swapaxes(u_raw, 1, 2), wu_raw)
             quad_raw = np.maximum(quad_raw, 0.0)
@@ -2040,13 +2144,13 @@ def write_outputs(
         show_reference=show_reference,
         show_axis_labels=show_axis_labels,
         figsize_per_axis=OVERLAY_CONVERGENCE_FIGSIZE,
-        tick_labelsize=28,
-        legend_fontsize=21,
-        title_fontsize=32,
-        axis_linewidth=2.0,
-        tick_length=9.0,
-        curve_linewidth=3.8,
-        marker_size=8.8,
+        tick_labelsize=44,
+        legend_fontsize=44,
+        title_fontsize=56,
+        axis_linewidth=3.0,
+        tick_length=13.0,
+        curve_linewidth=4.6,
+        marker_size=10.6,
         show_grid=True,
         legend_dimension=legend_dimension,
     )

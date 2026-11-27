@@ -1,0 +1,23 @@
+use Cwd qw(abs_path);
+
+# Keep generated files together and make local templates/resources visible
+# when latexmk is launched from the paper root (for example, by an IDE).
+my $paper_root = abs_path('.');
+$aux_dir = "$paper_root/out";
+$out_dir = "$paper_root/out";
+
+sub prepend_search_path {
+    my ($name, @directories) = @_;
+    my $existing = $ENV{$name} // '';
+    $ENV{$name} = join(':', @directories, $existing);
+}
+
+my @paper_paths = (
+    $paper_root,
+    "$paper_root/AISTATS",
+    "$paper_root/Brouillon",
+);
+
+prepend_search_path('TEXINPUTS', @paper_paths);
+prepend_search_path('BIBINPUTS', @paper_paths);
+prepend_search_path('BSTINPUTS', @paper_paths);

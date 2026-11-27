@@ -6,10 +6,15 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-
-class Tanh(nn.Module):
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return torch.tanh(x)
+from .architecture import (
+    active_parameter_count as count_active_parameters,
+    make_activation,
+    make_linear,
+    make_mask_generator,
+    normalize_activation,
+    total_parameter_count as count_total_parameters,
+    validate_sparsity,
+)
 
 
 class LayerStack(nn.Module):
@@ -24,24 +29,77 @@ class LayerStack(nn.Module):
 
 
 class SchurComplementDiffusionNet(nn.Module):
-    """SpodNet-style network that guarantees SPD outputs by construction."""
+    """SpodNet-style network that guarantees SPD outputs by construction.
 
-    def __init__(self, d: int, hidden_dims: list[int], zeta: float | None = None, eps: float | None = None) -> None:
+    ``d`` is the output matrix dimension. ``input_dim`` defaults to ``d`` so the
+    original diffusion-estimation API remains unchanged, while downstream
+    conditional-covariance tasks may use a richer context vector.
+    """
+
+    def __init__(
+        self,
+        d: int,
+        hidden_dims: list[int],
+        zeta: float | None = None,
+        eps: float | None = None,
+        *,
+        input_dim: int | None = None,
+        activation: str = "tanh",
+        weight_sparsity: float = 0.0,
+        mask_seed: int | None = None,
+    ) -> None:
         super().__init__()
+        if d < 1:
+            raise ValueError("d must be positive.")
+        if input_dim is not None and input_dim < 1:
+            raise ValueError("input_dim must be positive when provided.")
+
         self.d = d
+        self.input_dim = d if input_dim is None else input_dim
         self.zeta = (1.0 / d) if zeta is None else zeta
         self.eps = (1e-4 if d <= 10 else 5e-2) if eps is None else eps
+        self.activation = normalize_activation(activation)
+        self.weight_sparsity = validate_sparsity(weight_sparsity)
+        self.mask_seed = mask_seed
+        mask_generator = make_mask_generator(self.weight_sparsity, mask_seed)
 
         layers = []
-        sizes = [d] + hidden_dims
+        sizes = [self.input_dim] + hidden_dims
         for in_dim, out_dim in zip(sizes[:-1], sizes[1:]):
-            layers.append(nn.Linear(in_dim, out_dim))
-            layers.append(Tanh())
+            layers.append(
+                make_linear(
+                    in_dim,
+                    out_dim,
+                    sparsity=self.weight_sparsity,
+                    mask_generator=mask_generator,
+                )
+            )
+            layers.append(make_activation(self.activation))
         self.backbone = LayerStack(layers)
 
-        feature_dim = hidden_dims[-1] if hidden_dims else d
-        self.v_heads = nn.ModuleList([nn.Linear(feature_dim, 1) for _ in range(d)])
-        self.u_heads = nn.ModuleList([nn.Linear(feature_dim, k) for k in range(1, d)])
+        feature_dim = hidden_dims[-1] if hidden_dims else self.input_dim
+        self.v_heads = nn.ModuleList(
+            [
+                make_linear(
+                    feature_dim,
+                    1,
+                    sparsity=self.weight_sparsity,
+                    mask_generator=mask_generator,
+                )
+                for _ in range(d)
+            ]
+        )
+        self.u_heads = nn.ModuleList(
+            [
+                make_linear(
+                    feature_dim,
+                    k,
+                    sparsity=self.weight_sparsity,
+                    mask_generator=mask_generator,
+                )
+                for k in range(1, d)
+            ]
+        )
 
     def _features(self, x: torch.Tensor) -> torch.Tensor:
         if len(self.backbone.layers) == 0:
@@ -96,3 +154,9 @@ class SchurComplementDiffusionNet(nn.Module):
                     w = 0.5 * (w + w.transpose(1, 2))
 
         return a
+
+    def active_parameter_count(self) -> int:
+        return count_active_parameters(self)
+
+    def total_parameter_count(self) -> int:
+        return count_total_parameters(self)

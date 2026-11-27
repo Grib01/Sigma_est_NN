@@ -1,0 +1,2621 @@
+%% Template for the submission to:
+%%   Bernoulli [BJ]
+%%
+%% Bernoulli manuscript. Please verify author e-mails, affiliations and
+%% funding information before submission.
+
+\documentclass[bj]{imsart}
+
+\usepackage{amssymb,mathtools}
+\usepackage{url}
+
+\startlocaldefs
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\softplus}{softplus}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator*{\argmin}{argmin}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sd}{\mathbb S^d}
+\newcommand{\Sdpp}{\mathbb S_{++}^d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\frob}[1]{\left\|#1\right\|_F}
+\newcommand{\inner}[2]{\left\langle #1,#2\right\rangle_F}
+\newcommand{\Mclass}{\mathcal M}
+\newcommand{\Fclass}{\mathcal F}
+\newcommand{\Sclass}{\Sigma}
+\newcommand{\stab}{\mathfrak c_{\mathrm{stab}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calL}{\mathcal L}
+\endlocaldefs
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Fully trained sparse neural networks are minimax optimal for a diffusion matrix with sparse structure}
+
+\begin{aug}
+\author[A]{\inits{M.}\fnms{Mathis}~\snm{Ribordy}\ead[label=e1]{mathis.ribordy@dauphine.psl.eu}}
+\author[A]{\inits{Y.}\fnms{Yating}~\snm{Liu}\ead[label=e2]{liu@ceremade.dauphine.fr}}
+\address[A]{CEREMADE, CNRS, Universit\'e Paris-Dauphine, PSL,
+Place du Mar\'echal de Lattre de Tassigny, 75775 Paris Cedex 16, France
+\printead[presep={,\ }]{e1,e2}}
+\end{aug}
+
+\begin{abstract}
+We estimate the diffusion matrix of a multidimensional diffusion from
+independent trajectories observed at high frequency. The matrix is written
+through a map that makes it positive definite by construction, and the latent
+coordinates are assumed to have sparse expansions in a system of spline
+prewavelets. On this class we determine the minimax rate of the excess risk.
+It is a power of the number of observations divided by its logarithm, and the
+exponent does not depend on the dimension. A sparse deep network with
+hyperbolic tangent activation, all of whose weights are trained by least
+squares, attains this rate. The logarithm is the price of locating the large
+coefficients, and every estimator pays it.
+\end{abstract}
+
+\begin{keyword}[class=MSC2020]
+\kwd[Primary ]{62G05}
+\kwd{62M05}
+\kwd[; secondary ]{62C20}
+\kwd{68T07}
+\end{keyword}
+
+\begin{keyword}
+\kwd{diffusion coefficient estimation}
+\kwd{high-frequency data}
+\kwd{minimax rates}
+\kwd{nonlinear approximation}
+\kwd{neural networks}
+\kwd{Schur complement}
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Estimating the local covariance structure of a diffusion is a basic problem of
+the statistics of stochastic processes. Let $X$ be a $d$-dimensional diffusion
+with drift $b$ and diffusion matrix $a_0=\sigma\sigma^\top$. From independent
+copies of $X$ observed on a fine time grid, we want to recover the map
+$x\mapsto a_0(x)$. The target is matrix valued, it lies in the cone of
+positive definite matrices, and it is observed only through short-time
+increments. Each of these three features leaves a trace in the analysis.
+
+This paper proves the following, in words. Suppose that the coefficient,
+written in suitable coordinates, is sparse: a small number of terms of a fixed
+system of functions describes it well, but the positions of those terms are not
+known. Then the best possible accuracy, uniformly over such coefficients, is
+determined up to two constants, and a sparse neural network fitted by least
+squares achieves it. With $N$ trajectories, $M$ labelled grid points on each, and
+sparsity of order $m$, the minimax excess risk is
+\[
+\mathfrak R\ \asymp\ R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}} ,
+\]
+with $R$ the radius of the class. The exponent does not depend on the
+dimension. The dimension enters through the constants and through one
+restriction on it, $d\le2m+1$.
+
+The logarithm in this formula is not a defect of the method. The class allows
+the important terms of the expansion to sit anywhere, at any resolution and at
+any position. Finding $S$ of them among a number of candidates that grows like a
+power of $NM$ costs $\log(NM)$ per term, and every estimator pays that cost; the
+lower bound of this paper is built on exactly this mechanism. The network pays
+the same cost for the same reason: each of its units can be placed anywhere, and
+the price of that freedom is the logarithm of its covering number.
+
+The estimator is a sparse deep network with activation $\tanh$, composed with a
+fixed map, the decoder, that turns a latent vector into a positive definite
+matrix. All the weights of the network are trained, and the sparsity pattern is
+free. The decoder is built from Schur complements; it is smooth, it is a
+bijection onto a neighbourhood of the elliptic matrices, and its inverse is
+explicit. The class of coefficients is described through the inverse decoder,
+so that positive definiteness costs nothing and the network approximates the
+latent coordinates directly.
+
+The scalar problem has a long history. Early high-frequency and nonparametric
+estimators include those of \cite{FlorensZmirou1993} and
+\cite{Hoffmann1999Lp}; contrast methods for discretely observed diffusions go
+back at least to \cite{GenonCatalot1990}; penalized projection methods were
+developed by \cite{ComteGenonCatalotRozenholc2007}; and the repeated-path
+setting considered here is close in spirit to \cite{EllaMintsa2024}. In several
+dimensions, functional estimation of the diffusion matrix is much less
+developed; it is studied by \cite{BandiMoloche2018}. Sparse networks as nonparametric
+estimators were analysed by \cite{SchmidtHieber2020}, whose complexity measure,
+the number of nonzero weights, is the one used here, and by
+\cite{suzuki_2019} on Besov spaces of mixed smoothness; both obtain rates up to
+logarithmic factors. Classes defined by the accuracy of approximation with $S$
+terms of a basis are the approximation classes of nonlinear approximation
+\citep{devore_1998}. In the Gaussian sequence model, the minimax risk over balls
+of $\ell_\tau$, $\tau<2$, determined by \cite{donoho_johnstone_1994}, carries a
+logarithmic factor of the same nature as ours. The class of this paper contains
+the balls of the Sobolev space of dominating mixed smoothness of order $m+1$ and
+of the H\"older space $C^{d(m+1)}$, and its sparsity condition is a weak form of
+membership in the Besov space of dominating mixed smoothness $S^m_{\tau,\tau}B$,
+$\tau=2/(2m+1)$, the mixed counterpart of the spaces that govern nonlinear
+approximation (Proposition \ref{prop:examples} and Remark \ref{rem:besov}).
+
+What is new here is an exact minimax rate for a fully trained network in a
+diffusion model. Three results carry it. Theorem \ref{thm:approximation}
+approximates every coefficient of the class by a decoded network with
+$O(S)$ nonzero weights, to the accuracy $RS^{-m}$, with derivatives of order
+$m-1$ bounded. Theorem \ref{thm:population} is an oracle inequality for the
+least squares estimator over the network class. Its noise term is governed by
+the number $NM$ of labels, because the centred labels form a martingale
+difference sequence along each trajectory. Its design term is governed by the
+number $N$ of trajectories, because grid points of one trajectory remain
+dependent over a fixed horizon. Theorem \ref{thm:lower} is an
+information-theoretic lower bound, obtained from Fano's lemma over sparse
+families of hypotheses; its analytic input is a bound on the $\chi^2$ divergence
+of one observed increment, in which the sampling step cancels.
+
+The restriction $d\le2m+1$ comes from the design term. A sparse network may
+contain narrow bumps, and only the bound on its derivatives of order $m-1$
+prevents them from spoiling the comparison between the empirical and the
+population norms. That comparison is sublinear, and it is negligible against
+the rate exactly when $d\le2m+1$. The lower bound holds in every dimension
+$d\ge2$, and the oracle inequality in every dimension $d\ge3$.
+
+Section \ref{sec:notation} fixes the notation. Section \ref{sec:model}
+describes the model, the decoder, the prewavelet system and the class of
+coefficients. Section \ref{sec:estimator} defines the estimator. Section
+\ref{sec:main} states the main result. Sections \ref{sec:upper} and
+\ref{sec:lower} prove the upper and the lower bound, and Section
+\ref{sec:discussion} discusses the limits of the analysis. All proofs are in
+Appendix \ref{app:proofs}.
+
+\section{Notation}
+\label{sec:notation}
+
+\emph{Matrices and norms.} The sets of symmetric and of symmetric positive
+definite $d\times d$ matrices are $\Sd$ and $\Sdpp$, and $\preceq$ is the Loewner
+order. For matrices of equal size, $\inner AB=\Tr(A^\top B)$ and
+$\frob A^2=\inner AA$. The operator norm is $\norm A_{\mathrm{op}}$, and the
+number of free entries of a symmetric matrix is $p_d=d(d+1)/2$. Euclidean
+norms of vectors are written $|\cdot|$. For a function $g$ with values in $\Sd$
+or $\R^{p_d}$ on a set $D$, $\norm g_{\infty,D}$ is the supremum of its pointwise
+norm, and $\norm g_{C^k(D)}=\max_{|\gamma|_1\le k}\norm{\partial^\gamma g}_{\infty,D}$.
+
+\emph{Domain and multi-indices.} The coefficient is estimated on a fixed box
+$Q=\prod_{r=1}^d[\underline q_r,\overline q_r]$. For $l\in\N_0^d$ we write
+$|l|_1=\sum_rl_r$, $|l|_\infty=\max_rl_r$, and
+$\langle\gamma,l\rangle=\sum_r\gamma_rl_r$, and we put $\one=(1,\ldots,1)$.
+
+\emph{Probability.} The probability $\mathbf P$ is the one of the filtered space
+of Section \ref{sec:model}, under which $X$ solves \eqref{eq:sde} with the true
+coefficient $a_0$. When the coefficient varies, $\mathbf P_a$ is the law of the
+data under the coefficient $a$, and $\mathbf P_x$ the law of the solution started
+at $x$. The design measure $\PP$ and the empirical design measure $\widehat\PP$ are
+measures on $Q$; they enter only through the two norms of
+\eqref{eq:two-norms}.
+
+\emph{Constants.} The \emph{fixed quantities} are $d$, $m$, $T$, $Q$, $b$, the
+constants $c_\nu,C_\nu$ of Assumption \ref{ass:initial}, the ellipticity bounds
+$0<\lambda<\Lambda$,
+$L_0$, the decoder constants $\stab,\kappa$ of Definition \ref{def:decoder}, and,
+in Section \ref{sec:main}, the constants $\delta,c_\Delta,C_\Delta$ of the
+observation scheme. Unless stated otherwise, a constant depends only on the
+fixed quantities, and never on $N$, $M$, $\Delta$, $S$ or $R$; the letters $c$
+and $C$ denote such constants and may change from line to line.
+\section{The model and the parameter class}
+\label{sec:model}
+
+This section fixes the model, the map that turns a latent vector into a
+positive definite matrix, the system of functions in which the coefficient is
+expanded, and the class of coefficients over which the risk is computed.
+
+\subsection{The model}
+
+Let $(\Omega,\mathcal F,(\mathcal F_t)_{t\ge0},\mathbf P)$ be a filtered
+probability space satisfying the usual conditions and carrying a standard
+$d$-dimensional Brownian motion $B$. We observe independent copies of the
+solution of
+\begin{equation}
+\label{eq:sde}
+\dd X_t=b(X_t)\dd t+\sigma(X_t)\dd B_t,\qquad X_0\sim\nu ,
+\end{equation}
+in which the drift $b\in C_b^2(\R^d;\R^d)$ and the initial law $\nu$ are known,
+and the diffusion matrix $a_0=\sigma\sigma^\top$ is the unknown parameter. The
+generator is $\calL f=b\cdot\nabla f+\frac12\Tr(a_0\nabla^2f)$. Every
+coefficient considered in this paper is of class $C^2$ on $\R^d$ and satisfies
+$a_0\succeq\lambda I_d$; its symmetric square root is then Lipschitz, because
+$\norm{a^{1/2}-a'^{1/2}}_{\mathrm{op}}\le(2\sqrt\lambda)^{-1}\norm{a-a'}_{\mathrm{op}}$
+on $\{a\succeq\lambda I_d\}$, so that \eqref{eq:sde} has a unique strong solution.
+
+The horizon $T>0$ is fixed. The grid points are $t_n=n\Delta$, with $\Delta=T/M$,
+and the data are
+\[
+\mathcal D_N=\bigl\{X^{(i)}_{t_n}:\ i\le N,\ 0\le n\le M\bigr\},
+\]
+the values on the grid of $N$ independent copies $X^{(1)},\ldots,X^{(N)}$ of $X$.
+We write $\calG_n=\sigma(X^{(i)}_s:\ s\le t_n,\ i\le N)$. Each point
+$X^{(i)}_{t_n}$ with $n<M$ is a \emph{design point}; it carries the label formed
+from the next grid value, so that the data carry $NM$ labelled observations.
+
+\begin{assumption}[Initial law]
+\label{ass:initial}
+The law $\nu$ has a density $f_\nu$ with $f_\nu\le C_\nu$ on $\R^d$ and
+$f_\nu\ge c_\nu$ on $Q$, for constants $0<c_\nu\le C_\nu$.
+\end{assumption}
+
+The coefficient is estimated on the box $Q$. The \emph{design measure} $\PP$
+and the \emph{empirical design measure} $\widehat\PP$ are the measures on $Q$ defined,
+for Borel sets $A\subset Q$, by
+\[
+\PP(A)=\frac1M\sum_{n=0}^{M-1}\mathbf P\bigl(X_{t_n}\in A\bigr),
+\qquad
+\widehat\PP(A)=\frac1{NM}\sum_{i=1}^N\sum_{n=0}^{M-1}\one\bigl\{X^{(i)}_{t_n}\in A\bigr\}.
+\]
+For measurable $g:Q\to\Sd$ the two norms used throughout are
+\begin{equation}
+\label{eq:two-norms}
+\norm g_{L_2(\PP)}^2=\int_Q\frob{g(x)}^2\PP(\dd x),
+\qquad
+\norm g_{L_2(\widehat\PP)}^2=\frac1{NM}\sum_{i,n}\frob{g(X^{(i)}_{t_n})}^2\one_Q(X^{(i)}_{t_n}) .
+\end{equation}
+
+The law of the solution is described by its transition density, which obeys
+Gaussian bounds of Aronson's type.
+
+\begin{lemma}[The transition density]
+\label{lem:aronson}
+Let $a\in C^2(\R^d;\Sd)$ satisfy $\lambda I_d\preceq a\preceq\Lambda I_d$ and
+$\norm a_{C^2(\R^d)}\le L_0$, and let $X$ solve \eqref{eq:sde} with $a_0=a$ and
+$X_0=x$. For $t>0$ the law of $X_t$ has a density $p_a(t,x,\cdot)$ such that
+$(x,y)\mapsto p_a(t,x,y)$ is continuous and
+$p_a(t+s,x,y)=\int p_a(t,x,\xi)p_a(s,\xi,y)\dd\xi$ for all $s,t>0$ and
+$x,y\in\R^d$. There are $C_{\mathrm A}\ge1$ and $\alpha_0\in(0,1]$, depending only
+on the fixed quantities, such that for $0<t\le T$ and $x,y,z\in\R^d$:
+\begin{enumerate}
+\item[(i)] $C_{\mathrm A}^{-1}t^{-d/2}e^{-C_{\mathrm A}|y-x|^2/t}\le p_a(t,x,y)\le C_{\mathrm A}t^{-d/2}e^{-|y-x|^2/(C_{\mathrm A}t)}$;
+\item[(ii)] if $|z-y|<r:=\min\{1,\sqrt t/4\}$, then
+\[
+\bigl|p_a(t,x,z)-p_a(t,x,y)\bigr|\le C_{\mathrm A}\Bigl(\frac{|z-y|}r\Bigr)^{\alpha_0}
+\sup\bigl\{p_a(v,x,\xi):\ t-4r^2<v\le t,\ \max_i|\xi_i-y_i|<r\bigr\}.
+\]
+\end{enumerate}
+\end{lemma}
+
+The design measure is comparable with Lebesgue measure on $Q$, uniformly over
+the coefficients of this paper. This comparison is the bridge between the
+approximation theory, which is done in $L_2(Q)$, and the risk.
+
+\begin{lemma}[The laws of the design points]
+\label{lem:design}
+Let Assumption \ref{ass:initial} hold, and let $a_0\in C^2(\R^d;\Sd)$ satisfy
+$\lambda I_d\preceq a_0\preceq\Lambda I_d$ and $\norm{a_0}_{C^2(\R^d)}\le L_0$.
+There are constants $0<c_\PP\le C_\PP$ and $C_\infty$, depending only on the
+fixed quantities, such that the law of each $X_{t_n}$ has a density bounded by
+$C_\infty$ on $\R^d$ and
+\[
+c_\PP\int_Q\frob{g}^2\dd x\ \le\ \norm g^2_{L_2(\PP)}\ \le\ C_\PP\int_Q\frob g^2\dd x
+\]
+for every measurable $g:Q\to\Sd$.
+\end{lemma}
+
+\subsection{The decoder}
+
+The estimator does not produce the matrix $a_0(x)$ directly. It produces a
+latent vector of length $p_d=d(d+1)/2$, and a fixed map, the decoder, turns
+that vector into a positive definite matrix.
+
+\begin{definition}[Decoder]
+\label{def:decoder}
+Fix $0<\stab<\lambda$, $\kappa>0$ and $\zeta=(1+\kappa)(\Lambda-\lambda)$. For a
+latent vector $h=(\alpha_1,\ldots,\alpha_d,\xi_2,\ldots,\xi_d)\in\R^{p_d}$,
+with $\alpha_r\in\R$ and $\xi_r\in\R^{r-1}$, set
+$\boldsymbol v_r(h)=\stab+\softplus(\alpha_r)$, $\softplus(u)=\log(1+e^u)$,
+$\boldsymbol A_1(h)=[\boldsymbol v_1(h)]$ and, for $r=2,\ldots,d$,
+\begin{equation}
+\label{eq:decoder-recursion}
+\boldsymbol u_r(h)
+=\Bigl(1+\frac{\xi_r^\top\boldsymbol A_{r-1}(h)^{-1}\xi_r}{\zeta}\Bigr)^{-1/2}\xi_r,
+\qquad
+\boldsymbol A_r(h)=
+\begin{pmatrix}
+\boldsymbol A_{r-1}(h)&\boldsymbol u_r(h)\\
+\boldsymbol u_r(h)^\top&
+\boldsymbol v_r(h)+\boldsymbol u_r(h)^\top\boldsymbol A_{r-1}(h)^{-1}\boldsymbol u_r(h)
+\end{pmatrix}.
+\end{equation}
+The \emph{decoder} is the map $\mathcal A:\R^{p_d}\to\Sdpp$,
+$\mathcal A(h)=\boldsymbol A_d(h)$.
+\end{definition}
+
+The Schur complement of $\boldsymbol A_{r-1}(h)$ in $\boldsymbol A_r(h)$ is
+$\boldsymbol v_r(h)>\stab$. Since
+$\boldsymbol A_r=L\,\mathrm{diag}(\boldsymbol A_{r-1},\boldsymbol v_r)L^\top$ with
+$L=\bigl(\begin{smallmatrix}I&0\\ \boldsymbol u_r^\top\boldsymbol A_{r-1}^{-1}&1\end{smallmatrix}\bigr)$
+invertible, induction on $r$ shows that $\mathcal A(h)$ is positive definite for
+every $h$. The decoder never leaves the cone, whatever the network output.
+
+\begin{lemma}[Schur margin]
+\label{lem:schur-margin}
+Let $A=\bigl(\begin{smallmatrix}G&u\\ u^\top&c\end{smallmatrix}\bigr)$ satisfy
+$\lambda I_r\preceq A\preceq\Lambda I_r$, put $q=u^\top G^{-1}u$ and $v=c-q$.
+Then $\lambda\le v\le\Lambda$, $0\le q\le\Lambda-\lambda<\zeta$ and
+$1-q/\zeta\ge\kappa/(1+\kappa)$.
+\end{lemma}
+
+Fix the enlarged elliptic window
+\[
+\mathcal C^+:=\bigl\{a\in\Sd:\ (\lambda-\mathfrak c_1)I_d\preceq a\preceq(\Lambda+\mathfrak c_1)I_d\bigr\},
+\qquad
+\mathfrak c_1:=\tfrac12\min\Bigl\{\lambda-\stab,\ \tfrac{\kappa(\Lambda-\lambda)}2\Bigr\}.
+\]
+It contains the range of every coefficient of the class. Lemma
+\ref{lem:schur-margin}, applied with $\lambda-\mathfrak c_1$ and
+$\Lambda+\mathfrak c_1$ in place of $\lambda$ and $\Lambda$ but with the same
+$\zeta$, shows that the Schur complements of the leading blocks of every
+$a\in\mathcal C^+$ are at least $\lambda-\mathfrak c_1>\stab$ and that the
+corresponding quadratic forms are at most $\Lambda-\lambda+2\mathfrak c_1<\zeta$.
+
+\begin{proposition}[Smoothness of the decoder]
+\label{prop:decoder}
+The decoder is $C^\infty$. For every $B>0$ there is $L_{\mathcal A}(B)$ such that
+$\frob{\mathcal A(h)-\mathcal A(h')}\le L_{\mathcal A}(B)|h-h'|$ for
+$h,h'\in[-B,B]^{p_d}$, and every derivative of $\mathcal A$ is bounded on
+$[-B,B]^{p_d}$.
+\end{proposition}
+
+The decoder is inverted explicitly on the matrices of interest. For $a\in\Sd$,
+write $A_r$ for its leading $r\times r$ block, $u_r$ for the first $r-1$ entries
+of the last column of $A_r$, $q_r=u_r^\top A_{r-1}^{-1}u_r$ and
+$v_r=a_{rr}-q_r$.
+
+\begin{lemma}[The inverse decoder]
+\label{lem:inverse}
+The decoder is a bijection from $\R^{p_d}$ onto the set of positive definite
+matrices with $v_r>\stab$ and $q_r<\zeta$ for every $r$, and this set contains
+$\mathcal C^+$. The inverse $\mathcal A^{-1}$ is $C^\infty$ on $\mathcal C^+$
+and is given by
+\begin{equation}
+\label{eq:inverse-coordinates}
+\alpha_r=\log\bigl(e^{\,v_r-\stab}-1\bigr),
+\qquad
+\xi_r=u_r\Bigl(1-\frac{q_r}\zeta\Bigr)^{-1/2}.
+\end{equation}
+\end{lemma}
+
+For a coefficient $a$ with values in $\mathcal C^+$ on $Q$, the \emph{latent
+map} of $a$ is $h_a:=\mathcal A^{-1}\circ a$ on $Q$. It is the object the
+network approximates, and the parameter class is described through it.
+
+\subsection{The prewavelet system}
+
+The latent map is expanded in a system of compactly supported spline
+prewavelets. Throughout, the degree is
+\[
+p:=m+1\ \ge\ 3 .
+\]
+
+\begin{definition}[The system]
+\label{def:prewavelets}
+For $l\ge0$ let $V_l$ be the space of splines of degree $p$ on $[0,1]$ with
+simple knots at $2^{-l}\Z\cap(0,1)$, spanned by the restrictions to $[0,1]$ of
+the cardinal B-splines $x\mapsto N_p(2^lx-k)$, $-p\le k<2^l$, whose knots are
+simple and lie in $2^{-l}\Z$. Set $W_0:=V_0$ and $W_l:=V_l\ominus V_{l-1}$ for
+$l\ge1$, so that $L_2([0,1])=\bigoplus_{l\ge0}W_l$ and $\dim W_l=2^{l-1}$ for
+$l\ge1$. Let $\psi_p$ be the semi-orthogonal spline wavelet of
+\cite{chui_wang_1992} of degree $p$, supported on $[0,2p+1]$, in the form given
+by \citet[eq.~(3)]{jia_2006}, and let $l_p$ be the least integer with
+$2^{l_p-1}\ge2p+1$. For $l\ge l_p$, let $\{\varphi_{l,i}\}_{i\in I_l}$ be the
+basis of $W_l$ constructed by \cite{jia_2006} after \cite{chui_quak_1992}: its
+inner elements are the functions $x\mapsto\psi_p(2^{l-1}x-i)$,
+$0\le i\le2^{l-1}-2p-1$, and its $p$ boundary elements at each end point are the
+dilates $x\mapsto\psi^{\mathrm b}_\iota(2^{l-1}x)$ of $p$ fixed splines and their
+reflections $x\mapsto\psi^{\mathrm b}_\iota(2^{l-1}(1-x))$. For $1\le l<l_p$, let
+$\{\varphi_{l,i}\}_{i\in I_l}$ be any basis of $W_l$, and for $l=0$ the B-spline
+basis of $V_0$. All are normalized by $\norm{\varphi_{l,i}}_\infty=1$. After the
+affine change of
+variables mapping $Q$ onto $[0,1]^d$, put, for $l\in\N_0^d$ and
+$i\in I_l:=I_{l_1}\times\cdots\times I_{l_d}$,
+\[
+\Psi_{l,i}(x)=\prod_{r=1}^d\varphi_{l_r,i_r}(x_r),
+\qquad
+\psi_{l,i}:=2^{|l|_1/2}\,\Psi_{l,i} .
+\]
+The \emph{prewavelet system} is the family $\{\psi_{l,i}\}$.
+\end{definition}
+
+Until further notice, $C_\psi\ge1$ is a constant depending only on $p$, $d$
+and $Q$.
+
+\begin{lemma}[Expansion and stability]
+\label{lem:prewavelets}
+\begin{enumerate}
+\item[(i)] Every $h\in L_2(Q;\R^{p_d})$ has a unique expansion
+$h=\sum_{l,i}w_{l,i}\psi_{l,i}$, with $w_{l,i}\in\R^{p_d}$, converging in
+$L_2(Q)$, and for every square summable array $(w_{l,i})$
+\begin{equation}
+\label{eq:riesz}
+C_\psi^{-1}\sum_{l,i}|w_{l,i}|^2\ \le\
+\Bigl\|\sum_{l,i}w_{l,i}\psi_{l,i}\Bigr\|_{L_2(Q)}^2\ \le\ C_\psi\sum_{l,i}|w_{l,i}|^2 .
+\end{equation}
+\item[(ii)] For $k\ge k_Q$, with $k_Q$ depending only on $p$, the set $\calJ_k$
+of indices $i\in I_{k\one}$ for which $\supp\Psi_{k\one,i}$ lies in the interior
+of $Q$ has at least $C_\psi^{-1}2^{dk}$ elements. For $i\in\calJ_k$ the function
+$\Psi_{k\one,i}$, extended by zero, lies in $C^{p-1}(\R^d)$, and
+$\norm{\sum_{i\in\calJ_k}c_i\psi_{k\one,i}}^2_{L_2(Q)}\ge C_\psi^{-1}\sum_i|c_i|^2$
+for every real array $(c_i)$.
+\end{enumerate}
+\end{lemma}
+
+The semi-orthogonal spline wavelets are due to \cite{chui_wang_1992}. Their
+adaptation to the interval was proposed by \cite{chui_quak_1992}, and
+\cite{jia_2006} modified the boundary elements and proved that the resulting
+family is a Riesz basis of $W_l$ with bounds independent of $l$
+\citep[Theorem 3.1]{jia_2006}. The upper bound in (i) uses only the orthogonality of
+the spaces $W_l$ and the localization stated in the next lemma; the lower bounds
+in (i) and (ii) use \citet[Theorems 3.1 and 3.2]{jia_2006}. The other
+facts are elementary properties of splines with simple knots, and the proofs are
+in Appendix \ref{app:proofs}.
+
+\begin{lemma}[Structure and localization]
+\label{lem:structure}
+\begin{enumerate}
+\item[(i)] Each $\varphi_{l,i}$ is a linear combination, of length at most
+$C_\psi$, of restricted B-splines of $V_l$. Each of these is a linear combination
+of $p+2$ truncated powers $(t-\cdot)^p_+$, with $t\in2^{-l}\Z\cap[-p,p+1]$ and
+coefficients of modulus at most $C_\psi2^{lp}$.
+\item[(ii)] The count $\#I_l$ is at most $C_\psi2^{|l|_1}$, and for every $l$ and
+$x$ at most $C_\psi$ indices $i$ have $x\in\supp\Psi_{l,i}$. Each $\varphi_{l,i}$
+is of class $C^{p-1}$ on $[0,1]$, and
+$\norm{\partial^\gamma\Psi_{l,i}}_{\infty}\le C_\psi2^{\langle\gamma,l\rangle}$
+for every $\gamma\in\N_0^d$ with $|\gamma|_\infty\le p-1$.
+\end{enumerate}
+\end{lemma}
+
+\subsection{The parameter class}
+
+For a latent map $h\in L_2(Q;\R^{p_d})$ write
+$h=\sum_{l,i}w_{l,i}\psi_{l,i}$, with $w_{l,i}\in\R^{p_d}$, for its expansion in
+the system, and $|w|_{(1)}\ge|w|_{(2)}\ge\cdots$ for the nonincreasing
+rearrangement of the Euclidean lengths $|w_{l,i}|$.
+
+\begin{definition}[The sparse class]
+\label{def:class}
+Let $m\ge2$ be an integer and let $R>0$ and $L_0>0$. The \emph{sparse class}
+$\Sclass^m(R,L_0)$ is the set of $a\in C^2(\R^d;\Sd)$ such that
+\begin{enumerate}
+\item[(a)] $\lambda I_d\preceq a(x)\preceq\Lambda I_d$ for every $x\in\R^d$, and
+$\norm a_{C^2(\R^d)}\le L_0$;
+\item[(b)] the coefficients $w_{l,i}$ of the latent map $h_a$ satisfy
+$|w_{l,i}|\le L_02^{-|l|_1/2-m|l|_\infty}$ for every $(l,i)$;
+\item[(c)] the same coefficients satisfy
+$\sum_{k>S}|w|_{(k)}^2\le R^2S^{-2m}$ for every integer $S\ge1$.
+\end{enumerate}
+\end{definition}
+
+Condition (c) is the one that matters for the rate. By \eqref{eq:riesz} it says
+that $h_a$ is approximated in $L_2(Q)$ to the accuracy $C_\psi^{1/2}RS^{-m}$ by
+the $S$ terms of its expansion that carry the largest coefficients, wherever
+these terms sit: at any level and at any position. Conversely, by the lower
+bound in \eqref{eq:riesz}, no combination of $S$ elements of the system
+approximates $h_a$ better than $C_\psi^{-1/2}$ times the square root of that tail,
+so that (c) is equivalent, up to constants, to a bound $RS^{-m}$ on the error of
+best $S$-term approximation of $h_a$ in $L_2(Q)$. It holds, for instance,
+when the sequence $(|w_{l,i}|)$ has $\ell_\tau$ norm at most $R$ with
+$\tau=2/(2m+1)$: then $k|w|_{(k)}^\tau\le\norm w_{\ell_\tau}^\tau$, and
+$\sum_{k>S}|w|^2_{(k)}\le\norm w_{\ell_\tau}^{\tau}\,|w|_{(S)}^{2-\tau}
+\le\norm w_{\ell_\tau}^2S^{1-2/\tau}=\norm w_{\ell_\tau}^2S^{-2m}$. Classes of this
+kind are the approximation classes of nonlinear approximation from a basis
+\citep{devore_1998}. The condition is designed for coefficients whose
+variation at fine scales is concentrated in a few small regions, at positions
+that are not known in advance. The exponent $m$ is an order of sparsity, not of
+differentiability.
+
+Condition (b) is a regularity condition. It says that the coefficients decay at
+the rate $2^{-m|l|_\infty}$ in the finest direction of the level, and it is what
+keeps the network approximants bounded in $C^{m-1}$; Lemma \ref{lem:regularity}
+states this. Condition (a) controls the bias of the labels and the transition
+densities of \eqref{eq:sde}. Neither (a) nor (b) enters the rate.
+
+\begin{lemma}[Regularity of sub-expansions]
+\label{lem:regularity}
+Let the array $(w_{l,i})$ satisfy condition (b) of Definition \ref{def:class}.
+There is a constant $C_{\mathrm{reg}}$, depending only on $p$, $d$, $m$ and $Q$,
+such that for every set $\mathcal S$ of indices the function
+$h_{\mathcal S}:=\sum_{(l,i)\in\mathcal S}w_{l,i}\psi_{l,i}$ is of class $C^{m-1}$ on
+$Q$ and $\norm{\partial^\gamma h_{\mathcal S}}_{\infty,Q}\le C_{\mathrm{reg}}L_0$ for
+every $|\gamma|_1\le m-1$.
+\end{lemma}
+
+Every $a\in\Sclass^m(R,L_0)$ therefore satisfies
+$\norm{h_a}_{C^{m-1}(Q)}\le C_{\mathrm{reg}}L_0$, and, $\mathcal A$ being smooth
+on bounded sets, $\norm a_{C^{m-1}(Q)}\le C_a$ for a constant $C_a$ depending
+only on the fixed quantities.
+
+The class is not empty as soon as $R$ and $L_0$ are not too small. Put
+$\mu:=\frac{\lambda+\Lambda}2$, $a_\star:=\mu I_d$, let $h_\star$ be its latent
+map, which is constant, and let $w^\star$ be the coefficient array of $h_\star$.
+It is supported on the level $l=0$, which carries $H_0:=(p+1)^d$ indices. Put
+\[
+L_\star:=\max\bigl\{\mu\sqrt d+1,\ \max_i|w^\star_{0,i}|\bigr\},
+\qquad
+R_\star:=H_0^{\,m}\bigl(1+\norm{w^\star}_{\ell_2}^2\bigr)^{1/2} .
+\]
+If $L_0\ge L_\star$ and $R\ge R_\star$, then $a_\star\in\Sclass^m(R,L_0)$; the
+proof is the case $s=0$ of Lemma \ref{lem:hypotheses} below.
+
+\subsection{Examples and classical subclasses}
+\label{sec:examples}
+
+The class is defined through coefficients, and it is natural to ask which
+familiar functions it contains. Let $S^{m+1}_2W(Q)$ denote the Sobolev space of
+dominating mixed smoothness of order $m+1$: the completion of
+$C^\infty(\overline Q;\R^{p_d})$ for the norm
+\[
+\norm h_{S^{m+1}_2W(Q)}^2=\sum_{\alpha\in\{0,\ldots,m+1\}^d}\norm{\partial^\alpha h}^2_{L_2(Q)} ,
+\]
+in which every variable is differentiated at most $m+1$ times, whatever the
+others do.
+
+\begin{proposition}[Classical subclasses]
+\label{prop:examples}
+Let $a\in C^2(\R^d;\Sd)$ satisfy condition (a) of Definition \ref{def:class}.
+There is $C_{\mathrm{ex}}$, depending only on $d$, $m$ and $Q$, such that the
+following hold.
+\begin{enumerate}
+\item[(i)] If $h_a\in S^{m+1}_2W(Q)$ and $\rho:=\norm{h_a}_{S^{m+1}_2W(Q)}$, then
+conditions (b) and (c) of Definition \ref{def:class} hold as soon as
+$L_0\ge C_{\mathrm{ex}}\rho$ and $R\ge C_{\mathrm{ex}}\rho$.
+\item[(ii)] If $a$ is of class $C^k$ on $\overline Q$ with $k=d(m+1)$ and
+$\norm a_{C^k(Q)}\le K$, then $h_a\in S^{m+1}_2W(Q)$ and $\rho\le C_K$, a constant
+depending only on $K$ and on the fixed quantities; hence (i) applies.
+\item[(iii)] Let $c_\star$ be the constant of Lemma \ref{lem:hypotheses}, and let
+$L_0\ge L_\star$ and $R\ge R_\star$. For $k\ge k_Q$ and $i\in\calJ_k$, the
+coefficient $a_{\{i\}}$ of Definition \ref{def:hypotheses} with amplitude
+$c=c_\star2^{-k(d/2+m)}$ belongs to $\Sclass^m(R,L_0)$, and
+$\norm{h_{a_{\{i\}}}-h_\star}_{S^{m+1}_2W(Q)}$ is of the order of
+$c_\star2^{k(md+d/2-m)}$, which tends to infinity with $k$.
+\end{enumerate}
+\end{proposition}
+
+Items (i) and (ii) say that, among the coefficients satisfying (a), the class
+contains those whose latent map lies in the ball of $S^{m+1}_2W(Q)$ of radius
+$\min\{L_0,R\}/C_{\mathrm{ex}}$, and those whose $C^{d(m+1)}(\overline Q)$ norm is at
+most $K$, as soon as $L_0$ and $R$ exceed a constant depending on $K$. Item
+(iii) says that the class is contained in no ball of $S^{m+1}_2W(Q)$: a single prewavelet of a fine level, with the largest
+amplitude allowed by condition (b), lies in the class while its mixed Sobolev norm
+is unbounded. These are the elements on which the lower bound is built. The
+smoothness $d(m+1)$ in (ii) grows with the dimension, as it must: the exponent
+of Theorem \ref{thm:minimax} does not depend on $d$, whereas the exponents
+attached to isotropic smoothness deteriorate as $d$ grows.
+
+\begin{remark}[The Besov scale]
+\label{rem:besov}
+Condition (c) has two classical readings.
+
+First, the lower bound in \eqref{eq:riesz} makes it equivalent, up to
+constants, to a bound $CRS^{-m}$ on the error of best $S$-term approximation of
+$h_a$ in $L_2(Q)$ from the prewavelet system, for every $S$. In the language of
+nonlinear approximation, $\Sclass^m(R,L_0)$ is the ball of an approximation
+space \citep{devore_1998}, intersected with the regularity conditions (a) and
+(b).
+
+Second, in terms of coefficients, (c) is equivalent, up to the value of the
+constant, to the bound $|w|_{(k)}\le CRk^{-1/\tau}$ on the nonincreasing
+rearrangement, with $\tau=2/(2m+1)$: the coefficients lie in the weak space
+$\ell_{\tau,\infty}$. This is slightly weaker than the
+condition $\sum_{l,i}|w_{l,i}|^\tau\le R^\tau$ discussed after Definition
+\ref{def:class}. For an $L_2$-normalized tensor-product wavelet basis,
+$\lambda_{l,i}=2^{|l|_1/2}w_{l,i}$ is the coefficient against the
+$L_\infty$-normalized wavelet, and the weight
+$2^{|l|_1(m-1/\tau)}=2^{-|l|_1/2}$ makes $(\sum|w_{l,i}|^\tau)^{1/\tau}$ exactly the
+quasi-norm of the sequence space $s^m_{\tau,\tau}b$ of
+\citet[Definition 2.1]{vybiral_2006}. For smooth compactly supported orthonormal
+tensor-product wavelets, this sequence space describes the Besov space of
+dominating mixed smoothness $S^m_{\tau,\tau}B(\R^d)$
+\citep[Theorem 2.12]{vybiral_2006}. The pair $(m,\tau)$ lies on the critical
+line $1/\tau=m+\frac12$, on which the embedding of $S^m_{\tau,\tau}B$ into $L_2$
+holds but is not compact, even on bounded domains. It is the mixed counterpart of the isotropic space
+$B^{dm}_{\tau,\tau}(\R^d)$ with $1/\tau=m+\frac12$, which governs approximation
+with $S$ terms at the rate $S^{-m}$ \citep{devore_1998}. In this sense
+$\Sclass^m(R,L_0)$ is a weak-type ball at the Besov level $S^m_{\tau,\tau}B$.
+The paper does not prove that the spline prewavelets of Definition
+\ref{def:prewavelets} characterize this space; the inclusions it proves are those
+of Proposition \ref{prop:examples}.
+\end{remark}
+\section{The estimator}
+\label{sec:estimator}
+
+The estimator is a sparse deep \texttt{tanh} network, all of whose weights are
+trained, composed with the decoder of Definition \ref{def:decoder}. It is fitted
+by least squares to labels built from squared increments.
+
+\subsection{The network class}
+
+The activation is $\varrho=\tanh$; the letter $\sigma$ is reserved for a square
+root of a diffusion matrix. A network of depth $\mathsf D$ with hidden widths
+$p_1,\ldots,p_{\mathsf D}$, input dimension $d$ and output dimension $p_d$ has a
+parameter $\theta=((W^{(\jmath)},\gamma^{(\jmath)}))_{\jmath\le\mathsf D+1}$ and
+realizes the map
+$H_\theta(x)=W^{(\mathsf D+1)}z_{\mathsf D}(x)+\gamma^{(\mathsf D+1)}$, with
+$z_0(x)=x$ and $z_\jmath(x)=\varrho(W^{(\jmath)}z_{\jmath-1}(x)+\gamma^{(\jmath)})$.
+We write $\norm\theta_0$ for the number of nonzero entries of $\theta$ and
+$\norm\theta_\infty$ for the largest of their moduli. As in
+\cite{SchmidtHieber2020}, the complexity of a network is measured by
+$\norm\theta_0$ and not by the number of its entries.
+
+\begin{definition}[Sparse networks]
+\label{def:networks}
+Fix the depth $\mathsf D:=c_1\lceil\log_2p\rceil+\lceil\log_2d\rceil+c_2$ of
+Theorem \ref{thm:realization}. For $S\in\N$ and $F,B>0$, the class of
+\emph{sparse networks} $\Fclass(S,F,B)$ is the set of maps $H_\theta$ of depth $\mathsf D$ with all
+hidden widths equal to $S$, such that $\norm\theta_0\le S$,
+$\norm\theta_\infty\le F$ and $\norm{H_\theta}_{\infty,Q}\le B$.
+\end{definition}
+
+The sparsity pattern is not fixed: a network of $\Fclass(S,F,B)$ may use any
+$S$ of the entries of its parameter.
+
+\begin{definition}[Decoded class]
+\label{def:decoded-class}
+Let $\kappa_F$, $B_H$ and $L$ be the constants of Theorem
+\ref{thm:approximation}, and $F_S:=S^{\kappa_F}$. The \emph{decoded class} is
+\[
+\Mclass_{S,L}
+=\Bigl\{\mathcal A\circ H:\ H\in\Fclass(S,F_S,B_H),\
+\mathcal A\circ H(x)\in\mathcal C^+\ \text{for every }x\in Q,\
+\norm{\mathcal A\circ H}_{C^{m-1}(Q)}\le L\Bigr\}.
+\]
+\end{definition}
+
+The two constraints restrict the class without restricting its approximation
+power, by Theorem \ref{thm:approximation}. The first makes the decoded matrices
+uniformly elliptic. The second bounds the derivatives of order at most $m-1$,
+and it is used only to compare the empirical design measure with the design
+measure, in Section \ref{sec:oracle}.
+
+\begin{lemma}[Uniform bounds on the decoded class]
+\label{lem:Mbounds}
+Every $a\in\Mclass_{S,L}$ satisfies
+$(\lambda-\mathfrak c_1)I_d\preceq a(x)\preceq(\Lambda+\mathfrak c_1)I_d$ and
+$\frob{a(x)}\le\mathcal B/2:=(\Lambda+\mathfrak c_1)\sqrt d$ for every $x\in Q$.
+\end{lemma}
+
+\begin{proof}
+The first assertion is the definition of $\mathcal C^+$, and
+$\frob a\le\sqrt d\norm a_{\mathrm{op}}$ gives the second.
+\end{proof}
+
+\subsection{The labels, the risk and the minimizer}
+
+The unobserved values $a_0(X_{t_n})$ are replaced by normalized squared
+increments.
+
+\begin{definition}[Pseudo-label]
+\label{def:pseudolabel}
+For $0\le n\le M-1$ and $t>0$ put
+$Y_n(t)=t^{-1}(X_{t_n+t}-X_{t_n})(X_{t_n+t}-X_{t_n})^\top$. The \emph{label} of the
+design point $X_{t_n}$ is $Y_n:=Y_n(\Delta)$, and the observation is the pair
+$Z_n:=(X_{t_n},Y_n)$. Along the $i$-th trajectory we write
+$Z^{(i)}_n=(X^{(i)}_{t_n},Y^{(i)}_n)$.
+\end{definition}
+
+The problem is a regression problem with the squared Frobenius loss restricted to
+$Q$. For $z=(x,y)\in\R^d\times\Sd$ and measurable $a:Q\to\Sd$ put
+\[
+\begin{gathered}
+\ell(a,z):=\frob{a(x)-y}^2\,\one_Q(x),
+\\
+\mathcal R(a):=\frac1M\sum_{n=0}^{M-1}\E_{\mathbf P}\bigl[\ell(a,Z_n)\bigr],
+\qquad
+\widehat{\mathcal R}(a):=\frac1{NM}\sum_{i=1}^N\sum_{n=0}^{M-1}\ell\bigl(a,Z^{(i)}_n\bigr).
+\end{gathered}
+\]
+Thus $\mathcal R(a)=\E_{\mathbf P}[\widehat{\mathcal R}(a)]$.
+
+\begin{definition}[The estimator]
+\label{def:estimator}
+The \emph{fully trained sparse minimizer} is, for $S\ge S_\star$ with $S_\star$ the
+integer of Lemma \ref{lem:existence}, a $\sigma(\mathcal D_N)$-measurable map $\widehat a_S$ with values in $\Mclass_{S,L}$ such that
+$\widehat{\mathcal R}(\widehat a_S)=\min_{a\in\Mclass_{S,L}}\widehat{\mathcal R}(a)$.
+For a $\sigma(\mathcal D_N)$-measurable $\widehat a$ with values in
+$\Mclass_{S,L}$, the \emph{optimization gap} is
+$\mathsf G(\widehat a):=\widehat{\mathcal R}(\widehat a)-\inf_{\Mclass_{S,L}}\widehat{\mathcal R}\ge0$.
+\end{definition}
+
+\begin{lemma}[Existence]
+\label{lem:existence}
+Let $\alpha_\star=\log(e^{\mu-\stab}-1)$, the common value of the coordinates
+$\alpha_r$ of $h_\star$, and let $S\ge S_\star:=\max\{d,|\alpha_\star|^{1/\kappa_F}\}$.
+The minimum in Definition \ref{def:estimator} is attained, and a measurable
+selection of the set of minimizers exists.
+\end{lemma}
+
+\begin{proof}
+The parameters $\theta$ with $\norm\theta_0\le S$ and $\norm\theta_\infty\le F_S$
+form a compact set, a finite union of boxes in coordinate subspaces. The map
+$\theta\mapsto\mathcal A\circ H_\theta$ is continuous into $C^{m-1}(Q)$, since
+$\tanh$ and $\mathcal A$ are smooth; so the three constraints of Definitions
+\ref{def:networks} and \ref{def:decoded-class} cut out a closed, hence compact,
+subset $\Theta_S$. It is not empty: the constant network equal to $h_\star$
+has at most $d$ nonzero parameters, all of modulus $|\alpha_\star|\le F_S$; it is
+bounded on $Q$ by $C_{\mathrm{reg}}L_0<B_H$, by Lemma \ref{lem:regularity}; and
+$\mathcal A\circ h_\star=a_\star$ takes values in $\mathcal C^+$ and has
+$C^{m-1}$ norm $\mu\sqrt d\le L$. The map
+$(\theta,\mathcal D_N)\mapsto\widehat{\mathcal R}(\mathcal A\circ H_\theta)$ is
+continuous in $\theta$ and measurable in $\mathcal D_N$, so the measurable
+maximum theorem \citep[Theorem 18.19]{aliprantis_border_2006} gives a measurable
+minimizer $\widehat\theta$, and $\widehat a_S=\mathcal A\circ H_{\widehat\theta}$.
+\end{proof}
+
+The minimizer of $\mathcal R$ over all measurable $a$ is the regression function
+of the labels on the design. By the Markov property and the time homogeneity of
+\eqref{eq:sde} it does not depend on $n$:
+\[
+\bar a(x):=\E_{\mathbf P}\bigl[Y_n\mid X_{t_n}=x\bigr]
+=\frac1\Delta\E_{\mathbf P_x}\bigl[(X_\Delta-x)(X_\Delta-x)^\top\bigr],
+\qquad x\in Q,
+\]
+with $\mathbf P_x$ the law of the solution of \eqref{eq:sde} started at $x$.
+The \emph{excess risk} of $a$ is, by the bias--variance identity,
+\[
+\mathcal E(a):=\mathcal R(a)-\mathcal R(\bar a)=\norm{a-\bar a}_{L_2(\PP)}^2 .
+\]
+The \emph{minimax risk} over a class $\Sigma$ of coefficients is
+\[
+\mathfrak R(\Sigma):=\inf_{\widetilde a}\sup_{a_0\in\Sigma}\E_{\mathbf P_{a_0}}\bigl[\mathcal E(\widetilde a)\bigr].
+\]
+The infimum runs over all $\sigma(\mathcal D_N)$-measurable maps with values in
+the measurable maps from $Q$ to $\Sd$. In this display $\mathbf P_{a_0}$ is the
+law of the data under the coefficient $a_0$, and $\mathcal E$, $\bar a$ and $\PP$
+are those of $a_0$.
+
+The regression function differs from $a_0$ by the bias of the labels only. By
+Lemma \ref{lem:ito-taylor}, $\sup_Q\frob{\bar a-a_0}\le C_\beta\Delta$ for every
+$a_0\in\Sclass^m(R,L_0)$, with $C_\beta$ depending only on the fixed quantities,
+and therefore
+\begin{equation}
+\label{eq:excess-vs-target}
+\tfrac12\norm{a-a_0}_{L_2(\PP)}^2-C_\beta^2\Delta^2
+\ \le\ \mathcal E(a)\ \le\
+2\norm{a-a_0}_{L_2(\PP)}^2+2C_\beta^2\Delta^2 .
+\end{equation}
+\section{The minimax rate}
+\label{sec:main}
+
+The observation scheme is described by one exponent. Put
+\begin{equation}
+\label{eq:exponents}
+\vartheta_m:=\frac{2m}{2m+1},
+\qquad
+\theta_\star:=\frac{2m}{d+2m-2} .
+\end{equation}
+
+\begin{definition}[Admissible scheme]
+\label{def:scheme}
+The observation scheme is \emph{admissible} if the horizon $T$ is fixed and
+there are constants $\delta>0$ and $0<c_\Delta\le C_\Delta$ such that
+$c_\Delta N^{-\delta}\le\Delta\le C_\Delta N^{-\delta}$ for every $N$, with
+\begin{equation}
+\label{eq:window}
+\frac m{m+1}\ \le\ \delta\ <\ \frac{\vartheta_m\theta_\star}{1-\vartheta_m\theta_\star}.
+\end{equation}
+\end{definition}
+
+The left inequality in \eqref{eq:window} makes the bias of the labels negligible;
+the right one makes the fluctuation of the empirical design measure negligible.
+The interval is nonempty if and only if $d\le2m+1$, by Lemma
+\ref{lem:window}. Under an admissible scheme $M=T/\Delta$ is of the order of
+$N^\delta$, and the number of labels $NM$ is of the order of $N^{1+\delta}$.
+
+The rate and the sparsity are
+\begin{equation}
+\label{eq:rate}
+\mathfrak r_{NM}:=R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},
+\qquad
+S_{NM}:=\Bigl\lceil\Bigl(\frac{NMR^2}{\log(NM)}\Bigr)^{\frac1{2m+1}}\Bigr\rceil .
+\end{equation}
+
+\begin{theorem}[Minimax rate]
+\label{thm:minimax}
+Let $m\ge2$, $3\le d\le2m+1$, $L_0\ge L_\star$ and $R\ge R_\star$, and let the
+scheme be admissible. There are constants $0<c_0\le C_0$ and $N_0$ such that,
+for every $N\ge N_0$,
+\[
+c_0\,\mathfrak r_{NM}
+\ \le\ \mathfrak R\bigl(\Sclass^m(R,L_0)\bigr)
+\ \le\ \sup_{a_0\in\Sclass^m(R,L_0)}\E_{\mathbf P_{a_0}}\bigl[\mathcal E(\widehat a_{S_{NM}})\bigr]
+\ \le\ C_0\,\mathfrak r_{NM} .
+\]
+\end{theorem}
+
+The constants $c_0$ and $C_0$ depend only on the fixed quantities, and $N_0$
+depends also on $R$.
+
+The minimax risk is therefore $R^{2/(2m+1)}(NM/\log(NM))^{-2m/(2m+1)}$, up to two
+constants that do not depend on the sample size, and the fully trained sparse
+network attains it. The exponent $\frac{2m}{2m+1}$ does not depend on the
+dimension. The proof is in Appendix \ref{app:proofs}; it combines three results,
+each of which holds under weaker hypotheses than Theorem \ref{thm:minimax}.
+
+\emph{Approximation.} Theorem \ref{thm:approximation} shows that every
+coefficient of the class is approximated in $L_2(\PP)$ by an element of
+$\Mclass_{S,L}$ to the accuracy $CRS^{-m}$.
+
+\emph{Estimation.} Theorem \ref{thm:population} is an oracle inequality: the
+minimizer pays, beyond the best approximation, a noise term
+$CS\log(NM)/(NM)$, a design term that depends on $N$ alone, and a bias term
+$C\Delta^2$. The noise term is governed by the number $NM$ of labels, because
+the centred labels form a martingale difference sequence along each trajectory.
+The design term is governed by $N$, because the design points of one trajectory
+remain dependent over the fixed horizon.
+
+\emph{Lower bound.} Theorem \ref{thm:lower} shows that no estimator does better
+than $c\,\mathfrak r_{NM}$. The hypotheses are coefficients whose latent maps
+carry $s$ prewavelets of one fine level, at $s$ positions chosen among
+polynomially many.
+
+The logarithm has one source, and the two halves of the proof see it in the same
+way. The class allows the large coefficients of the latent map to sit anywhere.
+Locating $S$ of them among a number of candidate positions that grows like a
+power of $NM$ costs $\log(NM)$ per coefficient. The network pays this cost
+through the covering number of $\Mclass_{S,L}$, whose logarithm is of order
+$S\log(NM)$. Every estimator pays it through the number of sparse hypotheses,
+whose logarithm is of order $s\log(NM)$. Balancing $R^2S^{-2m}$ against $S\log(NM)/(NM)$ gives
+$\mathfrak r_{NM}$.
+\section{The upper bound}
+\label{sec:upper}
+
+The upper bound is the composition of two statements. The first is
+approximation-theoretic and mentions no data: Theorem \ref{thm:approximation}.
+The second is statistical and mentions no sparsity: Theorem
+\ref{thm:population}. Lemma \ref{lem:window} says that, on an admissible scheme,
+the two remainder terms of the second are negligible.
+
+\subsection{Approximation by sparse networks}
+\label{sec:approximation}
+
+The network realizes each retained prewavelet with its derivatives, through
+one primitive, a smoothed truncated power.
+
+For $\upsilon\in(0,1]$ put $\mathsf q_\upsilon(s)=\frac12(1+\tanh(s/\upsilon))$,
+$T_{p,\upsilon}(s)=s^p\,\mathsf q_\upsilon(s)$ and $I_p=[-p-1,p+1]$. In the next two
+statements the constants $c$ are absolute, and the constants $C_p$, $\kappa_0$,
+$C_{\mathrm{blk}}$, $\kappa_1$ depend only on $p$, $d$, $j$ and $Q$.
+
+\begin{lemma}[The smoothed truncated power]
+\label{lem:truncated-power}
+For $0\le r\le p-1$,
+$\sup_{I_p}|T_{p,\upsilon}^{(r)}-((\cdot)_+^p)^{(r)}|\le C_p\,\upsilon^{\,p-r}$. For every
+$\mathfrak b\in(0,1)$ and $j\le p-1$, some \texttt{tanh} network $\widetilde T$ of
+depth $c\lceil\log_2p\rceil+c$ and width at most $cp$, with weights of modulus at
+most $C_p(\upsilon\mathfrak b)^{-\kappa_0}$, satisfies
+$\sup_{I_p}|\widetilde T^{(r)}-T^{(r)}_{p,\upsilon}|\le\mathfrak b$ for $0\le r\le j$.
+\end{lemma}
+
+An accuracy in $C^r$ is needed, and not merely a bound on derivatives. By
+Lemma \ref{lem:structure}(i) a prewavelet is a combination of truncated
+powers with coefficients of size $2^{lp}$, whereas its derivative of order $r$
+has size $2^{lr}$. Only an accurate realization of each summand transports that
+cancellation through the linear combination.
+
+\begin{theorem}[Realization of a prewavelet]
+\label{thm:realization}
+Let $j\le p-1$ and $\mathfrak a\in(0,1)$. Every $\Psi_{l,i}$ has a
+\texttt{tanh} realization $N_{l,i}$ of depth
+$\mathsf D=c_1\lceil\log_2p\rceil+\lceil\log_2d\rceil+c_2$ and width
+$w_p(d)=c_3dp^3$, with at most $C_{\mathrm{blk}}$ nonzero parameters and weights
+of modulus at most $C_{\mathrm{blk}}(2^{|l|_1}/\mathfrak a)^{\kappa_1}$, such that
+$\norm{\partial^\gamma(N_{l,i}-\Psi_{l,i})}_{\infty,Q}\le\mathfrak a$ for every
+$\gamma$ with $|\gamma|_1\le j$.
+\end{theorem}
+
+\begin{theorem}[Approximation]
+\label{thm:approximation}
+Let $m\ge2$ and $L_0\ge L_\star$. There are constants $\kappa_F$, $B_H$, $L$ and
+$C_{\mathrm{app}}$, depending only on the fixed quantities, and $S_1$, depending
+also on $R$, such that for every $a_0\in\Sclass^m(R,L_0)$ and every $S\ge S_1$
+the class $\Mclass_{S,L}$ contains an element $a_S$ with
+\[
+\norm{a_S-a_0}_{L_2(\PP)}\ \le\ C_{\mathrm{app}}\,R\,S^{-m} .
+\]
+\end{theorem}
+
+The approximant keeps the $\lfloor S/C_{\mathrm{net}}\rfloor$ largest
+coefficients of the latent map that sit at levels $l$ with
+$|l|_\infty\le k_S$, $k_S\asymp\log S$, and realizes each of the corresponding
+prewavelets by Theorem \ref{thm:realization}. Condition (c) of Definition
+\ref{def:class} bounds the error of the selection, condition (b) bounds the
+error of the truncation in the level and keeps the derivatives of order $m-1$
+bounded, by Lemma \ref{lem:regularity}.
+
+\subsection{The oracle inequality}
+\label{sec:oracle}
+
+Throughout this subsection $d\ge3$, $m\ge2$, $a_0\in\Sclass^m(R,L_0)$, and
+$\Mclass_{S,L}$ is the class of Definition \ref{def:decoded-class}. Four sources
+of error are separated: the bias of the labels, the martingale noise of the
+centred labels, the complexity of the class, and the fluctuation of the
+empirical design measure around $\PP$.
+
+\begin{lemma}[Increment moments]
+\label{lem:moments}
+For every $q\ge1$ there is $C_q$ such that, for every $0\le n\le M-1$ and every
+$t\in(0,\Delta]$,
+$\E_{\mathbf P}[|X_{t_n+t}-X_{t_n}|^{2q}\mid\calG_n]\le C_qt^q$, and there are
+$c_X,C_X>0$ with
+$\E_{\mathbf P}[\exp(c_X|X_{t_n+t}-X_{t_n}|^2/t)\mid\calG_n]\le C_X$.
+\end{lemma}
+
+\begin{lemma}[It\^o--Taylor expansion of the label]
+\label{lem:ito-taylor}
+For every $t\in(0,\Delta]$ and every $x\in Q$,
+$\E_{\mathbf P_x}[Y_0(t)]=a_0(x)+t\,\mathcal T(t,x)$ with
+$\sup_{0<t\le\Delta}\sup_{x\in Q}\frob{\mathcal T(t,x)}\le C_\beta$, the constant
+$C_\beta$ depending only on $d$, $\Lambda$, $L_0$, $T$ and $\norm b_{C^2}$.
+\end{lemma}
+
+Write $\beta_n^{(i)}=\E_{\mathbf P}[Y_n^{(i)}\mid\calG_n]-a_0(X^{(i)}_{t_n})$ for
+the \emph{bias} and $\eta_n^{(i)}=Y_n^{(i)}-\E_{\mathbf P}[Y_n^{(i)}\mid\calG_n]$
+for the \emph{noise}, so that
+$Y_n^{(i)}=a_0(X^{(i)}_{t_n})+\beta_n^{(i)}+\eta_n^{(i)}$.
+
+\begin{lemma}[Bias and noise]
+\label{lem:decomposition}
+The bias $\beta_n^{(i)}$ is $\calG_n$-measurable, with
+$\frob{\beta^{(i)}_n}\le C_\beta\Delta$ on $\{X^{(i)}_{t_n}\in Q\}$. The noise
+$\eta_n^{(i)}$ is $\calG_{n+1}$-measurable and conditionally centred given
+$\calG_n$, the family $(\eta_n^{(i)})_{i\le N}$ is conditionally independent given
+$\calG_n$, and there are $v_\eta,c_\eta,C_\eta>0$ with
+$\E_{\mathbf P}[\frob{\eta_n^{(i)}}^2\mid\calG_n]\le v_\eta$ and
+$\E_{\mathbf P}[\exp(c_\eta\frob{\eta_n^{(i)}})\mid\calG_n]\le C_\eta$.
+\end{lemma}
+
+The label $Y_n$ is $\calG_{n+1}$-measurable, so its centred part is a martingale
+difference sequence for $(\calG_n)_n$: consecutive labels use disjoint increment
+windows. This produces the effective sample size $NM$ in the noise term.
+
+\begin{lemma}[Covering numbers]
+\label{lem:covering}
+Let $\mathcal N(\varepsilon,T,\norm\cdot)$ be the smallest cardinality of an
+$\varepsilon$-net of $T$ for the norm $\norm\cdot$. There is a constant
+$C_{\mathrm{cov}}$, depending only on the fixed quantities, such that for every
+$S\ge2$ and every $\varepsilon\in(0,1]$
+\[
+\log\mathcal N\bigl(\varepsilon,\Mclass_{S,L},\norm\cdot_{\infty,Q}\bigr)
+\ \le\ C_{\mathrm{cov}}\,S\Bigl(\log S+\log\frac1\varepsilon\Bigr).
+\]
+\end{lemma}
+
+\begin{lemma}[Bernstein inequality for martingales]
+\label{lem:bernstein}
+Let $(D_n)_{n<M}$ be a martingale difference sequence for a filtration
+$(\calG_n)$ such that, for some $\calG_n$-measurable $v_n\ge0$ and some $b>0$,
+$\E_{\mathbf P}[e^{uD_n}\mid\calG_n]\le\exp\bigl(\frac{u^2v_n}{2(1-ub)}\bigr)$ almost
+surely for every $u\in(0,1/b)$. Put $V=\sum_{n<M}v_n$. Then, for all $t,v>0$,
+\[
+\mathbf P\Bigl(\sum_{n<M}D_n\ge t,\ V\le v\Bigr)\ \le\ \exp\Bigl(-\frac{t^2}{2(v+bt)}\Bigr).
+\]
+\end{lemma}
+
+The hypothesis of Lemma \ref{lem:bernstein} holds when $D_n$ is conditionally
+centred and $\E_{\mathbf P}[|D_n|^q\mid\calG_n]\le\frac{q!}2v_nb^{q-2}$ for every
+$q\ge2$; the expansion of the exponential shows it. It is stable under sums of
+conditionally independent terms: the proxies $v_n$ add, and $b$ is the largest of
+the scales.
+
+\begin{lemma}[Martingale structure of the noise]
+\label{lem:interlacing}
+Let $g:Q\to\Sd$ be bounded and put
+$\langle g,\eta\rangle_{NM}=\frac1{NM}\sum_{i,n}\inner{g(X^{(i)}_{t_n})}{\eta^{(i)}_n}\one_Q(X^{(i)}_{t_n})$.
+Then $\langle g,\eta\rangle_{NM}=\sum_{n<M}D_n$ for a martingale difference sequence
+$(D_n)$ that satisfies the hypothesis of Lemma \ref{lem:bernstein} with
+$\sum_{n<M}v_n\le\frac{v'_\eta}{NM}\norm g^2_{L_2(\widehat\PP)}$, $v'_\eta:=2C_\eta c_\eta^{-2}$,
+and $b=\norm g_{\infty,Q}/(c_\eta NM)$.
+\end{lemma}
+
+\begin{theorem}[Oracle inequality in the empirical norm]
+\label{thm:oracle-emp}
+There is a constant $C$ such that every $\sigma(\mathcal D_N)$-measurable
+$\widehat a$ with values in $\Mclass_{S,L}$ satisfies
+\[
+\E_{\mathbf P}\bigl[\norm{\widehat a-a_0}_{L_2(\widehat\PP)}^2\bigr]
+\le2\inf_{a\in\Mclass_{S,L}}\E_{\mathbf P}\bigl[\norm{a-a_0}_{L_2(\widehat\PP)}^2\bigr]
++2\,\E_{\mathbf P}\bigl[\mathsf G(\widehat a)\bigr]
++C\Bigl[\frac{S\log(NM)}{NM}+\Delta^2\Bigr].
+\]
+\end{theorem}
+
+The empirical norm is not the risk, and passing from one to the other requires a
+comparison that is uniform over $\Mclass_{S,L}-a_0$. Only the $N$ independent
+trajectories help here: the average
+$T_i(g)=\frac1M\sum_{n<M}\frob{g(X^{(i)}_{t_n})}^2\one_Q(X^{(i)}_{t_n})$ is one
+bounded random variable per trajectory, and it does not concentrate as $M$ grows
+at fixed horizon. Its moments are controlled by the time the diffusion spends
+where $g$ is large.
+
+For a measurable and bounded $g:Q\to\Sd$ put $\mathsf v_g=\norm g^2_{L_2(\PP)}$,
+\[
+b_g:=\frac{C_{\mathrm{occ}}}T\Bigl(\norm g_{\infty,Q}^{2-4/d}\mathsf v_g^{2/d}+\Delta\norm g_{\infty,Q}^2\Bigr)
+\qquad\text{and}\qquad
+b_g^\sharp=\max\{b_g,\mathsf v_g\},
+\]
+with $C_{\mathrm{occ}}$ depending only on the fixed quantities.
+
+\begin{lemma}[Occupation moments]
+\label{lem:occupation}
+For every $q\ge1$, $\E_{\mathbf P}[T_1(g)^q]\le q!\,\mathsf v_gb_g^{\,q-1}$. The
+variable $T_1(g)-\mathsf v_g$ satisfies the moment condition stated after Lemma
+\ref{lem:bernstein} with variance proxy $8\mathsf v_gb_g^\sharp$ and scale
+$2b_g^\sharp$.
+\end{lemma}
+
+The factor $(\mathsf v_g/\norm g^2_\infty)^{2/d}$ in the first term of $b_g$ is the time a diffusion
+needs to leave a set of volume $\mathsf v_g/\norm g^2_\infty$, and it is sharp
+only if $g$ may be a spike. The derivative bound in Definition
+\ref{def:decoded-class} limits spikes.
+
+\begin{lemma}[No spikes under a $C^j$ bound]
+\label{lem:no-spike}
+Let $j\ge1$ and let $g:Q\to\Sd$ satisfy $\norm g_{C^j(Q)}\le L'$. Then
+$\norm g_{\infty,Q}^{\,d+2j}\le C_{\mathrm{sp}}L'^{\,d}\norm g^{2j}_{L_2(\PP)}$,
+with $C_{\mathrm{sp}}$ depending only on $d$, $j$, $Q$ and $c_\PP$.
+\end{lemma}
+
+\begin{theorem}[Occupation exponent under a $C^j$ bound]
+\label{thm:occupation-j}
+Let $j\ge1$ and let $g:Q\to\Sd$ satisfy $\norm g_{C^j(Q)}\le L'$. Then
+$b_g\le\frac CTL'^{\frac{2(d-2)}{d+2j}}\mathsf v_g^{\,\theta_j}+\frac{C_{\mathrm{occ}}\Delta}T\norm g^2_{\infty,Q}$ with
+$\theta_j=\frac{2(j+1)}{d+2j}$.
+\end{theorem}
+
+At $j=m-1$ the exponent is $\theta_{m-1}=\theta_\star$ of \eqref{eq:exponents}. Put
+$L':=L+C_a$; it bounds the $C^{m-1}(Q)$ norm of every
+$g\in\Mclass_{S,L}-a_0$, by Lemma \ref{lem:regularity}.
+
+For $c_r\in(0,1)$ consider the condition
+\begin{equation}
+\label{eq:budget}
+\mathsf t_S:=C_{\mathrm t}\,S\log(NM)\ \le\ c_\sharp\,c_r^2\,N ,
+\end{equation}
+in which $C_{\mathrm t}$ and $c_\sharp$ are constants fixed in the proof of the
+next lemma, and put
+\[
+\mathsf E_N:=C_rL'^{\,2}\Bigl(\frac{\mathsf t_S}{TN}\Bigr)^{\frac{d+2m-2}{d-2}},
+\qquad
+C_r=Cc_r^{-\frac{d+4m-2}{d-2}}.
+\]
+
+\begin{lemma}[Ratio inequality]
+\label{lem:ratio}
+Assume \eqref{eq:budget}. There is an event $\Omega_r$ with
+$\mathbf P(\Omega_r^c)\le(NM)^{-1}$ on which, for every $g\in\Mclass_{S,L}-a_0$,
+\[
+\bigl|\norm g_{L_2(\widehat\PP)}^2-\norm g_{L_2(\PP)}^2\bigr|
+\ \le\ c_r\norm g_{L_2(\PP)}^2+\mathsf E_N+\frac{C\,\mathsf t_S}{c_rNM}.
+\]
+\end{lemma}
+
+\begin{theorem}[Oracle inequality in excess risk]
+\label{thm:population}
+Assume \eqref{eq:budget} with $c_r=\frac12$. There is a constant $C$ such that
+every $\sigma(\mathcal D_N)$-measurable $\widehat a$ with values in
+$\Mclass_{S,L}$ satisfies
+\begin{equation}
+\label{eq:oracle}
+\E_{\mathbf P}\bigl[\mathcal E(\widehat a)\bigr]
+\le C\Bigl[\inf_{a\in\Mclass_{S,L}}\norm{a-a_0}_{L_2(\PP)}^2
++\E_{\mathbf P}\bigl[\mathsf G(\widehat a)\bigr]
++\frac{S\log(NM)}{NM}
++\Bigl(\frac{S\log(NM)}{N}\Bigr)^{\frac{d+2m-2}{d-2}}
++\Delta^{2}\Bigr].
+\end{equation}
+\end{theorem}
+
+\subsection{The remainder terms}
+
+\begin{lemma}[The observation window]
+\label{lem:window}
+Let $d\ge3$ and $m\ge2$. The interval \eqref{eq:window} is nonempty if and only
+if $d\le2m+1$. Let the scheme be admissible, let $S=S_{NM}$ be as in
+\eqref{eq:rate}, and fix $\epsilon_{\mathrm w}>0$ and $c_{\mathrm w}>0$. There are $\kappa_{\mathrm w}>0$ and $N_0$,
+depending only on the fixed quantities, on $R$, on $\epsilon_{\mathrm w}$ and on $c_{\mathrm w}$, such that
+for $N\ge N_0$:
+\begin{enumerate}
+\item[(i)] condition \eqref{eq:budget} holds with $c_r=\frac12$;
+\item[(ii)] the design term satisfies $(S\log(NM)/N)^{(d+2m-2)/(d-2)}\le N^{-\kappa_{\mathrm w}}\mathfrak r_{NM}$;
+\item[(iii)] the step satisfies $\Delta^2\le\epsilon_{\mathrm w}\,\mathfrak r_{NM}$ and
+$\Delta\le c_{\mathrm w}(\log(NM)/NM)^{2/(d+2m)}$.
+\end{enumerate}
+\end{lemma}
+\section{The lower bound}
+\label{sec:lower}
+
+The lower bound is Fano's lemma applied to a family of sparse perturbations of
+the constant coefficient $a_\star=\mu I_d$. Each perturbation carries $s$
+prewavelets of one level, at $s$ positions chosen among polynomially many. The
+analytic input is a bound on the Kullback--Leibler divergence between the laws
+of the data under a perturbation and under $a_\star$, through the $\chi^2$
+divergence of one observed increment.
+
+\subsection{The hypotheses}
+
+At the diagonal point $a_\star$ the decoder is explicit along one latent
+direction. Put $\alpha_\star:=\log(e^{\mu-\stab}-1)$; the latent vector
+$h_\star=\mathcal A^{-1}(a_\star)$ has $\alpha_r=\alpha_\star$ and $\xi_r=0$ for
+every $r$, by \eqref{eq:inverse-coordinates}. Put
+$\mathsf f_\star(u):=\softplus(\alpha_\star+u)-\softplus(\alpha_\star)$, and let
+$E_{11}$ be the first diagonal matrix unit and $e_{\alpha_1}$ the coordinate
+vector of $\alpha_1$ in $\R^{p_d}$.
+
+\begin{lemma}[The decoder along $\alpha_1$]
+\label{lem:decoder-alpha1}
+For every real function $G$,
+$\mathcal A(h_\star+Ge_{\alpha_1})=a_\star+\mathsf f_\star(G)E_{11}$. Moreover
+$\mathsf f_\star(0)=0$, $0<\mathsf f_\star'\le1$, $|\mathsf f_\star''|\le1$, and
+$\mathsf f_\star'\ge c_{\mathsf f}:=\mathsf f_\star'(-1)>0$ on $[-1,\infty)$.
+\end{lemma}
+
+\begin{definition}[Sparse hypotheses]
+\label{def:hypotheses}
+Let $k\ge k_Q$ and let $\calJ_k$ be the set of interior indices of Lemma
+\ref{lem:prewavelets}(ii). For $\omega\subset\calJ_k$ and an amplitude $c>0$,
+the \emph{sparse hypothesis} $a_\omega$ is
+\[
+a_\omega:=\mathcal A\bigl(h_\star+G_\omega e_{\alpha_1}\bigr)=a_\star+\mathsf f_\star(G_\omega)E_{11},
+\qquad
+G_\omega:=c\sum_{i\in\omega}\psi_{k\one,i},
+\]
+the functions $\psi_{k\one,i}$ being extended by zero outside $Q$.
+\end{definition}
+
+We call a triple $(c,k,\omega)$ with $|\omega|=s$ \emph{admissible} if
+\begin{equation}
+\label{eq:hyp-conditions}
+c\,2^{k(d/2+m)}\le c_\star,
+\qquad
+s=0\ \text{or}\ s\ge H_0,
+\qquad
+(2s)^{2m+1}c^2\le R^2,
+\qquad
+sc^2\le1,
+\end{equation}
+where $c_\star\in(0,1]$ is the constant of the next lemma.
+
+\begin{lemma}[The hypotheses lie in the class, and are separated]
+\label{lem:hypotheses}
+Let $L_0\ge L_\star$, $R\ge R_\star$ and $\varepsilon_0\in(0,1]$. There are
+$c_\star\in(0,1]$ and $C_{\mathrm{hyp}}$, depending only on the fixed quantities
+and on $\varepsilon_0$, such that for admissible triples $(c,k,\omega)$ and
+$(c,k,\omega')$:
+\begin{enumerate}
+\item[(i)] $a_\omega\in\Sclass^m(R,L_0)$, and $\norm{a_\omega-a_\star}_{\infty}\le\varepsilon_0$;
+\item[(ii)] $\norm{a_\omega-a_{\omega'}}^2_{L_2(Q)}\ge C_{\mathrm{hyp}}^{-1}c^2|\omega\triangle\omega'|$;
+\item[(iii)] $\norm{a_\omega-a_\star}^2_{L_2(\R^d)}
++4^{-k}\norm{\nabla(a_\omega-a_\star)}^2_{L_2(\R^d)}\le C_{\mathrm{hyp}}c^2s$.
+\end{enumerate}
+\end{lemma}
+
+The case $s=0$ of item (i) says that $a_\star$ lies in the class. The number of
+hypotheses is the number of $s$-subsets of $\calJ_k$ that are far apart.
+
+\begin{lemma}[Sparse subsets far apart]
+\label{lem:gv}
+Let $s\ge1$ and $P\ge175s$ be integers. There is a family $\Omega$ of $s$-subsets
+of $\{1,\ldots,P\}$ such that $|\omega\triangle\omega'|>s/2$ for distinct
+$\omega,\omega'\in\Omega$, and $\log|\Omega|\ge\frac s2\log\frac Ps$.
+\end{lemma}
+
+\subsection{The divergence between two coefficients}
+
+Write $p_a$ for the transition density of Lemma \ref{lem:aronson} under the
+coefficient $a$, $p_\star:=p_{a_\star}$, and $\mathbf P_a$ for the law of
+$\mathcal D_N$. Let $\mathcal A_\sharp$ be the set of $a\in C^2(\R^d;\Sd)$ with
+$\lambda I_d\preceq a\preceq\Lambda I_d$ and $\norm a_{C^2(\R^d)}\le L_0$; it
+contains $\Sclass^m(R,L_0)$ and, since $L_0\ge L_\star>\mu\sqrt d$, the constant
+coefficient $a_\star$. For $a\in\mathcal A_\sharp$ put
+$\Lambda_a:=\sup_x\norm{a(x)}_{\mathrm{op}}$, and for $\varkappa>0$ let
+\[
+\mathfrak q_\varkappa(u,w)=(2\pi\varkappa u)^{-d/2}e^{-|w|^2/(2\varkappa u)},
+\qquad u>0,\ w\in\R^d,
+\]
+be the density of the centred Gaussian law with covariance $\varkappa uI_d$.
+
+The divergence is controlled through Gaussian bounds whose exponents are sharp
+up to a factor $1\pm\mathfrak e$. Two kinds suffice: an upper bound for an
+arbitrary coefficient of $\mathcal A_\sharp$, with the Euclidean distance and
+the largest eigenvalue $\Lambda_a$, and, for the constant coefficient $a_\star$
+alone, a lower bound and bounds on two derivatives. For a coefficient close to
+$a_\star$ the number $\Lambda_a$ is close to $\mu$, and the two exponents nearly
+match.
+
+\begin{lemma}[Gaussian bounds]
+\label{lem:gauss}
+For every $\mathfrak e\in(0,\frac12]$ there is $C_{\mathfrak e}$, depending only
+on $\mathfrak e$ and on the fixed quantities, such that for $0<u\le T$ and
+$x,y,z\in\R^d$:
+\begin{enumerate}
+\item[(i)] $p_a(u,x,y)\le C_{\mathfrak e}\,\mathfrak q_{(1+\mathfrak e)\Lambda_a}(u,y-x)$
+for every $a\in\mathcal A_\sharp$;
+\item[(ii)] $p_\star(u,x,y)\ge C_{\mathfrak e}^{-1}\,\mathfrak q_{(1-\mathfrak e)\mu}(u,y-x)$;
+\item[(iii)] the map $(u,z)\mapsto p_\star(u,z,y)$ is of class $C^{1,2}$ on
+$(0,T]\times\R^d$ and solves $\partial_up_\star=\calL_\star p_\star$ there, with
+$\calL_\star=b\cdot\nabla+\frac\mu2\Delta$, and
+\[
+|\nabla_zp_\star(u,z,y)|\le\frac{C_{\mathfrak e}}{\sqrt u}\,\mathfrak q_{(1+\mathfrak e)\mu}(u,y-z),
+\qquad
+|\nabla_z^2p_\star(u,z,y)|\le\frac{C_{\mathfrak e}}u\,\mathfrak q_{(1+\mathfrak e)\mu}(u,y-z);
+\]
+\item[(iv)] for every $a\in\mathcal A_\sharp$, with $\alpha_0$ the exponent of
+Lemma \ref{lem:aronson},
+\[
+\bigl|p_a(u,x,z)-p_a(u,x,y)\bigr|
+\le C_{\mathfrak e}\Bigl(\frac{|z-y|}{\sqrt u}\Bigr)^{\alpha_0}
+\bigl[\mathfrak q_{(1+\mathfrak e)\Lambda_a}(u,z-x)+\mathfrak q_{(1+\mathfrak e)\Lambda_a}(u,y-x)\bigr].
+\]
+\end{enumerate}
+\end{lemma}
+
+Items (i), (ii) and (iv) follow from the bounds of Lemma \ref{lem:aronson}, the
+exponential inequality for continuous martingales and Girsanov's theorem; item
+(iii) follows from interior Schauder estimates.
+
+For the rest of this subsection fix $a'\in\mathcal A_\sharp$ such that
+$g:=a'-a_\star$ has compact support, and write $p':=p_{a'}$ and $u:=\Delta-s$.
+
+\begin{lemma}[Duhamel formula]
+\label{lem:duhamel}
+Let $0<\Delta\le T$ and $x\in\R^d$. For $0<s<\Delta$ and $y\in\R^d$ the integral
+\[
+I_s(y):=\int_{\R^d}p'(s,x,z)\,\tfrac12\Tr\bigl[g(z)\nabla_z^2p_\star(\Delta-s,z,y)\bigr]\dd z
+\]
+converges absolutely, $\int_0^\Delta\sup_y|I_s(y)|\dd s<\infty$, and
+\begin{equation}
+\label{eq:duhamel}
+p'(\Delta,x,y)-p_\star(\Delta,x,y)=\int_0^\Delta I_s(y)\dd s
+\qquad\text{for almost every }y\in\R^d .
+\end{equation}
+\end{lemma}
+
+\begin{proposition}[Chi-square divergence of one transition]
+\label{prop:fisher}
+There are $\varepsilon_0\in(0,1]$ and $C_{\mathrm{fi}}$, depending only on the
+fixed quantities, such that for every $a'$ as above with
+$\norm{a'-a_\star}_\infty\le\varepsilon_0$, every $0<\Delta\le T$ and every
+bounded measurable $\rho\ge0$ on $\R^d$,
+\[
+\int_{\R^d}\rho(x)\int_{\R^d}\frac{\bigl(p'(\Delta,x,y)-p_\star(\Delta,x,y)\bigr)^2}{p_\star(\Delta,x,y)}\dd y\dd x
+\ \le\ C_{\mathrm{fi}}\norm\rho_\infty\Bigl(\norm g^2_{L_2(\R^d)}+\Delta\norm{\nabla g}^2_{L_2(\R^d)}\Bigr).
+\]
+\end{proposition}
+
+The term $\Delta\norm{\nabla g}^2$ is a remainder: it is at most a constant times
+$\norm g^2$ when $g$ oscillates at a scale larger than $\sqrt\Delta$, and the
+hypotheses of Definition \ref{def:hypotheses} are built at such a scale.
+
+\begin{lemma}[Divergence from the constant coefficient]
+\label{lem:kl}
+Let $\varepsilon_0$ be the constant of Proposition \ref{prop:fisher}. There is
+$C_{\mathrm{KL}}$, depending only on the fixed quantities, such that for every
+$a'\in\mathcal A_\sharp$ for which $g=a'-a_\star$ has compact support and
+$\norm g_\infty\le\varepsilon_0$,
+\[
+\KL\bigl(\mathbf P_{a'}\,\|\,\mathbf P_{a_\star}\bigr)\ \le\ C_{\mathrm{KL}}\,NM
+\Bigl(\norm g^2_{L_2(\R^d)}+\Delta\norm{\nabla g}^2_{L_2(\R^d)}\Bigr).
+\]
+\end{lemma}
+
+\subsection{The lower bound}
+
+\begin{theorem}[Lower bound]
+\label{thm:lower}
+Let $d\ge2$, $m\ge2$, $L_0\ge L_\star$ and $R\ge R_\star$. There are constants
+$c_{\mathrm{LB}}>0$ and $c'_\Delta>0$, depending only on the fixed quantities,
+and $x_0$, depending also on $R$, such that
+\[
+\mathfrak R\bigl(\Sclass^m(R,L_0)\bigr)\ \ge\ c_{\mathrm{LB}}\,\mathfrak r_{NM}-C_\beta^2\Delta^2
+\]
+as soon as $NM\ge x_0$ and
+$\Delta\le c'_\Delta(\log(NM)/NM)^{2/(d+2m)}$.
+\end{theorem}
+
+The condition on $\Delta$ places the level of the hypotheses above the
+oscillation scale $\sqrt\Delta$; Lemma \ref{lem:window} shows that an admissible
+scheme satisfies it. The divergence between the laws of the data is then of the
+order of $NM$ times the squared $L_2$ distance between the coefficients, the
+sampling step cancelling as it does for Gaussian laws with covariances $A\Delta$
+and $\widetilde A\Delta$.
+\section{Discussion}
+\label{sec:discussion}
+
+\emph{The class and the logarithm.} The rate of Theorem \ref{thm:minimax} carries
+the factor $(\log NM)^{2m/(2m+1)}$, and the class is what puts it there. Condition
+(c) of Definition \ref{def:class} lets the large coefficients of the latent map
+sit at any position and at any level, and the hypotheses of Section
+\ref{sec:lower} use that freedom: their number has logarithm of order
+$s\log(NM)$. A fully trained network uses the same freedom, since each of its
+units can be placed anywhere by the biases of its first layer, and it pays for
+it in its covering number. On classes whose hardest elements are dense, such
+as balls of a Sobolev space, sparse families of hypotheses are not available. In
+the Gaussian regression model the minimax rate over such balls carries no
+logarithm \citep[Chapter 2]{tsybakov_2009}, and it is not known whether the least
+squares estimator over the same network class attains the corresponding rate in
+the present model.
+
+\emph{The dimension.} The restriction $d\le2m+1$ comes from the proof of the
+upper bound. The lower bound of Theorem \ref{thm:lower} holds for every $d\ge2$,
+and the oracle inequality of Theorem \ref{thm:population} for every $d\ge3$;
+what fails when $d>2m+1$ is the negligibility of its design term. Whether
+$\mathfrak r_{NM}$ is the minimax rate when $d>2m+1$ is open. That term measures how far the empirical
+design measure of $N$ trajectories can be from $\PP$ on functions of the class,
+and it is controlled by the bound on the derivatives of order $m-1$ through
+Lemma \ref{lem:no-spike}. A comparison linear in $\norm g^2_{L_2(\PP)}$ would remove the restriction.
+Lemma \ref{lem:no-spike} is sharp: a bump of height $\mathsf h$ and width
+$(\mathsf h/L')^{1/(m-1)}$ has a $C^{m-1}$ norm of order $L'$ and
+$\norm g_\infty^{d+2m-2}$ of the order of $L'^{\,d}\norm g^{2(m-1)}_{L_2}$. The
+ratio $\norm g^2_\infty/\norm g^2_{L_2(\PP)}$ is therefore unbounded on
+functions with a $C^{m-1}$ bound, which is why the comparison of Lemma
+\ref{lem:ratio} is not linear.
+
+\emph{The constants.} The constants of Theorem \ref{thm:minimax} depend on the
+dimension, through the tensor products in the prewavelet system, through the
+decoder, and through the Gaussian bounds for the transition density. We have not
+tracked that dependence. The exponent of the rate does not depend on $d$.
+
+\emph{Extensions.} The analysis assumes independent trajectories, a fixed
+horizon and a uniformly positive definite target. A single long trajectory would
+replace the design measure by an occupation measure; microstructure noise or
+irregular sampling would change the labels; and degenerate diffusion matrices
+would destroy both the decoder and the Gaussian bounds. The tuning of $S$ in
+Theorem \ref{thm:minimax} uses $m$ and $R$. Choosing $S$ from the data, by a
+penalty or by Lepski's method applied to the oracle inequality
+\eqref{eq:oracle}, is the natural next step.
+\appendix
+\footnotesize\linespread{0.95}\selectfont
+
+\section{Proofs}
+\label{app:proofs}
+
+The proofs follow the order of the statements.
+
+\subsection{The model, the decoder and the class}
+
+\begin{proof}[Proof of Lemma \ref{lem:aronson}]
+Write $B:=b-\frac12\nabla\cdot a$, with $(\nabla\cdot a)_j=\sum_i\partial_ia_{ij}$.
+The generator is $\calL f=\nabla\cdot(\frac12a\nabla f)+B\cdot\nabla f$, and the
+forward operator is $\calL^*\rho=\nabla\cdot(\frac12a\nabla\rho-B\rho)$. Both
+$\partial_tw=\calL w$ and $\partial_t\rho=\calL^*\rho$ are equations of the class
+(H) of \cite{aronson_1968}. Their ellipticity constants are $\lambda/2$ and
+$\Lambda/2$, and their lower-order coefficients are bounded in terms of
+$\norm b_\infty$, $d$ and $L_0$; we call these numbers the \emph{structure}.
+
+\emph{Smooth coefficients.} Suppose first that $a$ and $b$ are of class
+$C^\infty$ with bounded derivatives of every order. Then $\partial_t-\calL$ has a
+classical fundamental solution $\Gamma(x,t;\xi,\tau)$ with the properties
+(F.2)--(F.5) of \citet[Section 7, p.~659]{aronson_1968}. For
+$f\in C_c^\infty(\R^d)$, the function $w(t,x)=\int\Gamma(x,t;\xi,0)f(\xi)\dd\xi$
+is bounded and of class $C^{1,2}$ on $(0,T]\times\R^d$, solves $\partial_tw=\calL w$,
+and tends to $f(y)$ as $(t,x)\to(0,y)$, by (F.2) and (F.4). Apply Itô's formula
+to $s\mapsto w(t-s,X_s)$ up to time $t-\epsilon$ and up to the exit time of a
+ball, then let the radius tend to infinity and $\epsilon$ to zero; this gives
+$\E_{\mathbf P_x}f(X_t)=w(t,x)$. Hence $p_a(t,x,\xi):=\Gamma(x,t;\xi,0)$ is the
+transition density. It is continuous by (F.3) and satisfies the
+Chapman--Kolmogorov equation by (F.5).
+
+Theorem 7 of \cite{aronson_1968} gives (i), with a constant depending only on $T$
+and the structure. By (F.3) and time homogeneity,
+$(s,\xi)\mapsto p_a(s,x,\xi)=\Gamma(x,t;\xi,t-s)$ is a classical, hence weak,
+solution of $\partial_s\rho=\calL^*\rho$. The pseudo-distance from $(y,t)$ to the
+parabolic boundary of the cylinder $\{\max_i|\xi_i-y_i|<r\}\times(t-4r^2,t]$ is
+$r\le1$. Theorem C of \cite{aronson_1968} (interior Hölder continuity, quoted
+there from \cite{aronson_serrin_1967}), applied on this cylinder, gives (ii),
+with $C_{\mathrm A}$ and $\alpha_0$ depending only on the structure. The same
+theorem, applied to $(t,x)\mapsto p_a(t,x,y)$, a solution of $\partial_tw=\calL w$,
+gives the same Hölder bound in $x$.
+
+\emph{General coefficients.} Let $(a_n,b_n)$ be smooth coefficients with bounded
+derivatives and with the structure of $(a,b)$, converging uniformly to $(a,b)$;
+for instance $a_n=a\ast\varphi_n$ and $b_n=b\ast\varphi_n$ for a mollifier
+$\varphi_n$. These satisfy $\lambda I_d\preceq a_n\preceq\Lambda I_d$,
+$\norm{a_n}_{C^2}\le L_0$ and $\norm{b_n}_{C^1}\le\norm b_{C^1}$. Let $X^n$ solve
+the corresponding equation with the square roots $a_n^{1/2}$, the same Brownian
+motion and the same initial point. Since $a\mapsto a^{1/2}$ is Lipschitz on
+$\{a\succeq\lambda I_d\}$, Doob's inequality and Gronwall's lemma give
+$\E\sup_{s\le T}|X^n_s-X_s|^2\to0$. For fixed $t$, the densities
+$p_{a_n}(t,\cdot,\cdot)$ are bounded by $C_{\mathrm A}t^{-d/2}$, and, by the smooth
+case, they are equicontinuous on compact subsets of $\R^d\times\R^d$. By the
+Arzelà--Ascoli theorem a subsequence converges locally uniformly to a continuous
+function $\rho_t$. Since $X^n_t\to X_t$ in law, $\rho_t(x,\cdot)$ is a density of
+$X_t$, so the whole sequence converges, and $p_a(t,x,y):=\rho_t(x,y)$ is a
+continuous transition density. The bounds (i) and (ii) pass to the limit, and so
+does the Chapman--Kolmogorov equation, by dominated convergence and (i).
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:design}]
+For every $t>0$ the law of $X_t$ has the density
+$\rho_t(y)=\int f_\nu(x)p(t,x,y)\dd x$, with $p=p_{a_0}$ the transition density
+of Lemma \ref{lem:aronson}, and part (i) of that lemma, with $C:=C_{\mathrm A}$,
+gives $C^{-1}t^{-d/2}e^{-C|x-y|^2/t}\le p(t,x,y)\le Ct^{-d/2}e^{-|x-y|^2/(Ct)}$ for
+$0<t\le T$. The upper bound gives
+$\rho_t(y)\le C_\nu C\int t^{-d/2}e^{-|x-y|^2/(Ct)}\dd x=C_\nu C(\pi C)^{d/2}$,
+and $\rho_0=f_\nu\le C_\nu$; this is $C_\infty$, and averaging over $n$ gives
+$C_\PP$. For the lower bound let $y\in Q$ and let $\rho_Q$ be the smallest side
+of $Q$. The set $Q\cap B(y,r)$ contains a cube of side $r/\sqrt d$ when
+$r\le\rho_Q$, so
+\[
+\rho_t(y)\ \ge\ c_\nu C^{-1}\int_{Q\cap B(y,\sqrt t\wedge\rho_Q)}t^{-d/2}e^{-C|x-y|^2/t}\dd x
+\ \ge\ c_\nu C^{-1}e^{-C}d^{-d/2}\min\{1,\rho_Q^dT^{-d/2}\},
+\]
+and $\rho_0=f_\nu\ge c_\nu$ on $Q$. Averaging over $n$ gives $c_\PP$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:schur-margin}]
+Since $G\succ0$, $q=u^\top G^{-1}u\ge0$. Testing the quadratic form of $A$ at the
+vector $(-G^{-1}uy,y)$ gives $y^2v$, which is at least $\lambda y^2$, so
+$v\ge\lambda$. Testing at the last basis vector gives $c\le\Lambda$, whence
+$q=c-v\le\Lambda-\lambda$ and $v\le c\le\Lambda$. Finally $\Lambda-\lambda<\zeta$
+because $\kappa>0$, and $1-q/\zeta\ge1-(1+\kappa)^{-1}=\kappa/(1+\kappa)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:decoder}]
+By induction on $r$, the entries of $\boldsymbol A_r$ are
+$C^\infty$ and $\boldsymbol A_r(h)$ is positive definite. At $r=1$ this holds
+because $\softplus$ is smooth and $\boldsymbol v_1>\stab$. If it holds at $r-1$,
+then the entries of $\boldsymbol A_{r-1}^{-1}$ are smooth, hence so is
+$\widetilde q_r=\xi_r^\top\boldsymbol A_{r-1}^{-1}\xi_r\ge0$ and so is
+$(1+\widetilde q_r/\zeta)^{-1/2}$; positivity follows from the congruence of
+Section \ref{sec:model}. A continuous derivative is bounded on the compact convex
+cube $[-B,B]^{p_d}$, and the mean value inequality gives the Lipschitz bound.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:inverse}]
+Let $a$ be positive definite with leading blocks satisfying
+$v_r>\stab$ and $q_r<\zeta$, and let $h$ be defined by
+\eqref{eq:inverse-coordinates}. At $r=1$, $\boldsymbol A_1(h)=[a_{11}]$. If
+$\boldsymbol A_{r-1}(h)=A_{r-1}$, then
+$\xi_r^\top A_{r-1}^{-1}\xi_r=q_r(1-q_r/\zeta)^{-1}$ and
+$1+\zeta^{-1}q_r(1-q_r/\zeta)^{-1}=(1-q_r/\zeta)^{-1}$, so $\boldsymbol u_r(h)=u_r$;
+moreover $\boldsymbol v_r(h)=v_r$, and the decoded lower-right entry is
+$v_r+q_r=a_{rr}$. Hence $\boldsymbol A_r(h)=A_r$ and $\mathcal A(h)=a$. For
+uniqueness, $\alpha\mapsto\stab+\softplus(\alpha)$ is a bijection of $\R$ onto
+$(\stab,\infty)$, and for fixed $A_{r-1}\succ0$ the map
+$\xi\mapsto(1+\xi^\top A_{r-1}^{-1}\xi/\zeta)^{-1/2}\xi$ is a bijection of
+$\R^{r-1}$ onto $\{u:u^\top A_{r-1}^{-1}u<\zeta\}$: in the variable
+$A_{r-1}^{-1/2}\xi$ it preserves directions and maps the radius $\rho$ to
+$\rho(1+\rho^2/\zeta)^{-1/2}$, an increasing bijection of $[0,\infty)$ onto
+$[0,\sqrt\zeta)$. Every matrix decoded from some $h$ has $\boldsymbol v_r>\stab$
+and $q_r<\zeta$, so $\mathcal A$ is a bijection onto the stated set. The leading
+blocks of $a\in\mathcal C^+$ satisfy
+$(\lambda-\mathfrak c_1)I_r\preceq A_r\preceq(\Lambda+\mathfrak c_1)I_r$, so Lemma
+\ref{lem:schur-margin} with these constants gives
+$v_r\ge\lambda-\mathfrak c_1>\stab$ and
+$q_r\le\Lambda-\lambda+2\mathfrak c_1<\zeta$: the set contains $\mathcal C^+$. On
+a neighbourhood of $\mathcal C^+$ the functions in \eqref{eq:inverse-coordinates}
+are compositions of smooth maps, so $\mathcal A^{-1}$ is $C^\infty$ there.
+\end{proof}
+
+\begin{proof}[Proof of Lemmas \ref{lem:prewavelets} and \ref{lem:structure}]
+\emph{Lemma \ref{lem:structure}(i).} The cardinal B-spline of degree $p$ is
+\[
+N_p(y)=\frac1{p!}\sum_{\jmath=0}^{p+1}(-1)^\jmath\binom{p+1}\jmath(y-\jmath)^p_+ ,
+\]
+and $(2^lx-k-\jmath)^p_+=2^{lp}(x-t)^p_+$ with $t=(k+\jmath)2^{-l}$. Rewriting
+$(x-t)^p_+=(x-t)^p-(-1)^p(t-x)^p_+$ adds a polynomial of degree $p$ in $t$, which
+the divided difference annihilates; so $N_p(2^l\cdot-k)$ is a combination of
+$p+2$ truncated powers $(t-\cdot)^p_+$ with coefficients at most
+$2^{lp}2^{p+1}/p!$, and $t\in[-p2^{-l},1+(p+1)2^{-l}]\subset[-p,p+1]$. For
+$l\ge l_p$ the inner prewavelets are
+$\psi_p(2^{l-1}x-i)=\sum_{k=0}^{3p+1}d_kN_p(2^lx-2i-k)$, with the coefficients
+$d_k$ of \citet[eq.~(3)]{jia_2006}. A boundary prewavelet is the dilate
+$x\mapsto\psi^{\mathrm b}_\iota(2^{l-1}x)$ of a fixed spline of degree $p$; it lies
+in $V_l$, is supported in $[0,(2p+1)2^{1-l}]$, and is therefore a combination,
+with coefficients that do not depend on $l$, of the boundedly many restricted
+B-splines $N_p(2^l\cdot-k)$ whose supports meet that interval; the same holds at
+the right end point. The finitely many levels $l<l_p$ contribute finitely many
+functions. The coefficients stay bounded after the normalization
+$\norm{\varphi_{l,i}}_\infty=1$.
+
+\emph{Lemma \ref{lem:structure}(ii).} A spline of degree $p$ with simple knots is of class $C^{p-1}$. On each
+interval of length $2^{-l}$ between knots, $\varphi_{l,i}$ is a polynomial of
+degree $p$ bounded by one, and Markov's inequality bounds its derivative of order
+$r$ by $C_p2^{lr}$. The derivative bound for $\Psi_{l,i}$ is the product of the
+univariate ones; the affine change of variables multiplies it by a constant
+depending on $Q$. The support of $\varphi_{l,i}$ has length at most
+$C_p2^{-l}$, namely $(2p+1)2^{1-l}$ for $l\ge l_p$, and $\#I_l=2^{l-1}$ for
+$l\ge1$, which gives the two counts.
+
+\emph{Lemma \ref{lem:prewavelets}(i).} In each variable the spaces $W_l$ are
+mutually orthogonal and $\bigoplus_lW_l=L_2([0,1])$, because splines of
+vanishing mesh are dense. The tensor blocks $W_{l_1}\otimes\cdots\otimes W_{l_d}$
+are therefore mutually orthogonal and span $L_2(Q)$, and each is finite
+dimensional with basis $\{\Psi_{l,i}\}_{i\in I_l}$, the tensor product of the
+univariate bases. Existence and uniqueness of the expansion follow. For
+\eqref{eq:riesz}, orthogonality reduces it to one level; at a fixed level, at
+most $C_\psi$ of the $\psi_{l,i}$ do not vanish at a point, so
+$|\sum_iw_{l,i}\psi_{l,i}(x)|^2\le C_\psi\sum_i|w_{l,i}|^2\psi_{l,i}(x)^2$, and
+$\norm{\psi_{l,i}}^2_{L_2}\le C$ because $|\psi_{l,i}|\le2^{|l|_1/2}$ on a support
+of volume at most $C2^{-|l|_1}$. For the lower bound, \citet[Theorem 3.2]{jia_2006}
+shows that, for $l\ge l_p$, the functions $2^{l/2}\varphi_{l,i}$ of one variable,
+together with any basis of the finite-dimensional space
+$V_{l_p-1}=W_0\oplus\cdots\oplus W_{l_p-1}$, form a Riesz basis of $L_2([0,1])$; tensor
+products of Riesz bases are Riesz bases.
+
+\emph{Lemma \ref{lem:prewavelets}(ii).} Let $k\ge l_p$. The inner prewavelets
+$\psi_p(2^{k-1}x-i)$ with $1\le i\le2^{k-1}-2p-2$ have their supports
+$[i2^{1-k},(i+2p+1)2^{1-k}]$ inside $(0,1)$, and there are at least $2^{k-2}$ of
+them in each variable when $2^{k-2}\ge2p+2$, which fixes $k_Q$. The spline
+$\psi_p$ is of class $C^{p-1}$ on $\R$, and so is its extension by zero. By
+\citet[Theorem 3.1]{jia_2006} the functions $2^{(k-1)/2}\psi_p(2^{k-1}\cdot-i)$
+satisfy a lower Riesz bound with a constant independent of $k$, and
+$2^{k/2}\varphi_{k,i}$ differs from them by the factor
+$\sqrt2/\norm{\psi_p}_\infty$. Tensor products of Riesz sequences are Riesz
+sequences, the constants multiplying, which is the lower bound in (ii).
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:regularity}]
+Let $|\gamma|_1\le m-1$. Then $|\gamma|_\infty\le m-1\le p-1$, and
+Lemma \ref{lem:structure}(ii) gives
+\[
+\norm{\partial^\gamma\psi_{l,i}}_\infty\le C_\psi2^{|l|_1/2}2^{\langle\gamma,l\rangle}
+\le C_\psi2^{|l|_1/2+(m-1)|l|_\infty} .
+\]
+At a point $x$ and for a fixed $l$, at
+most $C_\psi$ of the $\psi_{l,i}$ do not vanish, so condition (b) gives
+\[
+\sum_{(l,i)\in\mathcal S}|w_{l,i}|\,|\partial^\gamma\psi_{l,i}(x)|
+\ \le\ C_\psi^2L_0\sum_{l\in\N_0^d}2^{-|l|_\infty}
+\ \le\ C_\psi^2L_0\sum_{k\ge0}d(k+1)^{d-1}2^{-k},
+\]
+because at most $d(k+1)^{d-1}$ multi-indices have $|l|_\infty=k$. The series of
+derivatives therefore converges uniformly on $Q$ for every $|\gamma|_1\le m-1$,
+which proves that $h_{\mathcal S}$ is of class $C^{m-1}$ with the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:examples}]
+Write $Q=I_1\times\cdots\times I_d$, and give $H^{m+1}(I_r)$ the norm
+$(\sum_{\iota\le m+1}\norm{f^{(\iota)}}^2_{L_2(I_r)})^{1/2}$. On finite sums of
+products $f_1(x_1)\cdots f_d(x_d)$ the norm of $S^{m+1}_2W(Q)$ is the norm of the
+Hilbert tensor product $H^{m+1}(I_1)\otimes\cdots\otimes H^{m+1}(I_d)$. Such sums,
+the polynomials for instance, are dense in $C^\infty(\overline Q)$ for the
+$C^{d(m+1)}$ norm, hence for the norm of $S^{m+1}_2W(Q)$. So $S^{m+1}_2W(Q)$ is that
+tensor product.
+
+(i) Since $p=m+1$, we have $m+1<p+\frac12$. By \citet[Theorem 4.1]{jia_2006},
+after the affine change of variables, the functions $2^{-(m+1)l}\psi_{l,i}$ of one
+variable form a Riesz basis of $H^{m+1}(I_r)$, normed equivalently. Jia's theorem
+is stated for his basis. Ours differs from it in two ways: by the factor
+$\sqrt2/\norm{\psi_p}_\infty$ on the levels $l\ge l_p$, and by the choice of a basis
+of the finite-dimensional space $W_0\oplus\cdots\oplus W_{l_p-1}=V_{l_p-1}$. Neither
+changes the conclusion. Tensor products of Riesz bases are Riesz bases, so for
+$h=\sum_{l,i}w_{l,i}\psi_{l,i}$, componentwise in $\R^{p_d}$,
+\begin{equation}
+\label{eq:mixed-coeff}
+C^{-1}\sum_{l,i}2^{2(m+1)|l|_1}|w_{l,i}|^2\ \le\ \norm h^2_{S^{m+1}_2W(Q)}
+\ \le\ C\sum_{l,i}2^{2(m+1)|l|_1}|w_{l,i}|^2 ,
+\end{equation}
+with $C$ depending only on $d$, $m$ and $Q$. Hence
+$|w_{l,i}|\le C\rho2^{-(m+1)|l|_1}\le C\rho2^{-|l|_1/2-m|l|_\infty}$, because
+$(m+1)|l|_1\ge m|l|_\infty+\frac12|l|_1$; this is (b) when $L_0\ge C\rho$.
+
+For (c), at most $(j+1)^{d-1}$ multi-indices have $|l|_1=j$. By Lemma
+\ref{lem:structure}(ii), at most $N_n:=C_\psi(n+1)^{d-1}2^{n+1}$ indices $(l,i)$ have
+$|l|_1\le n$. By \eqref{eq:mixed-coeff}, the remaining coefficients satisfy
+$\sum_{|l|_1>n}\sum_i|w_{l,i}|^2\le C\rho^22^{-2(m+1)(n+1)}$.
+
+Let $S\ge N_0$, and let $n$ be the largest integer with $N_n\le S$. Then
+$2^{n+1}\le S<N_{n+1}\le C_\psi(n+2)^{d-1}2^{n+2}$. Hence
+\[
+\sum_{k>S}|w|^2_{(k)}\le C\rho^22^{-2(m+1)(n+1)}
+\le C\rho^2S^{-2(m+1)}\bigl(\log_2(4S)\bigr)^{2(m+1)(d-1)}\le C\rho^2S^{-2m}.
+\]
+For $S<N_0$ the left-hand side is at most $\sum_{l,i}|w_{l,i}|^2\le C\rho^2\le
+C\rho^2N_0^{2m}S^{-2m}$. This is (c) when $R\ge C_{\mathrm{ex}}\rho$.
+
+(ii) By Lemma \ref{lem:inverse}, the inverse decoder is smooth on a neighbourhood
+of the compact set $\mathcal C^+$, which contains the values of $a$ on $Q$.
+Faà di Bruno's formula then gives $\norm{h_a}_{C^k(Q)}\le C_K$. Every
+$\alpha\in\{0,\ldots,m+1\}^d$ has $|\alpha|_1\le d(m+1)=k$, so
+$\norm{\partial^\alpha h_a}_{L_2(Q)}\le|Q|^{1/2}C_K$. Since polynomials are dense in
+$C^k(\overline Q)$, $h_a$ lies in $S^{m+1}_2W(Q)$, with
+$\rho\le(m+2)^{d/2}|Q|^{1/2}C_K$.
+
+(iii) In the proof of Lemma \ref{lem:hypotheses}(i), the number of elements of
+$\omega$ enters only in condition (c). That proof therefore gives (a) and (b) for
+$a_{\{i\}}$. Its coefficient array consists of $w^\star$, on the $H_0$ indices of
+level $0$, and of $c\,e_{\alpha_1}$ at $(k\one,i)$. Removing the $S$ largest entries
+leaves nothing when $S>H_0$. When $S\le H_0$ it leaves at most
+$\norm{w^\star}^2_{\ell_2}+c^2\le R_\star^2H_0^{-2m}\le R^2S^{-2m}$, since $c\le1$.
+This is (c). Finally $h_{a_{\{i\}}}-h_\star=c\,\psi_{k\one,i}e_{\alpha_1}$, and
+\eqref{eq:mixed-coeff} gives
+$\norm{h_{a_{\{i\}}}-h_\star}_{S^{m+1}_2W(Q)}\asymp c\,2^{(m+1)dk}=c_\star2^{k(md+d/2-m)}$.
+\end{proof}
+
+\subsection{The approximation}
+
+\begin{proof}[Proof of Lemma \ref{lem:truncated-power}]
+\emph{The bound.} Write $\Delta_\upsilon=\mathsf q_\upsilon-\one_{(0,\infty)}$, so that
+$T_{p,\upsilon}-(\cdot)^p_+=s^p\Delta_\upsilon(s)$, with $|\Delta_\upsilon(s)|\le e^{-2|s|/\upsilon}$
+and $|\Delta_\upsilon^{(q)}(s)|\le C_q\upsilon^{-q}e^{-2|s|/\upsilon}$ for $q\ge1$; both follow
+from $1-\tanh v\le2e^{-2v}$ for $v\ge0$ and from the fact that every derivative of
+$\tanh$ is a polynomial in $\tanh$. For $r\le p-1$, Leibniz' rule gives
+$(s^p\Delta_\upsilon)^{(r)}=\sum_{\iota\le r}\binom r\iota\frac{p!}{(p-\iota)!}s^{p-\iota}\Delta^{(r-\iota)}_\upsilon(s)$,
+with no distributional term, since $p-\iota\ge1$ kills the jump of
+$\one_{(0,\infty)}$ and of its derivatives. Each summand is at most
+$C_p|s|^{p-\iota}\upsilon^{-(r-\iota)}e^{-2|s|/\upsilon}\le C_p\upsilon^{p-r}$.
+
+\emph{The realization.} We use three primitives, each accurate in $C^r$ on
+bounded sets for every fixed $r$; \texttt{tanh} constructions of this kind, with
+explicit weight bounds in $W^{k,\infty}$, are given by
+\citet[Lemmas 3.1, 3.2 and 3.8]{deryck_2021}. The identity is realized by
+$\epsilon^{-1}\tanh(\epsilon x)$: since $\tanh$ is odd with $\tanh'(0)=1$, its
+derivatives of order at most $j$ differ from those of $x$ by $O(\epsilon)$,
+uniformly on bounded sets. With $x_0=1$, the symmetric
+difference
+$s_a(x)=\{\tanh(x_0+ax)+\tanh(x_0-ax)-2\tanh(x_0)\}/\{a^2\tanh''(x_0)\}$ has an
+expansion in even powers of $a$ whose first term is $x^2$, so that
+$s_a^{(r)}(x)-(x^2)^{(r)}=O(a^2)$ uniformly on bounded sets, and
+$P(u,v)=\frac14(s_a(u+v)-s_a(u-v))$ approximates $uv$ in $C^r$ with weights
+$O(a^{-2})$. The monomial $s^p$ is a binary tree of such products, of depth
+$\lceil\log_2p\rceil$, whose inputs are bounded in $C^j(I_p)$ by constants
+depending on $p$. The factor $\mathsf q_\upsilon$ is one \texttt{tanh} unit with weight
+$\upsilon^{-1}$, and $\norm{\mathsf q_\upsilon^{(r)}}_\infty\le C_r\upsilon^{-r}$. One further
+product combines the two factors. By Fa\`a di Bruno's formula, an error
+$\mathfrak b'$ in $C^j$ in the product primitives produces an error at most
+$C_{p,j}\mathfrak b'\upsilon^{-j}$ in $C^j(I_p)$, the inputs of the last product
+having derivatives of order $r\le j$ bounded by $C\upsilon^{-r}$. The choice
+$\mathfrak b'=\mathfrak b\upsilon^j/C_{p,j}$ gives the accuracy $\mathfrak b$, with
+weights polynomial in $(\upsilon\mathfrak b)^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:realization}]
+\emph{One variable.} By Lemma \ref{lem:structure}(i),
+$\varphi_{l,i}=\sum_\iota c_\iota(t_\iota-\cdot)^p_+$ on $[0,1]$, with at most
+$C_\psi(p+2)$ terms, $|c_\iota|\le C_\psi2^{lp}$ and $t_\iota-x\in I_p$. Realize
+each truncated power by Lemma \ref{lem:truncated-power} with parameters $\upsilon$ and
+$\mathfrak b$, and let $\widetilde\varphi_{l,i}$ be the resulting combination. For
+$r\le j\le p-1$ and $\upsilon\le1$,
+\[
+\norm{\widetilde\varphi^{(r)}_{l,i}-\varphi^{(r)}_{l,i}}_{\infty,[0,1]}
+\ \le\ C2^{lp}\bigl(\upsilon^{p-r}+\mathfrak b\bigr)\ \le\ C2^{lp}\bigl(\upsilon^{p-j}+\mathfrak b\bigr),
+\]
+which is at most $\mathfrak a'$ when $\upsilon=(\mathfrak a'2^{-lp}/2C)^{1/(p-j)}$ and
+$\mathfrak b=\mathfrak a'2^{-lp}/2C$. The univariate prewavelets satisfy
+$\norm{\varphi^{(r)}_{l,i}}_\infty\le C2^{lr}$ by Lemma
+\ref{lem:structure}(ii), and so do their realizations, up to $\mathfrak a'$.
+
+\emph{Tensorization.} The product $\prod_r\widetilde\varphi_{l_r,i_r}(x_r)$ is computed by
+a binary tree of product primitives, of depth $\lceil\log_2d\rceil$. By Leibniz'
+rule, replacing each factor by its realization changes $\partial^\gamma$ of the
+product, for $|\gamma|_1\le j$, by at most $C_d\mathfrak a'2^{j|l|_1}$, and the
+errors of the product primitives, of accuracy $\mathfrak b''$ in $C^j$, add at
+most $C_d\mathfrak b''2^{j^2|l|_1}$, by Fa\`a di Bruno. The choices
+$\mathfrak a'=\mathfrak b''=\mathfrak a2^{-j^2|l|_1}/2C_d$ give the accuracy
+$\mathfrak a$ on $[0,1]^d$; the affine change of variables from $Q$ to $[0,1]^d$
+is absorbed in the first layer and multiplies the derivatives by constants
+depending on $Q$. All weights are polynomial in $\upsilon^{-1}$, $\mathfrak b^{-1}$
+and $\mathfrak b''^{-1}$, hence in $2^{|l|_1}/\mathfrak a$.
+
+\emph{Size.} One coordinate uses $O(p)$ B-splines, each a combination of $p+2$
+truncated powers realized at width $O(p)$ and depth $c\lceil\log_2p\rceil+c$;
+that is width $O(p^3)$. The $d$ coordinates run in parallel, and the product tree
+adds depth $\lceil\log_2d\rceil$ and width $O(d)$. Shorter paths are padded to
+the common depth by \texttt{tanh} units in their linear regime, which the same
+argument makes accurate in $C^j$. The number of nonzero parameters is bounded by
+the number of entries of a network of this depth and width, which depends on
+$p$ and $d$ only.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:approximation}]
+Let $a_0\in\Sclass^m(R,L_0)$, let $h=h_{a_0}=\sum_{l,i}w_{l,i}\psi_{l,i}$, and put
+$C_{\mathrm{net}}:=C_{\mathrm{blk}}+(p_d+1)w_p(d)$ and
+$S_0:=\lfloor S/C_{\mathrm{net}}\rfloor$. Constants $C$ depend only on the fixed
+quantities.
+
+\emph{Truncation in the level.} By Lemma \ref{lem:structure}(ii) and
+condition (b),
+\[
+\sum_{|l|_\infty>k}\sum_i|w_{l,i}|^2
+\ \le\ C_\psi L_0^2\sum_{|l|_\infty>k}2^{|l|_1}2^{-|l|_1-2m|l|_\infty}
+\ \le\ C_\psi L_0^2\sum_{\jmath>k}d(\jmath+1)^{d-1}2^{-2m\jmath}
+\ \le\ C L_0^2(k+1)^{d-1}2^{-2mk}.
+\]
+Let $k_S$ be the least integer for which the right-hand side is at most
+$R^2S_0^{-2m}$. Then $2^{k_S}\le C(L_0/R)^{1/m}S_0(\log S_0)^{(d-1)/(2m)}$, so
+$2^{|l|_1}\le S^{2d}$ whenever $|l|_\infty\le k_S$ and $S\ge S_1$, with $S_1$
+depending on $R$; we also take $S_1\ge\max\{S_\star,2C_{\mathrm{net}}\}$.
+
+\emph{Selection.} Let $\mathcal S'$ be the set of the indices of the $S_0$ largest
+$|w_{l,i}|$, let $\mathcal S:=\mathcal S'\cap\{|l|_\infty\le k_S\}$, and
+$h_{\mathcal S}:=\sum_{\mathcal S} w_{l,i}\psi_{l,i}$. By \eqref{eq:riesz} and condition (c),
+\[
+\norm{h-h_{\mathcal S}}^2_{L_2(Q)}\ \le\ C_\psi\Bigl(\sum_{k>S_0}|w|^2_{(k)}
++\sum_{|l|_\infty>k_S}\sum_i|w_{l,i}|^2\Bigr)\ \le\ 2C_\psi R^2S_0^{-2m}.
+\]
+The same terms are small in sup norm. Condition (c) applied at
+$\lfloor S_0/2\rfloor$ gives $|w|^2_{(S_0)}\le CR^2S_0^{-2m-1}$. At a point $x$,
+the discarded indices of level $l$ contribute at most
+$C_\psi L_02^{-m|l|_\infty}$ to $|h-h_{\mathcal S}|$, by condition (b); if moreover
+$|l|_\infty\le k_S$, a discarded index has $|w_{l,i}|\le|w|_{(S_0)}$, and they
+contribute at most $C_\psi CRS_0^{-m-1/2}2^{|l|_1/2}$. Put
+$\rho=\lfloor(m+\frac12)\log_2S_0\rfloor$. Summing the second bound over the
+levels with $|l|_\infty\le k_S$ and $|l|_1\le\rho$, and the first over the
+levels with $|l|_\infty>k_S$ or $|l|_1>\rho$, which have
+$|l|_\infty>\min\{k_S,\rho/d\}$, gives
+\[
+\norm{h-h_{\mathcal S}}_{\infty,Q}\ \le\ C(R+L_0)(\log S_0)^{d}\,S_0^{-\kappa_\varepsilon},
+\qquad
+\kappa_\varepsilon=\min\Bigl\{\frac{2m+1}4,\frac{m(2m+1)}{2d}\Bigr\}>0 .
+\]
+
+\emph{Realization.} Let $N_{l,i}$ be the realization of Theorem
+\ref{thm:realization} with $j=m-1$ and $\mathfrak a:=(R/L_0)S^{-m-1}$, and put
+$H_S:=\sum_{\mathcal S}2^{|l|_1/2}w_{l,i}N_{l,i}$. Condition (b) gives
+$2^{|l|_1/2}|w_{l,i}|\le L_0$, so for $|\gamma|_1\le m-1$
+\[
+\norm{\partial^\gamma(H_S-h_{\mathcal S})}_{\infty,Q}\ \le\ S_0L_0\mathfrak a\ \le\ RS^{-m}.
+\]
+The blocks run in parallel, with block-diagonal hidden matrices, and the output
+layer adds them with the weights $2^{|l|_1/2}w_{l,i}$, which costs at most
+$p_dw_p(d)$ nonzero entries per block, $w_p(d)$ being the number of units in the
+last hidden layer of a block. Hence $H_S$ has depth $\mathsf D$, hidden widths
+at most $w_p(d)S_0\le S$, which zero entries pad to $S$, and
+$\norm\theta_0\le(C_{\mathrm{blk}}+p_dw_p(d))S_0\le S$. Its hidden weights are those of the blocks, at most
+$K_S:=C_{\mathrm{blk}}(S^{2d}L_0S^{m+1}/R)^{\kappa_1}$. Its output weights are
+products of the numbers $2^{|l|_1/2}w_{l,i}$, of modulus at most $L_0$, with output
+weights of the blocks, and its output bias is a sum of $S_0$ such products, so
+that all its weights are at most $S_0L_0K_S$. Since $R\ge R_\star$, this is at
+most $S^{\kappa_F}$ for a constant $\kappa_F$ depending only on the fixed
+quantities, once $S\ge S_1$. By Lemma \ref{lem:regularity} and the last display,
+$\norm{H_S}_{\infty,Q}\le C_{\mathrm{reg}}L_0+1=:B_H$ and
+$\norm{\partial^\gamma H_S}_{\infty,Q}\le C_{\mathrm{reg}}L_0+1$ for
+$|\gamma|_1\le m-1$. Thus $H_S\in\Fclass(S,F_S,B_H)$.
+
+\emph{Decoding.} Put $a_S:=\mathcal A\circ H_S$. Both $H_S$ and $h$ take values
+in $[-B_H,B_H]^{p_d}$, so Proposition \ref{prop:decoder} and Lemma
+\ref{lem:design} give
+\[
+\norm{a_S-a_0}_{L_2(\PP)}\le C_\PP^{1/2}L_{\mathcal A}(B_H)\norm{H_S-h}_{L_2(Q)}
+\le C_\PP^{1/2}L_{\mathcal A}(B_H)\bigl((2C_\psi)^{1/2}(2C_{\mathrm{net}})^mRS^{-m}+|Q|^{1/2}RS^{-m}\bigr),
+\]
+using $S_0\ge S/(2C_{\mathrm{net}})$; this is the statement, with $C_{\mathrm{app}}$ read off the right-hand side. In
+sup norm, $\norm{a_S-a_0}_{\infty,Q}\le L_{\mathcal A}(B_H)(\norm{h-h_{\mathcal S}}_{\infty,Q}+RS^{-m})$,
+which is at most $\mathfrak c_1$ for $S\ge S_1$; since $a_0(x)$ lies in
+$[\lambda,\Lambda]$ and the Frobenius norm bounds the operator norm,
+$a_S(x)\in\mathcal C^+$ for every $x\in Q$. Finally, $\mathcal A$ has bounded
+derivatives on $[-B_H,B_H]^{p_d}$, so Fa\`a di Bruno's formula bounds
+$\norm{a_S}_{C^{m-1}(Q)}$ by a constant depending only on $B_H$, $m$ and the
+derivatives of $\mathcal A$; we take $L$ to be the larger of this constant and
+$\mu\sqrt d$, so that $\Mclass_{S,L}$ also contains the constant coefficient
+$a_\star$. Therefore $a_S\in\Mclass_{S,L}$.
+\end{proof}
+
+\subsection{The oracle inequality}
+
+\begin{proof}[Proof of Lemma \ref{lem:moments}]
+Write $X_{t_n+t}-X_{t_n}=I_b+I_\sigma$ with $|I_b|\le\norm b_\infty t$ and
+$I_\sigma=\int_{t_n}^{t_n+t}\sigma(X_s)\dd B_s$. The Burkholder--Davis--Gundy
+inequality and $\Tr a_0\le d\Lambda$ give
+$\E_{\mathbf P}[|I_\sigma|^{2q}\mid\calG_n]\le C_q(d\Lambda t)^q$
+\citep[Chapter IV, Theorem 4.1]{revuz_yor}, whence the moment bound by convexity
+and $t\le T$. Each coordinate of $I_\sigma$ is, by the Dambis--Dubins--Schwarz
+theorem, a Brownian motion evaluated at a time at most $\Lambda t$, so the
+reflection principle and a union bound give
+$\mathbf P(|I_\sigma|\ge u\mid\calG_n)\le2de^{-u^2/(2d\Lambda t)}$. Hence
+$|X_{t_n+t}-X_{t_n}|^2/t$ has a conditional exponential moment at a scale $c_X$
+depending only on $d$, $\Lambda$, $\norm b_\infty$ and $T$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:ito-taylor}]
+Fix $x\in Q$ and indices $r,s$, and put $f(y)=(y_r-x_r)(y_s-x_s)$, so that
+$t^{-1}f(X_t)$ is the $(r,s)$ entry of $Y_0(t)$ under $\mathbf P_x$. Then
+$\calL f(y)=a_{0,rs}(y)+b_r(y)(y_s-x_s)+b_s(y)(y_r-x_r)$ and $\calL f(x)=a_{0,rs}(x)$.
+The function $\calL f$ is of class $C^2$, because $a_0$ is and $b\in C^2_b$, and
+\[
+\calL^2f(y)=\calL a_{0,rs}(y)+\calL\bigl[b_r(\cdot)(\cdot-x)_s+b_s(\cdot)(\cdot-x)_r\bigr](y)
+\]
+satisfies $|\calL^2f(y)|\le C(1+L_0)(1+|y-x|)$, with $C$ depending only on $d$,
+$\Lambda$ and $\norm b_{C^2}$. Indeed, the function $\calL a_{0,rs}$ involves the
+derivatives of $a_0$ of order at most two, and the second term involves $b$, $\nabla b$, $\nabla^2b$
+and $y-x$ to the first power. Applying Dynkin's formula to $f$ and then to
+$\calL f$, which is legitimate because both have polynomial growth and $X$ has all
+moments,
+\[
+\E_{\mathbf P_x}[f(X_t)]=t\,a_{0,rs}(x)+\int_0^t\!\!\int_0^v
+\E_{\mathbf P_x}\bigl[\calL^2f(X_u)\bigr]\dd u\dd v .
+\]
+Dividing by $t$ gives the expansion with
+$|\mathcal T_{rs}(t,x)|\le\frac12\sup_{u\le t}\E_{\mathbf P_x}|\calL^2f(X_u)|
+\le C(1+L_0)$, by Lemma \ref{lem:moments}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:decomposition}]
+The variable $\eta^{(i)}_n$ is a function of $X^{(i)}_{t_n}$ and of the increment
+of $X^{(i)}$ on $[t_n,t_{n+1}]$, hence $\calG_{n+1}$-measurable, and the
+conditional independence over $i$ is the independence of the trajectories. By
+the Markov property,
+$\E_{\mathbf P}[Y^{(i)}_n\mid\calG_n]=\E_{\mathbf P_x}[Y_0(\Delta)]$ at
+$x=X^{(i)}_{t_n}$, so Lemma \ref{lem:ito-taylor} gives
+$\beta^{(i)}_n=\Delta\,\mathcal T(\Delta,X^{(i)}_{t_n})$ and the bound on $Q$.
+Lemma \ref{lem:moments} applied to $\frob{Y_n}=|X_{t_{n+1}}-X_{t_n}|^2/\Delta$
+gives a conditional second moment and a conditional exponential moment of
+$\frob{Y_n}$; subtracting the conditional expectation and using Jensen's
+inequality gives the two bounds for $\eta_n$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:covering}]
+Let $\theta,\theta'$ have the same support, with
+$\norm\theta_\infty,\norm{\theta'}_\infty\le F$, and let $\mathcal W$ be the
+largest width, $r_Q=\max\{1,\sup_{x\in Q}\norm x_\infty\}$ and
+$L_\theta=(1+\mathcal WF)^{\mathsf D+1}r_Q$. Since $\tanh$ is bounded
+by one and $1$-Lipschitz, the layers satisfy
+$\norm{z_\jmath-z'_\jmath}_\infty\le(\mathcal Wr_Q+1)\norm{\theta-\theta'}_\infty
++\mathcal WF\norm{z_{\jmath-1}-z'_{\jmath-1}}_\infty$, and iterating gives
+$\norm{H_\theta-H_{\theta'}}_{\infty,Q}\le L_\theta\norm{\theta-\theta'}_\infty$.
+The support is one of at most $\binom PS\le(eP/S)^S$ subsets of the $P$ entries,
+and on a fixed support a grid of mesh
+$\varepsilon/(2\sqrt{p_d}L_{\mathcal A}L_\theta)$ in $[-F,F]$ has at most
+$(4\sqrt{p_d}FL_{\mathcal A}L_\theta/\varepsilon)^S$ points, the factor
+$\sqrt{p_d}$ turning the coordinatewise bound on $H_\theta-H_{\theta'}$ into a
+Euclidean one;
+here $L_{\mathcal A}=L_{\mathcal A}(B_H+1)$ of Proposition \ref{prop:decoder},
+which applies because a grid point within $\varepsilon\le1$ of an element of
+$\Fclass(S,F_S,B_H)$ takes values in $[-B_H-1,B_H+1]^{p_d}$.
+Composing with $\mathcal A$ gives an $\varepsilon/2$-net of
+$\mathcal A\circ\Fclass(S,F_S,B_H)$, and replacing each element by an element of
+$\Mclass_{S,L}$ within $\varepsilon/2$, when there is one, gives an
+$\varepsilon$-net of $\Mclass_{S,L}$. With width $S$ and depth $\mathsf D$, the number of entries is
+$P\le(\mathsf D+2)(S+d+p_d+1)S$, and $F_S=S^{\kappa_F}$, so
+$\log(eP/S)$ and $\log(4\sqrt{p_d}F_SL_{\mathcal A}L_\theta)$ are at most
+$C\log S$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:bernstein}]
+For $0<u<1/b$ the hypothesis shows that
+$\exp\bigl(u\sum_{n\le\iota}D_n-\frac{u^2}{2(1-ub)}\sum_{n\le\iota}v_n\bigr)$ is a
+supermartingale. Chernoff's bound on $\{V\le v\}$ and the choice
+$u=t/(v+bt)$ give the exponent $-t^2/(2(v+bt))$. This bound is the conditional moment
+form of the inequality of \citet[Theorem 1.6]{freedman_1975}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:interlacing}]
+Put $D_n=\frac1{NM}\sum_i\inner{g(X^{(i)}_{t_n})}{\eta^{(i)}_n}\one_Q(X^{(i)}_{t_n})$.
+The factor $g(X^{(i)}_{t_n})\one_Q(X^{(i)}_{t_n})$ is $\calG_n$-measurable and
+$\eta^{(i)}_n$ is $\calG_{n+1}$-measurable and conditionally centred, so $(D_n)$
+is a martingale difference sequence. Conditionally on $\calG_n$ the $N$ summands
+are independent and centred. Lemma \ref{lem:decomposition} gives
+$\E_{\mathbf P}[\frob{\eta^{(i)}_n}^q\mid\calG_n]\le q!\,C_\eta c_\eta^{-q}$, so the
+$i$-th summand satisfies the moment condition stated after Lemma
+\ref{lem:bernstein} with proxy
+$2C_\eta c_\eta^{-2}(NM)^{-2}\frob{g(X^{(i)}_{t_n})}^2\one_Q(X^{(i)}_{t_n})$ and scale
+$\norm g_{\infty,Q}/(c_\eta NM)$. Summing over $i$ gives $v_n$, and summing $v_n$
+over $n$ gives the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:oracle-emp}]
+\emph{Basic inequality.} Fix $a\in\Mclass_{S,L}$. By definition of the gap,
+$\widehat{\mathcal R}(\widehat a)\le\widehat{\mathcal R}(a)+\mathsf G(\widehat a)$.
+Substituting the decomposition of Lemma \ref{lem:decomposition} and expanding
+the squares, all terms involving the labels alone cancel and
+\begin{equation}
+\label{eq:basic}
+\norm{\widehat a-a_0}_{L_2(\widehat\PP)}^2\le\norm{a-a_0}_{L_2(\widehat\PP)}^2+\mathsf G(\widehat a)
++2\langle\widehat a-a,\beta\rangle_{NM}+2\langle\widehat a-a,\eta\rangle_{NM} ,
+\end{equation}
+with $\langle g,\beta\rangle_{NM}$ defined as $\langle g,\eta\rangle_{NM}$. For $u>0$,
+Cauchy--Schwarz and Young give
+$2\langle\widehat a-a,\beta\rangle_{NM}\le u\norm{\widehat a-a}_{L_2(\widehat\PP)}^2+u^{-1}C_\beta^2\Delta^2$.
+
+\emph{Noise term.} Let $\mathcal D_\varepsilon$ be an $\varepsilon$-net of
+$\Mclass_{S,L}-\Mclass_{S,L}$ in $\norm\cdot_{\infty,Q}$ with
+$\varepsilon=S/(NM)$; by Lemma \ref{lem:covering},
+$\log|\mathcal D_\varepsilon|\le CS\log(NM)$. Replacing $\widehat a-a$ by its
+nearest point of the net changes $\langle\cdot,\eta\rangle_{NM}$ by at most
+$\varepsilon\frac1{NM}\sum_{i,n}\frob{\eta^{(i)}_n}$, of expectation at most
+$C\varepsilon$. Fix $g$ in the net. By Lemma \ref{lem:interlacing},
+$\langle g,\eta\rangle_{NM}$ is a sum of martingale differences with variance proxy
+at most $\frac{v'_\eta}{NM}\norm g^2_{L_2(\widehat\PP)}$ and scale $\mathcal B/(c_\eta NM)$.
+Apply Lemma \ref{lem:bernstein} with
+$\mathsf t=\log|\mathcal D_\varepsilon|+\log(NM)+\log(2+\log_2(\mathcal B/\varepsilon))$,
+take a union bound over the net, and peel $\norm g_{L_2(\widehat\PP)}$ over the dyadic
+values between $\varepsilon$ and $\mathcal B$, the lowest shell being
+$\{\norm g_{L_2(\widehat\PP)}\le\varepsilon\}$. The result is an event of
+probability at least $1-(NM)^{-1}$ on which, for every $g$ in the net,
+\[
+\langle g,\eta\rangle_{NM}\ \le\ \sqrt{\frac{8v'_\eta\mathsf t}{NM}}\,\norm g_{L_2(\widehat\PP)}
++\frac{2\mathcal B\mathsf t}{c_\eta NM}+v'_\eta\varepsilon^2+\frac{\mathsf t}{NM},
+\qquad \mathsf t\le CS\log(NM);
+\]
+the last two terms bound $\sqrt{2v'_\eta\varepsilon^2\mathsf t/(NM)}$, the
+contribution of the lowest shell, and are at most $CS\log(NM)/(NM)$.
+Young's inequality then gives
+$2\langle\widehat a-a,\eta\rangle_{NM}\le u\norm{\widehat a-a}_{L_2(\widehat\PP)}^2+Cu^{-1}S\log(NM)/(NM)$
+on that event. On its complement, whose probability is at most $(NM)^{-1}$, we
+bound $\norm{\widehat a-a_0}^2_{L_2(\widehat\PP)}\le(\mathcal B/2+\Lambda\sqrt d)^2$
+directly, which contributes at most $(\mathcal B/2+\Lambda\sqrt d)^2(NM)^{-1}$ to
+the expectation.
+
+\emph{Conclusion.} Insert both bounds in \eqref{eq:basic} and use
+$\norm{\widehat a-a}^2\le2\norm{\widehat a-a_0}^2+2\norm{a-a_0}^2$ in
+$L_2(\widehat\PP)$. With $u=\frac1{16}$, the coefficient of
+$\norm{\widehat a-a_0}^2_{L_2(\widehat\PP)}$ on the right is $\frac14$; moving it to the
+left and multiplying by $\frac43$ gives the factor $\frac43\cdot\frac54\le2$ in
+front of $\norm{a-a_0}^2_{L_2(\widehat\PP)}$ and of $\mathsf G(\widehat a)$. Taking
+expectations and the infimum over $a$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:occupation}]
+Write $f=\frob{g}^2\one_Q$, so $0\le f\le\mathcal Z:=\norm g_{\infty,Q}^2$ and
+$\norm f_{L_1}\le c_\PP^{-1}\mathsf v_g$ by Lemma \ref{lem:design}. The upper
+bound of Lemma \ref{lem:aronson}(i) gives
+$P_tf(x)=\E_{\mathbf P_x}f(X_t)\le\min\{\mathcal Z,C\mathsf v_gt^{-d/2}\}$ for
+$0<t\le T$. The two branches cross at $t_0=(C\mathsf v_g/\mathcal Z)^{2/d}$, and
+for $d\ge3$
+\[
+\mathsf T:=\sup_x\sum_{\iota=0}^{M}\min\bigl\{\mathcal Z,C\mathsf v_g(\iota\Delta)^{-d/2}\bigr\}
+\le2\mathcal Z+\frac{t_0\mathcal Z}\Delta+\frac{C\mathsf v_g}\Delta\int_{t_0}^\infty t^{-d/2}\dd t
+\le2\mathcal Z+\frac{3t_0\mathcal Z}\Delta .
+\]
+Here the term $\iota=0$ and the first term with $\iota\Delta>t_0$ are each at most
+$\mathcal Z$, the terms with $1\le\iota\le t_0/\Delta$ are at most $\mathcal Z$
+each, and the remaining ones are bounded by the integral, which equals
+$\frac2{d-2}t_0\mathcal Z/\Delta$. Symmetrizing the indices and using
+the Markov property at the largest one,
+\[
+\E_{\mathbf P}\bigl[T_1(g)^q\bigr]\le\frac{q!}{M^q}\sum_{n_1\le\cdots\le n_q}
+\E_{\mathbf P}\Bigl[\prod_{\varrho\le q}f\bigl(X_{t_{n_\varrho}}\bigr)\Bigr]
+\le\frac{q!}{M^q}\,\mathsf T^{\,q-1}\sum_{n_1<M}\E_{\mathbf P}\bigl[f(X_{t_{n_1}})\bigr]
+=q!\,\mathsf v_g\Bigl(\frac{\mathsf T}M\Bigr)^{q-1},
+\]
+and $\mathsf T/M\le(3t_0\mathcal Z+2\Delta\mathcal Z)/(M\Delta)=(3t_0\mathcal Z+2\Delta\mathcal Z)/T$,
+which is at most $b_g$ with $C_{\mathrm{occ}}=\max\{3C^{2/d},2\}$. Finally, for $q\ge2$,
+$\E_{\mathbf P}|T_1(g)-\mathsf v_g|^q\le2^{q-1}(\E_{\mathbf P}[T_1(g)^q]+\mathsf v_g^q)
+\le2^qq!\,\mathsf v_g(b_g^\sharp)^{q-1}=\frac{q!}2(8\mathsf v_gb_g^\sharp)(2b_g^\sharp)^{q-2}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:no-spike}]
+Put $\mathsf h=\norm g_{\infty,Q}$, attained at some $x_0\in Q$, and let
+$\rho_Q$ be the smallest side of $Q$. For $\rho\in(0,\rho_Q]$ there is a cube
+$B\subset Q$ of side $\rho$ that contains $x_0$. Let $P_g$ be the Taylor
+polynomial of $g$ of degree $j-1$ at $x_0$; Taylor's formula on the convex set
+$B$ gives $\frob{g(x)-P_g(x)}\le C_{d,j}L'\rho^j$ for $x\in B$. On the space of
+matrix-valued polynomials of degree less than $j$, the norms
+$\rho^{-d/2}\norm\cdot_{L_2(B)}$ and $\norm\cdot_{L_\infty(B)}$ are equivalent with
+constants depending only on $d$ and $j$: this holds on the unit cube, the space
+being finite dimensional, and an affine change of variables transports it. Since
+$\norm{P_g}_{L_\infty(B)}\ge\frob{P_g(x_0)}=\mathsf h$,
+\[
+\norm g_{L_2(B)}\ \ge\ \norm{P_g}_{L_2(B)}-\norm{g-P_g}_{L_2(B)}
+\ \ge\ \rho^{d/2}\bigl(c_{d,j}\mathsf h-C_{d,j}L'\rho^j\bigr).
+\]
+Take $\rho=\min\{\rho_Q,(c_{d,j}\mathsf h/2C_{d,j}L')^{1/j}\}$. If the minimum is
+the second term, then
+$\norm g^2_{L_2(Q)}\ge c\,\mathsf h^2(\mathsf h/L')^{d/j}$, which is
+$\mathsf h^{d+2j}\le CL'^{\,d}\norm g^{2j}_{L_2(Q)}$. If it is $\rho_Q$, then
+$\norm g^2_{L_2(Q)}\ge c\mathsf h^2$, and $\mathsf h\le L'$ gives the same
+inequality. Lemma \ref{lem:design} replaces $L_2(Q)$ by $L_2(\PP)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:occupation-j}]
+By Lemma \ref{lem:no-spike},
+$(\norm g_{\infty,Q}^2)^{1-2/d}\le CL'^{\frac{2(d-2)}{d+2j}}\mathsf v_g^{\frac{2j(d-2)}{d(d+2j)}}$.
+Inserting this in the first term of $b_g$ and adding the exponents of
+$\mathsf v_g$ gives
+$\frac2d+\frac{2j(d-2)}{d(d+2j)}=\frac{2(d+2j)+2j(d-2)}{d(d+2j)}=\frac{2(j+1)}{d+2j}=\theta_j$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:ratio}]
+Fix $g\in\Mclass_{S,L}-a_0$ and let $Z_i=T_i(g)$, i.i.d.\ with mean $\mathsf v_g$,
+so that $\norm g^2_{L_2(\widehat\PP)}=\frac1N\sum_iZ_i$. By Lemma \ref{lem:occupation},
+Lemma \ref{lem:bernstein} applied to the i.i.d.\ sequence $N^{-1}(Z_i-\mathsf v_g)$
+and to its opposite gives, with probability at least $1-2e^{-\mathsf t}$,
+\[
+\bigl|\norm g^2_{L_2(\widehat\PP)}-\mathsf v_g\bigr|\ \le\ \sqrt{\frac{16\mathsf v_gb_g^\sharp\mathsf t}N}
++\frac{4b_g^\sharp\mathsf t}N .
+\]
+Since $b_g^\sharp\le b_g+\mathsf v_g$, the branch $\mathsf v_g$ contributes at
+most $\mathsf v_g(4\sqrt{\mathsf t/N}+4\mathsf t/N)\le\frac{c_r}2\mathsf v_g$ under
+\eqref{eq:budget}. For the other branch, Theorem \ref{thm:occupation-j} with
+$j=m-1$ and the constant $L'$ gives $b_g\le b'_g+b''_g$, with
+$b'_g=\frac CTL'^{\frac{2(d-2)}{d+2m-2}}\mathsf v_g^{\theta_\star}$ and
+$b''_g=C_{\mathrm{occ}}\Delta\mathcal B'^2/T$, where
+$\mathcal B'=\mathcal B+\Lambda\sqrt d$ bounds $\norm g_{\infty,Q}$. Since
+$\Delta/T=1/M$, the part $b''_g$ contributes at most
+$\sqrt{16\mathsf v_gb''_g\mathsf t/N}+4b''_g\mathsf t/N\le\frac{c_r}4\mathsf v_g
++Cc_r^{-1}\mathsf t/(NM)$. For the part $b'_g$, the first term is at most
+$A\mathsf v_g^{\alpha}$ and the second at most $A^2\mathsf v_g^{\theta_\star}$,
+with $\alpha=\frac{1+\theta_\star}2\in(0,1)$ and
+$A=CL'^{\frac{d-2}{d+2m-2}}\sqrt{\mathsf t/(TN)}$. Young's inequality
+$A\mathsf v^\alpha\le\frac{c_r}8\mathsf v+C_\alpha c_r^{-\frac\alpha{1-\alpha}}A^{\frac1{1-\alpha}}$,
+with $\frac1{1-\alpha}=\frac{2(d+2m-2)}{d-2}$ and
+$\frac\alpha{1-\alpha}=\frac{d+4m-2}{d-2}$, turns the power of $L'$ into $2$; the
+second term is treated in the same way. Hence
+$|\norm g^2_{L_2(\widehat\PP)}-\mathsf v_g|\le c_r\mathsf v_g+\mathsf E_N+Cc_r^{-1}\mathsf t_S/(NM)$
+with probability at least $1-2e^{-\mathsf t}$, for every $\mathsf t\le\mathsf t_S$. For uniformity, take an
+$(NM)^{-1}$-net of $\Mclass_{S,L}$ in $\norm\cdot_{\infty,Q}$, observe that
+$|\norm g^2-\norm{g'}^2|\le2\mathcal B'(NM)^{-1}$ for either norm when
+$\norm{g-g'}_{\infty,Q}\le(NM)^{-1}$, with $\mathcal B'=\mathcal B+\Lambda\sqrt d$,
+and apply a union bound with
+$\mathsf t=\log\mathcal N((NM)^{-1},\Mclass_{S,L},\norm\cdot_{\infty,Q})+\log(2NM)\le\mathsf t_S$,
+by Lemma \ref{lem:covering} and the choice of $C_{\mathrm t}$. Passing from a
+point of the net to $g$ costs $2\mathcal B'(NM)^{-1}$ on each side, which the
+additive term absorbs because $\mathsf t_S\ge1$ and $c_r\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:population}]
+Let $\Omega_r$ be the event of Lemma \ref{lem:ratio} with $c_r=\frac12$, and put
+$\mathsf E'_N:=\mathsf E_N+2C\mathsf t_S/(NM)$. On $\Omega_r$, the lemma applied
+to $g=\widehat a-a_0$ gives
+$\norm{\widehat a-a_0}^2_{L_2(\PP)}\le2\norm{\widehat a-a_0}^2_{L_2(\widehat\PP)}+2\mathsf E'_N$;
+on $\Omega_r^c$, whose probability is at most $(NM)^{-1}$, the left-hand side is
+at most $\mathcal B'^2$. For a fixed $a\in\Mclass_{S,L}$,
+$\E_{\mathbf P}\norm{a-a_0}^2_{L_2(\widehat\PP)}=\norm{a-a_0}^2_{L_2(\PP)}$ exactly, by
+the definition of $\PP$. Inserting Theorem \ref{thm:oracle-emp} between the
+two,
+\[
+\E_{\mathbf P}\norm{\widehat a-a_0}^2_{L_2(\PP)}
+\le4\inf_{a\in\Mclass_{S,L}}\norm{a-a_0}^2_{L_2(\PP)}
++4\,\E_{\mathbf P}\mathsf G(\widehat a)
++C\Bigl[\frac{S\log(NM)}{NM}+\Delta^2+\mathsf E_N\Bigr],
+\]
+the terms $\mathsf t_S/(NM)$ and $\mathcal B'^2/(NM)$ being at most a constant
+times $S\log(NM)/(NM)$. The upper inequality
+of \eqref{eq:excess-vs-target} converts this into \eqref{eq:oracle}, with
+$\mathsf E_N\le C(S\log(NM)/N)^{(d+2m-2)/(d-2)}$, the constants $L'$, $T$ and
+$C_{\mathrm t}$ being fixed.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:window}]
+Write $A=1+\delta$. Then $NM$ is of the order of $N^A$, and $S_{NM}$ is of the
+order of $N^{A/(2m+1)}$ up to a power of $\log N$. Powers of $\log N$ move no
+exponent of $N$. The inequalities between exponents in the budget, the design
+term and the step condition below are strict, so the logarithms are absorbed for
+$N\ge N_0$; in the bias condition equality is allowed, and the logarithm is used
+instead. Since $A-\frac A{2m+1}=\vartheta_mA$,
+the rate $\mathfrak r_{NM}$ is $N^{-\vartheta_mA}$ up to logarithms.
+
+\emph{Nonemptiness.} The interval \eqref{eq:window} is nonempty if and only if
+$\frac m{m+1}<\frac{\vartheta_m\theta_\star}{1-\vartheta_m\theta_\star}$, that is
+$m(1-\vartheta_m\theta_\star)<(m+1)\vartheta_m\theta_\star$, that is
+$m<(2m+1)\vartheta_m\theta_\star=2m\theta_\star$, that is $2\theta_\star>1$, which is
+$4m>d+2m-2$, that is $d\le2m+1$.
+
+\emph{Budget.} $S\log(NM)/N$ is $N^{A/(2m+1)-1}$ up to logarithms, and
+$A<2m+1$ because $\delta<\frac{\vartheta_m\theta_\star}{1-\vartheta_m\theta_\star}\le
+\frac{\vartheta_m^2}{1-\vartheta_m^2}<2m$; so \eqref{eq:budget} holds for
+$N\ge N_0$.
+
+\emph{Design term.} $S/N$ is $N^{A/(2m+1)-1}=N^{\delta-\vartheta_mA}$ up to
+logarithms, so the design term is $N^{-(\vartheta_mA-\delta)(d+2m-2)/(d-2)}$ up
+to logarithms. It is less than $N^{-\vartheta_mA}$ by a power of $N$ if and
+only if $(\vartheta_mA-\delta)(d+2m-2)>(d-2)\vartheta_mA$, that is
+$\delta<\vartheta_mA\theta_\star$, that is
+$\delta<\vartheta_m\theta_\star/(1-\vartheta_m\theta_\star)$ after substituting $A=1+\delta$.
+
+\emph{Bias.} $\Delta^2\le C_\Delta^2N^{-2\delta}$ and $2\delta\ge\vartheta_mA$ if
+and only if $\delta\ge\vartheta_m/(2-\vartheta_m)=\frac m{m+1}$. Then
+$\Delta^2\le CN^{-\vartheta_mA}\le C(NM)^{-\vartheta_m}$, which is
+$\mathfrak r_{NM}$ divided by $R^{2/(2m+1)}(\log NM)^{\vartheta_m}$; so
+$\Delta^2\le\epsilon_{\mathrm w}\mathfrak r_{NM}$ for every $\epsilon_{\mathrm w}>0$ fixed in advance and
+$N\ge N_0$.
+
+\emph{The step and the lower bound.} The condition
+$\Delta\le c'_\Delta(\log(NM)/NM)^{2/(d+2m)}$ of Theorem \ref{thm:lower} reads
+$\delta>\frac{2A}{d+2m}$ up to logarithms, that is $\delta>\frac2{d+2m-2}$, and
+$\frac m{m+1}>\frac2{d+2m-2}$ because $m(d+2m-2)-2(m+1)=md+2m^2-4m-2>0$ for
+$d\ge3$ and $m\ge2$.
+\end{proof}
+
+\subsection{The lower bound}
+
+\begin{proof}[Proof of Lemma \ref{lem:decoder-alpha1}]
+If $\xi_r=0$ for every $r$, then \eqref{eq:decoder-recursion} gives
+$\boldsymbol u_r=0$, hence
+$\boldsymbol A_r=\mathrm{diag}(\boldsymbol A_{r-1},\boldsymbol v_r)$ and
+$\mathcal A=\mathrm{diag}(\boldsymbol v_1,\ldots,\boldsymbol v_d)$, with
+$\boldsymbol v_r=\stab+\softplus(\alpha_\star)=\mu$ for $r\ge2$ and
+$\boldsymbol v_1=\mu+\mathsf f_\star(G)$. The derivative of $\softplus$ is the
+logistic function $\varsigma$, which is increasing with values in $(0,1)$, and
+$|\varsigma'|=\varsigma(1-\varsigma)\le\frac14$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:hypotheses}]
+Constants $C$ depend only on the fixed quantities. By Lemmas
+\ref{lem:prewavelets}(ii) and \ref{lem:structure}(ii), at each point at most $C_\psi$ of the functions
+$\psi_{k\one,i}$, $i\in\calJ_k$, do not vanish, and
+$\norm{\partial^\gamma\psi_{k\one,i}}_\infty\le C_\psi2^{dk/2}2^{|\gamma|_1k}$ for
+$|\gamma|_1\le2\le p-1$. Hence
+$\norm{\partial^\gamma G_\omega}_\infty\le C_\psi^2c\,2^{k(d/2+2)}\le C_\psi^2c_\star$
+for $|\gamma|_1\le2$, using $m\ge2$.
+
+(i) \emph{Ellipticity and smoothness.} By Lemma \ref{lem:decoder-alpha1},
+$a_\omega=\mathrm{diag}(\mu+\mathsf f_\star(G_\omega),\mu,\ldots,\mu)$ and
+$|\mathsf f_\star(G_\omega)|\le|G_\omega|\le C_\psi^2c_\star$. For $c_\star$ small this is
+at most $\min\{\varepsilon_0,(\Lambda-\lambda)/2\}$, which gives
+$\lambda I_d\preceq a_\omega\preceq\Lambda I_d$ and
+$\norm{a_\omega-a_\star}_\infty\le\varepsilon_0$. The chain rule and the bounds on
+the derivatives of $\mathsf f_\star$ give
+$\norm{a_\omega}_{C^2(\R^d)}\le\mu\sqrt d+C c_\star\le\mu\sqrt d+1\le L_0$ for
+$c_\star$ small, $G_\omega$ being of class $C^2$ on $\R^d$ by Lemma
+\ref{lem:prewavelets}(ii). \emph{Coefficients.} On $Q$ the latent map of
+$a_\omega$ is $h_\star+G_\omega e_{\alpha_1}$, by Lemma \ref{lem:inverse}.
+Its coefficients are those of $h_\star$, carried by the $H_0$ indices of level
+$0$ and bounded by $L_\star\le L_0$, together with the coefficient
+$c\,e_{\alpha_1}$ at each $(k\one,i)$, $i\in\omega$. Since
+$c\le c_\star2^{-k(d/2+m)}\le L_02^{-|l|_1/2-m|l|_\infty}$ at $l=k\one$, condition
+(b) holds. For condition (c), let $S\ge1$. If $S<H_0$, then the tail is at most
+$\norm{w^\star}^2_{\ell_2}+sc^2\le R_\star^2H_0^{-2m}\le R^2S^{-2m}$. If
+$S\ge H_0$, then removing the $S$ largest entries removes at least as much as removing
+the $H_0$ entries of $h_\star$ and $S-H_0$ of the others, so the tail is at most
+$(s+H_0-S)_+c^2$. For $H_0\le S<s+H_0$ this is at most
+$(s+H_0)c^2\le(2s)^{-2m}R^2\le R^2S^{-2m}$ when $s\ge H_0$, by
+$(2s)^{2m+1}c^2\le R^2$ and $S<2s$; for $s=0$ it vanishes.
+
+(ii) The values of $G_\omega$ and $G_{\omega'}$ lie in $[-1,1]$, where
+$\mathsf f_\star'\ge c_{\mathsf f}$, so
+$\norm{a_\omega-a_{\omega'}}_{L_2(Q)}\ge c_{\mathsf f}\norm{G_\omega-G_{\omega'}}_{L_2(Q)}$,
+and Lemma \ref{lem:prewavelets}(ii) applied to $G_\omega-G_{\omega'}=c\sum_{i\in\omega\triangle\omega'}\pm\psi_{k\one,i}$
+gives the bound with $C_{\mathrm{hyp}}\ge C_\psi c_{\mathsf f}^{-2}$.
+
+(iii) $\mathsf f_\star$ is $1$-Lipschitz with $\mathsf f_\star(0)=0$, so
+$\norm{a_\omega-a_\star}_{L_2}\le\norm{G_\omega}_{L_2}$ and
+$\norm{\nabla(a_\omega-a_\star)}_{L_2}\le\norm{\nabla G_\omega}_{L_2}$. The first is
+at most $C_\psi^{1/2}c\sqrt s$ by \eqref{eq:riesz}. For the second, at most
+$C_\psi$ of the summands of $\nabla G_\omega$ are nonzero at each point, so
+$\norm{\nabla G_\omega}^2_{L_2}\le C_\psi c^2\sum_{i\in\omega}\norm{\nabla\psi_{k\one,i}}^2_{L_2}$,
+and $\norm{\nabla\psi_{k\one,i}}^2_{L_2}\le C4^k$, the derivative being bounded
+by $C2^{dk/2}2^k$ on a support of volume at most $C2^{-dk}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:gv}]
+For a fixed $s$-subset $\omega$, an $s$-subset $\omega'$ with
+$|\omega\triangle\omega'|\le s/2$ shares at least $3s/4$ elements with $\omega$,
+so there are at most
+$\binom s{\lceil3s/4\rceil}\binom P{\lfloor s/4\rfloor}\le2^s(4eP/s)^{s/4}$ of
+them, because $x\mapsto(eP/x)^x$ increases on $(0,P]$. A maximal family of
+$s$-subsets pairwise at symmetric difference larger than $s/2$ therefore has
+$|\Omega|\ge\binom Ps2^{-s}(4eP/s)^{-s/4}$, and $\binom Ps\ge(P/s)^s$ gives
+\[
+\log|\Omega|\ \ge\ \frac{3s}4\log\frac Ps-s\Bigl(\log2+\frac14\log(4e)\Bigr)
+\ \ge\ \frac s2\log\frac Ps ,
+\]
+the last step being $P/s\ge64e$, which $P\ge175s$ implies.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:gauss}]
+Constants $C$ depend only on $\mathfrak e$ and on the fixed quantities. The proofs
+of (i), (ii) and (iv) use only the bounds of Lemma \ref{lem:aronson}, whose
+constants depend on the drift only through $\norm b_\infty$ and
+$\norm b_{C^1}$; this is used in (iii) for smoothed drifts.
+
+(i) Let $a\in\mathcal A_\sharp$, $0<u\le T$ and $x\ne y$; put $r=|y-x|$,
+$\mathbf n=(y-x)/r$, $\tau=\mathfrak e/8$ and
+$\eta=\min\{\frac12,2\tau^2\lambda/C_{\mathrm A}\}$. By the Chapman--Kolmogorov
+equation,
+$p_a(u,x,y)=\int p_a((1-\eta)u,x,\xi)p_a(\eta u,\xi,y)\dd\xi$. On
+$\{|\xi-y|\ge\tau r\}$, Lemma \ref{lem:aronson}(i) and the choice of $\eta$ give
+$p_a(\eta u,\xi,y)\le C_{\mathrm A}(\eta u)^{-d/2}e^{-\tau^2r^2/(C_{\mathrm A}\eta u)}
+\le C_{\mathrm A}(\eta u)^{-d/2}e^{-r^2/(2\lambda u)}$, and the remaining integral
+is at most one. On $\{|\xi-y|<\tau r\}$ we have
+$p_a(\eta u,\xi,y)\le C_{\mathrm A}(\eta u)^{-d/2}$, and the integral of
+$p_a((1-\eta)u,x,\cdot)$ over this ball is at most
+$\mathbf P_x(\mathbf n\cdot(X_t-x)\ge(1-\tau)r)$ with $t=(1-\eta)u$. Now
+$\mathbf n\cdot(X_t-x)=\int_0^t\mathbf n\cdot b(X_v)\dd v+M_t$, where $M$ is a
+continuous local martingale with
+$\langle M\rangle_t=\int_0^t\mathbf n^\top a(X_v)\mathbf n\dd v\le\Lambda_au$. For
+$\vartheta>0$ the process $\exp(\vartheta M-\vartheta^2\langle M\rangle/2)$ is a
+positive local martingale, hence a supermartingale, so that
+$\mathbf P(M_t\ge\mathsf m)\le\exp(-\vartheta\mathsf m+\vartheta^2\Lambda_au/2)$,
+and $\vartheta=\mathsf m/(\Lambda_au)$ gives
+$\mathbf P(M_t\ge\mathsf m)\le e^{-\mathsf m^2/(2\Lambda_au)}$. Take
+$\mathsf m=((1-\tau)r-\norm b_\infty u)_+$. From $(A-B)_+^2\ge A^2-2AB$ and
+$2r\norm b_\infty u\le\tau r^2+\norm b_\infty^2u^2/\tau$ we get
+$\mathsf m^2\ge(1-3\tau)r^2-\norm b_\infty^2u^2/\tau$. Since
+$1-3\tau\ge(1+\mathfrak e)^{-1}$ for $\mathfrak e\le\frac12$ and $\lambda\le\Lambda_a$,
+both contributions are at most
+$C(\eta u)^{-d/2}\exp(-r^2/(2(1+\mathfrak e)\Lambda_au))$, which is (i).
+
+(ii) Let $W$ be a standard Brownian motion under a probability $Q$ and put
+$\omega=x+\sqrt\mu W$. Since $b$ is bounded, Novikov's criterion
+\citep[Corollary 3.5.13]{karatzas_shreve_1991} shows that
+$Z_t=\exp(\mu^{-1/2}\int_0^tb(\omega_v)\cdot\dd W_v-(2\mu)^{-1}\int_0^t|b(\omega_v)|^2\dd v)$
+is a $Q$-martingale, and by Girsanov's theorem
+\citep[Theorem 3.5.1]{karatzas_shreve_1991} the process $\omega$ solves
+\eqref{eq:sde} with coefficient $a_\star$ under $Z_t\cdot Q$ on $[0,t]$. Pathwise
+uniqueness holds for \eqref{eq:sde}, hence uniqueness in law
+\citep[Proposition 5.3.20]{karatzas_shreve_1991}, and therefore
+$\mathbf P^{a_\star}_x(X_t\in A)=\E_Q[Z_t\one_A(\omega_t)]$ for Borel sets $A$. For
+$q>0$, $Z_t^{-q}$ is the product of the stochastic exponential of
+$-q\mu^{-1/2}\int b(\omega_v)\cdot\dd W_v$, a $Q$-martingale by Novikov's criterion
+again, and of $\exp((q^2+q)(2\mu)^{-1}\int_0^t|b(\omega_v)|^2\dd v)$; hence
+$\E_QZ_t^{-q}\le K_q:=\exp((q^2+q)\norm b^2_\infty T/(2\mu))$. Let
+$\epsilon=\mathfrak e/4$, $\mathsf p=1+2\epsilon$ and
+$\mathsf p'=\mathsf p/(\mathsf p-1)$. By Hölder's and the Cauchy--Schwarz
+inequalities,
+\[
+Q(\omega_t\in A)
+=\E_Q\bigl[(\one_A(\omega_t)Z_t)^{1/\mathsf p}(\one_A(\omega_t)Z_t^{-\mathsf p'/\mathsf p})^{1/\mathsf p'}\bigr]
+\le\mathbf P^{a_\star}_x(X_t\in A)^{1/\mathsf p}\bigl(Q(\omega_t\in A)^{1/2}K_{2\mathsf p'/\mathsf p}^{1/2}\bigr)^{1/\mathsf p'},
+\]
+and, since $\mathsf p(1-1/(2\mathsf p'))=1+\epsilon$,
+$\mathbf P^{a_\star}_x(X_t\in A)\ge K_{2\mathsf p'/\mathsf p}^{-\mathsf p/(2\mathsf p')}Q(\omega_t\in A)^{1+\epsilon}$.
+Now let $\eta=\mathfrak e/4$, $t=(1-\eta)u$, $r=|y-x|$ and
+$B=\{\xi:|\xi-y|<\sqrt{\eta u}\}$. By the Chapman--Kolmogorov equation and Lemma
+\ref{lem:aronson}(i),
+\[
+p_\star(u,x,y)\ge\int_Bp_\star(t,x,\xi)p_\star(\eta u,\xi,y)\dd\xi
+\ge C_{\mathrm A}^{-1}e^{-C_{\mathrm A}}(\eta u)^{-d/2}\,\mathbf P^{a_\star}_x(X_t\in B),
+\]
+while $Q(\omega_t\in B)\ge|B|\inf_B\mathfrak q_\mu(t,\cdot-x)
+\ge c_d\eta^{d/2}\exp(-(r+\sqrt{\eta u})^2/(2\mu t))$ and
+$(r+\sqrt{\eta u})^2\le(1+\eta)(r^2+u)$. Hence
+$p_\star(u,x,y)\ge Cu^{-d/2}\exp(-(1+\epsilon)(1+\eta)r^2/(2(1-\eta)\mu u))$, and
+$(1+\mathfrak e/4)^2/(1-\mathfrak e/4)\le(1-\mathfrak e)^{-1}$ gives (ii).
+
+(iii) Let $\varphi_n$ be a mollifier, $b_n=b\ast\varphi_n$, and let $p_n$ be the
+transition density of \eqref{eq:sde} with coefficient $a_\star$ and drift $b_n$.
+By the proof of Lemma \ref{lem:aronson}, $(u,z)\mapsto p_n(u,z,y)$ is a classical
+solution of $\partial_u=b_n\cdot\nabla_z+\frac\mu2\Delta_z$ on $(0,T]\times\R^d$.
+This operator has smooth coefficients, and the vector fields
+$\sqrt{\mu/2}\,\partial_{z_j}$, $j\le d$, together with
+$b_n\cdot\nabla_z-\partial_u$ span $\R^{d+1}$ at every point, so it is
+hypoelliptic \citep[Theorem 1.1]{hormander_1967} and $p_n(\cdot,\cdot,y)$ is of
+class $C^\infty$. Fix $(u,z)$, put $\mathsf r=\sqrt u/2$ and
+$\Omega=\{|\zeta-z|<\mathsf r\}\times(u-\mathsf r^2,u]$. The interior Schauder
+estimate of \citet[Theorem 4.9]{lieberman_1996}, applied in $\Omega$ to the
+equation $-\partial_vw+\frac\mu2\Delta w+b_n\cdot\nabla w=0$, whose drift
+satisfies $|b_n|^{(1)}_\alpha\le\mathsf r\norm b_\infty+\mathsf r^{1+\alpha}[b]_\alpha\le C$
+in the weighted norms of that theorem, gives
+\[
+\mathsf r|\nabla_zp_n(u,z,y)|+\mathsf r^2|\nabla_z^2p_n(u,z,y)|+\mathsf r^2|\partial_up_n(u,z,y)|
+\le C\sup_\Omega p_n(\cdot,\cdot,y),
+\]
+and bounds the weighted Hölder seminorms of $\nabla_z^2p_n$ and $\partial_up_n$
+in $\Omega$ by the same supremum, with $C$ depending only on $d$, $\mu$, $T$ and
+$\norm b_{C^1}$. For $(v,\zeta)\in\Omega$, item (i) for the drift $b_n$ gives
+$p_n(v,\zeta,y)\le C(4/3)^{d/2}(2\pi(1+\mathfrak e)\mu u)^{-d/2}
+\exp(-|y-\zeta|^2/(2(1+\mathfrak e)\mu u))$, and
+$|y-\zeta|^2\ge(1-\mathfrak e)|y-z|^2-u/(4\mathfrak e)$; hence
+$\sup_\Omega p_n(\cdot,\cdot,y)\le C\mathfrak q_{(1+\mathfrak e)\mu/(1-\mathfrak e)}(u,y-z)$.
+As $n\to\infty$, $p_n\to p_\star$ pointwise, by the proof of Lemma
+\ref{lem:aronson}, and the bounds above make $p_n$, $\nabla_zp_n$,
+$\nabla_z^2p_n$ and $\partial_up_n$ equicontinuous on compact subsets of
+$(0,T]\times\R^d$. By the Arzelà--Ascoli theorem, $p_\star(\cdot,\cdot,y)$ is of
+class $C^{1,2}$, solves $\partial_up_\star=\calL_\star p_\star$, and satisfies
+the bounds above. Since $(1+\mathfrak e/3)/(1-\mathfrak e/3)\le1+\mathfrak e$,
+replacing $\mathfrak e$ by $\mathfrak e/3$ gives (iii).
+
+(iv) Let $a\in\mathcal A_\sharp$ and $r=\min\{1,\sqrt u/4\}$, so that
+$r\ge c_T\sqrt u$ with $c_T=\min\{T^{-1/2},\frac14\}$. If $|z-y|\ge r$, then
+$(|z-y|/\sqrt u)^{\alpha_0}\ge c_T^{\alpha_0}$, and (iv) follows from (i) and
+$|p_a(u,x,z)-p_a(u,x,y)|\le p_a(u,x,z)+p_a(u,x,y)$. If $|z-y|<r$, Lemma
+\ref{lem:aronson}(ii) bounds the left-hand side by
+$C_{\mathrm A}(|z-y|/r)^{\alpha_0}$ times the supremum of $p_a(v,x,\xi)$ over
+$\frac34u<v\le u$ and $|\xi-y|<\sqrt d\,r$. By (i), and by
+$|\xi-x|^2\ge(1-\mathfrak e)|y-x|^2-du/(16\mathfrak e)$, that supremum is at most
+$C\mathfrak q_{(1+\mathfrak e)\Lambda_a/(1-\mathfrak e)}(u,y-x)$. Replacing
+$\mathfrak e$ by $\mathfrak e/3$ gives (iv).
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:duhamel}]
+In this proof constants may also depend on $x$, $\Delta$ and $g$. We use Lemma
+\ref{lem:gauss} with $\mathfrak e=\frac12$.
+
+\emph{Absolute convergence.} By Lemma \ref{lem:gauss}(i) and (iii),
+$p'(s,x,z)|g(z)||\nabla_z^2p_\star(u,z,y)|\le Cs^{-d/2}u^{-1}\mathfrak q_{3\mu/2}(u,y-z)$,
+which is integrable in $z$; for $s\le\Delta/2$ this gives $|I_s(y)|\le C$. By
+Lemma \ref{lem:gauss}(iii), $\nabla_zp_\star(u,\cdot,y)$ is integrable and tends to
+zero at infinity, so that
+\begin{equation}
+\label{eq:centering}
+\int_{\R^d}\nabla_z^2p_\star(u,z,y)\dd z=0,\qquad u>0 .
+\end{equation}
+For $s\ge\Delta/2$ we may therefore subtract $p'(s,x,y)g(y)$ from $p'(s,x,z)g(z)$
+in $I_s(y)$. By Lemma \ref{lem:gauss}(iv) and since $g$ is Lipschitz,
+$|p'(s,x,z)g(z)-p'(s,x,y)g(y)|\le C(|z-y|^{\alpha_0}+|z-y|)$, hence
+$|I_s(y)|\le C\int(|z-y|^{\alpha_0}+|z-y|)u^{-1}\mathfrak q_{3\mu/2}(u,y-z)\dd z
+\le C(u^{\alpha_0/2-1}+u^{-1/2})$, uniformly in $y$. Thus
+$\int_0^\Delta\sup_y|I_s(y)|\dd s<\infty$.
+
+\emph{The identity.} Let $\phi\in C_c^\infty(\R^d)$ and
+$F(s,z)=\int p_\star(\Delta-s,z,y)\phi(y)\dd y$ for $0\le s<\Delta$. By Lemma
+\ref{lem:gauss}(iii), $F$ is of class $C^{1,2}$ on $[0,\Delta)\times\R^d$,
+$\partial_sF+\calL_\star F=0$, and $\nabla_zF$ is bounded on
+$[0,\Delta-\epsilon]\times\R^d$ for every $\epsilon>0$. Since
+$\int\nabla_z^2p_\star(u,z,y)\dd y=\nabla_z^2\int p_\star(u,z,y)\dd y=0$,
+\[
+|\nabla_z^2F(s,z)|=\Bigl|\int\nabla_z^2p_\star(u,z,y)\bigl(\phi(y)-\phi(z)\bigr)\dd y\Bigr|
+\le C\norm{\nabla\phi}_\infty u^{-1/2}.
+\]
+Let $X$ solve \eqref{eq:sde} with coefficient $a'$ and $X_0=x$. The generators of
+$a'$ and $a_\star$ differ by $\frac12\Tr[g\nabla^2\,\cdot\,]$. Itô's formula on
+$[0,\Delta-\epsilon]$, the martingale property of the stochastic integral and
+Fubini's theorem give
+\[
+\E^{a'}_xF(\Delta-\epsilon,X_{\Delta-\epsilon})-F(0,x)
+=\int_0^{\Delta-\epsilon}\!\!\int p'(s,x,z)\,\tfrac12\Tr\bigl[g(z)\nabla_z^2F(s,z)\bigr]\dd z\dd s .
+\]
+As $\epsilon\to0$ the left-hand side tends to
+$\E^{a'}_x\phi(X_\Delta)-\int p_\star(\Delta,x,y)\phi(y)\dd y$, because
+$\sup_z|F(\Delta-\epsilon,z)-\phi(z)|\le\epsilon\norm{\calL_\star\phi}_\infty$ by
+Dynkin's formula and $X$ has continuous paths; the right-hand side converges by
+dominated convergence and the bound on $\nabla_z^2F$. Write
+$\nabla_z^2F(s,z)=\int\nabla_z^2p_\star(u,z,y)\phi(y)\dd y$ and apply Fubini's
+theorem, first in $(z,y)$ for fixed $s$, then in $(s,y)$, which the first part of
+the proof allows:
+\[
+\int\phi(y)\bigl[p'(\Delta,x,y)-p_\star(\Delta,x,y)\bigr]\dd y
+=\int\phi(y)\int_0^\Delta I_s(y)\dd s\dd y .
+\]
+Since $\phi$ is arbitrary, \eqref{eq:duhamel} holds for almost every $y$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:fisher}]
+Fix $x$, write $D(y)=p'(\Delta,x,y)-p_\star(\Delta,x,y)$ and
+$\Lambda'=\Lambda_{a'}$, and note that $\Lambda'\le\mu+\varepsilon_0$. The
+quantity to bound is $\chi^2(x)=\int D(y)^2/p_\star(\Delta,x,y)\dd y$.
+
+\emph{Step 0: Gaussian bookkeeping.} For $\mathfrak e\in(0,\frac12]$, $0<v\le T$
+and $w\in\R^d$,
+\begin{equation}
+\label{eq:compare}
+\mathfrak q_{(1+\mathfrak e)\Lambda'}(v,w)\le Ce^{\omega|w|^2/v}\,\mathfrak q_{(1-\mathfrak e)\mu}(v,w),
+\qquad
+\omega:=\frac{3\mathfrak e+\varepsilon_0/\mu}{2\mu},
+\end{equation}
+since
+$\frac1{(1-\mathfrak e)\mu}-\frac1{(1+\mathfrak e)\Lambda'}
+\le\frac1\mu\bigl(\frac1{1-\mathfrak e}-\frac1{(1+\mathfrak e)(1+\varepsilon_0/\mu)}\bigr)
+\le\frac{3\mathfrak e+\varepsilon_0/\mu}\mu$; by Lemma \ref{lem:gauss}(ii) the
+right-hand side of \eqref{eq:compare} is at most $Ce^{\omega|w|^2/v}p_\star$ at
+time $v$ and displacement $w$. The same holds with $\mu$ in place of $\Lambda'$.
+We also use the absorptions
+$(1+r)^\iota e^{\varpi r^2}\le C_{\iota,\varpi}e^{2\varpi r^2}$,
+$e^{\varpi|w|^2/v}\mathfrak q_\varkappa(v,w)\le(\varkappa'/\varkappa)^{d/2}\mathfrak q_{\varkappa'}(v,w)$
+with $\frac1{2\varkappa'}=\frac1{2\varkappa}-\varpi$ for $\varpi<\frac1{2\varkappa}$,
+$\int\mathfrak q_\varkappa(v,w)e^{\varpi|w|^2/v}\dd w=(1-2\varpi\varkappa)^{-d/2}$,
+and $\mathfrak q_\varkappa\le(\varkappa_\star/\varkappa)^{d/2}\mathfrak q_{\varkappa_\star}$
+for $\varkappa\le\varkappa_\star:=3\mu$. We fix $\mathfrak e=\mathfrak e_\star:=\frac1{128}$
+in Lemma \ref{lem:gauss} and $\varepsilon_0:=\min\{1,\mu\mathfrak e_\star\}$, so
+that $\omega\le1/(64\mu)$; the exponents produced below are at most $4\omega$,
+and every absorption applies with $\varkappa'\le\varkappa_\star$. From now on $C$
+depends only on the fixed quantities.
+
+\emph{Step 1: decomposition.} By Lemma \ref{lem:duhamel},
+$D/p_\star(\Delta,x,\cdot)=\int_0^\Delta\Theta_s\dd s$ almost everywhere, with
+$\Theta_s(y)=I_s(y)/p_\star(\Delta,x,y)$. By the Chapman--Kolmogorov equation the
+measure $p_\star(s,x,z)p_\star(u,z,y)\dd z/p_\star(\Delta,x,y)$ is a probability
+measure, the law at time $s$ of the bridge from $x$ to $y$ of the diffusion with
+coefficient $a_\star$; we write $\E_{x\to y}$ for the expectation under it. On
+$(0,\Delta/2]$ no cancellation is used. On $[\Delta/2,\Delta)$ we subtract
+$p'(s,x,y)g(y)$ from $p'(s,x,z)g(z)$ in $I_s(y)$, which \eqref{eq:centering}
+allows, and $\Theta_s=\Theta^{(1)}_s+\Theta^{(2)}_s$ with
+\begin{align*}
+\Theta^{(1)}_s(y)&=\frac1{p_\star(\Delta,x,y)}\int\bigl[p'(s,x,z)-p'(s,x,y)\bigr]
+\tfrac12\Tr\bigl[g(z)\nabla_z^2p_\star(u,z,y)\bigr]\dd z,\\
+\Theta^{(2)}_s(y)&=\frac{p'(s,x,y)}{p_\star(\Delta,x,y)}\int
+\tfrac12\Tr\bigl[(g(z)-g(y))\nabla_z^2p_\star(u,z,y)\bigr]\dd z .
+\end{align*}
+
+\emph{Step 2: four bounds.} Write $|g|$ for the Frobenius norm of $g$, put
+$\Upsilon_s(z,y)=\exp(2\omega|z-x|^2/s+2\omega|y-z|^2/u)$ and
+$N_vf=\mathfrak q_{\varkappa_\star}(v,\cdot)\ast f$.
+(a) For $s\le\Delta/2$: by Lemma \ref{lem:gauss}(iii) and \eqref{eq:compare} with
+$\mu$, $|\nabla_z^2p_\star(u,z,y)|\le Cu^{-1}e^{\omega|y-z|^2/u}p_\star(u,z,y)$; by
+Lemma \ref{lem:gauss}(i) and \eqref{eq:compare},
+$p'(s,x,z)\le Ce^{\omega|z-x|^2/s}p_\star(s,x,z)$. Hence
+\[
+|\Theta_s(y)|\le Cu^{-1}\E_{x\to y}[\Upsilon_s(X_s,y)|g(X_s)|] .
+\]
+(b) For $s\ge\Delta/2$, the part $\Theta^{(1a)}_s$ of $\Theta^{(1)}_s$ produced by
+the first term of the bracket in Lemma \ref{lem:gauss}(iv) at time $s$: that term
+is at most $C(|z-y|/\sqrt s)^{\alpha_0}e^{\omega|z-x|^2/s}p_\star(s,x,z)$, by
+\eqref{eq:compare}. With the bound on $\nabla_z^2p_\star$ of (a),
+$|z-y|^{\alpha_0}e^{\omega|y-z|^2/u}\le Cu^{\alpha_0/2}e^{2\omega|y-z|^2/u}$ and
+$s^{-\alpha_0/2}\le(2/\Delta)^{\alpha_0/2}$,
+\[
+|\Theta^{(1a)}_s(y)|\le C\Delta^{-\alpha_0/2}u^{\alpha_0/2-1}\E_{x\to y}[\Upsilon_s(X_s,y)|g(X_s)|] .
+\]
+(c) For $s\ge\Delta/2$, the part $\Theta^{(1b)}_s$ produced by the second term,
+$(|z-y|/\sqrt s)^{\alpha_0}\mathfrak q_{(1+\mathfrak e)\Lambda'}(s,y-x)$. Since
+$\Delta/2\le s\le\Delta$, \eqref{eq:compare} gives
+\[
+\mathfrak q_{(1+\mathfrak e)\Lambda'}(s,y-x)\le2^{d/2}\mathfrak q_{(1+\mathfrak e)\Lambda'}(\Delta,y-x)
+\le Ce^{\omega|y-x|^2/\Delta}p_\star(\Delta,x,y) .
+\]
+By Lemma \ref{lem:gauss}(iii) and the absorptions, the remaining integral
+$s^{-\alpha_0/2}\int|z-y|^{\alpha_0}|g(z)||\nabla_z^2p_\star(u,z,y)|\dd z$ is at most
+$C\Delta^{-\alpha_0/2}u^{\alpha_0/2-1}(N_u|g|)(y)$. Hence
+\[
+|\Theta^{(1b)}_s(y)|\le C\Delta^{-\alpha_0/2}u^{\alpha_0/2-1}e^{\omega|y-x|^2/\Delta}(N_u|g|)(y) .
+\]
+(d) For $s\ge\Delta/2$, the term $\Theta^{(2)}_s$: as in (c),
+$p'(s,x,y)\le Ce^{\omega|y-x|^2/\Delta}p_\star(\Delta,x,y)$, and the integral is at
+most $Cu^{-1}\mathsf W_u(y)$ with
+$\mathsf W_v(y)=\int\mathfrak q_{\varkappa_\star}(v,y-z)|g(z)-g(y)|\dd z$. Hence
+$|\Theta^{(2)}_s(y)|\le Cu^{-1}e^{\omega|y-x|^2/\Delta}\mathsf W_u(y)$.
+
+\emph{Step 3: transfer.} Let $\nu$ be a finite measure on $(0,\Delta)$, let
+$\varphi\ge0$ be measurable, and put
+\[
+F(y)=\int\E_{x\to y}[\Upsilon_s(X_s,y)\varphi(X_s)]\nu(\dd s).
+\]
+The
+Cauchy--Schwarz inequality in $\nu\otimes\E_{x\to y}$ and the Chapman--Kolmogorov
+equation give
+\[
+\int p_\star(\Delta,x,y)F(y)^2\dd y
+\le\norm\nu\int\nu(\dd s)\int p_\star(s,x,z)\varphi(z)^2\,\Xi_s(z)\dd z,
+\]
+where $\Xi_s(z)=e^{4\omega|z-x|^2/s}\int p_\star(u,z,y)e^{4\omega|y-z|^2/u}\dd y$.
+By Lemma \ref{lem:gauss}(i) for $a_\star$ and the absorptions, the integral in
+$\Xi_s$ is at most $C$, and
+$e^{4\omega|z-x|^2/s}p_\star(s,x,z)\le C\mathfrak q_{\varkappa_\star}(s,z-x)$.
+Integrating in $x$ against $\rho$,
+\begin{equation}
+\label{eq:transfer}
+\int\rho(x)\int p_\star(\Delta,x,y)F(y)^2\dd y\dd x
+\ \le\ C\norm\rho_\infty\norm\nu^2\norm\varphi^2_{L_2} .
+\end{equation}
+
+\emph{Step 4: conclusion.} Apply \eqref{eq:transfer} to (a) and (b) with
+$\varphi=|g|$ and
+\[
+\nu_a(\dd s)=Cu^{-1}\one_{(0,\Delta/2]}(s)\dd s,
+\qquad
+\nu_b(\dd s)=C\Delta^{-\alpha_0/2}u^{\alpha_0/2-1}\one_{[\Delta/2,\Delta)}(s)\dd s,
+\]
+whose masses $\norm{\nu_a}=C\log2$ and
+$\norm{\nu_b}=\frac{2C}{\alpha_0}2^{-\alpha_0/2}$ do not depend on $\Delta$: both
+contribute at most $C\norm\rho_\infty\norm g^2_{L_2}$. For (c), the
+Cauchy--Schwarz inequality in $\nu_b$ and Jensen's inequality
+$(N_u|g|)^2\le N_u(|g|^2)$ reduce the contribution to
+\[
+C\norm{\nu_b}\int\nu_b(\dd s)\int\rho(x)\int p_\star(\Delta,x,y)\,e^{2\omega|y-x|^2/\Delta}
+\,N_u(|g|^2)(y)\dd y\dd x ;
+\]
+the factor $p_\star(\Delta,x,y)e^{2\omega|y-x|^2/\Delta}$ is at most
+$C\mathfrak q_{\varkappa_\star}(\Delta,y-x)$, and integrating first in $x$, then in
+$y$, gives $C\norm\rho_\infty\norm g^2_{L_2}$. For (d), the Cauchy--Schwarz
+inequality with the weight $u^{-1/2}\dd s$ on $[\Delta/2,\Delta)$, of mass
+$\sqrt{2\Delta}$, gives
+\[
+\Bigl(\int_{\Delta/2}^\Delta\mathsf W_u(y)u^{-1}\dd s\Bigr)^2
+\le\sqrt{2\Delta}\int_0^{\Delta/2}\mathsf W_v(y)^2v^{-3/2}\dd v ;
+\]
+the same two integrations replace $\mathsf W_v(y)^2$ by
+$C\norm\rho_\infty\norm{\mathsf W_v}^2_{L_2}$, and Minkowski's integral inequality
+with $\norm{g(\cdot-w)-g}_{L_2}\le|w|\norm{\nabla g}_{L_2}$ gives
+$\norm{\mathsf W_v}_{L_2}\le C\sqrt v\norm{\nabla g}_{L_2}$, so that (d)
+contributes at most $C\norm\rho_\infty\Delta\norm{\nabla g}^2_{L_2}$. Finally,
+\[
+\chi^2(x)=\int p_\star(\Delta,x,y)\Bigl(\int_0^\Delta\Theta_s(y)\dd s\Bigr)^2\dd y
+\quad\text{and}\quad
+\Bigl(\sum_{\iota\le4}A_\iota\Bigr)^2\le4\sum_\iota A_\iota^2,
+\]
+so the four contributions bound $\int\rho\,\chi^2\dd x$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:kl}]
+The data are $N$ independent copies of a Markov chain with transition density
+$p'(\Delta,\cdot,\cdot)$ or $p_\star(\Delta,\cdot,\cdot)$ and the same initial
+law, so that
+$\KL(\mathbf P_{a'}\|\mathbf P_{a_\star})=N\sum_{n<M}\E_{\mathbf P_{a'}}[\KL(p'(\Delta,X_{t_n},\cdot)\|p_\star(\Delta,X_{t_n},\cdot))]$.
+By \citet[Lemma 2.7]{tsybakov_2009} each divergence is at most the corresponding
+$\chi^2$-divergence. By Lemma \ref{lem:design} applied to $a'$, the law of
+$X_{t_n}$ under $\mathbf P_{a'}$ has a density bounded by $C_\infty$, and
+Proposition \ref{prop:fisher} with $\rho$ this density bounds each of the $M$
+terms by $C_{\mathrm{fi}}C_\infty(\norm g^2_{L_2}+\Delta\norm{\nabla g}^2_{L_2})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:lower}]
+Let $\varepsilon_0$ and $C_{\mathrm{KL}}$ be those of Lemma \ref{lem:kl}, and
+$c_\star$ and $C_{\mathrm{hyp}}$ those of Lemma \ref{lem:hypotheses} for this
+$\varepsilon_0$. Put $\alpha=\frac1{16}$,
+$\kappa_P=\frac14\bigl(\frac d{d+2m}-\frac1{2m+1}\bigr)$, which is positive because
+$d\ge2$, and
+\[
+c^2:=\alpha_1\frac{\log(NM)}{NM},
+\qquad
+\alpha_1:=\min\Bigl\{1,\frac{\alpha\kappa_P}{2C_{\mathrm{KL}}C_{\mathrm{hyp}}}\Bigr\}.
+\]
+\emph{Parameters.} Let $k$ be the largest integer with
+$c\,2^{k(d/2+m)}\le c_\star$, so that $2^{dk}\ge2^{-d}(c_\star/c)^{2d/(d+2m)}$ and
+$4^k\le(c_\star/c)^{4/(d+2m)}$. Let $P:=\#\calJ_k\ge C_\psi^{-1}2^{dk}$ and
+$s:=\lfloor\frac12(R^2/c^2)^{1/(2m+1)}\rfloor$. The condition on $\Delta$, with
+$c'_\Delta:=(\alpha_1/c_\star^2)^{2/(d+2m)}$, gives $\Delta4^k\le1$. For
+$NM\ge x_0$, with $x_0$ depending on $R$ and on the fixed quantities, we have
+$k\ge k_Q$, $s\ge H_0$, $sc^2\le1$, $P\ge175s$ and $\log(P/s)\ge2\kappa_P\log(NM)$,
+because $P/s$ is at least a constant times
+$(NM)^{\frac d{d+2m}-\frac1{2m+1}}(\log NM)^{-1}R^{-\frac2{2m+1}}$; and
+$(2s)^{2m+1}c^2\le R^2$ by the choice of $s$. Hence every triple $(c,k,\omega)$
+with $\omega\subset\calJ_k$ and $|\omega|\in\{0,s\}$ satisfies
+\eqref{eq:hyp-conditions}.
+
+\emph{Hypotheses.} Let $\Omega$ be the family of Lemma \ref{lem:gv} for $s$ and
+$P$, the subsets of $\{1,\ldots,P\}$ being identified with subsets of $\calJ_k$.
+By Lemma \ref{lem:hypotheses}, $a_\omega\in\Sclass^m(R,L_0)$ for every
+$\omega\in\Omega\cup\{\varnothing\}$, and distinct elements of that set satisfy
+$\norm{a_\omega-a_{\omega'}}^2_{L_2(Q)}\ge C_{\mathrm{hyp}}^{-1}c^2s/2=:4r_F^2$,
+since $|\omega\triangle\omega'|\ge s/2$. By Lemmas \ref{lem:kl} and
+\ref{lem:hypotheses}(iii) and $\Delta4^k\le1$,
+\[
+\KL\bigl(\mathbf P_{a_\omega}\|\mathbf P_{a_\star}\bigr)
+\le2C_{\mathrm{KL}}C_{\mathrm{hyp}}NMc^2s=2C_{\mathrm{KL}}C_{\mathrm{hyp}}\alpha_1s\log(NM)
+\le\alpha\kappa_Ps\log(NM)\le\alpha\log|\Omega| .
+\]
+\emph{Fano.} By \citet[Theorem 2.5]{tsybakov_2009}, applied with the
+semi-distance $\norm{\cdot-\cdot}_{L_2(Q)}$ and $|\Omega|\ge2$, every estimator
+$\widetilde a$ satisfies
+$\max_\omega\mathbf P_{a_\omega}(\norm{\widetilde a-a_\omega}_{L_2(Q)}\ge r_F)
+\ge\frac{\sqrt2}{1+\sqrt2}\bigl(1-2\alpha-(2\alpha/\log2)^{1/2}\bigr)\ge\frac14$.
+The theorem applies although $\widetilde a$ need not lie in the family: the
+semi-distance is defined on all of $L_2(Q;\Sd)$, which contains the hypotheses
+and the values of $\widetilde a$. Hence
+$\max_\omega\E_{\mathbf P_{a_\omega}}\norm{\widetilde a-a_\omega}^2_{L_2(Q)}\ge r_F^2/4$.
+By \eqref{eq:excess-vs-target} and Lemma \ref{lem:design}, the excess risk under
+$a_\omega$ is at least
+$\frac{c_\PP}2\norm{\widetilde a-a_\omega}^2_{L_2(Q)}-C_\beta^2\Delta^2$. Finally
+$s\ge\frac14(R^2/c^2)^{1/(2m+1)}$, so
+$c^2s\ge\frac14R^{\frac2{2m+1}}c^{\frac{4m}{2m+1}}=\frac14\alpha_1^{\vartheta_m}\mathfrak r_{NM}$,
+and the statement holds with
+$c_{\mathrm{LB}}=c_\PP\alpha_1^{\vartheta_m}/(256\,C_{\mathrm{hyp}})$.
+\end{proof}
+
+\subsection{The minimax rate}
+
+\begin{proof}[Proof of Theorem \ref{thm:minimax}]
+Let $N_0$ be so large that Lemma \ref{lem:window} holds with
+$\epsilon_{\mathrm w}=c_{\mathrm{LB}}/(2C_\beta^2)$ and $c_{\mathrm w}=c'_\Delta$, that $NM\ge x_0$, and that
+$S\ge S_1$, the constants being those of Theorems \ref{thm:lower} and
+\ref{thm:approximation}.
+
+\emph{Lower bound.} Theorem \ref{thm:lower} applies, $d\ge3\ge2$, and gives
+$\mathfrak R\ge c_{\mathrm{LB}}\mathfrak r_{NM}-C_\beta^2\Delta^2\ge\frac{c_{\mathrm{LB}}}2\mathfrak r_{NM}$.
+
+\emph{Upper bound.} Let $a_0\in\Sclass^m(R,L_0)$. Theorem
+\ref{thm:approximation} bounds the infimum in \eqref{eq:oracle} by
+$C_{\mathrm{app}}^2R^2S^{-2m}$, the optimization gap of $\widehat a_S$ vanishes,
+and Lemma \ref{lem:window} gives \eqref{eq:budget} with $c_r=\frac12$ and bounds
+the last two terms of \eqref{eq:oracle} by $(1+\epsilon_{\mathrm w})\mathfrak r_{NM}$. With
+$S_\circ:=(NMR^2/\log(NM))^{1/(2m+1)}\le S\le2S_\circ$,
+\[
+R^2S^{-2m}\le R^2S_\circ^{-2m}=\mathfrak r_{NM},
+\qquad
+\frac{S\log(NM)}{NM}\le\frac{2S_\circ\log(NM)}{NM}=2\mathfrak r_{NM}.
+\]
+Theorem \ref{thm:population} therefore gives
+$\E_{\mathbf P_{a_0}}[\mathcal E(\widehat a_S)]\le C(C_{\mathrm{app}}^2+3+\epsilon_{\mathrm w})\mathfrak r_{NM}$,
+uniformly over the class, and $\mathfrak R$ is at most this supremum by
+definition.
+\end{proof}
+
+\begin{acks}[Acknowledgments]
+The authors are grateful to the members of the CEREMADE probability and
+statistics seminar for their comments. An artificial-intelligence assistant was
+used for editorial restructuring and \LaTeX{} preparation from author-supplied
+drafts; the authors are responsible for all mathematical statements and proofs.
+\end{acks}
+
+\bibliographystyle{imsart-nameyear}
+{\footnotesize\setlength{\bibsep}{0pt plus 0.2ex}
+\bibliography{bj-references}}
+
+\end{document}

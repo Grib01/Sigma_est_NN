@@ -11,3 +11,8 @@ plots/
 hyperparameters/results/
 figures/plot_prediction/
 figures/cv_rate/
+
+# ACE-M1 downloads and generated benchmark artifacts.
+data/ace_m1/raw/
+data/ace_m1/processed/
+experiment/ace_m1/artifacts/

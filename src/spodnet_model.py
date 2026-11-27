@@ -5,10 +5,15 @@ from contextlib import nullcontext
 import torch
 from torch import nn
 
-
-class Tanh(nn.Module):
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return torch.tanh(x)
+from .architecture import (
+    active_parameter_count as count_active_parameters,
+    make_activation,
+    make_linear,
+    make_mask_generator,
+    normalize_activation,
+    total_parameter_count as count_total_parameters,
+    validate_sparsity,
+)
 
 
 class LayerStack(nn.Module):
@@ -34,6 +39,9 @@ class IdentitySpodNetDiffusionNet(nn.Module):
         n_layers: int = 1,
         init_matrix: str = "identity",
         initial_matrix: torch.Tensor | None = None,
+        activation: str = "tanh",
+        weight_sparsity: float = 0.0,
+        mask_seed: int | None = None,
     ) -> None:
         super().__init__()
         if d < 1:
@@ -46,12 +54,16 @@ class IdentitySpodNetDiffusionNet(nn.Module):
         self.zeta = (1.0 / d) if zeta is None else float(zeta)
         self.eps = (1e-4 if d <= 10 else 5e-2) if eps is None else float(eps)
         self.init_matrix = str(init_matrix)
+        self.activation = normalize_activation(activation)
+        self.weight_sparsity = validate_sparsity(weight_sparsity)
+        self.mask_seed = mask_seed
         if self.zeta <= 0.0:
             raise ValueError("zeta must be positive.")
         if self.eps <= 0.0:
             raise ValueError("eps must be positive.")
         if self.init_matrix not in {"identity", "bracket"}:
             raise ValueError("init_matrix must be either 'identity' or 'bracket'.")
+        mask_generator = make_mask_generator(self.weight_sparsity, mask_seed)
 
         initial_theta = self._resolve_initial_matrix(d, initial_matrix)
         initial_theta_inv = torch.linalg.inv(initial_theta)
@@ -61,8 +73,15 @@ class IdentitySpodNetDiffusionNet(nn.Module):
         layers = []
         sizes = [d] + hidden_dims
         for in_dim, out_dim in zip(sizes[:-1], sizes[1:]):
-            layers.append(nn.Linear(in_dim, out_dim))
-            layers.append(Tanh())
+            layers.append(
+                make_linear(
+                    in_dim,
+                    out_dim,
+                    sparsity=self.weight_sparsity,
+                    mask_generator=mask_generator,
+                )
+            )
+            layers.append(make_activation(self.activation))
         self.backbone = LayerStack(layers)
 
         feature_dim = hidden_dims[-1] if hidden_dims else d
@@ -72,13 +91,32 @@ class IdentitySpodNetDiffusionNet(nn.Module):
 
         self.f_heads = nn.ModuleList(
             [
-                nn.ModuleList([nn.Linear(f_input_dim, f_output_dim) for _ in range(d)])
+                nn.ModuleList(
+                    [
+                        make_linear(
+                            f_input_dim,
+                            f_output_dim,
+                            sparsity=self.weight_sparsity,
+                            mask_generator=mask_generator,
+                        )
+                        for _ in range(d)
+                    ]
+                )
                 for _ in range(n_layers)
             ]
         )
         self.g_heads = nn.ModuleList(
             [
-                nn.ModuleList([self._make_g_head(g_input_dim) for _ in range(d)])
+                nn.ModuleList(
+                    [
+                        self._make_g_head(
+                            g_input_dim,
+                            sparsity=self.weight_sparsity,
+                            mask_generator=mask_generator,
+                        )
+                        for _ in range(d)
+                    ]
+                )
                 for _ in range(n_layers)
             ]
         )
@@ -100,13 +138,18 @@ class IdentitySpodNetDiffusionNet(nn.Module):
             )
 
     @staticmethod
-    def _make_g_head(input_dim: int) -> nn.Module:
+    def _make_g_head(
+        input_dim: int,
+        *,
+        sparsity: float,
+        mask_generator: torch.Generator | None,
+    ) -> nn.Module:
         head = nn.Sequential(
-            nn.Linear(input_dim, 3),
+            make_linear(input_dim, 3, sparsity=sparsity, mask_generator=mask_generator),
             nn.ReLU(),
-            nn.Linear(3, 3),
+            make_linear(3, 3, sparsity=sparsity, mask_generator=mask_generator),
             nn.ReLU(),
-            nn.Linear(3, 1),
+            make_linear(3, 1, sparsity=sparsity, mask_generator=mask_generator),
         )
         nn.init.constant_(head[-1].bias, 1.0)
         return head
@@ -234,6 +277,12 @@ class IdentitySpodNetDiffusionNet(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         theta, _ = self.forward_with_inverse(x)
         return theta
+
+    def active_parameter_count(self) -> int:
+        return count_active_parameters(self)
+
+    def total_parameter_count(self) -> int:
+        return count_total_parameters(self)
 
 
 SchurComplementDiffusionNet = IdentitySpodNetDiffusionNet

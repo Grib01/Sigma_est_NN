@@ -32,6 +32,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from src.dataset import build_increment_dataset, sample_initial_states, simulate_euler_paths
 from src.dataset import split_rows_train_valid
+from src.architecture import normalize_activation, validate_sparsity
 from src.plotting import plot_hyperparameter_summary
 from src.metrics import compute_metrics
 from src.runtime import resolve_device
@@ -59,11 +60,15 @@ SEARCH_RESULT_FIELDNAMES = [
     "n_valid_paths",
     "n_test_paths",
     "hidden_dims",
+    "activation",
+    "weight_sparsity",
     "lr",
     "weight_decay",
     "batch_size",
     "zeta",
     "eps",
+    "active_parameter_count",
+    "total_parameter_count",
     "n_success",
     "valid_true_mse_mean",
     "test_true_mse_mean",
@@ -79,11 +84,15 @@ SEED_RESULT_FIELDNAMES = [
     "n_valid_paths",
     "n_test_paths",
     "hidden_dims",
+    "activation",
+    "weight_sparsity",
     "lr",
     "weight_decay",
     "batch_size",
     "zeta",
     "eps",
+    "active_parameter_count",
+    "total_parameter_count",
     "seed_offset",
     "seed",
     "valid_true_mse",
@@ -100,6 +109,7 @@ LEGACY_SEED_RESULT_FIELDNAMES = [
 
 SEARCH_SELECTION_FIELD = "valid_label_mse_mean"
 SEED_SELECTION_FIELD = "valid_label_mse"
+ConfigKey = tuple[str, ...]
 
 
 def seed_result_fieldnames(*, evaluate_test: bool) -> list[str]:
@@ -108,6 +118,25 @@ def seed_result_fieldnames(*, evaluate_test: bool) -> list[str]:
 
 def normalize_float(value: float | str) -> str:
     return format(float(value), ".12g")
+
+
+def parse_sparsity_value(value: float | str) -> float:
+    token = str(value).strip()
+    if token.endswith("%"):
+        parsed = float(token[:-1].strip()) / 100.0
+    else:
+        parsed = float(token)
+        if parsed > 1.0:
+            parsed /= 100.0
+    return validate_sparsity(parsed)
+
+
+def normalize_sparsity(value: float | str) -> str:
+    return normalize_float(parse_sparsity_value(value))
+
+
+def normalize_activation_value(value: str) -> str:
+    return normalize_activation(str(value))
 
 
 def serialize_hidden_dims(hidden_dims: tuple[int, ...] | str) -> str:
@@ -124,9 +153,13 @@ def make_config_key(
     batch_size: int | str,
     zeta: float | str,
     eps: float | str,
-) -> tuple[str, str, str, str, str, str]:
+    activation: str = "tanh",
+    weight_sparsity: float | str = 0.0,
+) -> ConfigKey:
     return (
         serialize_hidden_dims(hidden_dims),
+        normalize_activation_value(activation),
+        normalize_sparsity(weight_sparsity),
         normalize_float(lr),
         normalize_float(weight_decay),
         str(int(batch_size)),
@@ -175,14 +208,14 @@ def load_completed_rows(
     csv_path: Path,
     *,
     expected_n_success: int,
-    allowed_keys: set[tuple[str, str, str, str, str, str]] | None,
+    allowed_keys: set[ConfigKey] | None,
     required_fields: dict[str, str] | None = None,
     require_test_metrics: bool = False,
-) -> tuple[dict[tuple[str, str, str, str, str, str], dict[str, str]], int]:
+) -> tuple[dict[ConfigKey, dict[str, str]], int]:
     if not csv_path.exists():
         return {}, 0
 
-    completed_rows: dict[tuple[str, str, str, str, str, str], dict[str, str]] = {}
+    completed_rows: dict[ConfigKey, dict[str, str]] = {}
     duplicate_count = 0
     with csv_path.open(newline="") as handle:
         reader = csv.DictReader(handle)
@@ -190,6 +223,8 @@ def load_completed_rows(
             try:
                 key = make_config_key(
                     hidden_dims=row["hidden_dims"],
+                    activation=row.get("activation") or "tanh",
+                    weight_sparsity=row.get("weight_sparsity") or 0.0,
                     lr=row["lr"],
                     weight_decay=row["weight_decay"],
                     batch_size=row["batch_size"],
@@ -230,6 +265,24 @@ def parse_float_grid(raw: str) -> list[float]:
     if not values:
         raise ValueError("Expected at least one float value.")
     return values
+
+
+def parse_sparsity_grid(raw: str) -> list[float]:
+    values = [parse_sparsity_value(part) for part in raw.split(",") if part.strip()]
+    if not values:
+        raise ValueError("weight_sparsity_grid must contain at least one value.")
+    return values
+
+
+def parse_activation_grid(raw: str) -> list[str]:
+    values = [normalize_activation_value(part) for part in raw.split(",") if part.strip()]
+    if not values:
+        raise ValueError("activation_grid must contain at least one value.")
+    deduped: list[str] = []
+    for value in values:
+        if value not in deduped:
+            deduped.append(value)
+    return deduped
 
 
 def parse_hidden_dims_grid(raw: str) -> list[tuple[int, ...]]:
@@ -339,14 +392,14 @@ def parse_methods(raw_methods: list[str] | None) -> list[str]:
     return methods
 
 
-def make_state_path(state_dir: Path, config_key: tuple[str, str, str, str, str, str]) -> Path:
+def make_state_path(state_dir: Path, config_key: ConfigKey) -> Path:
     digest = hashlib.sha1("|".join(config_key).encode("utf-8")).hexdigest()[:16]
     return state_dir / f"config_{digest}.json"
 
 
 def default_partial_state() -> dict[str, Any]:
     return {
-        "schema_version": 4,
+        "schema_version": 5,
         "evaluate_test": False,
         "completed_seed_offsets": [],
         "valid_true_values": [],
@@ -357,13 +410,15 @@ def default_partial_state() -> dict[str, Any]:
         "best_seed": None,
         "best_seed_valid_label_mse": None,
         "best_seed_valid_true_mse": None,
+        "active_parameter_count": None,
+        "total_parameter_count": None,
     }
 
 
 def load_partial_state(
     state_path: Path,
     *,
-    config_key: tuple[str, str, str, str, str, str],
+    config_key: ConfigKey,
     required_fields: dict[str, str],
     evaluate_test: bool,
 ) -> dict[str, Any]:
@@ -375,7 +430,7 @@ def load_partial_state(
     except (OSError, json.JSONDecodeError):
         return default_partial_state()
 
-    if payload.get("schema_version") != 4:
+    if payload.get("schema_version") != 5:
         return default_partial_state()
     if bool(payload.get("evaluate_test", False)) != evaluate_test:
         return default_partial_state()
@@ -402,7 +457,7 @@ def load_partial_state(
         return default_partial_state()
 
     return {
-        "schema_version": 4,
+        "schema_version": 5,
         "evaluate_test": evaluate_test,
         "completed_seed_offsets": [int(value) for value in completed_seed_offsets],
         "valid_true_values": [float(value) for value in valid_true_values],
@@ -417,13 +472,19 @@ def load_partial_state(
         "best_seed_valid_true_mse": None
         if payload.get("best_seed_valid_true_mse") is None
         else float(payload["best_seed_valid_true_mse"]),
+        "active_parameter_count": None
+        if payload.get("active_parameter_count") is None
+        else int(float(payload["active_parameter_count"])),
+        "total_parameter_count": None
+        if payload.get("total_parameter_count") is None
+        else int(float(payload["total_parameter_count"])),
     }
 
 
 def load_seed_trace_state(
     seed_results_path: Path,
     *,
-    config_key: tuple[str, str, str, str, str, str],
+    config_key: ConfigKey,
     required_fields: dict[str, str],
     evaluate_test: bool,
 ) -> dict[str, Any]:
@@ -437,6 +498,8 @@ def load_seed_trace_state(
             try:
                 row_config_key = make_config_key(
                     hidden_dims=row["hidden_dims"],
+                    activation=row.get("activation") or "tanh",
+                    weight_sparsity=row.get("weight_sparsity") or 0.0,
                     lr=row["lr"],
                     weight_decay=row["weight_decay"],
                     batch_size=row["batch_size"],
@@ -477,8 +540,21 @@ def load_seed_trace_state(
         key=lambda seed_offset: float(by_seed_offset[seed_offset][SEED_SELECTION_FIELD]),
     )
     best_seed_row = by_seed_offset[best_seed_offset]
+    active_parameter_count_value = None
+    total_parameter_count_value = None
+    for row in by_seed_offset.values():
+        try:
+            if row.get("active_parameter_count") not in {None, ""}:
+                active_parameter_count_value = int(float(row["active_parameter_count"]))
+            if row.get("total_parameter_count") not in {None, ""}:
+                total_parameter_count_value = int(float(row["total_parameter_count"]))
+        except (TypeError, ValueError):
+            active_parameter_count_value = None
+            total_parameter_count_value = None
+        if active_parameter_count_value is not None and total_parameter_count_value is not None:
+            break
     return {
-        "schema_version": 4,
+        "schema_version": 5,
         "evaluate_test": evaluate_test,
         "completed_seed_offsets": completed_seed_offsets,
         "valid_true_values": valid_true_values,
@@ -489,19 +565,21 @@ def load_seed_trace_state(
         "best_seed": int(float(best_seed_row["seed"])),
         "best_seed_valid_label_mse": float(best_seed_row[SEED_SELECTION_FIELD]),
         "best_seed_valid_true_mse": float(best_seed_row["valid_true_mse"]),
+        "active_parameter_count": active_parameter_count_value,
+        "total_parameter_count": total_parameter_count_value,
     }
 
 
 def save_partial_state(
     state_path: Path,
     *,
-    config_key: tuple[str, str, str, str, str, str],
+    config_key: ConfigKey,
     required_fields: dict[str, str],
     evaluate_test: bool,
     state: dict[str, Any],
 ) -> None:
     payload = {
-        "schema_version": 4,
+        "schema_version": 5,
         "evaluate_test": evaluate_test,
         "config_key": list(config_key),
         "required_fields": required_fields,
@@ -514,6 +592,8 @@ def save_partial_state(
         "best_seed": state["best_seed"],
         "best_seed_valid_label_mse": state["best_seed_valid_label_mse"],
         "best_seed_valid_true_mse": state["best_seed_valid_true_mse"],
+        "active_parameter_count": state.get("active_parameter_count"),
+        "total_parameter_count": state.get("total_parameter_count"),
     }
     state_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_text(json.dumps(payload, indent=2))
@@ -643,9 +723,12 @@ def run_search_training_experiment(
     d: int,
     train_config: TrainConfig,
     evaluate_test: bool,
+    seed: int | None = None,
     runtime: MethodRuntime | None = None,
 ) -> tuple[TrainArtifacts, dict[str, dict[str, float]]]:
     runtime = runtime or get_method_runtime("paper")
+    if seed is not None:
+        train_config = make_seeded_train_config(train_config, seed)
     train_artifacts = runtime.train_model(
         x_train=prepared_data.x_train,
         y_train=prepared_data.label_train,
@@ -682,6 +765,24 @@ def run_search_training_experiment(
         selection_metrics["test_label"] = runtime.compute_metrics(pred_test, prepared_data.label_test)
         selection_metrics["test_true"] = runtime.compute_metrics(pred_test, prepared_data.true_test)
     return train_artifacts, selection_metrics
+
+
+def make_seeded_train_config(train_config: TrainConfig, seed: int) -> TrainConfig:
+    configured_mask_seed = getattr(train_config, "mask_seed", None)
+    return dataclass_replace(
+        train_config,
+        model_seed=int(seed),
+        mask_seed=configured_mask_seed if configured_mask_seed is not None else int(seed),
+    )
+
+
+def make_seed_worker_result(train_artifacts: TrainArtifacts, selection_metrics: dict[str, dict[str, float]]) -> dict[str, Any]:
+    return {
+        "selection_metrics": selection_metrics,
+        "best_epoch": float(train_artifacts.best_epoch),
+        "active_parameter_count": int(train_artifacts.active_parameter_count),
+        "total_parameter_count": int(train_artifacts.total_parameter_count),
+    }
 
 
 def move_artifacts_to_cpu(train_artifacts: TrainArtifacts) -> TrainArtifacts:
@@ -737,7 +838,7 @@ def run_search_seed_worker(
     train_config: TrainConfig,
     data_device: str,
     evaluate_test: bool,
-) -> tuple[TrainArtifacts, dict[str, dict[str, float]]]:
+) -> dict[str, Any]:
     runtime = get_method_runtime(method)
     study_spec = runtime.diffusion_study_spec(d=d, drift_mode=drift_mode)
     prepared_data = prepare_search_data(
@@ -760,9 +861,14 @@ def run_search_seed_worker(
         d=d,
         train_config=replace_train_config_device(train_config, data_device=data_device),
         evaluate_test=evaluate_test,
+        seed=seed,
         runtime=runtime,
     )
-    return move_artifacts_to_cpu(train_artifacts), selection_metrics
+    result = make_seed_worker_result(train_artifacts, selection_metrics)
+    del train_artifacts
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return result
 
 
 def replace_train_config_device(train_config: TrainConfig, *, data_device: str) -> TrainConfig:
@@ -781,6 +887,8 @@ def make_train_config(
     min_delta: float,
     zeta: float,
     eps: float,
+    activation: str,
+    weight_sparsity: float,
     device: str,
     amp_dtype: str,
     compile_model: bool,
@@ -799,6 +907,8 @@ def make_train_config(
         "min_delta": min_delta,
         "zeta": zeta,
         "eps": eps,
+        "activation": activation,
+        "weight_sparsity": weight_sparsity,
         "device": device,
         "amp_dtype": amp_dtype,
         "compile_model": compile_model,
@@ -815,6 +925,14 @@ def make_train_config(
 def write_row(csv_path: Path, fieldnames: list[str], row: dict[str, float | int | str]) -> None:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     write_header = not csv_path.exists()
+    if csv_path.exists():
+        with csv_path.open(newline="") as handle:
+            existing_fieldnames = list(csv.DictReader(handle).fieldnames or [])
+        if existing_fieldnames != fieldnames:
+            raise ValueError(
+                f"CSV schema mismatch for {csv_path}. Use a fresh --out_dir for the architecture sweep "
+                "or migrate the file explicitly before appending new rows."
+            )
     with csv_path.open("a", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         if write_header:
@@ -847,6 +965,8 @@ def estimate_budget_plan(
     dims: list[int],
     n_paths_grid: list[int],
     hidden_dims_grid: list[tuple[int, ...]],
+    activation_grid: list[str],
+    weight_sparsity_grid: list[float],
     lr_grid: list[float],
     weight_decay_grid: list[float],
     batch_size_grid: list[int],
@@ -858,6 +978,8 @@ def estimate_budget_plan(
     total_pairs = len(dims) * len(n_paths_grid)
     total_configs_per_pair = (
         len(hidden_dims_grid)
+        * len(activation_grid)
+        * len(weight_sparsity_grid)
         * len(lr_grid)
         * len(weight_decay_grid)
         * len(batch_size_grid)
@@ -885,6 +1007,7 @@ def aggregate_best_rows_from_csvs(
     dims: list[int],
     n_paths_grid: list[int],
     expected_n_success: int,
+    allowed_keys: set[ConfigKey] | None,
     required_fields_builder,
     require_test_metrics: bool = False,
 ) -> dict[int, dict[int, dict[str, str]]]:
@@ -897,7 +1020,7 @@ def aggregate_best_rows_from_csvs(
             completed_rows, _ = load_completed_rows(
                 csv_path,
                 expected_n_success=expected_n_success,
-                allowed_keys=None,
+                allowed_keys=allowed_keys,
                 required_fields=required_fields,
                 require_test_metrics=require_test_metrics,
             )
@@ -988,6 +1111,8 @@ def write_run_context(
     dims: list[int],
     n_paths_grid: list[int],
     hidden_dims_grid: list[tuple[int, ...]],
+    activation_grid: list[str],
+    weight_sparsity_grid: list[float],
     lr_grid: list[float],
     weight_decay_grid: list[float],
     batch_size_grid: list[int],
@@ -1009,6 +1134,8 @@ def write_run_context(
             "dims": dims,
             "n_paths_grid": n_paths_grid,
             "hidden_dims_grid": [list(hidden_dims) for hidden_dims in hidden_dims_grid],
+            "activation_grid": activation_grid,
+            "weight_sparsity_grid": weight_sparsity_grid,
             "lr_grid": lr_grid,
             "weight_decay_grid": weight_decay_grid,
             "batch_size_grid": batch_size_grid,
@@ -1089,6 +1216,8 @@ def build_best_parameters_payload(
             "epochs": args.epochs,
             "patience": args.patience,
             "min_delta": args.min_delta,
+            "activation_grid": args.activation_grid,
+            "weight_sparsity_grid": args.weight_sparsity_grid,
             "n_seeds": args.n_seeds,
             "device": args.device,
             "amp_dtype": args.amp_dtype,
@@ -1123,6 +1252,8 @@ def validate_args_and_grids(args: argparse.Namespace) -> dict[str, Any]:
     dims = parse_int_grid(args.dims)
     n_paths_grid = parse_int_grid(args.n_paths_grid)
     hidden_dims_grid = parse_hidden_dims_grid(args.hidden_dims_grid)
+    activation_grid = parse_activation_grid(args.activation_grid)
+    weight_sparsity_grid = parse_sparsity_grid(args.weight_sparsity_grid)
     lr_grid = parse_float_grid(args.lr_grid)
     weight_decay_grid = parse_float_grid(args.weight_decay_grid)
     batch_size_grid = parse_int_grid(args.batch_size_grid)
@@ -1146,6 +1277,8 @@ def validate_args_and_grids(args: argparse.Namespace) -> dict[str, Any]:
         "dims": dims,
         "n_paths_grid": n_paths_grid,
         "hidden_dims_grid": hidden_dims_grid,
+        "activation_grid": activation_grid,
+        "weight_sparsity_grid": weight_sparsity_grid,
         "lr_grid": lr_grid,
         "weight_decay_grid": weight_decay_grid,
         "batch_size_grid": batch_size_grid,
@@ -1166,6 +1299,8 @@ def run_method_search(
     dims: list[int] = parsed["dims"]
     n_paths_grid: list[int] = parsed["n_paths_grid"]
     hidden_dims_grid: list[tuple[int, ...]] = parsed["hidden_dims_grid"]
+    activation_grid: list[str] = parsed["activation_grid"]
+    weight_sparsity_grid: list[float] = parsed["weight_sparsity_grid"]
     lr_grid: list[float] = parsed["lr_grid"]
     weight_decay_grid: list[float] = parsed["weight_decay_grid"]
     batch_size_grid: list[int] = parsed["batch_size_grid"]
@@ -1184,6 +1319,8 @@ def run_method_search(
         dims=dims,
         n_paths_grid=n_paths_grid,
         hidden_dims_grid=hidden_dims_grid,
+        activation_grid=activation_grid,
+        weight_sparsity_grid=weight_sparsity_grid,
         lr_grid=lr_grid,
         weight_decay_grid=weight_decay_grid,
         batch_size_grid=batch_size_grid,
@@ -1197,6 +1334,8 @@ def run_method_search(
             dims=dims,
             n_paths_grid=n_paths_grid,
             hidden_dims_grid=hidden_dims_grid,
+            activation_grid=activation_grid,
+            weight_sparsity_grid=weight_sparsity_grid,
             lr_grid=lr_grid,
             weight_decay_grid=weight_decay_grid,
             batch_size_grid=batch_size_grid,
@@ -1215,12 +1354,36 @@ def run_method_search(
             "n_test_paths": str(args.n_test_paths),
         }
 
+    full_search_space_keys = {
+        make_config_key(
+            hidden_dims=hidden_dims,
+            activation=activation,
+            weight_sparsity=weight_sparsity,
+            lr=lr,
+            weight_decay=weight_decay,
+            batch_size=batch_size,
+            zeta=zeta,
+            eps=eps,
+        )
+        for hidden_dims, activation, weight_sparsity, lr, weight_decay, batch_size, zeta, eps in itertools.product(
+            hidden_dims_grid,
+            activation_grid,
+            weight_sparsity_grid,
+            lr_grid,
+            weight_decay_grid,
+            batch_size_grid,
+            zeta_grid,
+            eps_grid,
+        )
+    }
+
     if args.aggregate_only:
         best_rows = aggregate_best_rows_from_csvs(
             out_dir,
             dims=dims,
             n_paths_grid=n_paths_grid,
             expected_n_success=args.n_seeds,
+            allowed_keys=full_search_space_keys,
             required_fields_builder=required_fields_builder,
             require_test_metrics=args.evaluate_test,
         )
@@ -1262,6 +1425,7 @@ def run_method_search(
             dims=dims,
             n_paths_grid=n_paths_grid,
             expected_n_success=args.n_seeds,
+            allowed_keys=full_search_space_keys,
             required_fields_builder=required_fields_builder,
             require_test_metrics=args.evaluate_test,
         )
@@ -1317,7 +1481,16 @@ def run_method_search(
 
             best_row_for_pair: dict[str, float | int | str] | None = None
             search_space = list(
-                itertools.product(hidden_dims_grid, lr_grid, weight_decay_grid, batch_size_grid, zeta_grid, eps_grid)
+                itertools.product(
+                    hidden_dims_grid,
+                    activation_grid,
+                    weight_sparsity_grid,
+                    lr_grid,
+                    weight_decay_grid,
+                    batch_size_grid,
+                    zeta_grid,
+                    eps_grid,
+                )
             )
             shard_search_space = [
                 config for index, config in enumerate(search_space) if index % args.num_shards == args.shard_index
@@ -1325,13 +1498,15 @@ def run_method_search(
             search_space_keys = {
                 make_config_key(
                     hidden_dims=hidden_dims,
+                    activation=activation,
+                    weight_sparsity=weight_sparsity,
                     lr=lr,
                     weight_decay=weight_decay,
                     batch_size=batch_size,
                     zeta=zeta,
                     eps=eps,
                 )
-                for hidden_dims, lr, weight_decay, batch_size, zeta, eps in shard_search_space
+                for hidden_dims, activation, weight_sparsity, lr, weight_decay, batch_size, zeta, eps in shard_search_space
             }
             completed_rows, duplicate_count = load_completed_rows(
                 csv_path,
@@ -1362,7 +1537,7 @@ def run_method_search(
             if progress_bar is not None and best_row_for_pair is not None:
                 progress_bar.set_postfix(best_valid_label_mse=f"{float(best_row_for_pair[SEARCH_SELECTION_FIELD]):.3e}")
 
-            for hidden_dims, lr, weight_decay, batch_size, zeta, eps in shard_search_space:
+            for hidden_dims, activation, weight_sparsity, lr, weight_decay, batch_size, zeta, eps in shard_search_space:
                 if args.stop_when_budget_spent and args.target_total_hours is not None:
                     elapsed_seconds = time.perf_counter() - run_started_at
                     if elapsed_seconds >= args.target_total_hours * 3600.0:
@@ -1370,6 +1545,8 @@ def run_method_search(
                         break
                 config_key = make_config_key(
                     hidden_dims=hidden_dims,
+                    activation=activation,
+                    weight_sparsity=weight_sparsity,
                     lr=lr,
                     weight_decay=weight_decay,
                     batch_size=batch_size,
@@ -1388,6 +1565,8 @@ def run_method_search(
                 best_seed = None
                 best_seed_valid_label_mse = float("inf")
                 best_seed_valid_true_mse = float("inf")
+                active_parameter_count_value: int | str = ""
+                total_parameter_count_value: int | str = ""
                 state_path = make_state_path(state_dir, config_key)
                 partial_state = load_partial_state(
                     state_path,
@@ -1412,6 +1591,8 @@ def run_method_search(
                     min_delta=args.min_delta,
                     zeta=zeta,
                     eps=eps,
+                    activation=activation,
+                    weight_sparsity=weight_sparsity,
                     device=args.device,
                     amp_dtype=args.amp_dtype,
                     compile_model=args.compile_model,
@@ -1440,6 +1621,10 @@ def run_method_search(
                     best_seed_valid_label_mse = float(restored_state["best_seed_valid_label_mse"])
                 if restored_state["best_seed_valid_true_mse"] is not None:
                     best_seed_valid_true_mse = float(restored_state["best_seed_valid_true_mse"])
+                if restored_state.get("active_parameter_count") is not None:
+                    active_parameter_count_value = int(restored_state["active_parameter_count"])
+                if restored_state.get("total_parameter_count") is not None:
+                    total_parameter_count_value = int(restored_state["total_parameter_count"])
 
                 pending_seed_offsets = [
                     seed_offset for seed_offset in range(args.n_seeds) if seed_offset not in completed_seed_offsets
@@ -1453,20 +1638,27 @@ def run_method_search(
                             d=study_spec.d,
                             train_config=train_config,
                             evaluate_test=args.evaluate_test,
+                            seed=seed,
                             runtime=runtime,
                         )
                         train_artifacts = move_artifacts_to_cpu(train_artifacts)
+                        active_parameter_count_value = train_artifacts.active_parameter_count
+                        total_parameter_count_value = train_artifacts.total_parameter_count
                         seed_row = {
                             "d": d,
                             "n_train_paths": n_train_paths,
                             "n_valid_paths": args.n_valid_paths,
                             "n_test_paths": args.n_test_paths,
                             "hidden_dims": ",".join(str(value) for value in hidden_dims),
+                            "activation": activation,
+                            "weight_sparsity": weight_sparsity,
                             "lr": lr,
                             "weight_decay": weight_decay,
                             "batch_size": batch_size,
                             "zeta": zeta,
                             "eps": eps,
+                            "active_parameter_count": active_parameter_count_value,
+                            "total_parameter_count": total_parameter_count_value,
                             "seed_offset": seed_offset,
                             "seed": seed,
                             "valid_true_mse": float(selection_metrics["true"]["mse"]),
@@ -1515,6 +1707,8 @@ def run_method_search(
                                 "best_seed": best_seed,
                                 "best_seed_valid_label_mse": best_seed_valid_label_mse,
                                 "best_seed_valid_true_mse": best_seed_valid_true_mse,
+                                "active_parameter_count": active_parameter_count_value,
+                                "total_parameter_count": total_parameter_count_value,
                             },
                         )
                 else:
@@ -1549,18 +1743,25 @@ def run_method_search(
 
                         for future in concurrent.futures.as_completed(future_to_seed_offset):
                             seed_offset, seed = future_to_seed_offset[future]
-                            train_artifacts, selection_metrics = future.result()
+                            seed_worker_result = future.result()
+                            selection_metrics = seed_worker_result["selection_metrics"]
+                            active_parameter_count_value = int(seed_worker_result["active_parameter_count"])
+                            total_parameter_count_value = int(seed_worker_result["total_parameter_count"])
                             seed_row = {
                                 "d": d,
                                 "n_train_paths": n_train_paths,
                                 "n_valid_paths": args.n_valid_paths,
                                 "n_test_paths": args.n_test_paths,
                                 "hidden_dims": ",".join(str(value) for value in hidden_dims),
+                                "activation": activation,
+                                "weight_sparsity": weight_sparsity,
                                 "lr": lr,
                                 "weight_decay": weight_decay,
                                 "batch_size": batch_size,
                                 "zeta": zeta,
                                 "eps": eps,
+                                "active_parameter_count": active_parameter_count_value,
+                                "total_parameter_count": total_parameter_count_value,
                                 "seed_offset": seed_offset,
                                 "seed": seed,
                                 "valid_true_mse": float(selection_metrics["true"]["mse"]),
@@ -1571,7 +1772,7 @@ def run_method_search(
                                 "test_label_mse": (
                                     float(selection_metrics["test_label"]["mse"]) if args.evaluate_test else ""
                                 ),
-                                "best_epoch": float(train_artifacts.best_epoch),
+                                "best_epoch": float(seed_worker_result["best_epoch"]),
                             }
                             write_row(
                                 seed_results_path,
@@ -1586,12 +1787,11 @@ def run_method_search(
                             test_label_values.append(
                                 selection_metrics["test_label"]["mse"] if args.evaluate_test else None
                             )
-                            best_epochs.append(float(train_artifacts.best_epoch))
+                            best_epochs.append(float(seed_worker_result["best_epoch"]))
                             current_valid_label_mse = float(selection_metrics["label"]["mse"])
                             if current_valid_label_mse < best_seed_valid_label_mse:
                                 best_seed_valid_label_mse = current_valid_label_mse
                                 best_seed_valid_true_mse = float(selection_metrics["true"]["mse"])
-                                best_seed_result = train_artifacts
                                 best_seed = seed
                             completed_seed_offsets.add(seed_offset)
                             save_partial_state(
@@ -1609,6 +1809,8 @@ def run_method_search(
                                     "best_seed": best_seed,
                                     "best_seed_valid_label_mse": best_seed_valid_label_mse,
                                     "best_seed_valid_true_mse": best_seed_valid_true_mse,
+                                    "active_parameter_count": active_parameter_count_value,
+                                    "total_parameter_count": total_parameter_count_value,
                                 },
                             )
 
@@ -1631,11 +1833,15 @@ def run_method_search(
                     "n_valid_paths": args.n_valid_paths,
                     "n_test_paths": args.n_test_paths,
                     "hidden_dims": ",".join(str(value) for value in hidden_dims),
+                    "activation": activation,
+                    "weight_sparsity": weight_sparsity,
                     "lr": lr,
                     "weight_decay": weight_decay,
                     "batch_size": batch_size,
                     "zeta": zeta,
                     "eps": eps,
+                    "active_parameter_count": active_parameter_count_value,
+                    "total_parameter_count": total_parameter_count_value,
                     "n_success": len(valid_true_values),
                     "valid_true_mse_mean": mean(valid_true_values),
                     "test_true_mse_mean": (
@@ -1662,12 +1868,24 @@ def run_method_search(
                             d=study_spec.d,
                             train_config=train_config,
                             evaluate_test=args.evaluate_test,
+                            seed=best_seed,
                             runtime=runtime,
                         )
-                    checkpoint_path = checkpoints_dir / f"best_model_{method}_d{d}_N{n_train_paths}.npz"
+                        active_parameter_count_value = best_seed_result.active_parameter_count
+                        total_parameter_count_value = best_seed_result.total_parameter_count
+                    row["active_parameter_count"] = active_parameter_count_value
+                    row["total_parameter_count"] = total_parameter_count_value
+                    config_digest = hashlib.sha1("|".join(config_key).encode("utf-8")).hexdigest()[:16]
+                    checkpoint_path = checkpoints_dir / f"best_model_{method}_d{d}_N{n_train_paths}_{config_digest}.npz"
                     metadata = {
                         "method": method,
                         "spodnet_init_matrix": runtime.init_matrix,
+                        "architecture": {
+                            "activation": activation,
+                            "weight_sparsity": weight_sparsity,
+                            "active_parameter_count": active_parameter_count_value,
+                            "total_parameter_count": total_parameter_count_value,
+                        },
                         "seed": best_seed,
                         "drift_mode": args.drift_mode,
                         "diffusion_spec": {
@@ -1697,7 +1915,7 @@ def run_method_search(
                     runtime.save_model_checkpoint(
                         checkpoint_path,
                         artifacts=best_seed_result,
-                        train_config=train_config,
+                        train_config=make_seeded_train_config(train_config, int(best_seed)),
                         d=d,
                         metadata=metadata,
                     )
@@ -1793,6 +2011,19 @@ def main() -> None:
     parser.add_argument("--n_paths_grid", type=str, default="100,200,500,1000,2000,5000")
     parser.add_argument("--drift_mode", type=str, default="one_minus_x", choices=["one_minus_x", "zero", "constant_one"])
     parser.add_argument("--hidden_dims_grid", type=str, default="16,16,16;16,33,16;32,32,32;32,64,32")
+    parser.add_argument(
+        "--activation_grid",
+        type=str,
+        default="tanh",
+        help="Comma-separated backbone activations. Supported values: tanh,relu.",
+    )
+    parser.add_argument(
+        "--weight_sparsity_grid",
+        "--sparsity_grid",
+        type=str,
+        default="0.0",
+        help="Comma-separated fixed zero-weight rates. Values may be fractions or percentages, e.g. 0,25,50%%,75%%.",
+    )
     parser.add_argument("--lr_grid", type=str, default="1e-3,5e-4,2e-4")
     parser.add_argument("--weight_decay_grid", type=str, default="0.0")
     parser.add_argument("--batch_size_grid", type=str, default="256")

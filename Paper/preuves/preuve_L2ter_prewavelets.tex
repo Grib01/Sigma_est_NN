@@ -1,0 +1,565 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Mclass}{\mathcal M}
+
+\title{Lock L2ter: the spline prewavelet system,\\
+and the two things it closes at once}
+\author{}
+\date{September 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We replace the hierarchical Lagrange system of lock L2 by a compactly supported
+spline prewavelet system of degree $p=m$. Being semi-orthogonal, it removes the
+logarithmic excess of the approximation step: the truncation to the hyperbolic
+cross has error $2^{-mn}$ with no logarithm, so the decoded bias carries the
+exponent $m(d-1)$ and the upper bound matches the lower bound of lock L4 in the
+exponent of $\log(NM)^{d-1}$. Being $C^{m-1}$, it also supplies the smoothness
+that the design term of lock L3 wants: we prove that a spline prewavelet admits
+a \texttt{tanh} realization whose derivatives up to order $j\le m-1$ are bounded
+by those of its own target, which brings the coupling between smoothness and
+dimension down from $m\gtrsim d/4$ to $m\gtrsim\sqrt{d/2}$. The technical
+device is one primitive: the smoothed truncated power
+$T_{p,\eta}(s)=s^p\cdot\frac12(1+\tanh(s/\eta))$, whose derivatives up to order
+$p$ are bounded uniformly in $\eta$ and whose distance to $(s)_+^p$ in $C^r$ is
+$O(\eta^{p-r})$. That last estimate is what transports the cancellation of the
+divided difference defining a B-spline through the realization.
+\end{abstract}
+
+\section{The system}
+
+\begin{definition}[\textnormal{[definition]} The system]
+\label{def:system}
+Fix $p=m$. Let $(V_l)_{l\ge0}$ be the multiresolution of $L_2([0,1])$ by spline
+spaces of degree $p$ on the dyadic knots of step $2^{-l}$, with the usual
+boundary adapted B-splines, and let $W_l=V_{l+1}\ominus V_l$ be the orthogonal
+complement. Let $\{\psi_{l,i}\}_{i\in I_l}$ be the compactly supported
+prewavelet basis of $W_l$, normalized by $\norm{\psi_{l,i}}_\infty=1$, with
+$\#I_l\asymp2^l$ and $\operatorname{supp}\psi_{l,i}$ of length $\asymp(2p+1)2^{-l}$.
+On $Q=[0,1]^d$ put
+$\Psi_{l,i}(x)=\prod_{j=1}^d\psi_{l_j,i_j}(x_j)$, $l\in\N_0^d$, and write
+$v_l=(v_{l,i})_{i}$ for the coefficients of $h=\sum_{l,i}v_{l,i}\Psi_{l,i}$.
+\end{definition}
+
+\begin{lemma}[\textnormal{[cited]} What the system gives]
+\label{lem:cited}
+Three properties, classical for spline prewavelets.
+\begin{enumerate}
+\item \emph{Semi-orthogonality.} $W_l\perp W_{l'}$ for $l\ne l'$ in each
+variable, hence $\langle\Psi_{l,i},\Psi_{l',i'}\rangle=0$ whenever $l\ne l'$;
+and at fixed $l$ the family $\{\Psi_{l,i}\}_i$ is a Riesz basis of its span with
+constants independent of $l$. Consequently, for every finite index set
+$\Lambda$,
+\[
+\Bigl\|\sum_{l\in\Lambda}\sum_iv_{l,i}\Psi_{l,i}\Bigr\|_{L_2}^2
+\ \asymp\ \sum_{l\in\Lambda}2^{-|l|_1}\norm{v_l}^2_{\ell_2} ,
+\]
+the factor $2^{-|l|_1}$ coming from the normalization
+$\norm{\Psi_{l,i}}_{L_2}\asymp2^{-|l|_1/2}$.
+\item \emph{Characterization.} For $0<s<p+\frac12$,
+\[
+\norm h^2_{S_2^sW(Q)}\ \asymp\ \sum_l2^{(2s-1)|l|_1}\norm{v_l}^2_{\ell_2} .
+\]
+With $p=m$ this covers $s=m$.
+\item \emph{Regularity and structure.} $\psi_{l,i}\in C^{p-1}$, is a piecewise
+polynomial of degree $p$, and is a finite linear combination, of length
+depending on $p$ only, of the B-splines of level $l+1$; each of those is, by the
+divided difference formula, a linear combination of $p+2$ truncated powers
+$(t_k-\cdot)_+^p$ with coefficients of modulus $\asymp2^{lp}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}[\textnormal{[gap]} Locators]
+\label{rem:loc}
+Item 1 on the line is Chui and Wang; the adaptation to $[0,1]$ with boundary
+B-splines, and item 2, are in the wavelet-on-the-interval literature. As
+elsewhere in this project the locators are recorded from the statements and are
+to be verified on the volumes before submission. Item 3 is elementary and is
+proved wherever the divided difference formula is stated. The degree choice
+$p=m$, rather than the $p=m-1$ of lock L2, is forced by the strict inequality
+$s<p+\frac12$ in item 2.
+\end{remark}
+
+\section{The approximation, without logarithm}
+
+\begin{proposition}[\textnormal{[proved]} Optimal truncation]
+\label{prop:trunc}
+Let $\norm h_{S_2^mW}\le C_{\rm inv}$ and $h_n=\sum_{|l|_1\le n}\sum_iv_{l,i}\Psi_{l,i}$.
+Then, with $S=\#\{(l,i):|l|_1\le n\}\asymp2^nn^{d-1}$,
+\[
+\norm{h-h_n}_{L_2}\ \le\ C\,2^{-mn}\,C_{\rm inv}
+\ \le\ C\,C_{\rm inv}\,S^{-m}(\log S)^{m(d-1)} ,
+\]
+which is the optimal $n$-term rate in the mixed scale. In particular the
+exponent $(m+1)(d-1)$ of lock L2 is replaced by $m(d-1)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma \ref{lem:cited}(1) applied to $\Lambda=\{|l|_1>n\}$ and then
+\ref{lem:cited}(2),
+\begin{align*}
+\norm{h-h_n}^2_{L_2}
+&\asymp\sum_{|l|_1>n}2^{-|l|_1}\norm{v_l}^2_{\ell_2}
+\le2^{-2mn}\sum_l2^{(2m-1)|l|_1}\norm{v_l}^2_{\ell_2}\\
+&\asymp2^{-2mn}\norm h^2_{S_2^mW} .
+\end{align*}
+The count is
+\[
+S\asymp\sum_{r\le n}r^{d-1}2^r\asymp2^nn^{d-1},
+\]
+so $2^n\asymp S(\log S)^{-(d-1)}$ and $2^{-mn}\asymp S^{-m}(\log S)^{m(d-1)}$.
+The cancellation of the logarithm is exactly the orthogonality across levels:
+no triangle inequality is used.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} Level bounds]
+\label{cor:levels}
+With $c_l:=2^{m|l|_1}2^{-|l|_1/2}\norm{v_l}_{\ell_2}$ one has
+$\norm{(c_l)}_{\ell_2}\lesssim\norm h_{S_2^mW}$ and, by Cauchy--Schwarz over
+$i\in I_l$ with $\#I_l\asymp2^{|l|_1}$,
+\[
+\sum_{i\in I_l}|v_{l,i}|\ \le\ 2^{|l|_1/2}\norm{v_l}_{\ell_2}\ \le\ 2^{(1-m)|l|_1}c_l .
+\]
+\end{corollary}
+
+\begin{corollary}[\textnormal{[proved]} The bound at a fixed level, before balancing]
+\label{cor:levelr}
+Let $A_d(r)=\binom{r+d-1}{d-1}$ be the number of levels with $|l|_1=r$, so that
+$S_r:=\#\{(l,i):|l|_1\le r\}\asymp2^rA_d(r)$. Combining Proposition
+\ref{prop:trunc} with the oracle inequality of lock L3 at $S=S_r$, and taking
+the infimum over $r$ instead of substituting the asymptotic equivalent
+$A_d(r)\sim r^{d-1}/(d-1)!$,
+\[
+\sup_{a_0}\ \mathcal R(\widehat a_{S_r},a_0)
+\ \le\
+C\inf_{r\ge0}\Bigl[R^2\,2^{-2mr}+\frac{2^rA_d(r)\log(NM)}{NM}\Bigr]
+\ +\ \text{design}\ +\ R^2\Delta^{2k}.
+\]
+\end{corollary}
+
+\begin{proof}
+Proposition \ref{prop:trunc} bounds the approximation term at level $r$ by
+$C R2^{-mr}$, and the oracle inequality is applied at $S=S_r$; the infimum is
+over the admissible levels, the estimator being the one built at that level.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} Why the unbalanced form is the useful one]
+\label{rem:whyfinite}
+The balanced corollary
+$C(NM)^{-2m/(2m+1)}(\log NM)^{2m(d-1)/(2m+1)+1}$ is obtained by letting $r$
+grow, replacing $A_d(r)$ by $r^{d-1}/(d-1)!$ and dropping the factorial into
+the constant. At the levels the infimum actually selects, that substitution is
+very poor. For $m=2$, $NM=5\cdot10^5$ and $R=1$ the infimum is attained at
+$r^*=3,2,2$ for $d=2,5,10$, where
+\[
+A_d(r^*)=4,\ 15,\ 55
+\qquad\text{against}\qquad
+r^{*\,d-1}=3,\ 16,\ 512 ,
+\]
+and the two displays of the same bound are
+\[
+\begin{array}{l|ccc}
+d & 2 & 5 & 10\\\hline
+\text{balanced} & 2.2\cdot10^{-4} & 1.0\cdot10^{-1} & 3.1\cdot10^{3}\\
+\text{Corollary \ref{cor:levelr}} & 1.1\cdot10^{-3} & 5.5\cdot10^{-3} & 9.7\cdot10^{-3}
+\end{array}
+\]
+In dimension ten the balanced form exceeds one, hence is vacuous, over the
+whole range of sample sizes for which the estimator has been run, while the
+unbalanced one is not. Nothing is proved by the second that is not proved by
+the first: the difference is entirely in which of two equal quantities one
+chooses to display.
+\end{remark}
+
+\section{Realization in $C^j$}
+
+\begin{definition}[\textnormal{[definition]}]
+\label{def:cj}
+For $j\ge0$ write $N\in\mathcal S^j_\delta(f,D)$ if
+\[
+\norm{N^{(r)}-f^{(r)}}_{\infty,D}\le\delta
+\qquad\text{for every }0\le r\le j .
+\]
+Unlike the slope control of lock L2bis, which is a bound, this is an accuracy,
+and that is what is needed here: the derivatives of a B-spline are smaller than
+those of the truncated powers composing it, by cancellation, and only an
+accuracy transports a cancellation through a linear combination. Lemma
+\ref{lem:trunc} shows that the truncated power admits it, with a rate in $\eta$
+that degrades with the order but stays usable up to $r=p-1$.
+\end{definition}
+
+\begin{lemma}[\textnormal{[proved]} The smoothed truncated power]
+\label{lem:trunc}
+Let $p\ge1$, $\eta\in(0,1]$ and
+\[
+T_{p,\eta}(s)=s^p\,\sigma_\eta(s),
+\qquad
+\sigma_\eta(s)=\tfrac12\bigl(1+\tanh(s/\eta)\bigr).
+\]
+Then, on $[-1,1]$ and for every $0\le r\le p-1$,
+\[
+\norm{T_{p,\eta}^{(r)}}_\infty\le C_p,
+\qquad
+\norm{T_{p,\eta}^{(r)}-\bigl((\cdot)_+^p\bigr)^{(r)}}_\infty\le C_p\,\eta^{\,p-r} .
+\]
+Moreover $T_{p,\eta}$ is realized by a \texttt{tanh} network of depth
+$c\lceil\log_2p\rceil+c$ and width $O(p)$, with weights $O(\eta^{-1}+\delta^{-4})$,
+up to an additional error $\delta$ in $\mathcal S^j$, $j\le p-1$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_\eta=\sigma_\eta-\mathbf1_{(0,\infty)}$, so that
+$T_{p,\eta}-(\cdot)_+^p=s^p\Delta_\eta(s)$ and
+$|\Delta_\eta(s)|\le e^{-2|s|/\eta}$, $|\Delta_\eta^{(q)}(s)|\le C_q\eta^{-q}e^{-2|s|/\eta}$
+for $q\ge1$. By Leibniz, for $r\le p-1$,
+\[
+\bigl(s^p\Delta_\eta\bigr)^{(r)}
+=\sum_{i=0}^{r}\binom ri\frac{p!}{(p-i)!}\,s^{p-i}\,\Delta_\eta^{(r-i)}(s),
+\]
+where no distributional term appears because $p-i\ge p-r\ge1$ kills the jump of
+$\mathbf1_{(0,\infty)}$ and its derivatives. Each summand is bounded by
+$C_p|s|^{p-i}\eta^{-(r-i)}e^{-2|s|/\eta}$, whose supremum over $s$ is attained at
+$|s|\asymp\eta$ and equals $C_p\eta^{p-i}\eta^{-(r-i)}=C_p\eta^{p-r}$. This is
+the second display, and the first follows since
+$\norm{((\cdot)^p_+)^{(r)}}_{\infty,[-1,1]}\le C_p$ and $\eta\le1$.
+
+For the realization: $\sigma_\eta$ is a single \texttt{tanh} unit, exactly; the
+monomial $s^p$ is obtained by nested products, and the outer product is one
+more; all products are the primitive of lock L2bis, which is accurate in $C^j$
+for every fixed $j$ because the second difference realization of the square
+satisfies $|s_a^{(r)}(x)-(x^2)^{(r)}|\le C_ra$ for every $r$, all derivatives of
+$\tanh$ being bounded. Composition of $C^j$ accurate realizations is $C^j$
+accurate by Fa\`a di Bruno, with constants depending on $j$ and on the
+$C^j$ bounds, which are $O_p(1)$ here.
+\end{proof}
+
+\begin{theorem}[\textnormal{[proved]} Realization of a prewavelet with its own derivatives]
+\label{thm:real}
+Let $j\le p-1$ and $0<\varepsilon<1$. Every tensorized prewavelet
+$\Psi_{l,i}$ of Definition \ref{def:system} admits a pure \texttt{tanh}
+realization $N(\cdot\mid\theta)$ on $[0,1]^d$, with the depth, width and
+sparsity structure of lock L2 and weights polynomial in $2^{|l|_1}$ and in
+$\varepsilon^{-1}$, such that
+\begin{gather*}
+\sup_{x\in[0,1]^d}\bigl|\Psi_{l,i}(x)-N(x\mid\theta)\bigr|\ \le\ \varepsilon,\\
+\max_{1\le r\le j}\norm{\nabla^rN(\cdot\mid\theta)}_\infty
+\ \le\ C\,2^{\,j\max_{j'}l_{j'}} ,
+\end{gather*}
+the constant depending on $p$, $d$ and $j$ only.
+\end{theorem}
+
+\begin{proof}
+\emph{One variable.} By Lemma \ref{lem:cited}(3), $\psi_{l,i}=\sum_k c_kB_k$
+with $O_p(1)$ terms, each $B_k$ a B-spline of level $l+1$, and each
+$B_k=\sum_{k'}c_{k,k'}(t_{k'}-\cdot)_+^p$ with $p+2$ terms and
+$|c_{k,k'}|\le C_p2^{lp}$. Realize each truncated power by Lemma
+\ref{lem:trunc} with $\eta\le2^{-l}$ and internal accuracy $\delta$, the
+argument $s=t_{k'}-x$ lying in $[-1,1]$ since $t_{k'},x\in[0,1]$: no rescaling
+and no clipping is needed, which is the structural difference with the
+Lagrange system of lock L2.
+
+Let $\Lambda$ be the resulting network. For $r\le j\le p-1$, by linearity,
+\begin{align*}
+\norm{\Lambda^{(r)}-\psi_{l,i}^{(r)}}_\infty
+&\le C_p2^{lp}\bigl(C_p\eta^{\,p-r}+\delta\bigr)\\
+&\le C_p\bigl(2^{lp}2^{-l(p-r)}+2^{lp}\delta\bigr)
+= C_p\bigl(2^{lr}+2^{lp}\delta\bigr),
+\end{align*}
+using $\eta\le2^{-l}$. Choosing $\delta\le\varepsilon2^{-lp}$ makes the second
+term at most $\varepsilon$; since
+$\norm{\psi^{(r)}_{l,i}}_\infty\le C_p2^{lr}$, this gives
+$\norm{\Lambda^{(r)}}_\infty\le C_p2^{lr}$ for $r\le j$, and
+$\norm{\Lambda-\psi_{l,i}}_\infty\le\varepsilon$ at $r=0$. The point is that the
+divided difference cancellation, which is what makes $\psi^{(r)}$ of size
+$2^{lr}$ and not $2^{lp}$, is transported because Lemma \ref{lem:trunc} gives
+accuracy in $C^r$, not merely a bound.
+
+\emph{Tensorization.} Apply the product primitive along a binary tree, with
+$\norm{\psi_{l_{j'},i_{j'}}}_\infty=1$. By Leibniz,
+\[
+\norm{\nabla^r\prod_{j'}\psi_{l_{j'},i_{j'}}}_\infty
+\le C_{d,r}\max_{|\alpha|=r}\prod_{j'}\norm{\psi^{(\alpha_{j'})}_{l_{j'}}}_\infty
+\le C_{d,r}\,2^{\,r\max_{j'}l_{j'}},
+\]
+and the same bound holds for the realization up to the accuracies above, by the
+$C^j$ composition calculus. Taking $r\le j$ and absorbing constants gives the
+statement; the errors accumulate additively with a factor $C_d$, so
+$\delta\asymp\varepsilon/(C_{p,d}2^{lp})$ suffices, and the weights are
+$O(\eta^{-1}+\delta^{-4})$, polynomial in $2^{|l|_1}$ and $\varepsilon^{-1}$.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} The class is $C^j$ bounded]
+\label{cor:cjclass}
+Let $j\le m-1$ and let $H_\theta$ realize $h_n$ as above. Then
+\[
+\max_{1\le r\le j}\norm{\nabla^rH_\theta}_\infty
+\ \le\
+C\,\norm h_{S_2^mW}\times
+\begin{cases}
+1,& j\le m-2,\\
+n^{d/2},& j=m-1 .
+\end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:real} and Corollary \ref{cor:levels},
+\begin{align*}
+\max_r\norm{\nabla^rH_\theta}_\infty
+&\le C\sum_{|l|_1\le n}2^{\,j\max_{j'}l_{j'}}\sum_i|v_{l,i}|
+\le C\sum_{|l|_1\le n}2^{\,j|l|_1}2^{(1-m)|l|_1}c_l\\
+&=C\sum_{|l|_1\le n}2^{(1+j-m)|l|_1}c_l .
+\end{align*}
+Cauchy--Schwarz over $l$, with $\#\{|l|_1=r\}\asymp r^{d-1}$, bounds this by
+\[
+\Bigl(\sum_{r\le n}r^{d-1}2^{2(1+j-m)r}\Bigr)^{1/2}\norm{(c_l)}_{\ell_2} .
+\]
+For
+$j\le m-2$ the exponent $2(1+j-m)$ is negative and the series converges; for
+$j=m-1$ it vanishes and the sum is $\asymp n^d$.
+\end{proof}
+
+\section{What this closes}
+
+\begin{theorem}[\textnormal{[proved]} Both levers]
+\label{thm:both}
+Adopt the system of Definition \ref{def:system} with $p=m$. Then:
+\begin{enumerate}
+\item the decoded bias of lock L2 becomes $CS^{-m}(\log S)^{m(d-1)}$, so the
+upper bound of the assembly note becomes
+\[
+C\,(NM)^{-\frac{2m}{2m+1}}\bigl(\log NM\bigr)^{\frac{2m(d-1)}{2m+1}+1}
+\]
+and matches the lower bound of lock L4 in the exponent of the logarithm to the
+power $d-1$, the residual gap being a single factor $\log NM$ coming from the
+entropy term of lock L3;
+\item the estimator class may be restricted to
+$\{\norm a_{C^{m-1}}\le L\}$ with $L$ admissible up to a factor
+$(\log S)^{d/2}$, so the occupation exponent is $\theta_{m-1}=\frac{2m}{d+2m-2}$
+and the observation window of lock L3 is nonempty if and only if
+\[
+d\ \le\ 4k+2(m-1)(2k-1);
+\]
+choosing $k=\lfloor m/2\rfloor$, this holds as soon as $d\le8k^2-4k+2$, that is
+for
+\[
+m\ \gtrsim\ \sqrt{d/2}
+\]
+in place of $m\gtrsim d/4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is Proposition \ref{prop:trunc} inserted in the balance of the assembly
+note. (2) is Corollary \ref{cor:cjclass} feeding the occupation theorem of that
+note at $j=m-1$, whose window condition is $\theta_j\ge\frac1{2k}$, that is
+$4k(j+1)\ge d+2j$; with $j=m-1$ this reads $d\le4km-2(m-1)=4k+2(m-1)(2k-1)$
+after using $m\ge2k$ only to keep $j\le m-1$ admissible. With $m=2k$ the right
+side is $4k+2(2k-1)^2=8k^2-4k+2$.
+\end{proof}
+
+\section{Sparsity, weights, sup norm}
+
+\begin{lemma}[\textnormal{[proved]} Size of one block]
+\label{lem:block}
+The realization of Theorem \ref{thm:real} has depth and width
+\[
+L^{\rm pw}_p(d)=c_1\lceil\log_2p\rceil+\lceil\log_2d\rceil+c_2,
+\qquad
+w^{\rm pw}_p(d)=c_3\,d\,p^3 ,
+\]
+with $c_1,c_2,c_3$ absolute.
+\end{lemma}
+
+\begin{proof}
+Count one coordinate. The prewavelet is a combination of $O(p)$ B-splines, the
+mask length being $O(p)$; each B-spline is a combination of $p+2$ truncated
+powers; each truncated power $T_{p,\eta}$ is one \texttt{tanh} unit, the
+monomial $s^p$ obtained by nested products at width $O(p)$ and depth
+$c\lceil\log_2p\rceil$, and one outer product. That is $O(p^2)$ sub-blocks of
+width $O(p)$, hence width $O(p^3)$ and depth $c\lceil\log_2p\rceil+c$. The $d$
+coordinates run in parallel and the product tree of Lemma \ref{lem:cited}(3)
+adds depth $\lceil\log_2d\rceil$ and width $O(d)$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Sparsity recount]
+\label{lem:sparsity}
+Let $M$ be the number of retained basis functions. The network realizing
+$\sum_{l,i}v_{l,i}\Psi_{l,i}$ as the iterated $\oplus$ sum of $M$ blocks of
+Lemma \ref{lem:block} satisfies
+\[
+\norm\theta_0
+\ \le\
+C\,M\,\bigl(w^{\rm pw}_p(d)\bigr)^2L^{\rm pw}_p(d)
+\ \le\
+C\,d^2p^6\,M\,\bigl(1+\lceil\log_2p\rceil+\lceil\log_2d\rceil\bigr),
+\]
+$C$ absolute. In particular $S\asymp M$ with a constant depending only on $d$
+and $m$, which is the relation lock L3 uses.
+\end{lemma}
+
+\begin{proof}
+The parallelization operator of lock L2 makes every hidden weight matrix block
+diagonal with $M$ blocks of size $w\times w$, $w=w^{\rm pw}_p(d)$: the first
+layer contributes at most $wMd$ nonzeros, the $L-1$ hidden layers at most
+$w^2M(L-1)$, the biases at most $wML$, the output layer at most $wM+1$.
+Everything outside the blocks is structurally zero. Summing and using
+$d\le w$ gives the bound; the argument is that of the recount lemma of lock L2
+with $5d$ replaced by $w^{\rm pw}_p(d)$ and $L_0(d)$ by $L^{\rm pw}_p(d)$.
+\end{proof}
+
+\begin{lemma}[\textnormal{[proved]} Weights and sup norm]
+\label{lem:weights}
+With $p=m$ and target accuracy $\varepsilon\asymp S^{-m-1}$ per basis function,
+the weights of the assembled network satisfy $\norm\theta_\infty\le F(S)$ with
+$F(S)=C\,S^{8m+4}$, and the output satisfies
+$\norm{H_\theta}_{\infty,Q}\le B_H^{\rm L1}+1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Weights.} Three sources. First, the divided difference coefficients,
+of size $O(2^{lp})$, at most $O(S^m)$. Second, the parameter $\eta$ of
+$T_{p,\eta}$, which may be taken of order $\varepsilon2^{-lp}$ and contributes
+$O(\eta^{-1})$. Third, the internal accuracy $\delta$ of the product
+primitives, of the same order, which contributes $O(\delta^{-4})$ by the
+primitive lemma of lock L2bis. With $2^l\le2^n\le S$ and
+$\varepsilon\asymp S^{-m-1}$ the total is
+\[
+O\bigl(S^{4(m+1)}S^{4m}\bigr)=O\bigl(S^{8m+4}\bigr).
+\]
+
+\emph{Sup norm.} By the level bounds, at a fixed level the supports overlap
+$O_p(1)$ times, so
+$\norm{\sum_iv_{l,i}\Psi_{l,i}}_\infty\le C_p\max_i|v_{l,i}|\le C_p\norm{v_l}_{\ell_2}
+\le C_p2^{(\frac12-m)|l|_1}c_l$, whence
+$\norm{h-h_n}_\infty\le C\sum_{|l|_1>n}2^{(\frac12-m)|l|_1}c_l\to0$ for
+$m>\frac12$ by Cauchy--Schwarz. The realization adds at most
+$M\max|v_{l,i}|\varepsilon\le1$ for $\varepsilon$ as stated.
+
+\emph{Consequence.} Lock L3 sees the weight bound only through its covering
+bound
+\[
+\log N(\delta,\Mclass)\le CS\bigl(\log S+\log(1/\delta)\bigr),
+\]
+where $F$ enters inside a logarithm; passing from $S^{2m+2}$ to $S^{8m+4}$ multiplies that entropy by at
+most a factor four, which is absorbed in the constants and changes no exponent.
+\end{proof}
+
+\section{The same system for the lower bound}
+
+\begin{lemma}[\textnormal{[proved]} The packing of lock L4 runs on this system]
+\label{lem:packing}
+Let $\{\psi_{l,i}\}$ be the $L_2$ normalized interior tensor prewavelets of
+Definition \ref{def:system} with $p=m$. They satisfy every property that the
+packing of lock L4 uses:
+\begin{enumerate}
+\item $\norm{\psi_{l,i}}_{L_2(Q)}=1$, $\norm{\psi_{l,i}}_\infty\le C2^{|l|_1/2}$,
+$\norm{\nabla\psi_{l,i}}_\infty\le C2^{|l|_1/2}2^{\max_jl_j}$ and
+$\norm{\psi_{l,i}}_{S_2^mW}\le C2^{m|l|_1}$, all depending on $l$ through
+$|l|_1$ and $\max_jl_j$ only;
+\item $\langle\psi_{l,i},\psi_{l',i'}\rangle=0$ whenever $l\ne l'$; in
+particular two different anisotropies at the same $|l|_1$ are orthogonal;
+\item at fixed $l$, $\bigl\|\sum_ic_i\psi_{l,i}\bigr\|^2_{L_2}\asymp\sum_i|c_i|^2$
+with constants independent of $l$;
+\item for coefficients supported on $|l|_1=n$,
+\[
+\Bigl\|\sum_{l,i}c_{l,i}\psi_{l,i}\Bigr\|^2_{S_2^mW}
+\ \asymp\ 2^{2nm}\sum_{l,i}|c_{l,i}|^2 .
+\]
+\end{enumerate}
+Consequently the in-class lemma, the separation and the whole Fano assembly of
+lock L4 hold verbatim, with one change: the separation, which was an identity,
+becomes a two-sided equivalence with the Riesz constants of item 3.
+\end{lemma}
+
+\begin{proof}
+Item 1: the profile is fixed and compactly supported, and the normalization is
+the $L_2$ one, so $\norm{\psi_{l,i}}_\infty\asymp2^{|l|_1/2}$ and
+$\norm{\partial_j\psi_{l,i}}_\infty\asymp2^{|l|_1/2}2^{l_j}$; the mixed norm is
+the tensor product of the univariate ones. Item 2 is semi-orthogonality: if
+$l\ne l'$ there is a coordinate $j$ with $l_j\ne l'_j$, and
+$W_{l_j}\perp W_{l'_j}$, so the tensor factors are orthogonal in that
+coordinate. Item 3 is the Riesz property of the prewavelet basis of $W_l$,
+tensorized. Item 4 is the characterization of Lemma \ref{lem:cited}(2)
+restricted to a single value of $|l|_1$.
+
+For the consequence: the ellipticity and Lipschitz steps of lock L4 use only
+item 1 together with the fact that at a point, at most $O(1)$ translates per
+level are nonzero, and that count is $O_p(1)$ here as it is $O_\eta(1)$ for a
+Daubechies wavelet of order larger than one; the constant is absorbed as it
+already was. The mixed Sobolev radius uses item 4. The separation used
+orthonormality, hence an identity; here items 2 and 3 give
+\[
+\norm{a_\theta-a_{\theta'}}^2_{L_2(Q)}
+\ \asymp\
+c^2\norm E_F^2\,\rho(\theta,\theta'),
+\]
+with absolute implied constants, and Assouad's lemma needs only the lower
+inequality.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} What running both ends on one system buys, and what it does not]
+\label{rem:onesystem}
+It buys uniformity of exposition and one bibliography item instead of two: the
+characterization of $S_2^mW$ is then invoked once, for the same functions, on
+both sides of the minimax statement. It does not make either bound stronger,
+and it costs the identity of the separation step, which becomes an equivalence.
+Lock L4 may therefore be left on its Daubechies system without any loss; the
+choice is editorial.
+\end{remark}
+
+\section{Locators}
+
+\begin{remark}[\textnormal{[cited]} Bibliographic data, and what is still unread]
+\label{rem:locators}
+The four references below have had their bibliographic data verified against
+independent secondary sources; what has \emph{not} been done is reading the
+volumes, so no theorem number inside them is asserted here.
+\begin{itemize}
+\item C.~K. Chui and J.~Wang, \emph{On compactly supported spline wavelets and
+a duality principle}, Transactions of the American Mathematical Society
+\textbf{330} (1992), 903--915. The prewavelet construction on the line, and
+the semi-orthogonality used in Lemma \ref{lem:cited}(1).
+\item C.~K. Chui and E.~Quak, \emph{Wavelets on a bounded interval}, in
+D.~Braess and L.~L. Schumaker (eds.), Numerical Methods in Approximation
+Theory, Vol.~9, Birkh\"auser, Basel, 1992, pp.~53--75. The adaptation to
+$[0,1]$ with boundary B-splines. Secondary sources describing this work state
+explicitly that the construction is semi-orthogonal, with \emph{no}
+orthogonality within a single scale, which is exactly the property, and the
+limitation, used in Lemma \ref{lem:packing}(2) and (3).
+\item W.~Dahmen, A.~Kunoth and K.~Urban, \emph{Biorthogonal spline-wavelets on
+the interval --- stability and moment conditions}, Applied and Computational
+Harmonic Analysis \textbf{6} (1999), 132--196. Stability of spline wavelet
+bases on the interval.
+\item W.~Dahmen, \emph{Wavelet and multiscale methods for operator equations},
+Acta Numerica \textbf{6} (1997), 55--228. The survey in which the norm
+equivalences of Lemma \ref{lem:cited}(2) are stated in the general form, the
+admissible range of $s$ being governed by the Sobolev regularity of the primal
+basis, which for splines of degree $p$ is $p+\frac12$.
+\end{itemize}
+Two remarks on what is and is not needed. First, only the \emph{univariate}
+norm equivalence has to be imported: the mixed statement of Lemma
+\ref{lem:cited}(2) follows from it by tensorization, since $S_2^sW(Q)$ is the
+tensor product of the univariate Sobolev spaces and the weight $2^{2s|l|_1}$ is
+the product of the univariate weights. Second, the strict inequality
+$s<p+\frac12$ is what forces $p=m$; with $p=m-1$ the value $s=m$ sits outside
+the range, which is why the degree is raised by one relative to lock L2.
+\end{remark}
+
+\end{document}

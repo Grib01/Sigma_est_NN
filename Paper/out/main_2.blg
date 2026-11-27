@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main_2.aux
+The style file: emss.bst
+Database file #1: references.bib
+Warning--I didn't find a database entry for "ZhaoLiuHoffmann2025"
+You've used 47 entries,
+            2830 wiz_defined-function locations,
+            939 strings with 11737 characters,
+and the built_in function-call counts, 19642 in all, are:
+= -- 1446
+> -- 555
+< -- 31
++ -- 227
+- -- 174
+* -- 1427
+:= -- 2430
+add.period$ -- 47
+call.type$ -- 47
+change.case$ -- 238
+chr.to.int$ -- 0
+cite$ -- 47
+duplicate$ -- 1815
+empty$ -- 1786
+format.name$ -- 197
+if$ -- 4034
+int.to.chr$ -- 0
+int.to.str$ -- 47
+missing$ -- 500
+newline$ -- 147
+num.names$ -- 97
+pop$ -- 707
+preamble$ -- 1
+purify$ -- 179
+quote$ -- 0
+skip$ -- 402
+stack$ -- 0
+substring$ -- 1171
+swap$ -- 1074
+text.length$ -- 31
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 172
+warning$ -- 0
+while$ -- 171
+width$ -- 49
+write$ -- 393
+(There was 1 warning)

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "method": "paper",
+  "spodnet_init_matrix": null,
+  "argv": [
+    "hyperparameters/hyperparameters_search.py",
+    "--method",
+    "paper",
+    "--dims",
+    "2",
+    "--n_paths_grid",
+    "100,200,500,1000,2000,5000",
+    "--hidden_dims_grid",
+    "16,32,32,16",
+    "--activation_grid",
+    "tanh,relu",
+    "--sparsity_grid",
+    "0,50,75,25",
+    "--lr_grid",
+    "1e-3",
+    "--weight_decay_grid",
+    "0.0",
+    "--batch_size_grid",
+    "256",
+    "--zeta_grid",
+    "3.0",
+    "--eps_grid",
+    "1e-3",
+    "--epochs",
+    "300",
+    "--patience",
+    "80",
+    "--n_seeds",
+    "50",
+    "--base_seed",
+    "123",
+    "--evaluate_test",
+    "--device",
+    "auto",
+    "--out_dir",
+    "hyper_results/d2_architecture_sweep"
+  ],
+  "args": {
+    "method": [
+      "paper"
+    ],
+    "dims": "2",
+    "n_paths_grid": "100,200,500,1000,2000,5000",
+    "drift_mode": "one_minus_x",
+    "hidden_dims_grid": "16,32,32,16",
+    "activation_grid": "tanh,relu",
+    "weight_sparsity_grid": "0,50,75,25",
+    "lr_grid": "1e-3",
+    "weight_decay_grid": "0.0",
+    "batch_size_grid": "256",
+    "zeta_grid": "3.0",
+    "eps_grid": "1e-3",
+    "epochs": 300,
+    "patience": 80,
+    "min_delta": 0.0,
+    "n_seeds": 50,
+    "base_seed": 123,
+    "horizon": 1.0,
+    "n_steps": 100,
+    "x0_dist": "gaussian",
+    "x0_scale": 1.0,
+    "n_valid_paths": 1000,
+    "n_test_paths": 1000,
+    "evaluate_test": true,
+    "stopping_valid_ratio": 0.2,
+    "target_total_hours": null,
+    "stop_when_budget_spent": false,
+    "num_shards": 1,
+    "shard_index": 0,
+    "summary_only": false,
+    "aggregate_only": false,
+    "device": "auto",
+    "amp_dtype": "auto",
+    "compile_model": true,
+    "grad_clip_norm": 1.0,
+    "eval_batch_size": 8192,
+    "num_workers": 0,
+    "pin_memory": true,
+    "parallel_seed_workers": 1,
+    "out_dir": "hyper_results/d2_architecture_sweep"
+  },
+  "grids": {
+    "dims": [
+      2
+    ],
+    "n_paths_grid": [
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+    ],
+    "hidden_dims_grid": [
+      [
+        16,
+        32,
+        32,
+        16
+      ]
+    ],
+    "activation_grid": [
+      "tanh",
+      "relu"
+    ],
+    "weight_sparsity_grid": [
+      0.0,
+      0.5,
+      0.75,
+      0.25
+    ],
+    "lr_grid": [
+      0.001
+    ],
+    "weight_decay_grid": [
+      0.0
+    ],
+    "batch_size_grid": [
+      256
+    ],
+    "zeta_grid": [
+      3.0
+    ],
+    "eps_grid": [
+      0.001
+    ]
+  },
+  "reproducibility": {
+    "base_seed": 123,
+    "n_seeds": 50,
+    "seed_formula": "base_seed + 1_000_000 * d + 10_000 * seed_offset + n_train_paths",
+    "requested_device": "auto",
+    "resolved_device": "mps",
+    "amp_dtype": "auto",
+    "compile_model": true
+  },
+  "packages": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "torch": "2.13.0",
+    "tqdm": "4.70.0"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "cuda": {
+    "available": false,
+    "device_count": 0,
+    "devices": []
+  },
+  "paths": {
+    "out_dir": "/Users/Mathis/Recherche/Sigma_est_NN/hyper_results/d2_architecture_sweep/paper",
+    "checkpoints_dir": "/Users/Mathis/Recherche/Sigma_est_NN/hyper_results/d2_architecture_sweep/paper/checkpoints",
+    "best_parameters": "/Users/Mathis/Recherche/Sigma_est_NN/hyper_results/d2_architecture_sweep/paper/best_parameters.json",
+    "run_summary": "/Users/Mathis/Recherche/Sigma_est_NN/hyper_results/d2_architecture_sweep/paper/run_summary.json"
+  }
+}

@@ -1,0 +1,1534 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.12.19)  6 OCT 2026 13:54
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**bj-template.tex
+(./bj-template.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(./imsart.cls
+Document Class: imsart 2025/03/18 driver class for package imsart.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2024/06/29 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count196
+\c@section=\count197
+\c@subsection=\count198
+\c@subsubsection=\count199
+\c@paragraph=\count266
+\c@subparagraph=\count267
+\c@figure=\count268
+\c@table=\count269
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen141
+) (./imsart.sty
+File: imsart.sty 2026/03/10 IMS article style
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count270
+)
+No file imsart.cnf.
+\c@firstpage=\count271
+\c@lastpage=\count272
+\c@thanks=\count273
+\c@addressref=\count274
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+\c@emailref=\count275
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifpdf.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\tablewidth=\dimen142
+\c@tabnote=\count276
+\tabnotestoks=\toks18
+\c@author=\count277
+\c@address=\count278
+\sv@mathsurround=\dimen143
+\sv@parindent=\dimen144
+\fm@box=\box52
+\fm@size=\dimen145
+\t@xtheight=\dimen146
+\abstract@box=\box53
+\keyword@box=\box54
+\pre@kwd@depth=\dimen147
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/nimbus15/nimbusmono.sty
+Package: nimbusmono 2019/10/18 v1.012
+
+`nimbusmono' v1.012, 2019/10/18 Style file for NimbusMono (msharpe)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/local/texlive/2025/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks19
+\XKV@tempa@toks=\toks20
+)
+\XKV@depth=\count279
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/nimbus15/nimbussans.sty
+Package: nimbussans 2019/10/18 v1.012
+
+`nimbussans' v1.012, 2019/10/18 Style file for NimbusSans (msharpe)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/nimbus15/nimbusserif.sty
+Package: nimbusserif 2019/10/18 v1.012
+
+`nimbusserif' v1.012, 2019/10/18 Style file for NimbusSerif (msharpe)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/newtxmath.sty
+Package: newtxmath 2024/09/22 v1.754
+
+`newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2024/11/05 v2.17t AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen148
+))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen149
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count280
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count281
+\leftroot@=\count282
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count283
+\DOTSCASE@=\count284
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box55
+\strutbox@=\box56
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen150
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count285
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count286
+\dotsspace@=\muskip17
+\c@parentequation=\count287
+\dspbrk@lvl=\count288
+\tag@help=\toks22
+\row@=\count289
+\column@=\count290
+\maxfields@=\count291
+\andhelp@=\toks23
+\eqnshift@=\dimen151
+\alignsep@=\dimen152
+\tagshift@=\dimen153
+\tagwidth@=\dimen154
+\totwidth@=\dimen155
+\lineht@=\dimen156
+\@envbody=\toks24
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/oberdiek/centernot.sty
+Package: centernot 2016/05/16 v1.4 Centers the not symbol horizontally (HO)
+)
+\tx@cntz=\count292
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/kastrup/binhex.tex)
+\tx@Isdigit=\count293
+\tx@IsAlNum=\count294
+\tx@tA=\toks26
+\tx@tB=\toks27
+\tx@su=\read2
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks28
+\thm@bodyfont=\toks29
+\thm@headfont=\toks30
+\thm@notefont=\toks31
+\thm@headpunct=\toks32
+\thm@preskip=\skip54
+\thm@postskip=\skip55
+\thm@headsep=\skip56
+\dth@everypar=\toks33
+)
+amsthm loaded
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 402.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/NimbusSerif/m/n on input line 402.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/NimbusSerif/m/n on input line 402.
+
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/NimbusSerif/m/n --> OT1/NimbusSerif/b/n on input li
+ne 403.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 410.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/NimbusSans/m/n on input line 410.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/NimbusSans/m/n on input line 410.
+
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/NimbusSans/m/n --> OT1/NimbusSans/b/n on input line
+ 412.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 419.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/NimbusSerif/m/it on input line 419
+.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/NimbusSerif/m/it on input line 41
+9.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 420.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> T1/NimbusMono/m/n on input line 420.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> T1/NimbusMono/m/n on input line 420.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 422.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/NimbusSerif/b/n on input line 422.
+
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/NimbusSerif/b/n on input line 422.
+
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/NimbusSerif/m/it --> OT1/NimbusSerif/b/it on input 
+line 423.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  T1/NimbusMono/m/n --> T1/NimbusMono/b/n on input line 4
+26.
+LaTeX Font Info:    Redeclaring symbol font `letters' on input line 534.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/ntxmi/m/it on input line 534.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/ntxmi/m/it on input line 534.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/ntxmi/m/it --> OML/ntxmi/b/it on input line 535.
+\symlettersA=\mathgroup4
+LaTeX Font Info:    Overwriting symbol font `lettersA' in version `bold'
+(Font)                  U/ntxmia/m/it --> U/ntxmia/b/it on input line 582.
+Now handling font encoding LMS ...
+... no UTF-8 mapping file for font encoding LMS
+LaTeX Font Info:    Redeclaring symbol font `symbols' on input line 604.
+LaTeX Font Info:    Encoding `OMS' has changed to `LMS' for symbol font
+(Font)              `symbols' in the math version `normal' on input line 604.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> LMS/ntxsy/m/n on input line 604.
+LaTeX Font Info:    Encoding `OMS' has changed to `LMS' for symbol font
+(Font)              `symbols' in the math version `bold' on input line 604.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> LMS/ntxsy/m/n on input line 604.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  LMS/ntxsy/m/n --> LMS/ntxsy/b/n on input line 605.
+\symAMSm=\mathgroup5
+LaTeX Font Info:    Overwriting symbol font `AMSm' in version `bold'
+(Font)                  U/ntxsym/m/n --> U/ntxsym/b/n on input line 630.
+\symsymbolsC=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `symbolsC' in version `bold'
+(Font)                  U/ntxsyc/m/n --> U/ntxsyc/b/n on input line 651.
+Now handling font encoding LMX ...
+... no UTF-8 mapping file for font encoding LMX
+LaTeX Font Info:    Redeclaring symbol font `largesymbols' on input line 664.
+LaTeX Font Info:    Encoding `OMX' has changed to `LMX' for symbol font
+(Font)              `largesymbols' in the math version `normal' on input line 6
+64.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> LMX/ntxexx/m/n on input line 664.
+LaTeX Font Info:    Encoding `OMX' has changed to `LMX' for symbol font
+(Font)              `largesymbols' in the math version `bold' on input line 664
+.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> LMX/ntxexx/m/n on input line 664.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  LMX/ntxexx/m/n --> LMX/ntxexx/b/n on input line 665.
+\symlargesymbolsTXA=\mathgroup7
+LaTeX Font Info:    Overwriting symbol font `largesymbolsTXA' in version `bold'
+
+(Font)                  U/ntxexa/m/n --> U/ntxexa/b/n on input line 679.
+\tx@sbptoks=\toks34
+LaTeX Font Info:    Redeclaring math delimiter \lfloor on input line 902.
+LaTeX Font Info:    Redeclaring math delimiter \rfloor on input line 903.
+LaTeX Font Info:    Redeclaring math delimiter \lceil on input line 904.
+LaTeX Font Info:    Redeclaring math delimiter \rceil on input line 905.
+LaTeX Font Info:    Redeclaring math delimiter \lbrace on input line 910.
+LaTeX Font Info:    Redeclaring math delimiter \rbrace on input line 911.
+LaTeX Font Info:    Redeclaring math delimiter \langle on input line 913.
+LaTeX Font Info:    Redeclaring math delimiter \rangle on input line 915.
+LaTeX Font Info:    Redeclaring math delimiter \arrowvert on input line 919.
+LaTeX Font Info:    Redeclaring math delimiter \vert on input line 920.
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 966.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 991.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 992.
+LaTeX Font Info:    Redeclaring math accent \vec on input line 2057.
+LaTeX Info: Redefining \Bbbk on input line 2847.
+LaTeX Info: Redefining \not on input line 2995.
+LaTeX Info: Redefining \textsquare on input line 3025.
+LaTeX Info: Redefining \openbox on input line 3027.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen157
+\Gin@req@width=\dimen158
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/letterspace.sty
+Package: letterspace 2025/02/11 v3.2a Robust letterspacing (RS)
+LaTeX Info: Redefining \lsstyle on input line 343.
+LaTeX Info: Redefining \lslig on input line 344.
+LaTeX Info: Redefining \textls on input line 372.
+\MT@outer@kern=\dimen159
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip57
+\enit@outerparindent=\dimen160
+\enit@toks=\toks35
+\enit@inbox=\box57
+\enit@count@id=\count295
+\enitdp@description=\count296
+)
+LaTeX Font Info:    Trying to load font information for T1+NimbusSerif on input
+ line 3632.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/nimbus15/T1NimbusSerif.fd
+File: T1NimbusSerif.fd 2015/09/19 Font definitions for T1/NimbusSerif (msharpe)
+.
+)
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 10.0pt on input line 3632.
+\mathindent=\skip58
+\authors@list=\toks36
+\keywords@list=\toks37
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup8
+\symAMSb=\mathgroup9
+LaTeX Font Info:    Redeclaring math delimiter \ulcorner on input line 74.
+LaTeX Font Info:    Redeclaring math delimiter \urcorner on input line 75.
+LaTeX Font Info:    Redeclaring math delimiter \llcorner on input line 76.
+LaTeX Font Info:    Redeclaring math delimiter \lrcorner on input line 77.
+LaTeX Font Info:    Redeclaring math symbol \square on input line 141.
+LaTeX Font Info:    Redeclaring math symbol \lozenge on input line 142.
+)
+LaTeX Font Info:    Redeclaring math symbol \boxdot on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \boxplus on input line 45.
+LaTeX Font Info:    Redeclaring math symbol \boxtimes on input line 46.
+LaTeX Font Info:    Redeclaring math symbol \blacksquare on input line 48.
+LaTeX Font Info:    Redeclaring math symbol \centerdot on input line 49.
+LaTeX Font Info:    Redeclaring math symbol \blacklozenge on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \circlearrowright on input line 52.
+
+LaTeX Font Info:    Redeclaring math symbol \circlearrowleft on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \leftrightharpoons on input line 56
+.
+LaTeX Font Info:    Redeclaring math symbol \boxminus on input line 57.
+LaTeX Font Info:    Redeclaring math symbol \Vdash on input line 58.
+LaTeX Font Info:    Redeclaring math symbol \Vvdash on input line 59.
+LaTeX Font Info:    Redeclaring math symbol \vDash on input line 60.
+LaTeX Font Info:    Redeclaring math symbol \twoheadrightarrow on input line 61
+.
+LaTeX Font Info:    Redeclaring math symbol \twoheadleftarrow on input line 62.
+
+LaTeX Font Info:    Redeclaring math symbol \leftleftarrows on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \rightrightarrows on input line 64.
+
+LaTeX Font Info:    Redeclaring math symbol \upuparrows on input line 65.
+LaTeX Font Info:    Redeclaring math symbol \downdownarrows on input line 66.
+LaTeX Font Info:    Redeclaring math symbol \upharpoonright on input line 67.
+LaTeX Font Info:    Redeclaring math symbol \downharpoonright on input line 69.
+
+LaTeX Font Info:    Redeclaring math symbol \upharpoonleft on input line 70.
+LaTeX Font Info:    Redeclaring math symbol \downharpoonleft on input line 71.
+LaTeX Font Info:    Redeclaring math symbol \rightarrowtail on input line 72.
+LaTeX Font Info:    Redeclaring math symbol \leftarrowtail on input line 73.
+LaTeX Font Info:    Redeclaring math symbol \leftrightarrows on input line 74.
+LaTeX Font Info:    Redeclaring math symbol \rightleftarrows on input line 75.
+LaTeX Font Info:    Redeclaring math symbol \Lsh on input line 76.
+LaTeX Font Info:    Redeclaring math symbol \Rsh on input line 77.
+LaTeX Font Info:    Redeclaring math symbol \leftrightsquigarrow on input line 
+79.
+LaTeX Font Info:    Redeclaring math symbol \looparrowleft on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \looparrowright on input line 81.
+LaTeX Font Info:    Redeclaring math symbol \circeq on input line 82.
+LaTeX Font Info:    Redeclaring math symbol \succsim on input line 83.
+LaTeX Font Info:    Redeclaring math symbol \gtrsim on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \gtrapprox on input line 85.
+LaTeX Font Info:    Redeclaring math symbol \multimap on input line 86.
+LaTeX Font Info:    Redeclaring math symbol \therefore on input line 87.
+LaTeX Font Info:    Redeclaring math symbol \because on input line 88.
+LaTeX Font Info:    Redeclaring math symbol \doteqdot on input line 89.
+LaTeX Font Info:    Redeclaring math symbol \triangleq on input line 91.
+LaTeX Font Info:    Redeclaring math symbol \precsim on input line 92.
+LaTeX Font Info:    Redeclaring math symbol \lesssim on input line 93.
+LaTeX Font Info:    Redeclaring math symbol \lessapprox on input line 94.
+LaTeX Font Info:    Redeclaring math symbol \eqslantless on input line 95.
+LaTeX Font Info:    Redeclaring math symbol \eqslantgtr on input line 96.
+LaTeX Font Info:    Redeclaring math symbol \curlyeqprec on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \curlyeqsucc on input line 98.
+LaTeX Font Info:    Redeclaring math symbol \preccurlyeq on input line 99.
+LaTeX Font Info:    Redeclaring math symbol \leqq on input line 100.
+LaTeX Font Info:    Redeclaring math symbol \leqslant on input line 101.
+LaTeX Font Info:    Redeclaring math symbol \lessgtr on input line 102.
+LaTeX Font Info:    Redeclaring math symbol \backprime on input line 103.
+LaTeX Font Info:    Redeclaring math symbol \risingdotseq on input line 104.
+LaTeX Font Info:    Redeclaring math symbol \fallingdotseq on input line 105.
+LaTeX Font Info:    Redeclaring math symbol \succcurlyeq on input line 106.
+LaTeX Font Info:    Redeclaring math symbol \geqq on input line 107.
+LaTeX Font Info:    Redeclaring math symbol \geqslant on input line 108.
+LaTeX Font Info:    Redeclaring math symbol \gtrless on input line 109.
+LaTeX Font Info:    Redeclaring math symbol \bigstar on input line 117.
+LaTeX Font Info:    Redeclaring math symbol \between on input line 118.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangledown on input line 11
+9.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangleright on input line 1
+20.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangleleft on input line 12
+1.
+LaTeX Font Info:    Redeclaring math symbol \vartriangle on input line 122.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangle on input line 123.
+LaTeX Font Info:    Redeclaring math symbol \triangledown on input line 124.
+LaTeX Font Info:    Redeclaring math symbol \eqcirc on input line 125.
+LaTeX Font Info:    Redeclaring math symbol \lesseqgtr on input line 126.
+LaTeX Font Info:    Redeclaring math symbol \gtreqless on input line 127.
+LaTeX Font Info:    Redeclaring math symbol \lesseqqgtr on input line 128.
+LaTeX Font Info:    Redeclaring math symbol \gtreqqless on input line 129.
+LaTeX Font Info:    Redeclaring math symbol \Rrightarrow on input line 130.
+LaTeX Font Info:    Redeclaring math symbol \Lleftarrow on input line 131.
+LaTeX Font Info:    Redeclaring math symbol \veebar on input line 132.
+LaTeX Font Info:    Redeclaring math symbol \barwedge on input line 133.
+LaTeX Font Info:    Redeclaring math symbol \doublebarwedge on input line 134.
+LaTeX Font Info:    Redeclaring math symbol \measuredangle on input line 137.
+LaTeX Font Info:    Redeclaring math symbol \sphericalangle on input line 138.
+LaTeX Font Info:    Redeclaring math symbol \varpropto on input line 139.
+LaTeX Font Info:    Redeclaring math symbol \smallsmile on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \smallfrown on input line 141.
+LaTeX Font Info:    Redeclaring math symbol \Subset on input line 142.
+LaTeX Font Info:    Redeclaring math symbol \Supset on input line 143.
+LaTeX Font Info:    Redeclaring math symbol \Cup on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Cap on input line 146.
+LaTeX Font Info:    Redeclaring math symbol \curlywedge on input line 148.
+LaTeX Font Info:    Redeclaring math symbol \curlyvee on input line 149.
+LaTeX Font Info:    Redeclaring math symbol \leftthreetimes on input line 150.
+LaTeX Font Info:    Redeclaring math symbol \rightthreetimes on input line 151.
+
+LaTeX Font Info:    Redeclaring math symbol \subseteqq on input line 152.
+LaTeX Font Info:    Redeclaring math symbol \supseteqq on input line 153.
+LaTeX Font Info:    Redeclaring math symbol \bumpeq on input line 154.
+LaTeX Font Info:    Redeclaring math symbol \Bumpeq on input line 155.
+LaTeX Font Info:    Redeclaring math symbol \lll on input line 156.
+LaTeX Font Info:    Redeclaring math symbol \ggg on input line 158.
+LaTeX Font Info:    Redeclaring math symbol \circledS on input line 160.
+LaTeX Font Info:    Redeclaring math symbol \pitchfork on input line 161.
+LaTeX Font Info:    Redeclaring math symbol \dotplus on input line 162.
+LaTeX Font Info:    Redeclaring math symbol \backsim on input line 163.
+LaTeX Font Info:    Redeclaring math symbol \backsimeq on input line 164.
+LaTeX Font Info:    Redeclaring math symbol \complement on input line 165.
+LaTeX Font Info:    Redeclaring math symbol \intercal on input line 166.
+LaTeX Font Info:    Redeclaring math symbol \circledcirc on input line 167.
+LaTeX Font Info:    Redeclaring math symbol \circledast on input line 168.
+LaTeX Font Info:    Redeclaring math symbol \circleddash on input line 169.
+LaTeX Font Info:    Redeclaring math symbol \lvertneqq on input line 171.
+LaTeX Font Info:    Redeclaring math symbol \gvertneqq on input line 172.
+LaTeX Font Info:    Redeclaring math symbol \nleq on input line 173.
+LaTeX Font Info:    Redeclaring math symbol \ngeq on input line 174.
+LaTeX Font Info:    Redeclaring math symbol \nless on input line 175.
+LaTeX Font Info:    Redeclaring math symbol \ngtr on input line 176.
+LaTeX Font Info:    Redeclaring math symbol \nprec on input line 177.
+LaTeX Font Info:    Redeclaring math symbol \nsucc on input line 178.
+LaTeX Font Info:    Redeclaring math symbol \lneqq on input line 179.
+LaTeX Font Info:    Redeclaring math symbol \gneqq on input line 180.
+LaTeX Font Info:    Redeclaring math symbol \nleqslant on input line 181.
+LaTeX Font Info:    Redeclaring math symbol \ngeqslant on input line 182.
+LaTeX Font Info:    Redeclaring math symbol \lneq on input line 183.
+LaTeX Font Info:    Redeclaring math symbol \gneq on input line 184.
+LaTeX Font Info:    Redeclaring math symbol \npreceq on input line 185.
+LaTeX Font Info:    Redeclaring math symbol \nsucceq on input line 186.
+LaTeX Font Info:    Redeclaring math symbol \precnsim on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \succnsim on input line 188.
+LaTeX Font Info:    Redeclaring math symbol \lnsim on input line 189.
+LaTeX Font Info:    Redeclaring math symbol \gnsim on input line 190.
+LaTeX Font Info:    Redeclaring math symbol \nleqq on input line 191.
+LaTeX Font Info:    Redeclaring math symbol \ngeqq on input line 192.
+LaTeX Font Info:    Redeclaring math symbol \precneqq on input line 193.
+LaTeX Font Info:    Redeclaring math symbol \succneqq on input line 194.
+LaTeX Font Info:    Redeclaring math symbol \precnapprox on input line 195.
+LaTeX Font Info:    Redeclaring math symbol \succnapprox on input line 196.
+LaTeX Font Info:    Redeclaring math symbol \lnapprox on input line 197.
+LaTeX Font Info:    Redeclaring math symbol \gnapprox on input line 198.
+LaTeX Font Info:    Redeclaring math symbol \nsim on input line 199.
+LaTeX Font Info:    Redeclaring math symbol \ncong on input line 200.
+LaTeX Font Info:    Redeclaring math symbol \diagup on input line 201.
+LaTeX Font Info:    Redeclaring math symbol \diagdown on input line 202.
+LaTeX Font Info:    Redeclaring math symbol \varsubsetneq on input line 203.
+LaTeX Font Info:    Redeclaring math symbol \varsupsetneq on input line 204.
+LaTeX Font Info:    Redeclaring math symbol \nsubseteqq on input line 205.
+LaTeX Font Info:    Redeclaring math symbol \nsupseteqq on input line 206.
+LaTeX Font Info:    Redeclaring math symbol \subsetneqq on input line 207.
+LaTeX Font Info:    Redeclaring math symbol \supsetneqq on input line 208.
+LaTeX Font Info:    Redeclaring math symbol \varsubsetneqq on input line 209.
+LaTeX Font Info:    Redeclaring math symbol \varsupsetneqq on input line 210.
+LaTeX Font Info:    Redeclaring math symbol \subsetneq on input line 211.
+LaTeX Font Info:    Redeclaring math symbol \supsetneq on input line 212.
+LaTeX Font Info:    Redeclaring math symbol \nsubseteq on input line 213.
+LaTeX Font Info:    Redeclaring math symbol \nsupseteq on input line 214.
+LaTeX Font Info:    Redeclaring math symbol \nparallel on input line 215.
+LaTeX Font Info:    Redeclaring math symbol \nmid on input line 216.
+LaTeX Font Info:    Redeclaring math symbol \nshortmid on input line 217.
+LaTeX Font Info:    Redeclaring math symbol \nshortparallel on input line 218.
+LaTeX Font Info:    Redeclaring math symbol \nvdash on input line 219.
+LaTeX Font Info:    Redeclaring math symbol \nVdash on input line 220.
+LaTeX Font Info:    Redeclaring math symbol \nvDash on input line 221.
+LaTeX Font Info:    Redeclaring math symbol \nVDash on input line 222.
+LaTeX Font Info:    Redeclaring math symbol \ntrianglerighteq on input line 223
+.
+LaTeX Font Info:    Redeclaring math symbol \ntrianglelefteq on input line 224.
+
+LaTeX Font Info:    Redeclaring math symbol \ntriangleleft on input line 225.
+LaTeX Font Info:    Redeclaring math symbol \ntriangleright on input line 226.
+LaTeX Font Info:    Redeclaring math symbol \nleftarrow on input line 227.
+LaTeX Font Info:    Redeclaring math symbol \nrightarrow on input line 228.
+LaTeX Font Info:    Redeclaring math symbol \nLeftarrow on input line 229.
+LaTeX Font Info:    Redeclaring math symbol \nRightarrow on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \nLeftrightarrow on input line 231.
+
+LaTeX Font Info:    Redeclaring math symbol \nleftrightarrow on input line 232.
+
+LaTeX Font Info:    Redeclaring math symbol \divideontimes on input line 233.
+LaTeX Font Info:    Redeclaring math symbol \varnothing on input line 234.
+LaTeX Font Info:    Redeclaring math symbol \nexists on input line 235.
+LaTeX Font Info:    Redeclaring math symbol \Finv on input line 236.
+LaTeX Font Info:    Redeclaring math symbol \Game on input line 237.
+LaTeX Font Info:    Redeclaring math symbol \eth on input line 240.
+LaTeX Font Info:    Redeclaring math symbol \eqsim on input line 241.
+LaTeX Font Info:    Redeclaring math symbol \beth on input line 242.
+LaTeX Font Info:    Redeclaring math symbol \gimel on input line 243.
+LaTeX Font Info:    Redeclaring math symbol \daleth on input line 244.
+LaTeX Font Info:    Redeclaring math symbol \lessdot on input line 245.
+LaTeX Font Info:    Redeclaring math symbol \gtrdot on input line 246.
+LaTeX Font Info:    Redeclaring math symbol \ltimes on input line 247.
+LaTeX Font Info:    Redeclaring math symbol \rtimes on input line 248.
+LaTeX Font Info:    Redeclaring math symbol \shortmid on input line 249.
+LaTeX Font Info:    Redeclaring math symbol \shortparallel on input line 250.
+LaTeX Font Info:    Redeclaring math symbol \smallsetminus on input line 251.
+LaTeX Font Info:    Redeclaring math symbol \thicksim on input line 252.
+LaTeX Font Info:    Redeclaring math symbol \thickapprox on input line 253.
+LaTeX Font Info:    Redeclaring math symbol \approxeq on input line 254.
+LaTeX Font Info:    Redeclaring math symbol \succapprox on input line 255.
+LaTeX Font Info:    Redeclaring math symbol \precapprox on input line 256.
+LaTeX Font Info:    Redeclaring math symbol \curvearrowleft on input line 257.
+LaTeX Font Info:    Redeclaring math symbol \curvearrowright on input line 258.
+
+LaTeX Font Info:    Redeclaring math symbol \digamma on input line 259.
+LaTeX Font Info:    Redeclaring math symbol \varkappa on input line 260.
+LaTeX Font Info:    Redeclaring math symbol \hslash on input line 262.
+LaTeX Font Info:    Redeclaring math symbol \backepsilon on input line 265.
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/jknapltx/mathrsfs.sty
+Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
+\symrsfs=\mathgroup10
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2023/12/19 v1.2f Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup11
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+Package bm Info: No bold for \U/rsfs/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/natbib/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip59
+\bibsep=\skip60
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count297
+)
+\showframe@box=\box58
+
+No file imsart-bj.cnf.
+No file imsart-vtex.cnf.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-11-05 v7.01l Hypertext links for LaTeX
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count298
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen161
+\Hy@linkcounter=\count299
+\Hy@pagecounter=\count300
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-11-05 v7.01l Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count301
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-11-05 v7.01l Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4040.
+Package hyperref Info: Option `linktocpage' set `true' on input line 4040.
+Package hyperref Info: Option `colorlinks' set `true' on input line 4040.
+Package hyperref Info: Hyper figures OFF on input line 4157.
+Package hyperref Info: Link nesting OFF on input line 4162.
+Package hyperref Info: Hyper index ON on input line 4165.
+Package hyperref Info: Plain pages OFF on input line 4172.
+Package hyperref Info: Backreferencing OFF on input line 4177.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4424.
+\c@Hy@tempcnt=\count302
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen162
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count303
+\Field@Width=\dimen163
+\Fld@charsize=\dimen164
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring ON on input line 6060.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count304
+\c@Item=\count305
+\c@Hfootnote=\count306
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2024-11-05 v7.01l Hyperref driver for pdfTeX
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count307
+\c@bookmark@seq@number=\count308
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip61
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count309
+\calc@Bcount=\count310
+\calc@Adimen=\dimen165
+\calc@Bdimen=\dimen166
+\calc@Askip=\skip62
+\calc@Bskip=\skip63
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count311
+\calc@Cskip=\skip64
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count312
+\l_MT_multwidth_dim=\dimen167
+\origjot=\skip65
+\l_MT_shortvdotswithinadjustabove_dim=\dimen168
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen169
+\l_MT_above_intertext_sep=\dimen170
+\l_MT_below_intertext_sep=\dimen171
+\l_MT_above_shortintertext_sep=\dimen172
+\l_MT_below_shortintertext_sep=\dimen173
+\xmathstrut@box=\box59
+\xmathstrut@dim=\dimen174
+)
+\c@theorem=\count313
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count314
+\l__pdf_internal_box=\box60
+)
+(/Users/Mathis/Recherche/Sigma_est_NN/Paper/out/bj-template.aux)
+\openout1 = `bj-template.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 73.
+LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
+ 73.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/omlntxmi.fd
+File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
+)
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 73.
+LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
+73.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxexa.fd
+File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
+)
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 73.
+LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
+ 73.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/lmsntxsy.fd
+File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
+)
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 73.
+LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
+e 73.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/lmxntxexx.fd
+File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
+)
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+Package: color 2024/06/23 v1.3e Standard LaTeX Color (DPC)
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+LaTeX Info: Command `\dddot' is already robust on input line 73.
+LaTeX Info: Command `\ddddot' is already robust on input line 73.
+
+(/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count315
+\scratchdimen=\dimen175
+\scratchbox=\box61
+\nofMPsegments=\count316
+\nofMParguments=\count317
+\everyMPshowfont=\toks38
+\MPscratchCnt=\count318
+\MPscratchDim=\dimen176
+\MPnumerator=\count319
+\makeMPintoPDFobject=\count320
+\everyMPtoPDFconversion=\toks39
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring ON on input line 73.
+
+(/Users/Mathis/Recherche/Sigma_est_NN/Paper/out/bj-template.out)
+(/Users/Mathis/Recherche/Sigma_est_NN/Paper/out/bj-template.out)
+\@outlinefile=\write3
+\openout3 = `bj-template.out'.
+
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 21.0pt on input line 77.
+LaTeX Font Info:    Trying to load font information for OT1+NimbusSerif on inpu
+t line 81.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/nimbus15/OT1NimbusSerif.fd
+File: OT1NimbusSerif.fd 2016/01/08 Font definitions for OT1/NimbusSerif (msharp
+e).
+)
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/m/n' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/m/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/m/n' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
+81.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxmia.fd
+File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
+)
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
+81.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxsym.fd
+File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
+)
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
+81.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxsyc.fd
+File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
+)
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 81.
+
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 81.
+
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for U+rsfs on input line 81
+.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/jknapltx/ursfs.fd
+File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
+)
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/b/n' will be
+(Font)              scaled to size 10.0pt on input line 81.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/b/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/b/n' will be
+(Font)              scaled to size 6.0pt on input line 81.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 7.6pt on input line 81.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/it' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/m/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/b/n' will be
+(Font)              scaled to size 9.0pt on input line 85.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/b/n' will be
+(Font)              scaled to size 9.0pt on input line 89.
+LaTeX Font Info:    Trying to load font information for T1+NimbusMono on input 
+line 91.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/nimbus15/T1NimbusMono.fd
+File: T1NimbusMono.fd 2015/09/19 Font definitions for T1/NimbusMono (msharpe).
+)
+LaTeX Font Info:    Font shape `T1/NimbusMono/m/n' will be
+(Font)              scaled to size 9.0pt on input line 91.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 14.0pt on input line 135.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/b/n' will be
+(Font)              scaled to size 14.0pt on input line 135.
+
+
+Package natbib Warning: Citation `FlorensZmirou1993' on page 1 undefined on inp
+ut line 148.
+
+
+Package natbib Warning: Citation `Hoffmann1999Lp' on page 1 undefined on input 
+line 148.
+
+
+Package natbib Warning: Citation `GenonCatalot1990' on page 1 undefined on inpu
+t line 150.
+
+
+Package natbib Warning: Citation `ComteGenonCatalotRozenholc2007' on page 1 und
+efined on input line 151.
+
+
+Package natbib Warning: Citation `EllaMintsa2024' on page 1 undefined on input 
+line 152.
+
+
+Package natbib Warning: Citation `BandiMoloche2018' on page 1 undefined on inpu
+t line 154.
+
+
+
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/it' will be
+(Font)              scaled to size 10.0pt on input line 168.
+[1{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
+ocal/texlive/2025/texmf-dist/fonts/enc/dvips/nimbus15/nimbus15-ec.enc}
+
+{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/nimbus15/nimbus15mono-ec.en
+c}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/nimbus15/nimbus15-ot1.enc
+}]
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 12.0pt on input line 177.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/b/n' will be
+(Font)              scaled to size 12.0pt on input line 177.
+
+
+[2]
+
+[3]
+
+Package natbib Warning: Citation `nguyen_sickel_2017' on page 4 undefined on in
+put line 429.
+
+LaTeX Font Info:    Font shape `OML/ntxmi/b/it' will be
+(Font)              scaled to size 9.0pt on input line 446.
+LaTeX Font Info:    Font shape `OML/ntxmi/b/it' will be
+(Font)              scaled to size 7.6pt on input line 446.
+LaTeX Font Info:    Font shape `OML/ntxmi/b/it' will be
+(Font)              scaled to size 6.0pt on input line 446.
+LaTeX Font Info:    Font shape `LMS/ntxsy/b/n' will be
+(Font)              scaled to size 9.0pt on input line 446.
+LaTeX Font Info:    Font shape `LMS/ntxsy/b/n' will be
+(Font)              scaled to size 7.6pt on input line 446.
+LaTeX Font Info:    Font shape `LMS/ntxsy/b/n' will be
+(Font)              scaled to size 6.0pt on input line 446.
+LaTeX Font Info:    Font shape `LMX/ntxexx/b/n' will be
+(Font)              scaled to size 9.0pt on input line 446.
+LaTeX Font Info:    Font shape `LMX/ntxexx/b/n' will be
+(Font)              scaled to size 7.6pt on input line 446.
+LaTeX Font Info:    Font shape `LMX/ntxexx/b/n' will be
+(Font)              scaled to size 6.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxmia/b/it' will be
+(Font)              scaled to size 9.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxmia/b/it' will be
+(Font)              scaled to size 7.6pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxmia/b/it' will be
+(Font)              scaled to size 6.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxsym/b/n' will be
+(Font)              scaled to size 9.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxsym/b/n' will be
+(Font)              scaled to size 7.6pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxsym/b/n' will be
+(Font)              scaled to size 6.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxsyc/b/n' will be
+(Font)              scaled to size 9.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxsyc/b/n' will be
+(Font)              scaled to size 7.6pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxsyc/b/n' will be
+(Font)              scaled to size 6.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxexa/b/n' will be
+(Font)              scaled to size 9.0pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxexa/b/n' will be
+(Font)              scaled to size 7.6pt on input line 446.
+LaTeX Font Info:    Font shape `U/ntxexa/b/n' will be
+(Font)              scaled to size 6.0pt on input line 446.
+
+Package natbib Warning: Citation `zhang_2005' on page 4 undefined on input line
+ 468.
+
+
+
+[4]
+LaTeX Font Info:    Trying to load font information for OT1+NimbusSans on input
+ line 533.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/nimbus15/OT1NimbusSans.fd
+File: OT1NimbusSans.fd 2016/01/08 Font definitions for OT1/NimbusSans (msharpe)
+.
+)
+LaTeX Font Info:    Font shape `OT1/NimbusSans/m/n' will be
+(Font)              scaled to size 8.09995pt on input line 533.
+LaTeX Font Info:    Font shape `OT1/NimbusSans/m/n' will be
+(Font)              scaled to size 6.83995pt on input line 533.
+LaTeX Font Info:    Font shape `OT1/NimbusSans/m/n' will be
+(Font)              scaled to size 5.39996pt on input line 533.
+
+
+Package natbib Warning: Citation `SchmidtHieber2020' on page 5 undefined on inp
+ut line 543.
+
+
+Package natbib Warning: Citation `deryck_2021' on page 5 undefined on input lin
+e 546.
+
+
+Package natbib Warning: Citation `glau_wunderlich_2024' on page 5 undefined on 
+input line 546.
+
+
+
+[5]
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/it' will be
+(Font)              scaled to size 7.6pt on input line 604.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/it' will be
+(Font)              scaled to size 6.0pt on input line 604.
+
+
+[6]
+
+Package natbib Warning: Citation `chui_wang_1992' on page 7 undefined on input 
+line 694.
+
+
+Package natbib Warning: Citation `chui_quak_1992' on page 7 undefined on input 
+line 695.
+
+
+Package natbib Warning: Citation `dahmen_1997' on page 7 undefined on input lin
+e 696.
+
+
+Package natbib Warning: Citation `dku_1999' on page 7 undefined on input line 6
+98.
+
+
+Overfull \hbox (11.6302pt too wide) in paragraph at lines 727--729
+[][]\T1/NimbusSerif/b/n/9 Definition 4.4 ($\OML/ntxmi/m/it/9 C[]$\T1/NimbusSeri
+f/b/n/9 -accurate re-al-iza-tion). []\T1/NimbusSerif/m/n/9 For $\OML/ntxmi/m/it
+/9 j \LMS/ntxsy/m/n/9 ^^U \OT1/NimbusSerif/m/n/9 0$\T1/NimbusSerif/m/n/9 , a fu
+nc-tion $\OML/ntxmi/m/it/9 N$ \T1/NimbusSerif/m/n/9 be-longs to $\LMS/ntxsy/m/n
+/9 S[]π\OML/ntxmi/m/it/9 f; D\LMS/ntxsy/m/n/9 ∫$ \T1/NimbusSerif/m/n/9 if one h
+as $[][] \LMS/ntxsy/m/n/9 ^^T|
+ []
+
+LaTeX Font Info:    Font shape `T1/NimbusMono/m/it' in size <9> not available
+(Font)              Font shape `T1/NimbusMono/m/sl' tried instead on input line
+ 752.
+LaTeX Font Info:    Font shape `T1/NimbusMono/m/sl' will be
+(Font)              scaled to size 9.0pt on input line 752.
+
+
+[7]
+
+[8]
+
+[9]
+
+Package natbib Warning: Citation `friedman_1964' on page 10 undefined on input 
+line 1048.
+
+
+Package natbib Warning: Citation `lsu_1968' on page 10 undefined on input line 
+1048.
+
+
+
+[10]
+
+Package natbib Warning: Citation `vybiral_2006' on page 11 undefined on input l
+ine 1197.
+
+
+
+[11]
+Overfull \hbox (3.8059pt too wide) in paragraph at lines 1292--1298
+[]\T1/NimbusSerif/m/n/9 The es-ti-mates be-low use the Rie-man-nian dis-tance $
+\OT1/NimbusSans/m/n/9 d$ \T1/NimbusSerif/m/n/9 of the met-ric $[]$, that is $\O
+T1/NimbusSans/m/n/9 d\LMS/ntxsy/m/n/9 π\OML/ntxmi/m/it/9 z; y\LMS/ntxsy/m/n/9 ∫
+ \U/ntxmia/m/it/9 = []\LMS/ntxsy/m/n/9 f[][]π[][]π\OML/ntxmi/m/it/9 ^^M\LMS/ntx
+sy/m/n/9 ∫[][]∫[] \OT1/NimbusSerif/m/n/9 d\OML/ntxmi/m/it/9 r\LMS/ntxsy/m/n/9 g
+$|
+ []
+
+
+
+[12]
+
+Package natbib Warning: Citation `friedman_1964' on page 13 undefined on input 
+line 1342.
+
+
+Package natbib Warning: Citation `davies_1987' on page 13 undefined on input li
+ne 1343.
+
+
+Package natbib Warning: Citation `fabes_stroock_1986' on page 13 undefined on i
+nput line 1344.
+
+
+Package natbib Warning: Citation `norris_1997' on page 13 undefined on input li
+ne 1345.
+
+
+Package natbib Warning: Citation `varadhan_1967' on page 13 undefined on input 
+line 1354.
+
+
+Package natbib Warning: Citation `aronson_1968' on page 13 undefined on input l
+ine 1360.
+
+
+Package natbib Warning: Citation `aronson_1968' on page 13 undefined on input l
+ine 1364.
+
+
+
+[13]
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 6.0pt on input line 1536.
+
+
+[14]
+
+[15]
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1695.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/m/n' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `OT1/NimbusSans/m/n' will be
+(Font)              scaled to size 7.19995pt on input line 1697.
+LaTeX Font Info:    Font shape `OT1/NimbusSans/m/n' will be
+(Font)              scaled to size 6.11995pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/b/n' will be
+(Font)              scaled to size 8.0pt on input line 1697.
+LaTeX Font Info:    Font shape `OT1/NimbusSerif/b/n' will be
+(Font)              scaled to size 6.8pt on input line 1697.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/b/n' will be
+(Font)              scaled to size 8.0pt on input line 1704.
+
+
+Package natbib Warning: Citation `nguyen_sickel_2017' on page 16 undefined on i
+nput line 1706.
+
+
+Package natbib Warning: Citation `nguyen_sickel_2017' on page 16 undefined on i
+nput line 1707.
+
+
+
+[16]
+LaTeX Font Info:    Font shape `OML/ntxmi/b/it' will be
+(Font)              scaled to size 8.0pt on input line 1791.
+LaTeX Font Info:    Font shape `OML/ntxmi/b/it' will be
+(Font)              scaled to size 6.8pt on input line 1791.
+LaTeX Font Info:    Font shape `LMS/ntxsy/b/n' will be
+(Font)              scaled to size 8.0pt on input line 1791.
+LaTeX Font Info:    Font shape `LMS/ntxsy/b/n' will be
+(Font)              scaled to size 6.8pt on input line 1791.
+LaTeX Font Info:    Font shape `LMX/ntxexx/b/n' will be
+(Font)              scaled to size 8.0pt on input line 1791.
+LaTeX Font Info:    Font shape `LMX/ntxexx/b/n' will be
+(Font)              scaled to size 6.8pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxmia/b/it' will be
+(Font)              scaled to size 8.0pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxmia/b/it' will be
+(Font)              scaled to size 6.8pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxsym/b/n' will be
+(Font)              scaled to size 8.0pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxsym/b/n' will be
+(Font)              scaled to size 6.8pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxsyc/b/n' will be
+(Font)              scaled to size 8.0pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxsyc/b/n' will be
+(Font)              scaled to size 6.8pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxexa/b/n' will be
+(Font)              scaled to size 8.0pt on input line 1791.
+LaTeX Font Info:    Font shape `U/ntxexa/b/n' will be
+(Font)              scaled to size 6.8pt on input line 1791.
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/it' will be
+(Font)              scaled to size 8.0pt on input line 1826.
+
+
+[17]
+
+Package natbib Warning: Citation `glau_wunderlich_2024' on page 18 undefined on
+ input line 1917.
+
+
+Package natbib Warning: Citation `deryck_2021' on page 18 undefined on input li
+ne 1917.
+
+LaTeX Font Info:    Font shape `T1/NimbusMono/m/n' will be
+(Font)              scaled to size 8.0pt on input line 1951.
+
+
+[18]
+
+Package natbib Warning: Citation `revuz_yor' on page 19 undefined on input line
+ 2064.
+
+
+
+[19]
+Overfull \hbox (2.02536pt too wide) in paragraph at lines 2103--2126
+\T1/NimbusSerif/m/n/8 It re-mains to bound $\LMS/ntxsy/m/n/8 L[]\OML/ntxmi/m/it
+/8 f$ \T1/NimbusSerif/m/n/8 for $\OML/ntxmi/m/it/8 ^^S \LMS/ntxsy/m/n/8 ^^T \OM
+L/ntxmi/m/it/8 k \LMS/ntxsy/m/n/8 œ \OT1/NimbusSerif/m/n/8 1$ \T1/NimbusSerif/m
+/n/8 in $\OML/ntxmi/m/it/8 L[]$\T1/NimbusSerif/m/n/8 . Each such field is a fi-
+nite sum of terms of the form $\OML/ntxmi/m/it/8 P\LMS/ntxsy/m/n/8 π\OML/ntxmi/
+m/it/8 y \LMS/ntxsy/m/n/8 ^^@ \OML/ntxmi/m/it/8 x\LMS/ntxsy/m/n/8 ∫ \OML/ntxmi/
+m/it/8 D[]c[]\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 y\LMS/ntxsy/m/n/8 ∫ [] \OML/nt
+xmi/m/it/8 D[]c[]\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 y\LMS/ntxsy/m/n/8 ∫$\T1/Ni
+mbusSerif/m/n/8 ,|
+ []
+
+
+
+[20]
+
+Package natbib Warning: Citation `freedman_1975' on page 21 undefined on input 
+line 2239.
+
+
+
+[21]
+
+[22]
+
+Package natbib Warning: Citation `vybiral_2006' on page 23 undefined on input l
+ine 2433.
+
+
+Package natbib Warning: Citation `friedman_1964' on page 23 undefined on input 
+line 2514.
+
+
+Package natbib Warning: Citation `davies_1987' on page 23 undefined on input li
+ne 2521.
+
+
+Package natbib Warning: Citation `fabes_stroock_1986' on page 23 undefined on i
+nput line 2527.
+
+
+Package natbib Warning: Citation `norris_1997' on page 23 undefined on input li
+ne 2529.
+
+
+Package natbib Warning: Citation `varadhan_1967' on page 23 undefined on input 
+line 2530.
+
+
+
+[23]
+
+Package natbib Warning: Citation `friedman_1964' on page 24 undefined on input 
+line 2541.
+
+
+Package natbib Warning: Citation `aronson_1968' on page 24 undefined on input l
+ine 2553.
+
+
+Overfull \hbox (10.90181pt too wide) in paragraph at lines 2575--2597
+\U/ntxmia/m/it/8 g[]\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 u; w\LMS/ntxsy/m/n/8 ∫ 
+^^U π\OML/ntxmi/m/it/8 ^^U\LMS/ntxsy/m/n/8 ù\U/ntxmia/m/it/8 ^^C\LMS/ntxsy/m/n/
+8 ∫[]\U/ntxmia/m/it/8 q[]\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 u; w\LMS/ntxsy/m/n
+/8 ∫$\T1/NimbusSerif/m/n/8 . We use re-peat-edly the ab-sorp-tions $\LMS/ntxsy/
+m/n/8 π\OT1/NimbusSerif/m/n/8 1 \LMS/ntxsy/m/n/8 œ \OML/ntxmi/m/it/8 %\LMS/ntxs
+y/m/n/8 ∫[]\OML/ntxmi/m/it/8 e[] \LMS/ntxsy/m/n/8 ^^T \OML/ntxmi/m/it/8 C[]e[]$
+ \T1/NimbusSerif/m/n/8 and $\OML/ntxmi/m/it/8 e[]\U/ntxmia/m/it/8 q[]\LMS/ntxsy
+/m/n/8 π\OML/ntxmi/m/it/8 u; w\LMS/ntxsy/m/n/8 ∫ ^^T|
+ []
+
+
+Overfull \hbox (45.22055pt too wide) in paragraph at lines 2613--2623
+[]\T1/NimbusSerif/m/it/8 Step $\OT1/NimbusSerif/m/n/8 2$\T1/NimbusSerif/m/it/8 
+: de-com-po-si-tion. \T1/NimbusSerif/m/n/8 Write $\OML/ntxmi/m/it/8 D\LMS/ntxsy
+/m/n/8 π\OML/ntxmi/m/it/8 x; y\LMS/ntxsy/m/n/8 ∫ù\OML/ntxmi/m/it/8 p\LMS/ntxsy/
+m/n/8 π\U/ntxmia/m/it/8 ^^A\OML/ntxmi/m/it/8 ; x; y\LMS/ntxsy/m/n/8 ∫ \U/ntxmia
+/m/it/8 = [][] ^^B[]\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 y\LMS/ntxsy/m/n/8 ∫ \OT
+1/NimbusSerif/m/n/8 d\OML/ntxmi/m/it/8 s$ \T1/NimbusSerif/m/n/8 with $\U/ntxmia
+/m/it/8 ^^B[]\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 y\LMS/ntxsy/m/n/8 ∫ \U/ntxmia/
+m/it/8 = \OML/ntxmi/m/it/8 p\LMS/ntxsy/m/n/8 π\U/ntxmia/m/it/8 ^^A\OML/ntxmi/m/
+it/8 ; x; y\LMS/ntxsy/m/n/8 ∫[] [] \OML/ntxmi/m/it/8 p\LMS/ntxsy/m/n/8 π\OML/nt
+xmi/m/it/8 s; x; z\LMS/ntxsy/m/n/8 ∫\OML/ntxmi/m/it/8  \LMS/ntxsy/m/n/8 π\OML/n
+txmi/m/it/8 z\LMS/ntxsy/m/n/8 ∫[] []ª\OML/ntxmi/m/it/8 E\LMS/ntxsy/m/n/8 r[]\OM
+L/ntxmi/m/it/8 p\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 u; z; y\LMS/ntxsy/m/n/8 ∫º 
+\OT1/NimbusSerif/m/n/8 d\OML/ntxmi/m/it/8 z$\T1/NimbusSerif/m/n/8 ,|
+ []
+
+
+
+[24]
+Overfull \hbox (12.94566pt too wide) in paragraph at lines 2690--2711
+[]\T1/NimbusSerif/m/it/8 Step $\OT1/NimbusSerif/m/n/8 5$\T1/NimbusSerif/m/it/8 
+: con-clu-sion. \T1/NimbusSerif/m/n/8 Ap-ply [] to (a) and (b) with $\OML/ntxmi
+/m/it/8 ^^^ \U/ntxmia/m/it/8 = \LMS/ntxsy/m/n/8 j\OML/ntxmi/m/it/8  \LMS/ntxsy/
+m/n/8 j$\T1/NimbusSerif/m/n/8 , $\OML/ntxmi/m/it/8 ^^W[]\LMS/ntxsy/m/n/8 π \OT1
+/NimbusSerif/m/n/8 d\OML/ntxmi/m/it/8 s\LMS/ntxsy/m/n/8 ∫ \U/ntxmia/m/it/8 = []
+\OT1/NimbusSerif/b/n/8 1[] \OT1/NimbusSerif/m/n/8 d\OML/ntxmi/m/it/8 s$ \T1/Nim
+busSerif/m/n/8 and $\OML/ntxmi/m/it/8 ^^W[]\LMS/ntxsy/m/n/8 π \OT1/NimbusSerif/
+m/n/8 d\OML/ntxmi/m/it/8 s\LMS/ntxsy/m/n/8 ∫ \U/ntxmia/m/it/8 = \OML/ntxmi/m/it
+/8 C\U/ntxmia/m/it/8 ^^A[]\OML/ntxmi/m/it/8 u[]\OT1/NimbusSerif/b/n/8 1[] \OT1/
+NimbusSerif/m/n/8 d\OML/ntxmi/m/it/8 s$\T1/NimbusSerif/m/n/8 ,|
+ []
+
+
+
+[25]
+
+Package natbib Warning: Citation `tsybakov_2009' on page 26 undefined on input 
+line 2774.
+
+
+Overfull \hbox (29.03934pt too wide) in paragraph at lines 2839--2848
+\T1/NimbusSerif/m/n/8 With $\OML/ntxmi/m/it/8 S \LMS/ntxsy/m/n/8 ^^P π\OML/ntxm
+i/m/it/8 NM\LMS/ntxsy/m/n/8 ∫[]$ \T1/NimbusSerif/m/n/8 and $[] \OML/ntxmi/m/it/
+8 S \LMS/ntxsy/m/n/8 ^^P []π\OML/ntxmi/m/it/8 NM\LMS/ntxsy/m/n/8 ∫$\T1/NimbusSe
+rif/m/n/8 , the first two terms are $\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 NM\LMS
+/ntxsy/m/n/8 ∫[]π[] \OML/ntxmi/m/it/8 NM\LMS/ntxsy/m/n/8 ∫[]$ \T1/NimbusSerif/m
+/n/8 and $\LMS/ntxsy/m/n/8 π\OML/ntxmi/m/it/8 NM\LMS/ntxsy/m/n/8 ∫[] []π\OML/nt
+xmi/m/it/8 NM\LMS/ntxsy/m/n/8 ∫$\T1/NimbusSerif/m/n/8 ,|
+ []
+
+LaTeX Font Info:    Font shape `T1/NimbusSerif/m/n' will be
+(Font)              scaled to size 6.8pt on input line 2860.
+
+
+[26]
+No file bj-template.bbl.
+
+Package natbib Warning: There were undefined citations.
+
+
+
+[27] (/Users/Mathis/Recherche/Sigma_est_NN/Paper/out/bj-template.aux)
+ ***********
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+ ***********
+Package rerunfilecheck Info: File `bj-template.out' has not changed.
+(rerunfilecheck)             Checksum: FBA646A1A3B375638DF5E8E659535704;2515.
+ ) 
+Here is how much of TeX's memory you used:
+ 15464 strings out of 473190
+ 228193 string characters out of 5715799
+ 651926 words of memory out of 5000000
+ 38282 multiletter control sequences out of 15000+600000
+ 701597 words of font info for 205 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 103i,12n,107p,548b,726s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/NewTXBMI.pfb></u
+sr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/NewTXBMI7.pfb></usr/l
+ocal/texlive/2025/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/local/t
+exlive/2025/texmf-dist/fonts/type1/public/newtx/NewTXMI5.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/local/texlive/202
+5/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive
+/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/tex
+live/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/
+texlive/2025/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/
+2025/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/local/texlive/2025/te
+xmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/local/texlive/2025/texmf-dist
+/fonts/type1/public/newtx/txsys.pfb></usr/local/texlive/2025/texmf-dist/fonts/t
+ype1/public/nimbus15/zco-Oblique.pfb></usr/local/texlive/2025/texmf-dist/fonts/
+type1/public/nimbus15/zco-Regular.pfb></usr/local/texlive/2025/texmf-dist/fonts
+/type1/public/nimbus15/zhv-Reg.pfb></usr/local/texlive/2025/texmf-dist/fonts/ty
+pe1/public/nimbus15/ztm-Med.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
+/public/nimbus15/ztm-Reg.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/pu
+blic/nimbus15/ztm-RegIta.pfb>
+Output written on /Users/Mathis/Recherche/Sigma_est_NN/Paper/out/bj-template.pd
+f (27 pages, 563794 bytes).
+PDF statistics:
+ 786 PDF objects out of 1000 (max. 8388607)
+ 711 compressed objects within 8 object streams
+ 142 named destinations out of 1000 (max. 500000)
+ 641 words of extra memory for PDF output out of 10000 (max. 10000000)
+

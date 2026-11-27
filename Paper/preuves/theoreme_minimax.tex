@@ -1,0 +1,511 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sd}{\mathbb S^d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sigmamix}{\Sigma_{\rm mix}}
+\newcommand{\pop}{{\rm pop}}
+\newcommand{\Mclass}{\mathcal M}
+\DeclareMathOperator{\Lip}{Lip}
+
+\title{The minimax theorem: assembly of locks L1--L4,\\
+and the two terms that separate it from exactness}
+\author{}
+\date{September 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note does three things. It assembles locks L1 to L4 into a single
+minimax statement, Theorem \ref{thm:minimax}, valid on an explicit observation
+window and with an explicit logarithmic excess. It then attacks the two terms
+that keep that statement from being exact. The first is the design term of lock
+L3, which forces the smoothness to grow linearly in the dimension,
+$m\ge2\lceil d/4\rceil$; we show that the exponent responsible is an occupation
+exponent that is sharp only for a spike, and that any uniform $C^j$ bound on
+the estimator class raises it from $\frac2d$ to $\frac{2(j+1)}{d+2j}$,
+Theorem \ref{thm:occj}, weakening the constraint to $d\le4k+2j(2k-1)$. Both are then
+carried out. The companion note \emph{Lock L2bis} proves that the
+\texttt{tanh} realization can be run with the slope of its own target, which
+settles $j=1$ on the existing system; and \emph{Lock L2ter} replaces that
+system by compactly supported spline prewavelets of degree $m$, which are at
+once a Riesz basis, removing the logarithm, and $C^{m-1}$, giving $j=m-1$. The
+net statement, Theorem \ref{thm:target}, is minimax up to a single factor
+$\log NM$, with the coupling between smoothness and dimension reduced from
+$m\gtrsim d/2$ to $m\gtrsim\sqrt{d/2}$. The second is the logarithmic excess
+$(\log NM)^{2(d-1)/(2m+1)}$, which we trace to the choice of the hierarchical
+hat system in lock L2 and remove, Proposition \ref{prop:prewavelet}, by
+replacing it with a compactly supported spline prewavelet system: the
+truncation error loses its logarithm because the system is a Riesz basis, and
+the upper bound then carries the exponent $\frac{2m(d-1)}{2m+1}$ of the lower
+bound exactly. Each improvement isolates one lemma that lock L2 must supply,
+and both lemmas are about the same object, the realization of a compactly
+supported piecewise polynomial by a \texttt{tanh} network.
+\end{abstract}
+
+\section{The inputs}
+
+We use the four notes without restating their proofs. Throughout, $a_0$ ranges
+over $\Sigmamix^m(Q;R,\lambda,\Lambda,L_a)$ with $m\ge2$; $\mu$ is the design
+measure of the framework, with density in $[c_\mu,C_\mu]$ on the compact $K$;
+$\norm\cdot_\pop$ is $L_2(\mu)$; the risk is
+$\mathcal R(\widehat a,a_0)=\E\norm{\widehat a-a_0}^2_\pop$ and
+$\mathfrak R=\inf_{\widetilde a}\sup_{a_0}\mathcal R$. The observation scheme is
+parametrized as in lock L3 by
+\[
+\Delta\asymp N^{-\delta},\qquad T\asymp N^\tau,\qquad M=T/\Delta,\qquad
+A=1+\tau+\delta,\qquad NM\asymp N^A ,
+\]
+and we write $c=\frac{2m}{2m+1}$, so that the target rate is $N^{-cA}$.
+
+\begin{itemize}
+\item[(L1)] $\mathcal A^{-1}$ is bounded on $\Sigmamix^m$ with values in
+$S_2^mW(Q;\R^{p_d})$, with constant $C_{\rm inv}$, and $\norm{h_{a}}_\infty\le
+B_H^{\rm L1}$.
+\item[(L2)] For every $m\ge2$ there is a sparse \texttt{tanh} class
+$\mathcal F(S)$ such that every $h$ in the $S_2^mW$ ball of radius
+$C_{\rm inv}$ is approximated to
+$\norm{H_\theta-h}_{L_2}\le CS^{-m}(\log S)^{(m+1)(d-1)}$; decoding by the
+locally Lipschitz $\mathcal A$ gives
+\[
+\inf_{a\in\Mclass}\norm{a-a_0}_\pop\ \le\ C\,S^{-m}(\log S)^{(m+1)(d-1)} .
+\]
+\item[(L3)] For $d\ge3$, $m\ge2k$, the exact empirical risk minimizer over
+$\Mclass$ satisfies, for every $\epsilon\in(0,1]$,
+\begin{gather*}
+\mathcal R(\widehat a_S,a_0)\ \le\ (1+\epsilon)\inf_{a\in\Mclass}\norm{a-a_0}^2_\pop
++C_\epsilon\bigl[\mathcal N+\mathcal D+R^2\Delta^{2k}\bigr],\\[2pt]
+\mathcal N=\frac{S\log(NM)}{NM}\ \text{(noise)},
+\qquad
+\mathcal D=\mathcal B^2\Bigl(\frac{S\log(NM)}{TN}\Bigr)^{\frac d{d-2}}\ \text{(design)} .
+\end{gather*}
+\item[(L4)] One has
+\[
+\mathfrak R\ \ge\ c_0\,R^{2/(2m+1)}\,(NM)^{-c}\,(\log NM)^{2m(d-1)/(2m+1)},
+\]
+with no condition on the scheme beyond $\Delta\le\Delta_0$ and
+$\Delta\le4^{-\beta n}$, which is implied by every regime admissible for (L3).
+\end{itemize}
+
+\section{The assembled theorem}
+
+\begin{lemma}[\textnormal{[proved]} The window, corrected]
+\label{lem:window}
+Take $S\asymp(NM)^{1/(2m+1)}$. The design term of (L3) is dominated by the
+noise term if and only if $\delta\le\frac{2cA}d$, and the discretization term
+is dominated by the rate if and only if $\delta\ge\frac{cA}{2k}$. Solved in
+$\delta$, using $A=1+\tau+\delta$, these read
+\[
+\frac{c(1+\tau)}{2k-c}\ \le\ \delta\ \le\ \frac{2c(1+\tau)}{d-2c},
+\]
+and the window is nonempty if and only if $d\le4k$.
+\end{lemma}
+
+\begin{proof}
+In exponents of $N$: $S/(TN)=N^{\delta-cA}$ and $S/(NM)=N^{-cA}$, so the design
+condition is $\frac d{d-2}(\delta-cA)\le-cA$, that is $\delta\le\frac{2cA}d$;
+substituting $A=1+\tau+\delta$ and solving gives
+$\delta(d-2c)\le2c(1+\tau)$. The discretization condition is
+$-2k\delta\le-cA$, that is $\delta\ge\frac{cA}{2k}$, and solving gives
+$\delta(2k-c)\ge c(1+\tau)$. Comparing the two endpoints,
+$\frac c{2k-c}\le\frac{2c}{d-2c}$ if and only if $d-2c\le4k-2c$.
+\end{proof}
+
+\begin{remark}[\textnormal{[gap]} Erratum to lock L3]
+\label{rem:erratum}
+Theorem \emph{Every dimension is reachable} of lock L3 displays the window as
+$\frac{cA}{2k-c}\le\delta\le\frac{2cA}{d-2c}$. Those are the solved endpoints
+written with $A$ where they should carry $1+\tau$; since $A=1+\tau+\delta$
+depends on $\delta$, the display is not the intended inequality. The check is
+the case $m=2$, $k=1$, $\tau=0$, $d=4$ of the companion corollary, which gives
+$\gamma=\delta\le\frac8{5d-8}=\frac23$: Lemma \ref{lem:window} returns
+$\frac{2c}{d-2c}=\frac{8/5}{4-8/5}=\frac23$, the displayed form returns $2$.
+The boxed conclusion $d\le4k$ is unaffected, since both endpoints carry the
+same factor $1+\tau$.
+\end{remark}
+
+\begin{theorem}[\textnormal{[proved]} Minimax rate, current state]
+\label{thm:minimax}
+Let $d\ge3$, let $k\ge\lceil d/4\rceil$ and $m\ge2k$, and let the observation
+scheme satisfy $\frac{c(1+\tau)}{2k-c}\le\delta\le\frac{2c(1+\tau)}{d-2c}$,
+a nonempty range. Let $\widehat a_S$ be the exact empirical risk minimizer over
+$\Mclass$ with $S\asymp(NM)^{1/(2m+1)}$. Then, for $NM$ large,
+\begin{gather*}
+c_0\,(NM)^{-\frac{2m}{2m+1}}\bigl(\log NM\bigr)^{\frac{2m(d-1)}{2m+1}}
+\ \le\
+\mathfrak R\bigl(\Sigmamix^m\bigr)
+\ \le\
+\sup_{a_0}\mathcal R(\widehat a_S,a_0)\\[2pt]
+\le\
+C\,(NM)^{-\frac{2m}{2m+1}}\bigl(\log NM\bigr)^{\frac{2(m+1)(d-1)}{2m+1}+1}.
+\end{gather*}
+The estimator is therefore minimax up to the factor
+\[
+(\log NM)^{\frac{2(d-1)}{2m+1}+1} .
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bound is (L4). For the upper bound, insert (L2) into (L3) and choose
+$S$: the squared bias is $S^{-2m}(\log S)^{2(m+1)(d-1)}$ and the noise term is
+$S\log(NM)/(NM)$, and $S\asymp(NM)^{1/(2m+1)}$ up to logarithms balances them
+at $(NM)^{-c}(\log NM)^{\frac{2(m+1)(d-1)}{2m+1}}\log(NM)$, the last factor
+coming from the $\log(NM)$ of the noise term. By Lemma \ref{lem:window} the
+design and discretization terms are dominated on the stated window, which is
+nonempty because $k\ge\lceil d/4\rceil$; the optimization gap vanishes because
+the minimizer is exact. The two constraints $k\ge\lceil d/4\rceil$ and
+$m\ge2k$ are compatible and force $m\ge2\lceil d/4\rceil$.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} What the two obstructions are]
+\label{rem:two}
+Theorem \ref{thm:minimax} is not the theorem one wants, for two independent
+reasons, and they live in different places.
+\begin{enumerate}
+\item \emph{The smoothness is coupled to the dimension}, $m\ge2\lceil d/4\rceil$.
+This comes from the design term, through Lemma \ref{lem:window}, and is the
+subject of Section \ref{sec:design}. It is a statement about the observation
+scheme, not about the class.
+\item \emph{The logarithmic exponent is off by $\frac{2(d-1)}{2m+1}$}, plus a
+single $\log NM$. The first part comes from lock L2 and is the subject of
+Section \ref{sec:log}; the second comes from the entropy term of lock L3 and is
+the usual cost of a uniform bound over $\Mclass$.
+\end{enumerate}
+\end{remark}
+
+\begin{corollary}[\textnormal{[proved]} The same bound, unbalanced]
+\label{cor:finiteupper}
+Writing $A_d(r)=\binom{r+d-1}{d-1}$ and stopping one step before the balance,
+the upper bound of Theorem \ref{thm:minimax} reads
+\[
+\sup_{a_0}\mathcal R(\widehat a,a_0)
+\ \le\
+C\inf_{r\ge0}\Bigl[R^2\,2^{-2mr}+\frac{2^rA_d(r)\log(NM)}{NM}\Bigr]
+\ +\ \mathcal D\ +\ R^2\Delta^{2k},
+\]
+which is the form proved in \emph{Lock L2ter}. It is the same statement; only
+the display differs, and the difference is not cosmetic at finite sample size.
+For $m=2$, $NM=5\cdot10^5$ and $R=1$ the balanced form gives
+$2.2\cdot10^{-4}$, $1.0\cdot10^{-1}$ and $3.1\cdot10^{3}$ in dimensions
+$2,5,10$, the last being vacuous, where the unbalanced one gives
+$1.1\cdot10^{-3}$, $5.5\cdot10^{-3}$ and $9.7\cdot10^{-3}$.
+
+No such reduction is claimed for the lower bound. At a fixed level the
+amplitude of the packing is capped by ellipticity or by the Lipschitz
+constraint rather than by the mixed radius, which changes the shape of the
+separation; see the remark on that point in lock L4. The lower bound is
+therefore stated asymptotically, and Theorem \ref{thm:minimax} should be read
+as: the two bounds match in the asymptotic regime, and the upper one remains
+informative outside it.
+\end{corollary}
+
+\section{The design term}
+\label{sec:design}
+
+The design term of (L3) is produced by the occupation bound of lock L3: for
+$g\in\Mclass-\Mclass$, with $\mu_g=\norm g^2_\pop$, $f=\norm{g(\cdot)}_F^2$ and
+$T_1(g)=\frac1M\sum_mf(X_{t_m})$,
+\[
+\E\bigl[T_1(g)^2\bigr]\le\frac C T\,\mu_g\,t_0\,\mathcal B^2,
+\qquad
+t_0=\Bigl(\frac{\mu_g}{\mathcal B^2}\Bigr)^{2/d},
+\qquad
+\mathcal B^2=\norm f_\infty ,
+\]
+the crossing time $t_0$ being the diffusive time needed to leave a set of
+volume $\mu_g/\mathcal B^2$. Solving the fixed point
+$\mathcal E\asymp\bigl(S\log(NM)/(TN)\bigr)^{1/2}\bigl(\mathcal E^{1+\theta}\bigr)^{1/2}$
+with $\theta=\frac2d$ gives the design term with exponent
+$\frac1{1-\theta}=\frac d{d-2}$. Everything below is the observation that
+$\theta=\frac2d$ is sharp only if $g$ may be a spike, and that the class can be
+forbidden to contain spikes.
+
+\begin{lemma}[\textnormal{[proved]} No spikes under a $C^j$ bound]
+\label{lem:spike}
+Let $j\ge1$ and let $g:K\to\Sd$ satisfy $\norm g_{C^j(K)}\le L$. Then
+\[
+\norm g_{\infty,K}^{\,d+2j}\ \le\ C\,L^d\,\norm g^{2j}_{L_2(\mu)},
+\qquad\text{that is}\qquad
+\norm g_{\infty,K}^2\le C\bigl(L^d\mu_g^{\,j}\bigr)^{\frac2{d+2j}} ,
+\]
+with $C$ depending only on $d,j,c_\mu$ and on the shape of $K$.
+\end{lemma}
+
+\begin{proof}
+Apply the Gagliardo--Nirenberg inequality
+\[
+\norm\phi_\infty\le C\,\norm{\nabla^j\phi}_\infty^{\frac d{d+j}}\,
+\norm\phi_{L_1}^{\frac j{d+j}},
+\]
+whose exponents are the only ones consistent with the scaling
+$\phi\mapsto\phi(\lambda\cdot)$, to $\phi=\norm{g(\cdot)}_F^2$ extended by a
+bounded $C^j$ extension operator on $K$. With $h=\norm g_\infty$ one has
+$\norm\phi_\infty=h^2$, $\norm{\nabla^j\phi}_\infty\le ChL$ by the Leibniz rule
+and $h\le L$, and $\norm\phi_{L_1}\le c_\mu^{-1}\mu_g$. Hence
+$h^2\le C(hL)^{\frac d{d+j}}\mu_g^{\frac j{d+j}}$, and raising to the power
+$\frac{d+j}{d+2j}\cdot\frac{d+2j}{1}$, that is isolating $h$, gives the
+statement. For $j=1$ the inequality is elementary and needs no extension: if
+$\norm{g(x_0)}_F=h$ then $\norm{g}_F\ge h/2$ on the ball of radius $h/(2L)$
+around $x_0$, whose $\mu$ measure is at least $c'_\mu(h/2L)^d$, so
+$\mu_g\ge\frac{h^2}4c'_\mu(h/2L)^d$.
+\end{proof}
+
+\begin{theorem}[\textnormal{[proved]} Occupation exponent under a $C^j$ bound]
+\label{thm:occj}
+Let $d\ge3$, $j\ge0$, and suppose $\norm g_{C^j}\le L$ for every
+$g\in\Mclass-\Mclass$ (for $j=0$ read $L=\mathcal B$). Then
+\[
+\E\bigl[T_1(g)^2\bigr]
+\ \le\
+\frac{C}{T}\,L^{\frac{2(d-2)}{d+2j}}\ \mu_g^{\,1+\theta_j},
+\qquad
+\theta_j=\frac{2(j+1)}{d+2j},
+\]
+and consequently the design term of (L3) may be replaced by
+\[
+C\,L^2\Bigl(\frac{S\log(NM)}{TN}\Bigr)^{\frac{d+2j}{d-2}} .
+\]
+\end{theorem}
+
+\begin{proof}
+The occupation bound of lock L3 is proved with $\mathcal B^2=\norm f_\infty$
+function by function; only its final step replaces that by the class-wide
+bound. Keeping it function-wise,
+$\E[T_1(g)^2]\le\frac CT\mu_g^{1+2/d}(\norm g_\infty^2)^{1-2/d}$. Insert
+Lemma \ref{lem:spike}:
+\[
+(\norm g^2_\infty)^{1-\frac2d}
+\le C\,L^{\frac{2(d-2)}{d+2j}}\,\mu_g^{\frac{2j(d-2)}{d(d+2j)}},
+\]
+and add the exponents of $\mu_g$:
+$\frac2d+\frac{2j(d-2)}{d(d+2j)}=\frac{2(d+2j)+2j(d-2)}{d(d+2j)}=\frac{2(j+1)}{d+2j}$.
+For the design term, the fixed point $\mathcal E^{1-\theta_j}\asymp
+L^{\frac{2(d-2)}{d+2j}}S\log(NM)/(TN)$ has
+$\frac1{1-\theta_j}=\frac{d+2j}{d-2}$, and the power of $L$ is
+$\frac{2(d-2)}{d+2j}\cdot\frac{d+2j}{d-2}=2$, whatever $j$.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} The new window]
+\label{cor:newwindow}
+Under the hypothesis of Theorem \ref{thm:occj} with $L$ admissible, the design
+condition of Lemma \ref{lem:window} becomes $\delta\le cA\,\theta_j$ and the
+window is nonempty if and only if
+\[
+\boxed{\ d\ \le\ 4k+2j(2k-1)\ }
+\]
+In particular $j=1$ gives $d\le8k-2$, against $d\le4k$ for $j=0$: one Lipschitz
+derivative doubles the dimension reachable at a given Richardson order. Since
+lock L3 also requires $m\ge2k$, the smoothness needed for dimension $d$ falls
+from $m\ge2\lceil d/4\rceil$ to $m\ge2\lceil\frac{d+2}8\rceil$; and if the class
+can be taken $C^{m-1}$ bounded, choosing $k=\lfloor m/2\rfloor$ and $j=m-1$
+gives $d\le8k^2-4k+2$, that is $m\gtrsim\sqrt{d/2}$ instead of $m\gtrsim d/2$.
+\end{corollary}
+
+\begin{proof}
+The design condition reads $\frac1{1-\theta_j}(\delta-cA)\le-cA$, that is
+$\delta\le cA\theta_j$; the discretization condition is unchanged,
+$\delta\ge\frac{cA}{2k}$; the window is nonempty if and only if
+$\theta_j\ge\frac1{2k}$, that is $4k(j+1)\ge d+2j$. The factor $L^2$ is a
+constant and shifts no exponent. For the last claim, $j=m-1$ and $k=\lfloor m/2\rfloor$
+give $4k+2(m-1)(2k-1)\ge4k+2(2k-1)^2$ when $m\ge2k$.
+\end{proof}
+
+\begin{corollary}[\textnormal{[proved]} The case $j=1$ is unconditional]
+\label{cor:j1}
+The companion note \emph{Lock L2bis} proves that the realization of lock L2 can
+be run with the slope of its own target,
+$\Lip(N_{l,i})\le C_{p,d}2^{\max_jl_j}$, and that the resulting interpolant
+satisfies $\Lip(H_\theta)\le C$ for $m>2$ and $\Lip(H_\theta)\le C(\log S)^{d/2}$
+for $m=2$. Restricting the estimator class to the corresponding Lipschitz ball
+changes neither the approximation term, since the approximant lies in it, nor
+the covering numbers, since they are monotone under inclusion; and a polylog
+factor in front of the design term does not move the endpoints of the window,
+which are fixed by exponents of $N$. Corollary \ref{cor:newwindow} therefore
+applies with $j=1$, and Theorem \ref{thm:minimax} holds under
+\[
+k\ \ge\ \Bigl\lceil\frac{d+2}8\Bigr\rceil,
+\qquad
+m\ \ge\ 2k ,
+\]
+that is with $m\ge2\lceil\frac{d+2}8\rceil$ in place of $m\ge2\lceil d/4\rceil$.
+\end{corollary}
+
+\begin{remark}[\textnormal{[proved]} at $j=1$, \textnormal{[gap]} for $j\ge2$: what lock L2 supplies]
+\label{rem:l2lip}
+Corollary \ref{cor:newwindow} requires the estimator class to be restricted to
+$\Mclass_L=\{a\in\Mclass:\norm a_{C^j}\le L\}$ with $L$ admissible. What made
+this delicate is that lock L2 states its realization with a sup-norm guarantee
+only, and with weights of size $\varepsilon^{-\kappa_p}$, so the Lipschitz
+constant of the network was bounded only by a power of $S$; inserting
+$L\asymp S^\rho$ into Theorem \ref{thm:occj} degrades
+$d\le4k+2j(2k-1)$ to $d+2j\le4k(j+1)-\frac{2k\rho(d-2)}m$, and the gain is lost
+unless $m\gg k\rho d$.
+
+At $j=1$ this is now proved, in the companion note \emph{Lock L2bis}, and the
+two ingredients are worth recording because they are what a $C^j$ version will
+also need. First, the \texttt{tanh} primitives are accurate in $C^1$, not only
+in $C^0$: the second-difference realization of the square satisfies
+$|s_a'(x)-2x|\le Cax^2$, so the product primitive has
+$|\nabla P-(v,u)|\le\delta$ at the cost of weights $O(\delta^{-4})$ instead of
+$O(\delta^{-2})$; and the positive part, realized as
+$\frac12(t+P(t,\tanh(t/\eta)))$, is Lipschitz with constant $\frac54+o(1)$
+uniformly in $\eta$. Second, and this is the step that was missing, the
+polynomial factor of the factorization
+$\phi^{(p)}_{l,i}=\bigl((x-\alpha)(\beta-x)\bigr)_+r_{l,i}$ must be
+\emph{clipped} outside the support: the truncation vanishes there, so the value
+is unchanged, but a realization of it is only $\delta$-close to zero while
+$\norm{r_{l,i}}_\infty$ is of order $2^{l(p-2)}$ on the rescaled domain, and it
+is that product, not the size of the weights, that destroys the slope.
+
+For $j\ge2$ two things fail, and they fail together. The hierarchical Lagrange
+target is itself only Lipschitz, having a kink at each end of its support
+whatever the degree $p$; and the realized positive part has second derivative of
+order $\eta^{-1}$. Both are repaired by passing to a spline system, which is
+$C^{p-1}$ and is built from truncated powers $(t)_+^p$; that is the same change
+of system that Section \ref{sec:log} asks for, for an unrelated reason.
+\end{remark}
+
+\section{The logarithmic exponent}
+\label{sec:log}
+
+\begin{remark}[\textnormal{[proved]} Where the excess is created]
+\label{rem:whereexcess}
+Write $h=\sum_lv_l$ for the hierarchical decomposition, with the level bound
+\[
+\norm{v_l}_{L_2}\le2^{-m|l|_1}c_l,
+\qquad
+\norm{(c_l)}_{\ell_2}\lesssim\norm h_{S_2^mW},
+\]
+that lock L2 uses. Truncating at $|l|_1\le n$ leaves
+$\norm{\sum_{|l|_1>n}v_l}_{L_2}$, and the estimate used is the triangle
+inequality followed by Cauchy--Schwarz,
+\[
+\sum_{|l|_1>n}2^{-m|l|_1}c_l
+\le\Bigl(\sum_{|l|_1>n}2^{-2m|l|_1}\Bigr)^{1/2}\norm c_{\ell_2}
+\asymp2^{-mn}n^{\frac{d-1}2},
+\]
+because $\#\{l:|l|_1=r\}\asymp r^{d-1}$. With $S\asymp2^nn^{d-1}$ this is
+\[
+S^{-m}(\log S)^{m(d-1)+\frac{d-1}2},
+\]
+already better than the exponent $(m+1)(d-1)$ of lock L2; and the optimal $n$-term rate in the mixed scale is
+$S^{-m}(\log S)^{m(d-1)}$. The whole excess is thus the failure of the
+hierarchical hat system to be $L_2$-stable: if the $v_l$ were $L_2$-orthogonal,
+or merely a Riesz system, the triangle inequality above would be replaced by
+$\bigl(\sum_{|l|_1>n}\norm{v_l}^2\bigr)^{1/2}\le2^{-mn}\norm c_{\ell_2}$ and no
+logarithm would appear at all.
+\end{remark}
+
+\begin{proposition}[\textnormal{[proved]} The prewavelet route removes the excess]
+\label{prop:prewavelet}
+Let $\{\psi_{l,i}\}$ be a tensor product system of compactly supported spline
+prewavelets of order $m$ on $Q$, which is a Riesz basis of $L_2(Q)$ and
+characterizes $S_2^mW(Q)$ by
+$\norm h^2_{S_2^mW}\asymp\sum_l2^{2m|l|_1}\norm{v_l}_{L_2}^2$, $v_l$ being the
+level-$l$ block of the expansion. Let $h_n=\sum_{|l|_1\le n}v_l$. Then
+\[
+\norm{h-h_n}_{L_2}\le C\,2^{-mn}\norm h_{S_2^mW},
+\qquad
+S:=\#\{(l,i):|l|_1\le n\}\asymp2^nn^{d-1},
+\]
+hence $\norm{h-h_n}_{L_2}\le CS^{-m}(\log S)^{m(d-1)}$, which is the optimal
+$n$-term rate. Carried through (L3), the upper bound of Theorem
+\ref{thm:minimax} becomes
+\[
+C\,(NM)^{-\frac{2m}{2m+1}}\bigl(\log NM\bigr)^{\frac{2m(d-1)}{2m+1}+1},
+\]
+so that upper and lower bound agree in the exponent of $(\log NM)^{d-1}$ and
+differ by a single factor $\log NM$.
+\end{proposition}
+
+\begin{proof}
+By the Riesz property,
+\[
+\norm{h-h_n}^2_{L_2}\asymp\sum_{|l|_1>n}\norm{v_l}^2_{L_2}
+\le2^{-2mn}\sum_l2^{2m|l|_1}\norm{v_l}^2_{L_2}\asymp2^{-2mn}\norm h^2_{S_2^mW}.
+\]
+The count is $\sum_{r\le n}\#\{|l|_1=r\}2^r\asymp\sum_{r\le n}r^{d-1}2^r\asymp
+2^nn^{d-1}$, so $2^n\asymp S(\log S)^{-(d-1)}$ and
+$2^{-mn}\asymp S^{-m}(\log S)^{m(d-1)}$. Squaring and balancing against
+$S\log(NM)/(NM)$ as in Theorem \ref{thm:minimax} gives the displayed rate.
+\end{proof}
+
+\begin{remark}[\textnormal{[proved]} The system exists, and it closes both levers]
+\label{rem:l2prewavelet}
+This is carried out in the companion note \emph{Lock L2ter}, with degree $p=m$
+rather than $p=m-1$: the strict inequality $s<p+\frac12$ in the norm
+equivalence forces it, and it is what makes the system $C^{m-1}$ rather than
+$C^{m-2}$. Three points.
+\begin{enumerate}
+\item \emph{Riesz, hence no logarithm.} Spline prewavelets are
+semi-orthogonal: distinct levels are $L_2$ orthogonal and each level is a Riesz
+basis of its span. The truncation error is therefore a sum of squares, not a
+sum of absolute values, and Proposition \ref{prop:prewavelet} applies verbatim.
+\item \emph{$C^{m-1}$, hence the design term.} The realization is proved with
+the derivatives of its own target up to order $j\le m-1$, so Corollary
+\ref{cor:newwindow} applies at $j=m-1$ and the window becomes
+$d\le4k+2(m-1)(2k-1)$.
+\item \emph{One primitive.} Both rest on the smoothed truncated power
+$T_{p,\eta}(s)=s^p\cdot\frac12(1+\tanh(s/\eta))$, whose derivatives up to order
+$p$ are bounded uniformly in $\eta$ and which is $C^r$ accurate to
+$O(\eta^{p-r})$. That accuracy, not merely a bound, is what transports the
+cancellation of the divided difference defining a B-spline: the derivatives of
+a B-spline are of size $2^{lr}$ whereas its truncated power summands have
+coefficients of size $2^{lp}$, and only a $C^r$ accurate realization keeps the
+difference. No rescaling and no clipping is needed, because the arguments
+$t_k-x$ already lie in $[-1,1]$; that is the structural difference with the
+Lagrange system.
+\end{enumerate}
+What is left is the locators of the norm equivalence on the interval with
+boundary adapted B-splines, and the arithmetic of the sparsity recount, the
+weight bound and the sup-norm bound on the new system; see that note.
+\end{remark}
+
+\section{What the theorem becomes}
+
+\begin{theorem}[\textnormal{[proved]} Target form, on the spline prewavelet system]
+\label{thm:target}
+Let $d\ge3$, $j\in\{1,\ldots,m-1\}$, $k\ge1$ with $m\ge2k$ and
+$d\le4k+2j(2k-1)$, and let the scheme satisfy
+\[
+\frac{c(1+\tau)}{2k-c}\ \le\ \delta\ \le\ \frac{c\,\theta_j(1+\tau)}{1-c\,\theta_j},
+\qquad\theta_j=\frac{2(j+1)}{d+2j},
+\]
+which is the window of Corollary \ref{cor:newwindow} solved in $\delta$, and is
+nonempty exactly when $2k\theta_j\ge1$. Then
+\[
+\mathfrak R\bigl(\Sigmamix^m\bigr)\ \asymp\
+(NM)^{-\frac{2m}{2m+1}}\bigl(\log NM\bigr)^{\frac{2m(d-1)}{2m+1}},
+\]
+up to a single factor $\log NM$ on the upper side, and the smoothness needed in
+dimension $d$ is $m\gtrsim\sqrt{d/2}$ rather than $m\gtrsim d/2$.
+\end{theorem}
+
+\begin{remark}[\textnormal{[proved]} State of the two levers]
+Both are carried out, and on one object. The smoothed truncated power
+$T_{p,\eta}$ of \emph{Lock L2ter} supplies the $C^j$ realization; the spline
+prewavelet system it builds supplies, by semi-orthogonality, the optimal
+logarithmic exponent, and by its $C^{m-1}$ regularity, the occupation exponent
+$\theta_{m-1}=\frac{2m}{d+2m-2}$. What separates Theorem \ref{thm:target} from
+an exact minimax statement is now a single factor $\log NM$, which comes from
+the entropy term of lock L3 and not from the approximation, and the coupling
+$d\le4k+2(m-1)(2k-1)$, which comes from the design term and is what remains of
+the mismatch between the effective sample size $NM$ of the noise and the
+effective sample size $TN$ of the design.
+\end{remark}
+
+\end{document}
