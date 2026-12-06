@@ -1,8 +1,13 @@
-\documentclass{article}
-\usepackage[%
-journal=MSL,
-lang=british,
-]{ems-journal}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[shortlabels]{enumitem}
+\usepackage{array,booktabs}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -23,54 +28,28 @@ lang=british,
 \DeclareMathOperator{\supp}{supp}
  \DeclareMathOperator{\KL}{KL}
 
+\title{Minimax estimation of the diffusion coefficient of a multidimensional diffusion process via neural networks\thanks{This work was supported by the French National Research Agency (ANR) under the France 2030 program, reference ANR-23-EXMA-0011 (MIRTE project).}}
+
+\author{%
+Mathis Ribordy\thanks{CEREMADE, CNRS, Université Paris Dauphine-PSL, Place du Maréchal de Lattre de Tassigny, 75016 Paris, France. E-mail: \texttt{ribordy@ceremade.dauphine.fr}. ORCID: 0009-0001-6061-0594.}
+\and
+Yating Liu\thanks{CEREMADE, CNRS, Université Paris Dauphine-PSL, Place du Maréchal de Lattre de Tassigny, 75016 Paris, France. E-mail: \texttt{liu@ceremade.dauphine.fr}. ORCID: 0000-0002-5041-3140.}}
+
+\date{5 December 2026}
+
 \begin{document}
 
-\title{Minimax estimation of the diffusion coefficient of a multidimensional diffusion process via neural networks}
-\titlemark{Minimax estimation of the diffusion coefficient via neural networks}
+\maketitle
 
-
-
-\emsauthor{1}{
-	\givenname{Mathis}
-	\surname{Ribordy}
-	\mrid{}
-	\zblid{}
-	\orcid{{0009-0001-6061-0594}}}{M.~Ribordy}
-\emsauthor{2}{
-	\givenname{Yating}
-	\surname{Liu}
-	\mrid{1361225}
-	\zblid{}
-	\orcid{0000-0002-5041-3140}}{Y.~Liu}
-
-\Emsaffil{1}{
-	\department{CEREMADE, CNRS}
-	\organisation{Université Paris Dauphine-PSL}
-	\rorid{052bz7812}
-	\address{Place du Maréchal de Lattre de Tassigny}
-	\zip{75016}
-	\city{Paris}
-	\country{France}
-	\affemail{ribordy@ceremade.dauphine.fr}}
-\Emsaffil{2}{
-	\department{CEREMADE, CNRS}
-	\organisation{Université Paris Dauphine-PSL}
-	\rorid{052bz7812}
-	\address{Place du Maréchal de Lattre de Tassigny}
-	\zip{75016}
-	\city{Paris}
-	\country{France}
-	\affemail{liu@ceremade.dauphine.fr}}
-
-\classification[62G05, 62C20, 62M05, 60J60, 41A46, 68T07]{62M45}
-
-\keywords{diffusion coefficient estimation, dominating mixed smoothness, high-frequency data, minimax rates, neural networks}
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\emph{2020 Mathematics Subject Classification.} Primary 62M45; Secondary 62G05, 62C20, 62M05, 60J60, 41A46, 68T07.}
+\footnotetext{\emph{Keywords.} Diffusion coefficient estimation, dominating mixed smoothness, high-frequency data, minimax rates, neural networks.}
+\endgroup
 
 \begin{abstract}
 This paper addresses the estimation of the diffusion coefficient of a $d$-dimensional diffusion process from $N$ independent paths observed at high frequency over a finite horizon. If $d\ge2$ and the time step lies in an explicit range, then the minimax excess risk on a weak-$\ell_\tau$ ball of radius $R$ in a tensor basis of spline prewavelets, with $\tau=2/(2m+1)$, is of the order of $R^{2/(2m+1)}(\log(NM)/NM)^{2m/(2m+1)}$. A least-squares estimator over sparse neural networks with activation $\tanh$, composed with an operator with positive definite values, attains this rate.
 \end{abstract}
-
-\maketitle
 
 \tableofcontents
 
@@ -113,7 +92,7 @@ A Nadaraya--Watson kernel estimator of a state-dependent diffusion coefficient w
 
 Minimax rates for the diffusion coefficient were obtained in \cite{HoffmannRay2025}, for a reflected diffusion in a bounded domain whose diffusion coefficient is $2fI_d$ and whose drift is $\nabla f$, for a scalar function $f$, observed at high frequency along one path. Over Hölder balls of smoothness $s$, the rate $N^{-2s/(2s+d)}$ in squared $L_2$ norm, for $N$ observations, is proved there to be a minimax lower bound, and it is attained by penalized least-squares estimators and by posterior means. For low-frequency observations of the same model, consistent inference on $f$ is studied in \cite{Nickl2024}.
 
-Estimators based on neural networks have also been considered for inference of stochastic processes. In \cite{RenEtAl2024}, both the drift and a spatially inhomogeneous diffusion tensor are estimated from a single multidimensional ergodic trajectory, and the convergence rate obtained for the diffusion tensor over Hölder classes of smoothness $s$ is $N^{-2s/(2s+d)}$, for $N$ observations, up to logarithmic factors and a term of the order of the time step. Deep neural networks estimate the drift of a multidimensional diffusion observed along one long path in \cite{OgaKoike2024}, and the drift from discretely observed independent copies of a multidimensional stochastic process in \cite{ZhaoLiuHoffmann2026}.
+Estimators based on neural networks have also been considered for the inference of stochastic processes. In \cite{RenEtAl2024}, both the drift and a spatially inhomogeneous diffusion tensor are estimated from a single multidimensional ergodic trajectory, and the convergence rate obtained for the diffusion tensor over Hölder classes of smoothness $s$ is $N^{-2s/(2s+d)}$, for $N$ observations, up to logarithmic factors and a term of the order of the time step. Deep neural networks estimate the drift of a multidimensional diffusion observed along one long path in \cite{OgaKoike2024}, and the drift from discretely observed independent copies of a multidimensional stochastic process in \cite{ZhaoLiuHoffmann2026}.
 
 In regression with independent observations, sparse neural networks with the activation $u\mapsto\max\{0,u\}$ attain the minimax rates up to logarithmic factors under a composition assumption on the regression function \cite{SchmidtHieber2020}. Sparse neural networks with general activation functions, $\tanh$ and the sigmoid included, attain the rate $N^{-2s/(2s+d)}$ over Hölder balls of smoothness $s$, for $N$ observations, up to a power of $\log N$ \cite[Definition~2 and Theorem~2]{OhnandKim}. Neural networks of fixed depth with the sigmoid activation approximate functions of Hölder smoothness in \cite{Langer2021}, and fully connected neural networks with the activation $u\mapsto\max\{0,u\}$ attain rates that avoid the curse of dimensionality under structural assumptions in \cite{KohlerLanger2021}. In \cite[Theorems~7 and~8]{NakadaImaizumi2020}, the rate does not deteriorate with $d$ when the covariates have a support of low Minkowski dimension. On classes of functions whose coefficients in a wavelet basis are sparse, deep neural networks with the activation $u\mapsto\max\{0,u\}$ attain the minimax rate up to logarithmic factors, while linear estimators do not attain it \cite{HayakawaSuzuki2020}. That paper treats Gaussian regression with independent design points, weak $\ell_p$ balls of coefficients in an orthonormal wavelet basis, mostly in dimension one. Linear estimators do not attain the minimax rates over Besov and Triebel classes with $p<2$ \cite{DonohoJohnstone1998}, and deep neural networks outperform them over Besov spaces \cite{Suzuki2019}. To our knowledge, no minimax rate was available for a matrix-valued diffusion coefficient observed along independent paths over a finite horizon.
 
@@ -1053,7 +1032,7 @@ Put
 \begin{equation*}
 \mathsf t:=\log|\mathcal H_\varepsilon|+\log(NM)+\log\bigl(2+\log_2(\mathcal B/\varepsilon)\bigr)\le CS\log(NM).
 \end{equation*}
-Put $k_\varepsilon:=\lfloor\log_2(\mathcal B/\varepsilon)\rfloor+1$, so that $2^{k_\varepsilon}\varepsilon>\mathcal B$. For $g\in\mathcal H_\varepsilon$ and $0\le k\le k_\varepsilon$, consider the event
+Enlarging $\mathcal B$ if necessary, we assume that $\mathcal B\ge1$, so that $\mathcal B\ge\varepsilon$. Put $k_\varepsilon:=\lfloor\log_2(\mathcal B/\varepsilon)\rfloor+1$, so that $k_\varepsilon\ge1$ and $2^{k_\varepsilon}\varepsilon>\mathcal B$. For $g\in\mathcal H_\varepsilon$ and $0\le k\le k_\varepsilon$, consider the event
 \begin{equation*}
 E_{g,k}:=\Bigl\{\langle g,\eta\rangle_{NM}\ge\sqrt{\frac{2v_\eta4^k\varepsilon^2\mathsf t}{NM}}+\frac{2\mathcal B\mathsf t}{c_\eta NM}\Bigr\}\cap\Bigl\{\lVert g\rVert_{L_2(\widehat{\mathbb P})}\le2^k\varepsilon\Bigr\}.
 \end{equation*}
@@ -1103,7 +1082,7 @@ The Gaussian upper bound of Lemma~\ref{lem:aronson} controls the time spent wher
 \end{equation*}
 Put $t_{\mathrm c}:=(C_{\mathrm{oc}}\mathsf v_g/\mathcal Z)^{2/d}$, at which the two terms of the minimum are equal, so that $C_{\mathrm{oc}}\mathsf v_gt_{\mathrm c}^{1-d/2}=t_{\mathrm c}\mathcal Z$. Define
 \begin{equation*}
-\mathsf T:=\sup_{x\in\mathbb R^d}\sum_{\iota=0}^M\min\bigl\{\mathcal Z,C_{\mathrm{oc}}\mathsf v_g(\iota\Delta)^{-d/2}\bigr\},
+\mathsf T:=\sum_{\iota=0}^M\min\bigl\{\mathcal Z,C_{\mathrm{oc}}\mathsf v_g(\iota\Delta)^{-d/2}\bigr\},
 \end{equation*}
 with the convention that the term $\iota=0$ is $\mathcal Z$. The term $\iota=0$ and the first term with $\iota\Delta>t_{\mathrm c}$ are each at most $\mathcal Z$, and at most $t_{\mathrm c}/\Delta$ terms have $1\le\iota\le t_{\mathrm c}/\Delta$. Since $t\mapsto t^{-d/2}$ is decreasing and $M\Delta=T$, the remaining terms are bounded by the integral of $C_{\mathrm{oc}}\mathsf v_g\Delta^{-1}t^{-d/2}$ over $[t_{\mathrm c},T]$, which vanishes if $t_{\mathrm c}\ge T$. This integral is at most $\frac2{d-2}t_{\mathrm c}\mathcal Z/\Delta$ if $d\ge3$, and at most $C_{\mathrm{oc}}\mathsf v_g\Delta^{-1}\log_+(T/t_{\mathrm c})$ if $d=2$. Hence
 \begin{equation*}
@@ -1176,7 +1155,7 @@ Assume \eqref{eq:budget}. There is an event $\Omega_{\mathrm r}$ with $\mathbf P
 \begin{proof}
 For a fixed map, the bound follows from Lemma~\ref{lem:bernstein} applied to the $N$ independent variables $O_i(g)$, together with Lemma~\ref{lem:occupation}, and with Corollary~\ref{cor:occupation} when $d\ge3$. A net of $\mathcal M_{S,L}$ makes it uniform.
 
-\emph{Step 1: a fixed map.} Fix $a\in\mathcal M_{S,L}$ and put $g:=a-a_0$. The variables $O_i(g)$, $1\le i\le N$, are independent, with mean $\mathsf v_g$, and $\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}=\frac1N\sum_iO_i(g)$. By Lemma~\ref{lem:occupation}, Lemma~\ref{lem:bernstein} applies to the sequence $N^{-1}(O_i(g)-\mathsf v_g)$ and to its opposite, and gives, for $\mathsf t>0$ and with probability at least $1-2e^{-\mathsf t}$,
+\emph{Step 1: a fixed map.} Fix $a\in\mathcal M_{S,L}$ and put $g:=a-a_0$. The variables $O_i(g)$, $1\le i\le N$, are independent, with mean $\mathsf v_g$, and $\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}=\frac1N\sum_iO_i(g)$. The statement and the proof of Lemma~\ref{lem:bernstein} hold for every finite martingale difference sequence, and in particular for $N$ independent centred variables, with the filtration that they generate. By Lemma~\ref{lem:occupation}, Lemma~\ref{lem:bernstein} therefore applies to the sequence $N^{-1}(O_i(g)-\mathsf v_g)$, $1\le i\le N$, and to its opposite, and gives, for $\mathsf t>0$ and with probability at least $1-2e^{-\mathsf t}$,
 \begin{equation*}
 \Bigl|\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}-\mathsf v_g\Bigr|\le\sqrt{\frac{16\mathsf v_g\mathsf b_g^\sharp\mathsf t}N}+\frac{4\mathsf b_g^\sharp\mathsf t}N .
 \end{equation*}
@@ -1559,7 +1538,7 @@ since $|X_{\mathfrak t}-y|\le r$ by the continuity of the paths.
 
 \emph{Step 2: occupation time.} By Step~1, the time spent by $X$ in $B(y,2r)$ during $[0,2T]$ is at least $u$ on $\Omega_{\mathrm{loc}}$. Fubini's theorem and the bound $C'_\infty$ on the densities therefore give
 \begin{equation*}
-\frac u2\bar{\mathbf P}(\mathfrak t\le T)\le u\bar{\mathbf P}(\Omega_{\mathrm{loc}})\le\int_0^{2T}\mathbf P'\bigl(X_v\in B(y,2r)\bigr)\dd v\le2TC'_\infty2^d\lvert B(0,1)\rvert r^d .
+\frac u2\bar{\mathbf P}(\mathfrak t\le T)\le u\bar{\mathbf P}(\Omega_{\mathrm{loc}})\le\int_0^{2T}\bar{\mathbf P}\bigl(X_v\in B(y,2r)\bigr)\dd v\le2TC'_\infty2^d\lvert B(0,1)\rvert r^d .
 \end{equation*}
 Dividing by $u/2=\varepsilon_{\mathrm{loc}}r^2/2$ proves the lemma.
 \end{proof}
@@ -1622,7 +1601,7 @@ Fix a set $\mathcal J^1\subset\mathcal J^0_k$ with $s$ elements. For every $J\su
 \lVert a_J-a_{J\cup\{i\}}\rVert^2_{L_2(\mathcal Q_i)}=\mathsf c^2\lVert\psi_{\boldsymbol k,i}\rVert^2_{L_2(Q)}\ge C_\psi^{-1}\mathsf c^2 .
 \end{equation*}
 
-\emph{Step 4: Assouad's argument.} Let $a$ and $a'$ satisfy \eqref{eq:ellipticity}, let $\mathsf f$ and $\mathsf f'$ be densities of the laws of the data under $\mathbf P_a$ and $\mathbf P_{a'}$ with respect to the sum of these laws, and let $\mathsf L,\mathsf L'\ge0$ be measurable functions of the data such that $\mathsf L+\mathsf L'\ge\gamma$ for a number $\mathfrak m\ge0$. Then
+\emph{Step 4: Assouad's argument.} Let $a$ and $a'$ satisfy \eqref{eq:ellipticity}, let $\mathsf f$ and $\mathsf f'$ be densities of the laws of the data under $\mathbf P_a$ and $\mathbf P_{a'}$ with respect to the sum of these laws, and let $\mathsf L,\mathsf L'\ge0$ be measurable functions of the data such that $\mathsf L+\mathsf L'\ge\mathfrak m$ for a number $\mathfrak m\ge0$. Then
 \begin{equation*}
 \mathbb E_a[\mathsf L]+\mathbb E_{a'}[\mathsf L']\ge\mathfrak m\mathbb E_a\Bigl[\min\Bigl\{1,\frac{\mathsf f'}{\mathsf f}\Bigr\}\Bigr]=\mathfrak m\bigl(1-\mathrm{TV}\bigr),
 \end{equation*}
@@ -2824,7 +2803,11 @@ By Step~1, the inner integral of the proposition is at most $4\sum_{\iota=1}^4\i
 
 For $\mathsf I_1$ and $\mathsf I_2$, we apply Lemma~\ref{lem:bridge} with $f:=\lVert g\rVert_F$. The weights given by (a) and (b) are $\mathsf k_1(t):=C(\Delta-t)^{-1}$ for $0<t<\Delta/2$, $\mathsf k_2(t):=C\Delta^{-\alpha_0/2}(\Delta-t)^{\alpha_0/2-1}$ for $\Delta/2\le t<\Delta$, and zero elsewhere. Their integrals, $C\log2$ and $2C\alpha_0^{-1}2^{-\alpha_0/2}$, do not depend on $\Delta$. The contributions of $\mathsf I_1$ and $\mathsf I_2$ are therefore at most $C\lVert g\rVert^2_{L_2(\mathbb R^d)}$.
 
-For $\mathsf I_3$, the Cauchy--Schwarz inequality for the weight $\mathsf k_2$ and Jensen's inequality $(\mathfrak g_{2\mu}(v,\cdot)\ast\lVert g\rVert_F)^2\le\mathfrak g_{2\mu}(v,\cdot)\ast\lVert g\rVert_F^2$ give
+For $\mathsf I_3$, we use the Cauchy--Schwarz inequality for the weight $\mathsf k_2$ and Jensen's inequality
+\begin{equation*}
+\bigl(\mathfrak g_{2\mu}(v,\cdot)\ast\lVert g\rVert_F\bigr)^2\le\mathfrak g_{2\mu}(v,\cdot)\ast\lVert g\rVert_F^2,\qquad 0<v\le T,
+\end{equation*}
+which give
 \begin{equation*}
 \mathsf I_3(y)^2\le Ce^{\frac{|y-x|^2}{32\mu\Delta}}\int_{\Delta/2}^\Delta\mathsf k_2(t)\bigl(\mathfrak g_{2\mu}(\Delta-t,\cdot)\ast\lVert g\rVert_F^2\bigr)(y)\dd t .
 \end{equation*}
@@ -3212,11 +3195,7 @@ The upper inequality of \eqref{eq:excess-vs-target} and Lemma~\ref{lem:design}, 
 
 
 
-\begin{funding}
-This work was supported by the French National Research Agency (ANR) under the France 2030 program, reference ANR-23-EXMA-0011 (MIRTE project).
-\end{funding}
-
-\bibliographystyle{emss}
+\bibliographystyle{amsplain}
 \bibliography{references}
 
 \end{document} 

@@ -1,75 +1,69 @@
 \babel@toc {british}{}\relax 
-\setcounter {tocdepth}{-1}
-\contentsline {section}{Contents}{1}{section*.1}%
-\small 
-\setcounter {tocdepth}{\c@savetocdepth }
-\contentsline {section}{\numberline {1.}Introduction}{2}{section.1}%
-\contentsline {paragraph}{Literature review.}{3}{section*.2}%
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {paragraph}{Literature review.}{4}{section*.2}%
 \contentsline {paragraph}{Main contributions.}{5}{section*.3}%
 \contentsline {paragraph}{Organization of this paper.}{6}{section*.4}%
-\contentsline {section}{\numberline {2.}Mathematical setting}{7}{section.2}%
-\contentsline {subsection}{\numberline {2.1.}Notation}{7}{subsection.2.1}%
+\contentsline {section}{\numberline {2}Mathematical setting}{7}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Notation}{7}{subsection.2.1}%
 \contentsline {paragraph}{Matrices and vectors.}{7}{section*.5}%
 \contentsline {paragraph}{Multi-indices.}{7}{section*.6}%
 \contentsline {paragraph}{Functions.}{7}{section*.7}%
-\contentsline {paragraph}{Probability.}{8}{section*.8}%
+\contentsline {paragraph}{Probability.}{7}{section*.8}%
 \contentsline {paragraph}{Orders of magnitude.}{8}{section*.9}%
-\contentsline {subsection}{\numberline {2.2.}Model}{8}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.2}Model}{8}{subsection.2.2}%
 \contentsline {subsubsection}{\numberline {2.2.1}The stochastic differential equation and the data}{8}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}The operator $\mathcal A$}{10}{subsubsection.2.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.3}The prewavelet system}{12}{subsubsection.2.2.3}%
-\contentsline {subsubsection}{\numberline {2.2.4}The parameter class}{14}{subsubsection.2.2.4}%
-\contentsline {subsubsection}{\numberline {2.2.5}Examples}{15}{subsubsection.2.2.5}%
-\contentsline {subsection}{\numberline {2.3.}Estimator}{16}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {2.3.1}Labels, loss and risks}{17}{subsubsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2.3.2}The estimator}{18}{subsubsection.2.3.2}%
-\contentsline {subsubsection}{\numberline {2.3.3}Oracle, excess risk and minimax risk}{19}{subsubsection.2.3.3}%
-\contentsline {section}{\numberline {3.}Minimax rate}{20}{section.3}%
-\contentsline {subsection}{\numberline {3.1.}The observation scheme}{20}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2.}The main result}{20}{subsection.3.2}%
-\contentsline {paragraph}{What the estimator uses.}{21}{section*.10}%
-\contentsline {subsection}{\numberline {3.3.}The design floor}{24}{subsection.3.3}%
-\contentsline {section}{\numberline {4.}Upper bound}{24}{section.4}%
-\contentsline {subsection}{\numberline {4.1.}Approximation by sparse neural networks}{25}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2.}Bias and noise of the labels}{26}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3.}Oracle inequality in the empirical norm}{27}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4.}From the empirical norm to the excess risk}{30}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5.}The remainder terms}{35}{subsection.4.5}%
-\contentsline {section}{\numberline {5.}Lower bound}{36}{section.5}%
-\contentsline {subsection}{\numberline {5.1.}The hypotheses}{37}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2.}The divergence between two coefficients}{38}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3.}The lower bound}{39}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4.}The design floor}{42}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5.}Proofs of Theorem~\ref {thm:minimax} and of its corollaries}{46}{subsection.5.5}%
-\contentsline {section}{\numberline {6.}Discussion}{49}{section.6}%
-\contentsline {paragraph}{The exponent and the logarithm.}{49}{section*.11}%
-\contentsline {paragraph}{Linear estimators.}{50}{section*.12}%
-\contentsline {paragraph}{The observation scheme.}{50}{section*.13}%
-\contentsline {paragraph}{Extensions and open questions.}{50}{section*.14}%
-\contentsline {section}{\numberline {A.}Notation}{51}{appendix.A}%
-\contentsline {section}{\numberline {B.}Analytic tools}{52}{appendix.B}%
-\contentsline {subsection}{\numberline {B.1.}Proof of Lemma~\ref {lem:aronson}}{52}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2.}Proofs of the lemmas of Section~\ref {sec:setting}}{53}{subsection.B.2}%
-\contentsline {subsection}{\numberline {B.3.}Proofs of Lemmas~\ref {lem:structure} and~\ref {lem:prewavelets}}{56}{subsection.B.3}%
-\contentsline {subsection}{\numberline {B.4.}Examples of coefficients in the class}{58}{subsection.B.4}%
-\contentsline {subsection}{\numberline {B.5.}Two readings of condition (c)}{62}{subsection.B.5}%
-\contentsline {subsection}{\numberline {B.6.}Condition (b) does not imply condition (c)}{63}{subsection.B.6}%
-\contentsline {section}{\numberline {C.}Constructions of neural networks}{64}{appendix.C}%
-\contentsline {subsection}{\numberline {C.1.}Truncated powers}{64}{subsection.C.1}%
-\contentsline {subsection}{\numberline {C.2.}Proof of Theorem~\ref {thm:realization}}{67}{subsection.C.2}%
-\contentsline {subsection}{\numberline {C.3.}Proof of Lemma~\ref {lem:chart-network}}{69}{subsection.C.3}%
-\contentsline {subsection}{\numberline {C.4.}Proof of Theorem~\ref {thm:approximation}}{71}{subsection.C.4}%
-\contentsline {subsection}{\numberline {C.5.}Proof of Lemma~\ref {lem:covering}}{74}{subsection.C.5}%
-\contentsline {section}{\numberline {D.}Gaussian estimates}{75}{appendix.D}%
-\contentsline {subsection}{\numberline {D.1.}Gaussian bounds}{75}{subsection.D.1}%
-\contentsline {subsection}{\numberline {D.2.}Duhamel's formula and integrals along bridges}{80}{subsection.D.2}%
-\contentsline {subsection}{\numberline {D.3.}Proof of Proposition~\ref {prop:chi-square}}{82}{subsection.D.3}%
-\contentsline {section}{\numberline {E.}Auxiliary proofs for Sections~\ref {sec:upper} and~\ref {sec:lower}}{84}{appendix.E}%
-\contentsline {section}{\numberline {F.}Complements}{90}{appendix.F}%
-\contentsline {subsection}{\numberline {F.1.}Dimension one}{90}{subsection.F.1}%
-\contentsline {subsection}{\numberline {F.2.}The logarithm and the approximation by neural networks}{91}{subsection.F.2}%
-\contentsline {subsection}{\numberline {F.3.}Linear estimators in the sequence model}{92}{subsection.F.3}%
-\contentsline {subsection}{\numberline {F.4.}Sharpness of Lemma~\ref {lem:no-spike}}{94}{subsection.F.4}%
-\contentsline {subsection}{\numberline {F.5.}An upper bound beyond the window}{95}{subsection.F.5}%
-\contentsline {section}{References}{97}{section*.15}%
-\normalsize 
+\contentsline {subsubsection}{\numberline {2.2.2}The operator $\mathcal A$}{9}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}The prewavelet system}{11}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}The parameter class}{12}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}Examples}{14}{subsubsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.3}Estimator}{15}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Labels, loss and risks}{15}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}The estimator}{16}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}Oracle, excess risk and minimax risk}{17}{subsubsection.2.3.3}%
+\contentsline {section}{\numberline {3}Minimax rate}{17}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The observation scheme}{18}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}The main result}{18}{subsection.3.2}%
+\contentsline {paragraph}{What the estimator uses.}{19}{section*.10}%
+\contentsline {subsection}{\numberline {3.3}The design floor}{21}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Upper bound}{21}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Approximation by sparse neural networks}{22}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Bias and noise of the labels}{23}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Oracle inequality in the empirical norm}{24}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}From the empirical norm to the excess risk}{26}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}The remainder terms}{30}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Lower bound}{31}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The hypotheses}{32}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The divergence between two coefficients}{32}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}The lower bound}{34}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}The design floor}{35}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Proofs of Theorem~\ref {thm:minimax} and of its corollaries}{39}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Discussion}{41}{section.6}%
+\contentsline {paragraph}{The exponent and the logarithm.}{41}{section*.11}%
+\contentsline {paragraph}{Linear estimators.}{42}{section*.12}%
+\contentsline {paragraph}{The observation scheme.}{42}{section*.13}%
+\contentsline {paragraph}{Extensions and open questions.}{42}{section*.14}%
+\contentsline {section}{\numberline {A}Notation}{44}{appendix.A}%
+\contentsline {section}{\numberline {B}Analytic tools}{44}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Proof of Lemma~\ref {lem:aronson}}{44}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Proofs of the lemmas of Section~\ref {sec:setting}}{45}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Proofs of Lemmas~\ref {lem:structure} and~\ref {lem:prewavelets}}{48}{subsection.B.3}%
+\contentsline {subsection}{\numberline {B.4}Examples of coefficients in the class}{49}{subsection.B.4}%
+\contentsline {subsection}{\numberline {B.5}Two readings of condition (c)}{53}{subsection.B.5}%
+\contentsline {subsection}{\numberline {B.6}Condition (b) does not imply condition (c)}{53}{subsection.B.6}%
+\contentsline {section}{\numberline {C}Constructions of neural networks}{54}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Truncated powers}{54}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Proof of Theorem~\ref {thm:realization}}{57}{subsection.C.2}%
+\contentsline {subsection}{\numberline {C.3}Proof of Lemma~\ref {lem:chart-network}}{58}{subsection.C.3}%
+\contentsline {subsection}{\numberline {C.4}Proof of Theorem~\ref {thm:approximation}}{60}{subsection.C.4}%
+\contentsline {subsection}{\numberline {C.5}Proof of Lemma~\ref {lem:covering}}{62}{subsection.C.5}%
+\contentsline {section}{\numberline {D}Gaussian estimates}{63}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}Gaussian bounds}{63}{subsection.D.1}%
+\contentsline {subsection}{\numberline {D.2}Duhamel's formula and integrals along bridges}{67}{subsection.D.2}%
+\contentsline {subsection}{\numberline {D.3}Proof of Proposition~\ref {prop:chi-square}}{69}{subsection.D.3}%
+\contentsline {section}{\numberline {E}Auxiliary proofs for Sections~\ref {sec:upper} and~\ref {sec:lower}}{71}{appendix.E}%
+\contentsline {section}{\numberline {F}Complements}{75}{appendix.F}%
+\contentsline {subsection}{\numberline {F.1}Dimension one}{75}{subsection.F.1}%
+\contentsline {subsection}{\numberline {F.2}The logarithm and the approximation by neural networks}{76}{subsection.F.2}%
+\contentsline {subsection}{\numberline {F.3}Linear estimators in the sequence model}{76}{subsection.F.3}%
+\contentsline {subsection}{\numberline {F.4}Sharpness of Lemma~\ref {lem:no-spike}}{78}{subsection.F.4}%
+\contentsline {subsection}{\numberline {F.5}An upper bound beyond the window}{79}{subsection.F.5}%

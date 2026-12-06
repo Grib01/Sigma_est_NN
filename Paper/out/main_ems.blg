@@ -1,0 +1,50 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main_ems.aux
+The style file: emss.bst
+Database file #1: references_ems.bib
+Warning--empty pages in PouliquenMassiasVayer2025
+Warning--empty pages in SongEtAl2021
+Warning--empty pages in Suzuki2019
+You've used 68 entries,
+            2830 wiz_defined-function locations,
+            1075 strings with 15398 characters,
+and the built_in function-call counts, 28677 in all, are:
+= -- 2108
+> -- 829
+< -- 46
++ -- 334
+- -- 260
+* -- 2130
+:= -- 3534
+add.period$ -- 68
+call.type$ -- 68
+change.case$ -- 353
+chr.to.int$ -- 0
+cite$ -- 71
+duplicate$ -- 2667
+empty$ -- 2561
+format.name$ -- 300
+if$ -- 5857
+int.to.chr$ -- 0
+int.to.str$ -- 68
+missing$ -- 739
+newline$ -- 210
+num.names$ -- 139
+pop$ -- 1032
+preamble$ -- 1
+purify$ -- 264
+quote$ -- 0
+skip$ -- 590
+stack$ -- 0
+substring$ -- 1660
+swap$ -- 1605
+text.length$ -- 46
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 256
+warning$ -- 3
+while$ -- 243
+width$ -- 70
+write$ -- 565
+(There were 3 warnings)

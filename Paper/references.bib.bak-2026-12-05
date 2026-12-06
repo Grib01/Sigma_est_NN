@@ -1,0 +1,714 @@
+@article{AitSahaliaFanXiu2010,
+  author   = {A{\"i}t-Sahalia, Yacine and Fan, Jianqing and Xiu, Dacheng},
+  title    = {High-Frequency Covariance Estimates with Noisy and Asynchronous Financial Data},
+  journal  = {J. Amer. Statist. Assoc.},
+  volume   = {105},
+  number   = {492},
+  pages    = {1504--1517},
+  year     = {2010},
+  doi      = {10.1198/jasa.2010.tm10163}
+}
+
+@book{AliprantisBorder2006,
+  author   = {Aliprantis, Charalambos D. and Border, Kim C.},
+  title    = {Infinite Dimensional Analysis: A Hitchhiker's Guide},
+  edition  = {3rd},
+  publisher= {Springer},
+  address  = {Berlin},
+  year     = {2006},
+  doi      = {10.1007/3-540-29587-9}
+}
+
+@article{AndersenEtAl2003,
+  author   = {Andersen, Torben G. and Bollerslev, Tim and Diebold, Francis X. and Labys, Paul},
+  title    = {Modeling and Forecasting Realized Volatility},
+  journal  = {Econometrica},
+  volume   = {71},
+  number   = {2},
+  pages    = {579--625},
+  year     = {2003},
+  doi      = {10.1111/1468-0262.00418}
+}
+
+@article{Aronson1968,
+  author   = {Aronson, D. G.},
+  title    = {Non-negative Solutions of Linear Parabolic Equations},
+  journal  = {Ann. Scuola Norm. Sup. Pisa Cl. Sci. (3)},
+  volume   = {22},
+  number   = {4},
+  pages    = {607--694},
+  year     = {1968}
+}
+
+@article{BandiMoloche2018,
+  author   = {Bandi, Federico M. and Moloche, Guillermo},
+  title    = {On the Functional Estimation of Multivariate Diffusion Processes},
+  journal  = {Econometric Theory},
+  volume   = {34},
+  number   = {4},
+  pages    = {896--946},
+  year     = {2018},
+  doi      = {10.1017/S0266466617000305}
+}
+
+@article{BarndorffNielsenShephard2004,
+  author   = {Barndorff-Nielsen, Ole E. and Shephard, Neil},
+  title    = {Econometric Analysis of Realized Covariation: High Frequency Based Covariance, Regression, and Correlation in Financial Economics},
+  journal  = {Econometrica},
+  volume   = {72},
+  number   = {3},
+  pages    = {885--925},
+  year     = {2004},
+  doi      = {10.1111/j.1468-0262.2004.00515.x}
+}
+
+@article{BirgeMassart2001,
+  author   = {Birg{\'e}, Lucien and Massart, Pascal},
+  title    = {Gaussian Model Selection},
+  journal  = {J. Eur. Math. Soc. (JEMS)},
+  volume   = {3},
+  number   = {3},
+  pages    = {203--268},
+  year     = {2001},
+  doi      = {10.1007/s100970100031}
+}
+
+@article{BolcskeiGrohsKutyniokPetersen2019,
+  author   = {B{\"o}lcskei, Helmut and Grohs, Philipp and Kutyniok, Gitta and Petersen, Philipp},
+  title    = {Optimal Approximation with Sparsely Connected Deep Neural Networks},
+  journal  = {SIAM J. Math. Data Sci.},
+  volume   = {1},
+  number   = {1},
+  pages    = {8--45},
+  year     = {2019},
+  doi      = {10.1137/18M118709X}
+}
+
+@article{Chandrasekhar1943,
+  author   = {Chandrasekhar, S.},
+  title    = {Stochastic Problems in Physics and Astronomy},
+  journal  = {Rev. Mod. Phys.},
+  volume   = {15},
+  number   = {1},
+  pages    = {1--89},
+  year     = {1943},
+  doi      = {10.1103/RevModPhys.15.1}
+}
+
+@article{ChristensenKinnebrockPodolskij2010,
+  author   = {Christensen, Kim and Kinnebrock, Silja and Podolskij, Mark},
+  title    = {Pre-averaging Estimators of the Ex-post Covariance Matrix in Noisy Diffusion Models with Non-synchronous Data},
+  journal  = {J. Econometrics},
+  volume   = {159},
+  number   = {1},
+  pages    = {116--133},
+  year     = {2010},
+  doi      = {10.1016/j.jeconom.2010.05.001}
+}
+
+@incollection{ChuiQuak1992,
+  author   = {Chui, Charles K. and Quak, Ewald},
+  title    = {Wavelets on a Bounded Interval},
+  editor   = {Braess, Dietrich and Schumaker, Larry L.},
+  booktitle= {Numerical Methods in Approximation Theory, {V}ol. 9},
+  series   = {Internat. Ser. Numer. Math.},
+  volume   = {105},
+  pages    = {53--75},
+  publisher= {Birkh{\"a}user},
+  address  = {Basel},
+  year     = {1992},
+  doi      = {10.1007/978-3-0348-8619-2_4}
+}
+
+@article{ChuiWang1992,
+  author   = {Chui, Charles K. and Wang, Jian-Zhong},
+  title    = {On Compactly Supported Spline Wavelets and a Duality Principle},
+  journal  = {Trans. Amer. Math. Soc.},
+  volume   = {330},
+  number   = {2},
+  pages    = {903--915},
+  year     = {1992},
+  doi      = {10.1090/S0002-9947-1992-1076613-3}
+}
+
+@article{ComteGenonCatalot2020,
+  author   = {Comte, Fabienne and Genon-Catalot, Valentine},
+  title    = {Nonparametric Drift Estimation for i.i.d. Paths of Stochastic Differential Equations},
+  journal  = {Ann. Statist.},
+  volume   = {48},
+  number   = {6},
+  pages    = {3336--3365},
+  year     = {2020},
+  doi      = {10.1214/19-AOS1933}
+}
+
+@article{ComteGenonCatalotRozenholc2007,
+  author   = {Comte, Fabienne and Genon-Catalot, Valentine and Rozenholc, Yves},
+  title    = {Penalized Nonparametric Mean Square Estimation of the Coefficients of Diffusion Processes},
+  journal  = {Bernoulli},
+  volume   = {13},
+  number   = {2},
+  pages    = {514--543},
+  year     = {2007},
+  doi      = {10.3150/07-BEJ5173}
+}
+
+@article{CoxIngersollRoss1985,
+  author   = {Cox, John C. and Ingersoll, Jr., Jonathan E. and Ross, Stephen A.},
+  title    = {A Theory of the Term Structure of Interest Rates},
+  journal  = {Econometrica},
+  volume   = {53},
+  number   = {2},
+  pages    = {385--407},
+  year     = {1985},
+  doi      = {10.2307/1911242}
+}
+
+@article{DemkoMossSmith1984,
+  author   = {Demko, Stephen and Moss, William F. and Smith, Philip W.},
+  title    = {Decay Rates for Inverses of Band Matrices},
+  journal  = {Math. Comp.},
+  volume   = {43},
+  number   = {168},
+  pages    = {491--499},
+  year     = {1984},
+  doi      = {10.1090/S0025-5718-1984-0758197-9}
+}
+
+@article{denis2024,
+  author   = {Denis, Christophe and Dion-Blanc, Charlotte and Ella-Mintsa, Eddy and Tran, Viet Chi},
+  title    = {Nonparametric Plug-in Classifier for Multiclass Classification of {S.D.E.} Paths},
+  journal  = {Scand. J. Stat.},
+  volume   = {51},
+  number   = {3},
+  pages    = {1103--1160},
+  year     = {2024},
+  doi      = {10.1111/sjos.12702}
+}
+
+@article{Deryck2021,
+  author   = {De Ryck, Tim and Lanthaler, Samuel and Mishra, Siddhartha},
+  title    = {On the Approximation of Functions by tanh Neural Networks},
+  journal  = {Neural Netw.},
+  volume   = {143},
+  pages    = {732--750},
+  year     = {2021},
+  doi      = {10.1016/j.neunet.2021.08.015}
+}
+
+@article{DeVore1998,
+  author   = {DeVore, Ronald A.},
+  title    = {Nonlinear Approximation},
+  journal  = {Acta Numer.},
+  volume   = {7},
+  pages    = {51--150},
+  year     = {1998},
+  doi      = {10.1017/S0962492900002816}
+}
+
+@article{Dohnal1987,
+  author   = {Dohnal, Gejza},
+  title    = {On Estimating the Diffusion Coefficient},
+  journal  = {J. Appl. Probab.},
+  volume   = {24},
+  number   = {1},
+  pages    = {105--114},
+  year     = {1987},
+  doi      = {10.2307/3214063}
+}
+
+@article{DonohoJohnstone1994,
+  author   = {Donoho, David L. and Johnstone, Iain M.},
+  title    = {Minimax Risk over {$\ell_p$}-Balls for {$\ell_q$}-Error},
+  journal  = {Probab. Theory Related Fields},
+  volume   = {99},
+  number   = {2},
+  pages    = {277--303},
+  year     = {1994},
+  doi      = {10.1007/BF01199026}
+}
+
+@article{DonohoJohnstone1998,
+  author   = {Donoho, David L. and Johnstone, Iain M.},
+  title    = {Minimax Estimation via Wavelet Shrinkage},
+  journal  = {Ann. Statist.},
+  volume   = {26},
+  number   = {3},
+  pages    = {879--921},
+  year     = {1998},
+  doi      = {10.1214/aos/1024691081}
+}
+
+@article{EllaMintsa2024,
+  author   = {Ella-Mintsa, Eddy},
+  title    = {Nonparametric Estimation of the Diffusion Coefficient from i.i.d. {S.D.E.} Paths},
+  journal  = {Stat. Inference Stoch. Process.},
+  volume   = {27},
+  number   = {3},
+  pages    = {585--640},
+  year     = {2024},
+  doi      = {10.1007/s11203-024-09310-9}
+}
+
+@article{EllaMintsa2025Minimax,
+  author   = {Ella-Mintsa, Eddy-Michel},
+  title    = {Minimax Rates of Convergence for the Nonparametric Estimation of the Diffusion Coefficient from Time-Homogeneous {SDE} Paths},
+  journal  = {Stat. Inference Stoch. Process.},
+  volume   = {28},
+  number   = {3},
+  eid      = {Paper No. 17},
+  year     = {2025},
+  doi      = {10.1007/s11203-025-09335-8}
+}
+
+@article{Fisher1937,
+  author   = {Fisher, R. A.},
+  title    = {The Wave of Advance of Advantageous Genes},
+  journal  = {Ann. Eugenics},
+  volume   = {7},
+  number   = {4},
+  pages    = {355--369},
+  year     = {1937},
+  doi      = {10.1111/j.1469-1809.1937.tb02153.x}
+}
+
+@article{FlorensZmirou1993,
+  author   = {Florens-Zmirou, Dani{\`e}le},
+  title    = {On Estimating the Diffusion Coefficient from Discrete Observations},
+  journal  = {J. Appl. Probab.},
+  volume   = {30},
+  number   = {4},
+  pages    = {790--804},
+  year     = {1993},
+  doi      = {10.2307/3214513}
+}
+
+@article{Freedman1975,
+  author   = {Freedman, David A.},
+  title    = {On Tail Probabilities for Martingales},
+  journal  = {Ann. Probab.},
+  volume   = {3},
+  number   = {1},
+  pages    = {100--118},
+  year     = {1975},
+  doi      = {10.1214/aop/1176996452}
+}
+
+@article{GenonCatalot1990,
+  author   = {Genon-Catalot, Valentine},
+  title    = {Maximum Contrast Estimation for Diffusion Processes from Discrete Observations},
+  journal  = {Statistics},
+  volume   = {21},
+  number   = {1},
+  pages    = {99--116},
+  year     = {1990},
+  doi      = {10.1080/02331889008802231}
+}
+
+@article{GenonCatalotJacod1993,
+  author   = {Genon-Catalot, Valentine and Jacod, Jean},
+  title    = {On the Estimation of the Diffusion Coefficient for Multi-Dimensional Diffusion Processes},
+  journal  = {Ann. Inst. H. Poincar{\'e} Probab. Statist.},
+  volume   = {29},
+  number   = {1},
+  pages    = {119--151},
+  year     = {1993}
+}
+
+@article{HayakawaSuzuki2020,
+  author   = {Hayakawa, Satoshi and Suzuki, Taiji},
+  title    = {On the Minimax Optimality and Superiority of Deep Neural Network Learning over Sparse Parameter Spaces},
+  journal  = {Neural Netw.},
+  volume   = {123},
+  pages    = {343--361},
+  year     = {2020},
+  doi      = {10.1016/j.neunet.2019.12.014}
+}
+
+@article{HayashiYoshida2005,
+  author   = {Hayashi, Takaki and Yoshida, Nakahiro},
+  title    = {On Covariance Estimation of Non-Synchronously Observed Diffusion Processes},
+  journal  = {Bernoulli},
+  volume   = {11},
+  number   = {2},
+  pages    = {359--379},
+  year     = {2005},
+  doi      = {10.3150/bj/1116340299}
+}
+
+@inproceedings{HoEtAl2020,
+  author   = {Ho, Jonathan and Jain, Ajay and Abbeel, Pieter},
+  title    = {Denoising Diffusion Probabilistic Models},
+  booktitle= {Advances in {N}eural {I}nformation {P}rocessing {S}ystems 33},
+  pages    = {6840--6851},
+  year     = {2020}
+}
+
+@article{Hoffmann1999Lp,
+  author   = {Hoffmann, Marc},
+  title    = {{$L_p$} Estimation of the Diffusion Coefficient},
+  journal  = {Bernoulli},
+  volume   = {5},
+  number   = {3},
+  pages    = {447--481},
+  year     = {1999},
+  doi      = {10.2307/3318712}
+}
+
+@article{HoffmannRay2025,
+  author   = {Hoffmann, Marc and Ray, Kolyan},
+  title    = {Nonparametric {B}ayesian Estimation in a Multidimensional Diffusion Model with High Frequency Data},
+  journal  = {Probab. Theory Related Fields},
+  volume   = {191},
+  number   = {1--2},
+  pages    = {103--180},
+  year     = {2025},
+  doi      = {10.1007/s00440-024-01317-w}
+}
+
+@article{Hormander1967,
+  author   = {H{\"o}rmander, Lars},
+  title    = {Hypoelliptic Second Order Differential Equations},
+  journal  = {Acta Math.},
+  volume   = {119},
+  pages    = {147--171},
+  year     = {1967},
+  doi      = {10.1007/BF02392081}
+}
+
+@incollection{Jia2006,
+  author   = {Jia, Rong-Qing},
+  title    = {Stable Bases of Spline Wavelets on the Interval},
+  editor   = {Chen, Guanrong and Lai, Ming-Jun},
+  booktitle= {Wavelets and Splines: {A}thens 2005},
+  series   = {Mod. Methods Math.},
+  pages    = {244--259},
+  publisher= {Nashboro Press},
+  address  = {Brentwood, TN},
+  year     = {2006}
+}
+
+@misc{Johnstone2019,
+  author   = {Johnstone, Iain M.},
+  title    = {Gaussian Estimation: Sequence and Wavelet Models},
+  howpublished= {Book manuscript, version of 16 September},
+  year     = {2019}
+}
+
+@article{KalmanBucy1961,
+  author   = {Kalman, R. E. and Bucy, R. S.},
+  title    = {New Results in Linear Filtering and Prediction Theory},
+  journal  = {Trans. ASME Ser. D. J. Basic Engrg.},
+  volume   = {83},
+  number   = {1},
+  pages    = {95--108},
+  year     = {1961},
+  doi      = {10.1115/1.3658902}
+}
+
+@book{karatzas1991brownian,
+  author   = {Karatzas, Ioannis and Shreve, Steven E.},
+  title    = {Brownian Motion and Stochastic Calculus},
+  edition  = {2nd},
+  series   = {Grad. Texts in Math.},
+  volume   = {113},
+  publisher= {Springer},
+  address  = {New York},
+  year     = {1991},
+  doi      = {10.1007/978-1-4612-0949-2}
+}
+
+@article{KohlerLanger2021,
+  author   = {Kohler, Michael and Langer, Sophie},
+  title    = {On the Rate of Convergence of Fully Connected Deep Neural Network Regression Estimates},
+  journal  = {Ann. Statist.},
+  volume   = {49},
+  number   = {4},
+  pages    = {2231--2249},
+  year     = {2021},
+  doi      = {10.1214/20-AOS2034}
+}
+
+@article{Kramers1940,
+  author   = {Kramers, H. A.},
+  title    = {Brownian Motion in a Field of Force and the Diffusion Model of Chemical Reactions},
+  journal  = {Physica},
+  volume   = {7},
+  pages    = {284--304},
+  year     = {1940},
+  doi      = {10.1016/S0031-8914(40)90098-2}
+}
+
+@book{Kushner1967,
+  author   = {Kushner, Harold J.},
+  title    = {Stochastic Stability and Control},
+  series   = {Math. Sci. Eng.},
+  volume   = {33},
+  publisher= {Academic Press},
+  address  = {New York},
+  year     = {1967}
+}
+
+@article{Langer2021,
+  author   = {Langer, Sophie},
+  title    = {Approximating Smooth Functions by Deep Neural Networks with Sigmoid Activation Function},
+  journal  = {J. Multivariate Anal.},
+  volume   = {182},
+  eid      = {Paper No. 104696},
+  year     = {2021},
+  doi      = {10.1016/j.jmva.2020.104696}
+}
+
+@book{Lieberman1996,
+  author   = {Lieberman, Gary M.},
+  title    = {Second Order Parabolic Differential Equations},
+  publisher= {World Scientific},
+  address  = {River Edge, NJ},
+  year     = {1996},
+  doi      = {10.1142/3302}
+}
+
+@article{Merton1973,
+  author   = {Merton, Robert C.},
+  title    = {Theory of Rational Option Pricing},
+  journal  = {Bell J. Econom. and Management Sci.},
+  volume   = {4},
+  number   = {1},
+  pages    = {141--183},
+  year     = {1973},
+  doi      = {10.2307/3003143}
+}
+
+@article{MontanelliDu2019,
+  author   = {Montanelli, Hadrien and Du, Qiang},
+  title    = {New Error Bounds for Deep {ReLU} Networks Using Sparse Grids},
+  journal  = {SIAM J. Math. Data Sci.},
+  volume   = {1},
+  number   = {1},
+  pages    = {78--92},
+  year     = {2019},
+  doi      = {10.1137/18M1189336}
+}
+
+@article{NakadaImaizumi2020,
+  author   = {Nakada, Ryumei and Imaizumi, Masaaki},
+  title    = {Adaptive Approximation and Generalization of Deep Neural Network with Intrinsic Dimensionality},
+  journal  = {J. Mach. Learn. Res.},
+  volume   = {21},
+  eid      = {Paper No. 174},
+  year     = {2020}
+}
+
+@article{Neumann2000,
+  author   = {Neumann, Michael H.},
+  title    = {Multivariate Wavelet Thresholding in Anisotropic Function Spaces},
+  journal  = {Statist. Sinica},
+  volume   = {10},
+  number   = {2},
+  pages    = {399--431},
+  year     = {2000}
+}
+
+@article{Nickl2024,
+  author   = {Nickl, Richard},
+  title    = {Consistent Inference for Diffusions from Low Frequency Measurements},
+  journal  = {Ann. Statist.},
+  volume   = {52},
+  number   = {2},
+  pages    = {519--549},
+  year     = {2024},
+  doi      = {10.1214/24-AOS2357}
+}
+
+@article{OgaKoike2024,
+  author   = {Oga, Akihiro and Koike, Yuta},
+  title    = {Drift Estimation for a Multi-Dimensional Diffusion Process Using Deep Neural Networks},
+  journal  = {Stochastic Process. Appl.},
+  volume   = {170},
+  eid      = {Paper No. 104240},
+  year     = {2024},
+  doi      = {10.1016/j.spa.2023.104240}
+}
+
+@article{OhnandKim,
+  author   = {Ohn, Ilsang and Kim, Yongdai},
+  title    = {Smooth Function Approximation by Deep Neural Networks with General Activation Functions},
+  journal  = {Entropy},
+  volume   = {21},
+  number   = {7},
+  eid      = {Paper No. 627},
+  year     = {2019},
+  doi      = {10.3390/e21070627}
+}
+
+@article{PinheiroBates1996,
+  author   = {Pinheiro, Jos{\'e} C. and Bates, Douglas M.},
+  title    = {Unconstrained Parametrizations for Variance-Covariance Matrices},
+  journal  = {Stat. Comput.},
+  volume   = {6},
+  number   = {3},
+  pages    = {289--296},
+  year     = {1996},
+  doi      = {10.1007/BF00140873}
+}
+
+@inproceedings{PouliquenMassiasVayer2025,
+  author   = {Pouliquen, Can and Massias, Mathurin and Vayer, Titouan},
+  title    = {Schur's Positive-Definite Network: Deep Learning in the {SPD} Cone with Structure},
+  booktitle= {{International Conference on Learning Representations (ICLR 2025)}},
+  year     = {2025}
+}
+
+@article{RenEtAl2024,
+  author   = {Ren, Yinuo and Lu, Yiping and Ying, Lexing and Rotskoff, Grant M.},
+  title    = {Statistical Spatially Inhomogeneous Diffusion Inference},
+  journal  = {Proc. AAAI Conf. Artif. Intell.},
+  volume   = {38},
+  number   = {13},
+  pages    = {14820--14828},
+  year     = {2024},
+  doi      = {10.1609/aaai.v38i13.29401}
+}
+
+@book{revuz1999continuous,
+  author   = {Revuz, Daniel and Yor, Marc},
+  title    = {Continuous Martingales and {B}rownian Motion},
+  edition  = {3rd},
+  series   = {Grund\-lehren Math. Wiss.},
+  volume   = {293},
+  publisher= {Springer},
+  address  = {Berlin},
+  year     = {1999},
+  doi      = {10.1007/978-3-662-06400-9}
+}
+
+@article{SchmidtHieber2020,
+  author   = {Schmidt-Hieber, Johannes},
+  title    = {Nonparametric Regression Using Deep Neural Networks with {ReLU} Activation Function},
+  journal  = {Ann. Statist.},
+  volume   = {48},
+  number   = {4},
+  pages    = {1875--1897},
+  year     = {2020},
+  doi      = {10.1214/19-AOS1875}
+}
+
+@inproceedings{SongEtAl2021,
+  author   = {Song, Yang and Sohl-Dickstein, Jascha and Kingma, Diederik P. and Kumar, Abhishek and Ermon, Stefano and Poole, Ben},
+  title    = {Score-Based Generative Modeling through Stochastic Differential Equations},
+  booktitle= {{International Conference on Learning Representations (ICLR 2021)}},
+  year     = {2021}
+}
+
+@article{Stone1982,
+  author   = {Stone, Charles J.},
+  title    = {Optimal Global Rates of Convergence for Nonparametric Regression},
+  journal  = {Ann. Statist.},
+  volume   = {10},
+  number   = {4},
+  pages    = {1040--1053},
+  year     = {1982},
+  doi      = {10.1214/aos/1176345969}
+}
+
+@book{StroockVaradhan1979,
+  author   = {Stroock, Daniel W. and Varadhan, S. R. Srinivasa},
+  title    = {Multidimensional Diffusion Processes},
+  series   = {Grund\-lehren Math. Wiss.},
+  volume   = {233},
+  publisher= {Springer},
+  address  = {Berlin},
+  year     = {1979}
+}
+
+@inproceedings{Suzuki2019,
+  author   = {Suzuki, Taiji},
+  title    = {Adaptivity of Deep {ReLU} Network for Learning in {B}esov and Mixed Smooth {B}esov Spaces: Optimal Rate and Curse of Dimensionality},
+  booktitle= {{International Conference on Learning Representations (ICLR 2019)}},
+  year     = {2019}
+}
+
+@book{Tsybakov2009,
+  author   = {Tsybakov, Alexandre B.},
+  title    = {Introduction to Nonparametric Estimation},
+  series   = {Springer Ser. Statist.},
+  publisher= {Springer},
+  address  = {New York},
+  year     = {2009},
+  doi      = {10.1007/b13794}
+}
+
+@article{Turing1952,
+  author   = {Turing, A. M.},
+  title    = {The Chemical Basis of Morphogenesis},
+  journal  = {Philos. Trans. Roy. Soc. London Ser. B},
+  volume   = {237},
+  number   = {641},
+  pages    = {37--72},
+  year     = {1952},
+  doi      = {10.1098/rstb.1952.0012}
+}
+
+@article{Vasicek1977,
+  author   = {Vasicek, Oldrich},
+  title    = {An Equilibrium Characterization of the Term Structure},
+  journal  = {J. Financ. Econ.},
+  volume   = {5},
+  number   = {2},
+  pages    = {177--188},
+  year     = {1977},
+  doi      = {10.1016/0304-405X(77)90016-2}
+}
+
+@article{Vybiral2006,
+  author   = {Vyb{\'\i}ral, Jan},
+  title    = {Function Spaces with Dominating Mixed Smoothness},
+  journal  = {Dissertationes Math.},
+  volume   = {436},
+  pages    = {1--73},
+  year     = {2006},
+  doi      = {10.4064/dm436-0-1}
+}
+
+@article{Yarotsky2017,
+  author   = {Yarotsky, Dmitry},
+  title    = {Error Bounds for Approximations with Deep {ReLU} Networks},
+  journal  = {Neural Netw.},
+  volume   = {94},
+  pages    = {103--114},
+  year     = {2017},
+  doi      = {10.1016/j.neunet.2017.07.002}
+}
+
+@book{zhang2005schur,
+  editor   = {Zhang, Fuzhen},
+  title    = {The {S}chur Complement and Its Applications},
+  series   = {Numer. Methods Algorithms},
+  volume   = {4},
+  publisher= {Springer},
+  address  = {New York},
+  year     = {2005},
+  doi      = {10.1007/b105056}
+}
+
+@article{ZhangMyklandAitSahalia2005,
+  author   = {Zhang, Lan and Mykland, Per A. and A{\"i}t-Sahalia, Yacine},
+  title    = {A Tale of Two Time Scales: Determining Integrated Volatility with Noisy High-Frequency Data},
+  journal  = {J. Amer. Statist. Assoc.},
+  volume   = {100},
+  number   = {472},
+  pages    = {1394--1411},
+  year     = {2005},
+  doi      = {10.1198/016214505000000169}
+}
+
+@article{ZhaoLiuHoffmann2026,
+  author   = {Zhao, Yuzhen and Liu, Yating and Hoffmann, Marc},
+  title    = {Drift Estimation for Diffusion Processes Using Neural Networks Based on Discretely Observed Independent Paths},
+  journal  = {Proc. AAAI Conf. Artif. Intell.},
+  volume   = {40},
+  number   = {34},
+  pages    = {28778--28785},
+  year     = {2026},
+  doi      = {10.1609/aaai.v40i34.40111}
+}
