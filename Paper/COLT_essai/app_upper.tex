@@ -1,0 +1,212 @@
+\section{Proof of the upper bound}
+\label{sec:upper}
+
+Unless stated otherwise, a constant in this section depends only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$, $L_0$, $\mathfrak c_{\mathrm{stab}}$, and on the depth $\mathsf D$ and the constants $\kappa_F$ and $L$ of $\mathcal M_{S,L}$; $C$ denotes such a constant, which may change from line to line.
+
+\subsection{Approximation by sparse neural networks}
+\label{sec:approximation}
+
+Neural networks with other input and output dimensions, and with $\mathsf D'$ hidden layers, are defined as in Section~\ref{sec:estimator}. Theorem~\ref{thm:realization}, Lemma~\ref{lem:chart-network}, which relies on \cite[Theorem~5.1]{Deryck2021}, and Theorem~\ref{thm:approximation-app} are proved in Appendices~\ref{app:realization}, \ref{app:chart-network} and~\ref{app:approximation}.
+
+\begin{theorem}
+\label{thm:realization}
+Let $j\le p-1$ and $\mathfrak a\in(0,1)$, and put $\mathsf D_\Psi:=\lceil\log_2p\rceil+\lceil\log_2d\rceil+1$. For every $l\in\mathbb N_0^d$ and $i\in\mathcal I_l$, there is a neural network $\widetilde\Psi_{l,i}$ with input dimension $d$, output dimension $1$ and $\mathsf D_\Psi$ hidden layers, whose width and number of nonzero parameters are at most $C_{\mathrm{blk}}$, and whose weights have modulus at most $C_{\mathrm{blk}}(2^{|l|_1}/\mathfrak a)^{\kappa_1}$, such that $\lVert\partial^\gamma(\widetilde\Psi_{l,i}-\Psi_{l,i})\rVert_{\infty,Q}\le\mathfrak a$ for every $\gamma$ with $|\gamma|_1\le j$. The constants $C_{\mathrm{blk}}$ and $\kappa_1$ depend only on $p$, $d$, $j$ and $Q$.
+\end{theorem}
+
+\begin{lemma}
+\label{lem:chart-network}
+Let $B'\ge1$, and let $\mathsf D_{\mathrm{id}}\ge1$ be an integer. There are constants $C_{\mathrm{ch}}\ge p_d$, depending only on $d$, $m$, $\lambda$, $L_0$, $\mathfrak c_{\mathrm{stab}}$, $B'$ and $\mathsf D_{\mathrm{id}}$, and $\kappa_2>0$, depending only on $d$ and $m$, such that the following holds. Let $G$ be a neural network with input dimension $d$, output dimension $p_d$ and $\mathsf D'\ge1$ hidden layers of width at most $w_G$, with at most $S'$ nonzero parameters, of modulus at most $F'$, such that $\lVert G\rVert_{C^{m-1}(Q)}\le B'$. For every $\varepsilon\in(0,1]$, there is a neural network $H$ with input dimension $d$, output dimension $p_d$ and $\mathsf D'+\mathsf D_{\mathrm{id}}+2$ hidden layers of width at most $\max\{w_G,C_{\mathrm{ch}}\varepsilon^{-1/(d+2m)}\}$, with at most $S'+C_{\mathrm{ch}}\varepsilon^{-1/(d+2m)}$ nonzero parameters, of modulus at most $\max\{F',C_{\mathrm{ch}}\varepsilon^{-\kappa_2}\}$, such that $\lVert H\rVert_{\infty,Q}\le B_H$ and $\lVert\partial^\gamma(H-\mathcal A^\dagger\circ\mathcal V\circ G)\rVert_{\infty,Q}\le C_{\mathrm{ch}}\varepsilon$ for every $\gamma$ with $|\gamma|_1\le m-1$.
+\end{lemma}
+
+From now on, $\mathsf D\ge\mathsf D_\Psi+3$ is a fixed integer, the neural networks of Definition~\ref{def:networks} have $\mathsf D$ hidden layers, and $\mathsf D_{\mathrm{id}}:=\mathsf D-\mathsf D_\Psi-2\ge1$. Since $p=m+1$, this is the depth condition of Theorem~\ref{thm:minimax}.
+
+\begin{theorem}[Restatement of Theorem~\ref{thm:approximation}]
+\label{thm:approximation-app}
+Under the hypotheses of Theorem~\ref{thm:approximation}, and with $\mathsf D$ as above, the conclusion of Theorem~\ref{thm:approximation} holds.
+\end{theorem}
+
+\subsection{Bias and noise of the labels}
+\label{sec:bias-noise}
+
+From now on, $d\ge2$, Assumption~\ref{ass:initial} holds, $\sigma\sigma^\top\in\Sigma^m(R,L_0)$, and $a_0=\sigma\sigma^\top\mathbf 1_Q$. As in Section~\ref{sec:colt-upper}, $Y^{(i)}_n=a_0(X^{(i)}_{t_n})+\beta^{(i)}_n+\eta^{(i)}_n$, with the bias $\beta^{(i)}_n:=\mathbb E[Y^{(i)}_n\mid\mathcal G_n]-a_0(X^{(i)}_{t_n})$ and the noise $\eta^{(i)}_n:=Y^{(i)}_n-\mathbb E[Y^{(i)}_n\mid\mathcal G_n]$.
+
+\begin{lemma}
+\label{lem:decomposition}
+Let $1\le i\le N$ and $0\le n<M$. The random matrix $\beta^{(i)}_n$ is $\mathcal G_n$-measurable, and $\lVert\beta^{(i)}_n\rVert_F\le C_\beta\Delta$ if $X^{(i)}_{t_n}\in Q$. The random matrix $\eta^{(i)}_n$ is $\mathcal G_{n+1}$-measurable and satisfies $\mathbb E[\eta^{(i)}_n\mid\mathcal G_n]=0$, and $\eta^{(1)}_n,\dots,\eta^{(N)}_n$ are independent given $\mathcal G_n$. There are constants $c_\eta,C_\eta>0$ such that $\mathbb E[\exp(c_\eta\lVert\eta^{(i)}_n\rVert_F)\mid\mathcal G_n]\le C_\eta$.
+\end{lemma}
+
+\begin{proof}
+By the Markov property and \eqref{eq:oracle}, $\mathbb E[Y^{(i)}_n\mid\mathcal G_n]=\Delta^{-1}\mathbb E_x[(X_\Delta-x)(X_\Delta-x)^\top]$ at $x=X^{(i)}_{t_n}$, so Lemma~\ref{lem:ito-taylor} with $t=\Delta$ gives $\beta^{(i)}_n=\Delta\mathcal T(\Delta,X^{(i)}_{t_n})$ on $\{X^{(i)}_{t_n}\in Q\}$, hence the bound. By definition, $\eta^{(i)}_n$ is a function of $X^{(i)}_{t_n}$ and of the increment of $X^{(i)}$ on $[t_n,t_{n+1}]$, hence $\mathcal G_{n+1}$-measurable; since the trajectories are independent Markov processes, these increments are independent across $i$ given $\mathcal G_n$. As $\lVert Y^{(i)}_n\rVert_F=|X^{(i)}_{t_{n+1}}-X^{(i)}_{t_n}|^2/\Delta$, Lemma~\ref{lem:moments} and Jensen's inequality give $\mathbb E[\exp(c_X\lVert Y^{(i)}_n\rVert_F)\mid\mathcal G_n]\le C_X$ and $\exp(c_X\mathbb E[\lVert Y^{(i)}_n\rVert_F\mid\mathcal G_n])\le C_X$. Since $\lVert\eta^{(i)}_n\rVert_F\le\lVert Y^{(i)}_n\rVert_F+\mathbb E[\lVert Y^{(i)}_n\rVert_F\mid\mathcal G_n]$, the claim holds with $c_\eta=c_X$ and $C_\eta=C_X^2$.
+\end{proof}
+
+\subsection{Oracle inequality in the empirical norm}
+\label{sec:oracle-emp}
+
+For a set $\mathcal Y$ of maps from $Q$ to $\mathbb S^d$ and $\varepsilon>0$, $\mathcal N(\varepsilon,\mathcal Y)$ is the smallest cardinality of an $\varepsilon$-net of $\mathcal Y$ for $\lVert\cdot\rVert_{\infty,Q}$. Lemma~\ref{lem:covering} is proved in Appendix~\ref{app:covering}.
+
+\begin{lemma}
+\label{lem:covering}
+There is a constant $C_{\mathrm{cov}}$ such that, for every $S\ge2$ and every $\varepsilon\in(0,1]$, $\log\mathcal N(\varepsilon,\mathcal M_{S,L})\le C_{\mathrm{cov}}S(\log S+\log(1/\varepsilon))$.
+\end{lemma}
+
+\begin{lemma}
+\label{lem:bernstein}
+Let $(U_n)_{n<M}$ be a martingale difference sequence for $(\mathcal G_n)_n$. Suppose that there are $\mathcal G_n$-measurable variables $\mathsf v_n\ge0$ and a number $\mathsf b>0$ such that, almost surely, $\mathbb E[e^{uU_n}\mid\mathcal G_n]\le\exp(u^2\mathsf v_n/(2(1-u\mathsf b)))$ for every $u\in(0,1/\mathsf b)$. Put $\mathsf V:=\sum_{n<M}\mathsf v_n$. Then, for all $\mathsf x>0$ and $\mathsf v>0$,
+\begin{equation*}
+\mathbf P\Bigl(\sum_{n<M}U_n\ge\mathsf x,\ \mathsf V\le\mathsf v\Bigr)\le\exp\Bigl(-\frac{\mathsf x^2}{2(\mathsf v+\mathsf b\mathsf x)}\Bigr).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+This is the conditional form of \cite[Theorem~1.6]{Freedman1975}. For $0<u<1/\mathsf b$, the hypothesis shows that $k\mapsto\exp(u\sum_{n\le k}U_n-\frac{u^2}{2(1-u\mathsf b)}\sum_{n\le k}\mathsf v_n)$ is a supermartingale, with expectation at most one. Markov's inequality on $\{\mathsf V\le\mathsf v\}$ gives the bound $\exp(-u\mathsf x+u^2\mathsf v/(2(1-u\mathsf b)))$, and the choice $u=\mathsf x/(\mathsf v+\mathsf b\mathsf x)$ proves the claim.
+\end{proof}
+
+By expansion of the exponential, the hypothesis of Lemma~\ref{lem:bernstein} holds if $\mathbb E[U_n\mid\mathcal G_n]=0$ and $\mathbb E[|U_n|^q\mid\mathcal G_n]\le\frac{q!}2\mathsf v_n\mathsf b^{q-2}$ for every $q\ge2$. This moment condition is stable under sums of terms that are independent given $\mathcal G_n$: the proxies $\mathsf v_n$ add up, and $\mathsf b$ is the largest of the scales.
+
+For a bounded measurable $g:Q\to\mathbb S^d$, put $\langle g,\eta\rangle_{NM}:=\frac1{NM}\sum_{i=1}^N\sum_{n=0}^{M-1}\langle g(X^{(i)}_{t_n}),\eta^{(i)}_n\rangle_F$, and define $\langle g,\beta\rangle_{NM}$ likewise; since $g$ vanishes outside $Q$, only the design points in $Q$ contribute.
+
+\begin{lemma}
+\label{lem:interlacing}
+Let $g:Q\to\mathbb S^d$ be bounded and measurable. Then $\langle g,\eta\rangle_{NM}=\sum_{n<M}U_n$ for a martingale difference sequence $(U_n)$ that satisfies the hypothesis of Lemma~\ref{lem:bernstein} with $\sum_{n<M}\mathsf v_n\le\frac{v_\eta}{NM}\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}$, $v_\eta:=2C_\eta c_\eta^{-2}$, and $\mathsf b=\lVert g\rVert_{\infty,Q}/(c_\eta NM)$.
+\end{lemma}
+
+\begin{proof}
+Put $U_n:=\frac1{NM}\sum_i\langle g(X^{(i)}_{t_n}),\eta^{(i)}_n\rangle_F$. Since $g(X^{(i)}_{t_n})$ is $\mathcal G_n$-measurable and $\eta^{(i)}_n$ is $\mathcal G_{n+1}$-measurable and centred given $\mathcal G_n$, $(U_n)$ is a martingale difference sequence, and given $\mathcal G_n$ its $N$ summands are independent and centred. Lemma~\ref{lem:decomposition} gives $\mathbb E[\lVert\eta^{(i)}_n\rVert_F^q\mid\mathcal G_n]\le q!C_\eta c_\eta^{-q}$, so the summand of index $i$ satisfies the moment condition with proxy $2C_\eta c_\eta^{-2}(NM)^{-2}\lVert g(X^{(i)}_{t_n})\rVert_F^2$ and scale $\lVert g\rVert_{\infty,Q}/(c_\eta NM)$. Summing over $i$ gives $\mathsf v_n$, and summing over $n$ gives the bound.
+\end{proof}
+
+\begin{theorem}
+\label{thm:oracle-emp}
+There is a constant $C$ such that, for every $S$ with $2\le S\le NM$, every $\widetilde a$ of Definition~\ref{def:estimator} satisfies
+\begin{equation*}
+\mathbb E\bigl[\lVert\widetilde a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2\bigr]\le2\inf_{a\in\mathcal M_{S,L}}\mathbb E\bigl[\lVert a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2\bigr]+2\mathbb E\bigl[\mathsf G(\widetilde a)\bigr]+C\Bigl(\frac{S\log(NM)}{NM}+\Delta^2\Bigr).
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: basic inequality.} Let $a\in\mathcal M_{S,L}$. By definition of $\mathsf G$, $\widehat{\mathcal R}(\widetilde a)\le\widehat{\mathcal R}(a)+\mathsf G(\widetilde a)$. We substitute the decomposition of $Y^{(i)}_n$ and expand the squares; the terms that involve the labels alone cancel, and $\widetilde a-a$ and $\widetilde a-a_0$ vanish outside $Q$, so that
+\begin{equation}
+\label{eq:basic}
+\lVert\widetilde a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2\le\lVert a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2+\mathsf G(\widetilde a)+2\langle\widetilde a-a,\beta\rangle_{NM}+2\langle\widetilde a-a,\eta\rangle_{NM} .
+\end{equation}
+For $u>0$, the Cauchy--Schwarz and Young inequalities and Lemma~\ref{lem:decomposition} give $2\langle\widetilde a-a,\beta\rangle_{NM}\le u\lVert\widetilde a-a\rVert_{L_2(\widehat{\mathbb P})}^2+u^{-1}C_\beta^2\Delta^2$.
+
+\emph{Step 2: the term $\langle\widetilde a-a,\eta\rangle_{NM}$.} Let $\varepsilon:=S/(NM)\le1$, and let $\mathcal H_\varepsilon$ be an $\varepsilon$-net for $\lVert\cdot\rVert_{\infty,Q}$ of the set of differences of two elements of $\mathcal M_{S,L}$, made of such differences, with $\log|\mathcal H_\varepsilon|\le CS\log(NM)$ (Lemma~\ref{lem:covering}). Replacing $\widetilde a-a$ by its nearest point in $\mathcal H_\varepsilon$ changes $\langle\cdot,\eta\rangle_{NM}$ by at most $\frac\varepsilon{NM}\sum_{i,n}\lVert\eta^{(i)}_n\rVert_F$, whose expectation is at most $C\varepsilon$. By Lemma~\ref{lem:Mbounds}, $\lVert g\rVert_{\infty,Q}\le\mathcal B$ for $g\in\mathcal H_\varepsilon$, and, enlarging $\mathcal B$, we assume $\mathcal B\ge1\ge\varepsilon$. Put $\mathsf t:=\log|\mathcal H_\varepsilon|+\log(NM)+\log(2+\log_2(\mathcal B/\varepsilon))\le CS\log(NM)$ and $k_\varepsilon:=\lfloor\log_2(\mathcal B/\varepsilon)\rfloor+1$, so that $k_\varepsilon\ge1$ and $2^{k_\varepsilon}\varepsilon>\mathcal B$. For $g\in\mathcal H_\varepsilon$ and $0\le k\le k_\varepsilon$, let
+\begin{equation*}
+E_{g,k}:=\Bigl\{\langle g,\eta\rangle_{NM}\ge\sqrt{\frac{2v_\eta4^k\varepsilon^2\mathsf t}{NM}}+\frac{2\mathcal B\mathsf t}{c_\eta NM}\Bigr\}\cap\Bigl\{\lVert g\rVert_{L_2(\widehat{\mathbb P})}\le2^k\varepsilon\Bigr\}.
+\end{equation*}
+By Lemma~\ref{lem:interlacing}, Lemma~\ref{lem:bernstein} applies to $\langle g,\eta\rangle_{NM}$ with $\mathsf b:=\mathcal B/(c_\eta NM)$, and $\mathsf V\le\mathsf v:=v_\eta4^k\varepsilon^2/(NM)$ on the second event; with $\mathsf x:=\sqrt{2\mathsf v\mathsf t}+2\mathsf b\mathsf t$, for which $\mathsf x^2\ge2\mathsf t(\mathsf v+\mathsf b\mathsf x)$, it gives $\mathbf P(E_{g,k})\le e^{-\mathsf t}$. By the choice of $\mathsf t$, the complement $\Omega_\eta$ of the union of the events $E_{g,k}$ satisfies $\mathbf P(\Omega_\eta^c)\le|\mathcal H_\varepsilon|(k_\varepsilon+1)e^{-\mathsf t}\le(NM)^{-1}$. Let $g\in\mathcal H_\varepsilon$. Since $\lVert g\rVert_{L_2(\widehat{\mathbb P})}\le\mathcal B<2^{k_\varepsilon}\varepsilon$, either $\lVert g\rVert_{L_2(\widehat{\mathbb P})}\le\varepsilon$ (we use $E_{g,0}$ and $\sqrt{2v_\eta\varepsilon^2\mathsf t/(NM)}\le v_\eta\varepsilon^2+\mathsf t/(NM)$), or $2^{k-1}\varepsilon<\lVert g\rVert_{L_2(\widehat{\mathbb P})}\le2^k\varepsilon$ for some $1\le k\le k_\varepsilon$ (we use $E_{g,k}$ and $2^k\varepsilon<2\lVert g\rVert_{L_2(\widehat{\mathbb P})}$). Hence, on $\Omega_\eta$, for every $g\in\mathcal H_\varepsilon$,
+\begin{equation*}
+\langle g,\eta\rangle_{NM}\le\sqrt{\frac{8v_\eta\mathsf t}{NM}}\lVert g\rVert_{L_2(\widehat{\mathbb P})}+\frac{2\mathcal B\mathsf t}{c_\eta NM}+v_\eta\varepsilon^2+\frac{\mathsf t}{NM},
+\end{equation*}
+and Young's inequality gives
+\begin{equation*}
+2\langle\widetilde a-a,\eta\rangle_{NM}\le u\lVert\widetilde a-a\rVert_{L_2(\widehat{\mathbb P})}^2+Cu^{-1}\frac{S\log(NM)}{NM}+\frac{2\varepsilon}{NM}\sum_{i,n}\lVert\eta^{(i)}_n\rVert_F .
+\end{equation*}
+On $\Omega_\eta^c$, the bound $\lVert\widetilde a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2\le(\mathcal B/2+\Lambda\sqrt d)^2$ contributes at most $C(NM)^{-1}$ to the expectation.
+
+\emph{Step 3: conclusion.} We insert both bounds in \eqref{eq:basic}, with $u=\frac1{16}$, and use $\lVert\widetilde a-a\rVert^2\le2\lVert\widetilde a-a_0\rVert^2+2\lVert a-a_0\rVert^2$ in $L_2(\widehat{\mathbb P})$; the coefficient of $\lVert\widetilde a-a_0\rVert^2_{L_2(\widehat{\mathbb P})}$ on the right is then $\frac14$. Moving this term to the left and multiplying by $\frac43$ gives the factors $\frac43\cdot\frac54\le2$ in front of $\lVert a-a_0\rVert^2_{L_2(\widehat{\mathbb P})}$ and $\frac43\le2$ in front of $\mathsf G(\widetilde a)$. Taking expectations and the infimum over $a$ proves the claim.
+\end{proof}
+
+\subsection{From the empirical norm to the excess risk}
+\label{sec:empirical-to-risk}
+
+For a bounded measurable $g:Q\to\mathbb S^d$, let $O_i(g)$, $\mathsf v_g:=\lVert g\rVert^2_{L_2(\mathbb P)}=\mathbb E[O_i(g)]$ and $\mathsf b_g$ be defined as in Section~\ref{sec:colt-upper}, where $\log_+:=\max\{\log,0\}$, the first term of $\mathsf b_g$ for $d=2$ is zero if $\mathsf v_g=0$, $C_{\mathrm{occ}}:=\max\{3C_{\mathrm{oc}}^{2/d},2\}$ and $C_{\mathrm{oc}}:=\max\{1,C_{\mathrm A}/c_{\mathbb P}\}$, with $C_{\mathrm A}$ and $c_{\mathbb P}$ from Lemmas~\ref{lem:aronson} and~\ref{lem:design}. Put $\mathsf b_g^\sharp:=\max\{\mathsf b_g,\mathsf v_g\}$.
+
+\begin{lemma}
+\label{lem:occupation}
+Let $g$ be a bounded measurable map from $Q$ to $\mathbb S^d$. For every $q\ge1$, $\mathbb E[O_1(g)^q]\le q!\mathsf v_g\mathsf b_g^{q-1}$. The variable $O_1(g)-\mathsf v_g$ satisfies the moment condition stated after Lemma~\ref{lem:bernstein}, with proxy $8\mathsf v_g\mathsf b_g^\sharp$ and scale $2\mathsf b_g^\sharp$.
+\end{lemma}
+
+\begin{proof}
+Put $f:=\lVert g\rVert_F^2$, extended by zero outside $Q$, and $\mathcal Z:=\lVert g\rVert^2_{\infty,Q}$, so that $0\le f\le\mathcal Z$ and $\lVert f\rVert_{L_1}\le c_{\mathbb P}^{-1}\mathsf v_g$ by Lemma~\ref{lem:design}. For $0<t\le T$, Lemma~\ref{lem:aronson}(i) gives $\mathbb E_x[f(X_t)]\le\min\{\mathcal Z,C_{\mathrm{oc}}\mathsf v_gt^{-d/2}\}$. Put $t_{\mathrm c}:=(C_{\mathrm{oc}}\mathsf v_g/\mathcal Z)^{2/d}$, where the two terms of the minimum are equal, so that $C_{\mathrm{oc}}\mathsf v_gt_{\mathrm c}^{1-d/2}=t_{\mathrm c}\mathcal Z$, and $\mathsf T:=\sum_{\iota=0}^M\min\{\mathcal Z,C_{\mathrm{oc}}\mathsf v_g(\iota\Delta)^{-d/2}\}$, the term $\iota=0$ being $\mathcal Z$. In $\mathsf T$, the term $\iota=0$ and the first term with $\iota\Delta>t_{\mathrm c}$ are at most $\mathcal Z$ each, at most $t_{\mathrm c}/\Delta$ terms have $1\le\iota\le t_{\mathrm c}/\Delta$, and, since $t\mapsto t^{-d/2}$ decreases and $M\Delta=T$, the other terms sum to at most $\int_{t_{\mathrm c}}^TC_{\mathrm{oc}}\mathsf v_g\Delta^{-1}t^{-d/2}\dd t$ (zero if $t_{\mathrm c}\ge T$), which is at most $\frac2{d-2}t_{\mathrm c}\mathcal Z/\Delta$ if $d\ge3$ and $C_{\mathrm{oc}}\mathsf v_g\Delta^{-1}\log_+(T/t_{\mathrm c})$ if $d=2$. Hence $\mathsf T\le2\mathcal Z+3t_{\mathrm c}\mathcal Z/\Delta$ if $d\ge3$, and $\mathsf T\le2\mathcal Z+C_{\mathrm{oc}}\mathsf v_g\Delta^{-1}(1+\log_+(T\mathcal Z/(C_{\mathrm{oc}}\mathsf v_g)))$ if $d=2$. We order the indices of the $q$-th power and apply the Markov property at the largest of them, then at the next one, and so on:
+\begin{equation*}
+\mathbb E\bigl[O_1(g)^q\bigr]\le\frac{q!}{M^q}\sum_{n_1\le\dots\le n_q}\mathbb E\Bigl[\prod_{k=1}^qf\bigl(X_{t_{n_k}}\bigr)\Bigr]\le\frac{q!}{M^q}\mathsf T^{q-1}\sum_{n_1<M}\mathbb E\bigl[f\bigl(X_{t_{n_1}}\bigr)\bigr]=q!\mathsf v_g\Bigl(\frac{\mathsf T}M\Bigr)^{q-1}.
+\end{equation*}
+Since $M\Delta=T$ and $C_{\mathrm{oc}}\ge1$, the bound on $\mathsf T$ gives $\mathsf T/M\le\mathsf b_g$. Finally, for $q\ge2$,
+\begin{equation*}
+\mathbb E\bigl[|O_1(g)-\mathsf v_g|^q\bigr]\le2^{q-1}\bigl(\mathbb E\bigl[O_1(g)^q\bigr]+\mathsf v_g^q\bigr)\le2^qq!\mathsf v_g(\mathsf b_g^\sharp)^{q-1}=\frac{q!}2\bigl(8\mathsf v_g\mathsf b_g^\sharp\bigr)\bigl(2\mathsf b_g^\sharp\bigr)^{q-2}.\qedhere
+\end{equation*}
+\end{proof}
+
+Lemma~\ref{lem:no-spike} and Corollary~\ref{cor:occupation} are proved in Appendix~\ref{app:gap}.
+
+\begin{lemma}
+\label{lem:no-spike}
+Let $j\ge1$, and let $g$ be a map from $Q$ to $\mathbb S^d$ with $\lVert g\rVert_{C^j(Q)}\le L'$. Then $\lVert g\rVert_{\infty,Q}^{d+2j}\le C_{\mathrm{sp}}L'^d\lVert g\rVert^{2j}_{L_2(\mathbb P)}$, with $C_{\mathrm{sp}}$ depending only on $d$, $j$, $Q$ and $c_{\mathbb P}$.
+\end{lemma}
+
+\begin{corollary}
+\label{cor:occupation}
+Let $d\ge3$ and $j\ge1$, and let $g:Q\to\mathbb S^d$ satisfy $\lVert g\rVert_{C^j(Q)}\le L'$. Then $\mathsf b_g\le\frac CTL'^{\frac{2(d-2)}{d+2j}}\mathsf v_g^{\frac{2(j+1)}{d+2j}}+\frac{C_{\mathrm{occ}}\Delta}T\lVert g\rVert^2_{\infty,Q}$.
+\end{corollary}
+
+Put $L':=L+C_{\mathrm{reg}}L_0$ and $\mathcal B':=\mathcal B+\Lambda\sqrt d$. For every $a\in\mathcal M_{S,L}$, $\lVert a-a_0\rVert_{C^{m-1}(Q)}\le L'$ by Definition~\ref{def:decoded-class} and \eqref{eq:class-regularity}, and $\lVert a-a_0\rVert_{\infty,Q}\le\mathcal B'$ by Lemma~\ref{lem:Mbounds}. Let $c_{\mathrm r}\in(0,1]$, put $\mathsf t_S:=C_{\mathrm t}S\log(NM)$, and consider the budget condition
+\begin{equation}
+\label{eq:budget}
+S\log^2(NM)\le\frac{c_\sharp c_{\mathrm r}^2}{C_{\mathrm t}}N,
+\end{equation}
+that is, $\mathsf t_S\log(NM)\le c_\sharp c_{\mathrm r}^2N$, where the constants $C_{\mathrm t}\ge1$ and $c_\sharp\in(0,1]$ are fixed in the proof of Lemma~\ref{lem:ratio}. Put
+\begin{equation}
+\label{eq:design-term}
+\mathsf E_N:=
+\begin{cases}
+Cc_{\mathrm r}^{-\frac{d+4m-2}{d-2}}L'^2\Bigl(\dfrac{\mathsf t_S}{TN}\Bigr)^{\frac{d+2m-2}{d-2}}&\text{if }d\ge3,\\
+0&\text{if }d=2.
+\end{cases}
+\end{equation}
+
+\begin{lemma}
+\label{lem:ratio}
+Assume \eqref{eq:budget}. There is an event $\Omega_{\mathrm r}$ with $\mathbf P(\Omega_{\mathrm r}^c)\le(NM)^{-1}$ on which, for every $a\in\mathcal M_{S,L}$, the map $g:=a-a_0$ satisfies
+\begin{equation*}
+\Bigl|\lVert g\rVert_{L_2(\widehat{\mathbb P})}^2-\lVert g\rVert_{L_2(\mathbb P)}^2\Bigr|\le c_{\mathrm r}\lVert g\rVert_{L_2(\mathbb P)}^2+\mathsf E_N+\frac{C\mathsf t_S}{c_{\mathrm r}NM}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a fixed map.} Fix $a\in\mathcal M_{S,L}$ and put $g:=a-a_0$. The variables $O_i(g)$, $1\le i\le N$, are independent with mean $\mathsf v_g$, and $\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}=\frac1N\sum_iO_i(g)$. Lemma~\ref{lem:bernstein} holds, with the same proof, for $N$ independent centred variables and their natural filtration. By Lemma~\ref{lem:occupation}, it applies to $N^{-1}(O_i(g)-\mathsf v_g)$, $1\le i\le N$, and to its opposite, and gives, for $\mathsf t>0$ and with probability at least $1-2e^{-\mathsf t}$, $|\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}-\mathsf v_g|\le\sqrt{16\mathsf v_g\mathsf b_g^\sharp\mathsf t/N}+4\mathsf b_g^\sharp\mathsf t/N$. Let $\mathsf t\le\mathsf t_S$. Since $\log(NM)\ge\log2$, \eqref{eq:budget} gives $\mathsf t_S\le2c_\sharp c_{\mathrm r}^2N$. Since $\mathsf b_g^\sharp\le\mathsf b_g+\mathsf v_g$, the part $\mathsf v_g$ of $\mathsf b_g^\sharp$ contributes at most $\mathsf v_g(4\sqrt{\mathsf t/N}+4\mathsf t/N)\le\frac{c_{\mathrm r}}2\mathsf v_g$ when $c_\sharp$ is small enough. The bound $\lVert g\rVert_{\infty,Q}\le\mathcal B'$ and, when $d\ge3$, Corollary~\ref{cor:occupation} with $j=m-1$ give $\mathsf b_g\le\mathsf b'_g+\mathsf b''_g$, with $\mathsf b''_g:=C_{\mathrm{occ}}\mathcal B'^2/M$, and $\mathsf b'_g:=\frac CTL'^{\frac{2(d-2)}{d+2m-2}}\mathsf v_g^{\frac{2m}{d+2m-2}}$ if $d\ge3$, $\mathsf b'_g:=\frac{C_{\mathrm{occ}}}T\mathsf v_g(1+\log_+(T\mathcal B'^2/\mathsf v_g))$ if $d=2$. The part $\mathsf b''_g$ contributes at most $\sqrt{16\mathsf v_g\mathsf b''_g\mathsf t/N}+4\mathsf b''_g\mathsf t/N\le\frac{c_{\mathrm r}}4\mathsf v_g+C\mathsf t/(c_{\mathrm r}NM)$, and, by Steps~2 and~3, the part $\mathsf b'_g$, that is, $\Sigma'_g:=\sqrt{16\mathsf v_g\mathsf b'_g\mathsf t/N}+4\mathsf b'_g\mathsf t/N$, at most $\frac{c_{\mathrm r}}4\mathsf v_g+\mathsf E_N+C\mathsf t_S/(c_{\mathrm r}NM)$. Hence, with probability at least $1-2e^{-\mathsf t}$, $|\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}-\mathsf v_g|\le c_{\mathrm r}\mathsf v_g+\mathsf E_N+C\mathsf t_S/(c_{\mathrm r}NM)$.
+
+\emph{Step 2: the part $\mathsf b'_g$ when $d\ge3$.} The first term of $\Sigma'_g$ is at most $\mathsf A\mathsf v_g^\vartheta$ and the second at most $C\mathsf A^2\mathsf v_g^{2\vartheta-1}$, with $\vartheta:=\frac{d+4m-2}{2(d+2m-2)}\in(0,1)$ and $\mathsf A:=CL'^{\frac{d-2}{d+2m-2}}\sqrt{\mathsf t/(TN)}$. Young's inequality gives $\mathsf A\mathsf v_g^\vartheta\le\frac{c_{\mathrm r}}8\mathsf v_g+Cc_{\mathrm r}^{-\vartheta/(1-\vartheta)}\mathsf A^{1/(1-\vartheta)}$, where $\frac1{1-\vartheta}=\frac{2(d+2m-2)}{d-2}$ and $\frac\vartheta{1-\vartheta}=\frac{d+4m-2}{d-2}$, so that the power of $L'$ becomes $2$. The second term is treated in the same way. Since $\mathsf t\le\mathsf t_S$ and $\mathsf E_N$ increases with $\mathsf t_S$, the two terms are at most $\frac{c_{\mathrm r}}4\mathsf v_g+\mathsf E_N$.
+
+\emph{Step 3: the part $\mathsf b'_g$ when $d=2$.} Here $\mathsf E_N=0$. For $u>0$, put $\mathsf w(u):=u(1+\log_+(T\mathcal B'^2/u))$, so that $\mathsf b'_g=C_{\mathrm{occ}}\mathsf w(\mathsf v_g)/T$. The function $\mathsf w$ is nondecreasing, since its derivative is $\log(T\mathcal B'^2/u)\ge0$ for $u<T\mathcal B'^2$ and $1$ for $u>T\mathcal B'^2$, and $\mathsf w(u)\le Cu\log(NM)$ for $u\ge(NM)^{-2}$. If $\mathsf v_g\ge(NM)^{-2}$, then, by \eqref{eq:budget} and for $c_\sharp$ small enough, $\Sigma'_g\le C\mathsf v_g(\sqrt{\mathsf t_S\log(NM)/N}+\mathsf t_S\log(NM)/N)\le\frac{c_{\mathrm r}}4\mathsf v_g$. If $\mathsf v_g<(NM)^{-2}$, then $\mathsf w(\mathsf v_g)\le\mathsf w((NM)^{-2})\le C(NM)^{-2}\log(NM)$, and $\Sigma'_g\le C(NM)^{-2}$, because $\mathsf t_S\log(NM)\le N$, hence at most $C\mathsf t_S/(c_{\mathrm r}NM)$, since $\mathsf t_S\ge1$ and $c_{\mathrm r}\le1$.
+
+\emph{Step 4: uniformity.} Let $\mathcal H$ be an $(NM)^{-1}$-net of $\mathcal M_{S,L}$ for $\lVert\cdot\rVert_{\infty,Q}$, made of elements of $\mathcal M_{S,L}$. We apply Step~1 to the elements of $\mathcal H$ with $\mathsf t:=\log\mathcal N((NM)^{-1},\mathcal M_{S,L})+\log(2NM)$, which is at most $\mathsf t_S$ by Lemma~\ref{lem:covering} once $C_{\mathrm t}$ is large enough, and take a union bound; the resulting event $\Omega_{\mathrm r}$ satisfies $\mathbf P(\Omega_{\mathrm r}^c)\le(NM)^{-1}$. If $a\in\mathcal M_{S,L}$, $a'\in\mathcal H$ and $\lVert a-a'\rVert_{\infty,Q}\le(NM)^{-1}$, then $g=a-a_0$ and $g'=a'-a_0$ satisfy $|\lVert g\rVert^2-\lVert g'\rVert^2|\le2\mathcal B'(NM)^{-1}$ in $L_2(\mathbb P)$ and in $L_2(\widehat{\mathbb P})$, which the last term of the bound absorbs, because $\mathsf t_S\ge1$ and $c_{\mathrm r}\le1$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:population}
+Let $S\ge2$, assume \eqref{eq:budget} with $c_{\mathrm r}=\frac12$, and let $\mathsf E_N$ be defined by \eqref{eq:design-term} with $c_{\mathrm r}=\frac12$. There is a constant $C$ such that every estimator $\widetilde a$ of Definition~\ref{def:estimator} satisfies
+\begin{equation}
+\label{eq:oracle-inequality}
+\mathbb E\bigl[\mathcal E(\widetilde a)\bigr]\le C\Bigl(\inf_{a\in\mathcal M_{S,L}}\lVert a-a_0\rVert_{L_2(\mathbb P)}^2+\mathbb E\bigl[\mathsf G(\widetilde a)\bigr]+\frac{S\log(NM)}{NM}+\mathsf E_N+\Delta^2\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\Omega_{\mathrm r}$ be the event of Lemma~\ref{lem:ratio} with $c_{\mathrm r}=\frac12$, and put $g:=\widetilde a-a_0$. On $\Omega_{\mathrm r}$, this lemma gives $\lVert g\rVert^2_{L_2(\mathbb P)}\le2\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}+2\mathsf E_N+4C\mathsf t_S/(NM)$; on $\Omega_{\mathrm r}^c$, whose probability is at most $(NM)^{-1}$, $\lVert g\rVert^2_{L_2(\mathbb P)}\le\mathcal B'^2$. For a fixed $a\in\mathcal M_{S,L}$, $\mathbb E[\lVert a-a_0\rVert^2_{L_2(\widehat{\mathbb P})}]=\lVert a-a_0\rVert^2_{L_2(\mathbb P)}$ by \eqref{eq:two-norms}. Under \eqref{eq:budget}, $S\le N\le NM$, so Theorem~\ref{thm:oracle-emp} applies, and inserting its bound in the previous ones gives
+\begin{equation*}
+\mathbb E\bigl[\lVert\widetilde a-a_0\rVert^2_{L_2(\mathbb P)}\bigr]\le4\inf_{a\in\mathcal M_{S,L}}\lVert a-a_0\rVert^2_{L_2(\mathbb P)}+4\mathbb E\bigl[\mathsf G(\widetilde a)\bigr]+C\Bigl(\frac{S\log(NM)}{NM}+\Delta^2+\mathsf E_N\Bigr),
+\end{equation*}
+because $\mathsf t_S/(NM)$ and $\mathcal B'^2/(NM)$ are at most $CS\log(NM)/(NM)$. The upper inequality of \eqref{eq:excess-vs-target} gives \eqref{eq:oracle-inequality}.
+\end{proof}
+
+\subsection{The remainder terms}
+\label{sec:remainders}
+
+\begin{lemma}
+\label{lem:remainders}
+Let $m\ge\max\{2,(d-1)/2\}$, let the observation scheme be admissible, let $R\ge1$, and let $S=S_{NM}$, as in \eqref{eq:sparsity-level}. Fix $\epsilon_{\mathrm b}>0$ and $c_{\mathrm s}>0$. There are $\kappa_{\mathrm d}>0$ and an integer $N_0$, which depend in addition on $\delta$, $c_\Delta$, $C_\Delta$, $R$, $\epsilon_{\mathrm b}$ and $c_{\mathrm s}$, such that the following hold for every $N\ge N_0$.
+\begin{enumerate}[(i)]
+\item Condition \eqref{eq:budget} holds with $c_{\mathrm r}=\frac12$.
+\item With $\mathsf E_N$ defined by \eqref{eq:design-term} for $c_{\mathrm r}=\frac12$, $\mathsf E_N\le N^{-\kappa_{\mathrm d}}R^{\frac2{2m+1}}\bigl(\frac{\log(NM)}{NM}\bigr)^{\frac{2m}{2m+1}}$.
+\item $\Delta^2\le\epsilon_{\mathrm b}R^{\frac2{2m+1}}\bigl(\frac{\log(NM)}{NM}\bigr)^{\frac{2m}{2m+1}}$ and $\Delta\le c_{\mathrm s}\bigl(\frac{\log(NM)}{NM}\bigr)^{\frac2{d+2m}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i).} The quotient $\mathsf t_S\log(NM)/N$ is of the order of $N^{(\delta-2m)/(2m+1)}$, up to logarithms, and $\delta<2m$, because the right end point of \eqref{eq:window} is at most $2m$, with equality when $d=2$. Hence \eqref{eq:budget} holds for $N\ge N_0$.
+
+\emph{(ii).} If $d=2$, then $\mathsf E_N=0$. Let $d\ge3$. Since $T$, $L'$ and $C_{\mathrm t}$ are constants, $\mathsf E_N\le C(S\log(NM)/N)^{(d+2m-2)/(d-2)}$. Since $(\delta-2m)/(2m+1)=\delta-2m(1+\delta)/(2m+1)$, this bound is of the order of $N^{-(\frac{2m(1+\delta)}{2m+1}-\delta)\frac{d+2m-2}{d-2}}$, which is smaller than the rate by a power of $N$ if and only if $(\frac{2m(1+\delta)}{2m+1}-\delta)\frac{d+2m-2}{d-2}>\frac{2m(1+\delta)}{2m+1}$, that is, $\delta<\frac{4m^2}{2m(d-1)+d-2}$, the right inequality of \eqref{eq:window}.
+
+\emph{(iii).} By the left inequality of \eqref{eq:window}, $2\delta\ge2m(1+\delta)/(2m+1)$, so that $\Delta^2\le C_\Delta^2N^{-2\delta}\le C(NM)^{-\frac{2m}{2m+1}}$. Since $R\ge1$, this is at most $C(\log(NM))^{-\frac{2m}{2m+1}}$ times the rate, so the first inequality holds for $N\ge N_0$, with a threshold that does not depend on $R$. Since $\Delta\le C_\Delta N^{-\delta}$, the second inequality holds for $N\ge N_0$ if $\delta>2(1+\delta)/(d+2m)$, that is, $\delta>2/(d+2m-2)$, which follows from the left inequality of \eqref{eq:window}, because $m(d+2m-2)-2(m+1)\ge2m^2-2m-2>0$ for $d\ge2$ and $m\ge2$.
+\end{proof}

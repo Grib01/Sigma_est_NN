@@ -1,0 +1,233 @@
+\section{Proofs of the lower bounds}
+\label{sec:lower}
+
+Throughout, Assumption~\ref{ass:initial} holds. Unless stated otherwise, constants depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$ and $L_0$, and $C$ denotes such a constant, which may change from line to line; in Section~\ref{sec:proof-minimax}, which uses Appendix~\ref{sec:upper}, they may also depend on $\mathfrak c_{\mathrm{stab}}$, $\mathsf D$, $\kappa_F$, $L$ and $C_{\mathsf G}$.
+
+\subsection{The hypotheses}
+\label{sec:hypotheses}
+
+Let $e_1$ be the first canonical basis vector of $\mathbb R^d$. For an integer $k\ge k_Q$ and $J\subset\mathcal J_k$ (Lemma~\ref{lem:prewavelets}(ii)), let $\psi_{\boldsymbol k,J}:=\sum_{i\in J}\psi_{\boldsymbol k,i}$, extended by zero outside $Q$; it lies in $C^{p-1}(\mathbb R^d)$ by the same lemma. We write $J\mathbin{\triangle}J'$ for the symmetric difference, and $\lVert\nabla g\rVert^2_{L_2(\mathbb R^d)}:=\sum_{j=1}^d\lVert\partial_jg\rVert^2_{L_2(\mathbb R^d)}$ for $g:\mathbb R^d\to\mathbb S^d$ with square integrable first derivatives.
+
+\begin{definition}
+\label{def:hypotheses}
+Put $c_{\mathrm{adm}}:=C_\psi^{-2}\min\{1,\frac\mu{128},\frac{\Lambda-\lambda}2\}$. Let $\mathsf c>0$, let $k\ge k_Q$ be an integer, and let $J\subset\mathcal J_k$ have $s$ elements. The hypothesis $a_J$ is the function $a_J:=a_\star+\mathsf c\psi_{\boldsymbol k,J}e_1e_1^\top$ on $\mathbb R^d$ (its dependence on $\mathsf c$ and $k$ is not indicated). The triple $(\mathsf c,k,J)$ is admissible if
+\begin{equation}
+\label{eq:hyp-conditions}
+\mathsf c2^{k(d/2+m)}\le c_{\mathrm{adm}},
+\qquad
+(2s)^{2m+1}\mathsf c^2\le R^2,
+\qquad
+s\mathsf c^2\le4^{-m} .
+\end{equation}
+\end{definition}
+
+As $\psi_{\boldsymbol k,J}=0$ outside $Q$, $a_J=a_\star$ outside $Q$, and $a_\varnothing=a_\star$.
+
+\begin{lemma}
+\label{lem:hypotheses}
+Let $L_0\ge L_\star$ and $R\ge R_\star$. There is a constant $C_{\mathrm{hyp}}$, depending only on $d$, $m$ and $Q$, such that the following hold for all admissible triples $(\mathsf c,k,J)$ and $(\mathsf c,k,J')$, with $s:=|J|$.
+\begin{enumerate}[(i)]
+\item The function $a_J$ belongs to $\Sigma^m(R,L_0)$, and $\lVert a_J-a_\star\rVert_{\infty,\mathbb R^d}\le\mu/128$.
+\item We have $\lVert a_J-a_{J'}\rVert^2_{L_2(Q)}\ge C_{\mathrm{hyp}}^{-1}\mathsf c^2|J\mathbin{\triangle}J'|$.
+\item We have $\lVert a_J-a_\star\rVert^2_{L_2(\mathbb R^d)}+4^{-k}\lVert\nabla(a_J-a_\star)\rVert^2_{L_2(\mathbb R^d)}\le C_{\mathrm{hyp}}\mathsf c^2s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}
+\label{lem:gv}
+Let $k\ge k_Q$ and $s\ge1$ be integers such that $|\mathcal J_k|\ge175s$. There is a family $\mathfrak J$ of subsets of $\mathcal J_k$ with $s$ elements such that $|J\mathbin{\triangle}J'|>s/2$ for all distinct $J,J'\in\mathfrak J$, and $\log|\mathfrak J|\ge\frac s2\log(|\mathcal J_k|/s)$.
+\end{lemma}
+
+Both lemmas are proved in Appendix~\ref{app:gap}.
+
+\subsection{The divergence between two coefficients}
+\label{sec:divergence}
+
+For $a$ satisfying \eqref{eq:ellipticity}, $p_a$ is the transition density of Lemma~\ref{lem:aronson}; put $p_\star:=p_{a_\star}$ and, for $\varsigma,t>0$ and $w\in\mathbb R^d$,
+\begin{equation*}
+\mu_a:=\sup_{x\in\mathbb R^d}\lVert a(x)\rVert_{\mathrm{op}}\in[\lambda,\Lambda],
+\qquad
+\mathfrak g_\varsigma(t,w):=(2\pi\varsigma t)^{-d/2}\exp\Bigl(-\frac{|w|^2}{2\varsigma t}\Bigr),
+\end{equation*}
+so that $\mu_{a_\star}=\mu$. In the rest of this subsection, $a$ satisfies \eqref{eq:ellipticity}, and $g:=a-a_\star$ has compact support.
+
+Proposition~\ref{prop:chi-square} is proved in Appendix~\ref{app:chi-square}. If $\mathbf P_a\ll\mathbf P_{a_\star}$, put $\KL(\mathbf P_a,\mathbf P_{a_\star}):=\mathbb E_a[\log(\dd\mathbf P_a/\dd\mathbf P_{a_\star})]$.
+
+\begin{lemma}
+\label{lem:kl}
+There is a constant $C_{\mathrm{KL}}$ such that, if $\lVert g\rVert_{\infty,\mathbb R^d}\le\mu/128$, then $\mathbf P_a\ll\mathbf P_{a_\star}$ and $\KL(\mathbf P_a,\mathbf P_{a_\star})\le C_{\mathrm{KL}}NM(\lVert g\rVert^2_{L_2(\mathbb R^d)}+\Delta\lVert\nabla g\rVert^2_{L_2(\mathbb R^d)})$.
+\end{lemma}
+
+\begin{proof}
+Under $\mathbf P_a$, the data are $N$ independent Markov chains $(X_{t_n})_{0\le n\le M}$ with initial law $\nu$ and transition density $p_a(\Delta,\cdot,\cdot)$, so their law has the Lebesgue density
+\begin{equation*}
+\prod_{i=1}^Nf_\nu(x^{(i)}_0)\prod_{n<M}p_a(\Delta,x^{(i)}_n,x^{(i)}_{n+1})\qquad\text{on }(\mathbb R^d)^{N(M+1)};
+\end{equation*}
+ likewise under $\mathbf P_{a_\star}$, with $p_\star$. As $p_\star>0$ (Lemma~\ref{lem:aronson}(i)), $\mathbf P_a\ll\mathbf P_{a_\star}$, and the log-likelihood ratio is a sum of $NM$ terms. Conditioning each on $X^{(i)}_{t_n}$ gives
+\begin{equation*}
+\KL(\mathbf P_a,\mathbf P_{a_\star})=N\sum_{n=0}^{M-1}\mathbb E_a\Bigl[\int_{\mathbb R^d}p_a(\Delta,X_{t_n},y)\log\frac{p_a(\Delta,X_{t_n},y)}{p_\star(\Delta,X_{t_n},y)}\dd y\Bigr].
+\end{equation*}
+The Kullback--Leibler divergence is at most the $\chi^2$ divergence \cite[Lemma~2.7]{Tsybakov2009}, so each integral is at most $\int(p_a-p_\star)^2(\Delta,X_{t_n},y)/p_\star(\Delta,X_{t_n},y)\dd y$. By Lemma~\ref{lem:design} for $a$, the law of $X_{t_n}$ under $\mathbf P_a$ has a density bounded by $C_\infty$, so Proposition~\ref{prop:chi-square} bounds each of the $M$ terms by $C_\infty C_\chi(\lVert g\rVert^2_{L_2(\mathbb R^d)}+\Delta\lVert\nabla g\rVert^2_{L_2(\mathbb R^d)})$; hence $C_{\mathrm{KL}}:=C_\infty C_\chi$.
+\end{proof}
+
+\subsection{The lower bound}
+\label{sec:lower-bound}
+
+\begin{theorem}
+\label{thm:lower}
+Let Assumption~\ref{ass:initial} hold, let $d\ge2$, and let $L_0\ge L_\star$ and $R\ge R_\star$. There are constants $c_{\mathrm{low}}>0$ and $c_{\mathrm s}>0$, and an integer $\mathsf n_{\mathrm{low}}$, which depends in addition on $R$, such that, if $NM\ge \mathsf n_{\mathrm{low}}$ and $\Delta\le c_{\mathrm s}(\log(NM)/NM)^{2/(d+2m)}$, then
+\begin{equation*}
+\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\ge c_{\mathrm{low}}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}-C_\beta^2\Delta^2 .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+With $C_{\mathrm{KL}}$, $c_{\mathrm{adm}}$ and $C_{\mathrm{hyp}}$ as in Lemma~\ref{lem:kl}, Definition~\ref{def:hypotheses} and Lemma~\ref{lem:hypotheses}, put
+\begin{gather*}
+\kappa_{\mathrm{low}}:=\frac14\Bigl(\frac d{d+2m}-\frac1{2m+1}\Bigr),\\
+c_{\mathrm{amp}}:=\min\Bigl\{1,\frac{\kappa_{\mathrm{low}}}{16C_{\mathrm{KL}}C_{\mathrm{hyp}}}\Bigr\},
+\qquad
+\mathsf c:=\Bigl(c_{\mathrm{amp}}\frac{\log(NM)}{NM}\Bigr)^{1/2};
+\end{gather*}
+$\kappa_{\mathrm{low}}>0$ as $d(2m+1)-(d+2m)=2m(d-1)>0$.
+
+\emph{Step 1.} Let $k$ be the largest integer such that $\mathsf c2^{k(d/2+m)}\le c_{\mathrm{adm}}$. Then $2^{dk}\ge2^{-d}(c_{\mathrm{adm}}/\mathsf c)^{2d/(d+2m)}$ and $4^k\le(c_{\mathrm{adm}}/\mathsf c)^{4/(d+2m)}$, and put
+\begin{equation*}
+s:=\Bigl\lfloor\frac12\Bigl(\frac{R^2}{\mathsf c^2}\Bigr)^{\frac1{2m+1}}\Bigr\rfloor,
+\qquad
+c_{\mathrm s}:=\Bigl(\frac{c_{\mathrm{amp}}}{c_{\mathrm{adm}}^2}\Bigr)^{\frac2{d+2m}}.
+\end{equation*} The condition on $\Delta$ and the bound on $4^k$ give $\Delta4^k\le1$. As $NM\to\infty$, $\mathsf c\to0$, $k,s\to\infty$, $s\mathsf c^2\le\frac12R^{2/(2m+1)}\mathsf c^{4m/(2m+1)}\to0$, and, if $k\ge k_Q$, Lemma~\ref{lem:prewavelets}(ii) gives 
+\begin{equation*}
+|\mathcal J_k|/s\ge2^{dk}/(C_\psi s)\ge C^{-1}R^{-2/(2m+1)}(NM/(c_{\mathrm{amp}}\log(NM)))^{4\kappa_{\mathrm{low}}}.
+\end{equation*}
+Hence there is an integer $\mathsf n_{\mathrm{low}}$, depending on $R$, such that $NM\ge\mathsf n_{\mathrm{low}}$ implies $k\ge k_Q$, $s\ge1$, $s\mathsf c^2\le4^{-m}$, $|\mathcal J_k|\ge175s$ and $\log(|\mathcal J_k|/s)\ge2\kappa_{\mathrm{low}}\log(NM)$. As $(2s)^{2m+1}\mathsf c^2\le R^2$ by the choice of $s$, every triple $(\mathsf c,k,J)$ with $J\subset\mathcal J_k$ and $|J|\in\{0,s\}$ is then admissible.
+
+\emph{Step 2.} Let $\mathfrak J$ be the family of Lemma~\ref{lem:gv}. By Lemma~\ref{lem:hypotheses}(i), $a_J\in\Sigma^m(R,L_0)$ for $J\in\mathfrak J\cup\{\varnothing\}$. As $|J\mathbin{\triangle}J'|>s/2$ for distinct $J,J'\in\mathfrak J$ and $|J\mathbin{\triangle}\varnothing|=s$, Lemma~\ref{lem:hypotheses}(ii) gives $\lVert a_J-a_{J'}\rVert_{L_2(Q)}\ge2\mathsf r$, with $\mathsf r^2:=\mathsf c^2s/(8C_{\mathrm{hyp}})$, for distinct $J,J'\in\mathfrak J\cup\{\varnothing\}$. By Lemma~\ref{lem:hypotheses}(i), $a_J-a_\star$, which vanishes outside $Q$, satisfies the assumption of Lemma~\ref{lem:kl}; this lemma with $a=a_J$, Lemma~\ref{lem:hypotheses}(iii) and $\Delta\le4^{-k}$ give, for $J\in\mathfrak J$ (the last inequality by Lemma~\ref{lem:gv} and Step~1),
+\begin{align*}
+\KL(\mathbf P_{a_J},\mathbf P_{a_\star})&\le C_{\mathrm{KL}}C_{\mathrm{hyp}}NM\mathsf c^2s=C_{\mathrm{KL}}C_{\mathrm{hyp}}c_{\mathrm{amp}}s\log(NM)\\
+&\le\frac{\kappa_{\mathrm{low}}}{16}s\log(NM)\le\frac1{16}\log|\mathfrak J| .
+\end{align*}
+
+\emph{Step 3.} Let $\widetilde a$ be an estimator. A value of $\widetilde a$ that is not square integrable on $Q$ is at infinite $L_2(Q)$-distance from every $a_J$, and we replace it by $a_\star$. We apply Fano's lemma \cite[Theorem~2.5]{Tsybakov2009} on the parameter set $L_2(Q;\mathbb S^d)$, which contains the $a_J$ and the values of $\widetilde a$, with the distance of $L_2(Q)$, $\alpha=\frac1{16}$, and $a_\star$ as first hypothesis. Its assumptions hold by Step~2, as $\mathbf P_{a_J}\ll\mathbf P_{a_\star}$ and $|\mathfrak J|\ge2$: Lemma~\ref{lem:gv} and Step~1 give $\log|\mathfrak J|\ge\frac s2\log175>\log2$. Hence
+\begin{equation*}
+\max_{J\in\mathfrak J\cup\{\varnothing\}}\mathbf P_{a_J}\bigl(\lVert\widetilde a-a_J\rVert_{L_2(Q)}\ge\mathsf r\bigr)\ge\frac{\sqrt2}{1+\sqrt2}\Bigl(1-\frac18-\Bigl(\frac1{8\log2}\Bigr)^{1/2}\Bigr)\ge\frac14 ,
+\end{equation*}
+and Markov's inequality gives $\max_J\mathbb E_{a_J}[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}]\ge\mathsf r^2/4$.
+
+\emph{Step 4.} For $a\in\Sigma^m(R,L_0)$, the lower inequality of \eqref{eq:excess-vs-target}, under $\mathbf P_a$, and Lemma~\ref{lem:design} give $\mathcal E_a(\widetilde a)\ge\frac{c_{\mathbb P}}2\lVert\widetilde a-a\rVert^2_{L_2(Q)}-C_\beta^2\Delta^2$. By Step~3,
+\begin{equation*}
+\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathcal E_a(\widetilde a)\bigr]\ge\max_{J\in\mathfrak J\cup\{\varnothing\}}\mathbb E_{a_J}\bigl[\mathcal E_{a_J}(\widetilde a)\bigr]\ge\frac{c_{\mathbb P}}{64C_{\mathrm{hyp}}}\mathsf c^2s-C_\beta^2\Delta^2 .
+\end{equation*}
+As $s\ge1$, $s\ge\frac14(R^2/\mathsf c^2)^{1/(2m+1)}$, so that 
+\begin{equation*}
+\mathsf c^2s\ge\frac14R^{\frac2{2m+1}}(\mathsf c^2)^{\frac{2m}{2m+1}}=\frac14c_{\mathrm{amp}}^{2m/(2m+1)}R^{\frac2{2m+1}}(\log(NM)/NM)^{\frac{2m}{2m+1}}.
+\end{equation*}
+The infimum over $\widetilde a$ gives the theorem, with $c_{\mathrm{low}}:=c_{\mathbb P}c_{\mathrm{amp}}^{2m/(2m+1)}/(256C_{\mathrm{hyp}})$.
+\end{proof}
+
+\subsection{The design floor}
+\label{sec:floor}
+
+In this subsection, constants depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $\lambda$, $\Lambda$ and $L_0$. Let $(\bar\Omega,\bar{\mathcal F},(\bar{\mathcal F}_t)_{t\in[0,2T]},\bar{\mathbf P})$ be a filtered probability space satisfying the usual conditions and supporting an $\bar{\mathcal F}_0$-measurable random vector $\bar X_0$ with law $\nu$ and a $d$-dimensional $(\bar{\mathcal F}_t)$-Brownian motion $\bar B$ on $[0,2T]$. For $a$ satisfying \eqref{eq:ellipticity}, let $X^a$ be the strong solution of \eqref{eq:diff} on $[0,2T]$ with $\sigma=a^{1/2}$, driven by $\bar B$ and started at $\bar X_0$; by uniqueness in law (Section~\ref{sec:diffusion}), $X^a$ has on $[0,T]$ the law of the solution of \eqref{eq:diff} under $\mathbf P_a$. Lemma~\ref{lem:aronson}, whose proof uses $T$ only as the length of the time interval, holds on $(0,2T]$, with a constant $C'_{\mathrm A}$ depending only on $d$, $\lambda$, $\Lambda$, $L_0$, $\lVert b\rVert_{\infty,\mathbb R^d}$ and $T$, and, as in the proof of Lemma~\ref{lem:design}, $X^a_t$ has, for $0<t\le2T$, a density bounded by $C'_\infty:=C_\nu C'_{\mathrm A}(\pi C'_{\mathrm A})^{d/2}$.
+
+\begin{lemma}
+\label{lem:hitting}
+Put
+\begin{equation*}
+\varepsilon_{\mathrm{loc}}:=\min\Bigl\{T,\frac1{4\lVert b\rVert_{\infty,\mathbb R^d}+1},\frac1{32d\Lambda}\Bigr\},
+\qquad
+C_{\mathrm{hit}}:=\frac{2^{d+2}T\lvert B(0,1)\rvert C'_\infty}{\varepsilon_{\mathrm{loc}}},
+\end{equation*}
+where $\lvert B(0,1)\rvert$ is the volume of the unit ball of $\mathbb R^d$. Let $a$ satisfy \eqref{eq:ellipticity}, let $y\in\mathbb R^d$ and $r\in(0,1]$, and let $\mathfrak t:=\inf\{t\in[0,2T]:|X^a_t-y|\le r\}$. Then $\bar{\mathbf P}(\mathfrak t\le T)\le C_{\mathrm{hit}}r^{d-2}$.
+\end{lemma}
+
+\begin{proof}
+Write $X:=X^a$, $\sigma:=a^{1/2}$ and $u:=\varepsilon_{\mathrm{loc}}r^2\le T$. Let $\mathfrak t':=\mathfrak t$ on $\{\mathfrak t\le T\}$ and $\mathfrak t':=2T$ elsewhere, a stopping time, so that $\mathsf N_t:=\int_0^t\mathbf 1_{(\mathfrak t',\mathfrak t'+u]}(v)\sigma(X_v)\dd\bar B_v$, $0\le t\le2T$, is a continuous martingale. The interval $(\mathfrak t',\mathfrak t'+u]\cap[0,2T]$ is empty on $\{\mathfrak t>T\}$ and has length $u$ on $\{\mathfrak t\le T\}$, and $\lVert\sigma(X_v)\rVert_F^2=\Tr a(X_v)\le d\Lambda$, so Doob's inequality for each coordinate of $\mathsf N$ gives
+\begin{equation*}
+\bar{\mathbb E}\Bigl[\sup_{t\le2T}|\mathsf N_t|^2\Bigr]\le4\bar{\mathbb E}\Bigl[\int_0^{2T}\mathbf 1_{(\mathfrak t',\mathfrak t'+u]}(v)\Tr a(X_v)\dd v\Bigr]\le4d\Lambda u\bar{\mathbf P}(\mathfrak t\le T).
+\end{equation*}
+Let $\Omega_{\mathrm{loc}}:=\{\mathfrak t\le T\}\cap\{\sup_{t\le2T}|\mathsf N_t|<r/2\}$. By Chebyshev's inequality and the choice of $u$, $\bar{\mathbf P}(\Omega_{\mathrm{loc}})\ge(1-16d\Lambda u/r^2)\bar{\mathbf P}(\mathfrak t\le T)\ge\frac12\bar{\mathbf P}(\mathfrak t\le T)$. On $\Omega_{\mathrm{loc}}$, for $\mathfrak t\le v\le\mathfrak t+u$, $X_v-X_{\mathfrak t}=\int_{\mathfrak t}^vb(X_{v'})\dd v'+\mathsf N_v$, $u\lVert b\rVert_{\infty,\mathbb R^d}\le r^2/4\le r/4$, and $|X_{\mathfrak t}-y|\le r$ by continuity of the paths, so $|X_v-y|<r+\frac r4+\frac r2<2r$. Thus $X$ spends a time at least $u$ in $B(y,2r)$ during $[0,2T]$ on $\Omega_{\mathrm{loc}}$, and Fubini's theorem and the bound $C'_\infty$ give
+\begin{equation*}
+\frac u2\bar{\mathbf P}(\mathfrak t\le T)\le u\bar{\mathbf P}(\Omega_{\mathrm{loc}})\le\int_0^{2T}\bar{\mathbf P}\bigl(X_v\in B(y,2r)\bigr)\dd v\le2TC'_\infty2^d\lvert B(0,1)\rvert r^d .
+\end{equation*}
+Dividing by $u/2=\varepsilon_{\mathrm{loc}}r^2/2$ proves the lemma.
+\end{proof}
+
+\begin{lemma}
+\label{lem:coupling}
+Let $a$ and $a'$ satisfy \eqref{eq:ellipticity} and coincide outside an open ball $B(y,r)$, with $y\in\mathbb R^d$ and $r\in(0,1]$. Then the total variation distance between the laws of $\mathcal D_N$ under $\mathbf P_a$ and under $\mathbf P_{a'}$ is at most $NC_{\mathrm{hit}}r^{d-2}$. The same bound holds for the laws of the paths $(X^{(i)}_t)_{0\le t\le T}$, $1\le i\le N$.
+\end{lemma}
+
+\begin{proof}
+On the product $(\Omega^\otimes,\mathcal F^\otimes,\mathbf P^\otimes)$ of $N$ copies of the space above, let $X^{(i)}$ and $X'^{(i)}$ be the solutions $X^a$ and $X^{a'}$ built on the $i$-th factor, from the same Brownian motion and initial point. The paths $X^{(i)}$ are independent and have on $[0,T]$ the law of the solution of \eqref{eq:diff} under $\mathbf P_a$, so their values on the grid have the law of $\mathcal D_N$ under $\mathbf P_a$; likewise for $X'^{(i)}$ and $\mathbf P_{a'}$. Fix $i$, put $X:=X^{(i)}$, $X':=X'^{(i)}$, $\sigma':=a'^{1/2}$, $Z:=X-X'$ and $\mathfrak t:=\inf\{t\in[0,2T]:|X_t-y|\le r\}$. For $t<\mathfrak t$, $X_t\notin B(y,r)$, so $a^{1/2}(X_t)=\sigma'(X_t)$, and, for $0\le t\le2T$,
+\begin{equation*}
+Z_{t\wedge\mathfrak t}=\int_0^{t\wedge\mathfrak t}\bigl(b(X_v)-b(X'_v)\bigr)\dd v+\int_0^{t\wedge\mathfrak t}\bigl(\sigma'(X_v)-\sigma'(X'_v)\bigr)\dd\bar B_v .
+\end{equation*}
+As $b$ and $\sigma'$ are bounded and Lipschitz (Section~\ref{sec:diffusion}), with constants $L_b$ and $L_{\sigma'}$, $\mathsf h(t):=\mathbb E^\otimes[\sup_{s\le t}|Z_{s\wedge\mathfrak t}|^2]$ is finite, and the Cauchy--Schwarz and Doob inequalities and Itô's isometry give $\mathsf h(t)\le(4TL_b^2+8L_{\sigma'}^2)\int_0^t\mathsf h(v)\dd v$ for $0\le t\le2T$. By Gronwall's lemma, $\mathsf h=0$, so $X=X'$ on $[0,\mathfrak t\wedge2T]$ almost surely. The two sets of paths thus coincide on $[0,T]$ on $\bigcap_{i\le N}\{\mathfrak t^{(i)}>T\}$, with $\mathfrak t^{(i)}$ the time $\mathfrak t$ of the $i$-th path, whose complement has probability at most $NC_{\mathrm{hit}}r^{d-2}$ by Lemma~\ref{lem:hitting}. For every measurable set $A$ of values of the data, the probabilities that the two sets of data lie in $A$ differ by at most the probability that they differ, which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:floor}]
+\emph{Step 1.} Put $\operatorname{diam}(Q):=(\sum_{r=1}^d(\overline q_r-\underline q_r)^2)^{1/2}$ and $r_k:=(2p+2)\operatorname{diam}(Q)2^{-k}$. Let $k\ge k_Q$ with $2^{k-2}\ge2p+3$, and let $\mathcal J^0_k$ be the set of indices of $\mathcal I_{\boldsymbol k}$ whose factors are the inner elements $\psi_p(2^{k-1}\cdot-i_r)$, $1\le r\le d$, with $1\le i_r\le2^{k-1}-2p-2$ and $i_r-1\in(2p+2)\mathbb Z$. By the proof of Lemma~\ref{lem:prewavelets}(ii), $\mathcal J^0_k\subset\mathcal J_k$. In each variable there are at least $(2^{k-1}-2p-3)/(2p+2)\ge2^k/(8p+8)$ such $i_r$, so $|\mathcal J^0_k|\ge(8p+8)^{-d}2^{dk}$. For $i\in\mathcal J^0_k$, $\supp\Psi_{\boldsymbol k,i}$ is the image under $T_Q^{-1}$ of $\prod_r[i_r2^{1-k},(i_r+2p+1)2^{1-k}]$; distinct indices of $\mathcal J^0_k$ differ by at least $2p+2$ in one coordinate, so these supports are pairwise disjoint. Each lies in the closed ball centred at its centre $y_i$ with radius $(2p+1)\operatorname{diam}(Q)2^{-k}$, hence in $B(y_i,r_k)$.
+
+\emph{Step 2.} Let $k$ be the least integer such that $k\ge k_Q$, $2^{k-2}\ge2p+3$, $r_k\le1$ and $NC_{\mathrm{hit}}r_k^{d-2}\le\frac12$, and put $\mathsf c:=c_{\mathrm{adm}}2^{-k(d/2+m)}$ and $s:=\lfloor\frac12(R^2/\mathsf c^2)^{1/(2m+1)}\rfloor$. As $N\to\infty$, $k,s\to\infty$, $\mathsf c\to0$ and $s\mathsf c^2\le\frac12R^{2/(2m+1)}\mathsf c^{4m/(2m+1)}\to0$. Moreover, $s\le\frac12(R/c_{\mathrm{adm}})^{2/(2m+1)}2^{k(d+2m)/(2m+1)}$, and $(d+2m)/(2m+1)<d$ as $d\ge2$. Hence there is an integer $N_{\mathrm{floor}}$, depending on $R$, such that, for $N\ge N_{\mathrm{floor}}$, $k$ exceeds the least integer satisfying the first three conditions, $s\ge1$, $s\mathsf c^2\le4^{-m}$ and $s\le(8p+8)^{-d}2^{dk}$. Let $N\ge N_{\mathrm{floor}}$. By minimality of $k$, $NC_{\mathrm{hit}}r_{k-1}^{d-2}>\frac12$, that is,
+\begin{equation}
+\label{eq:floor-level}
+2^{-k}>\bigl(4(p+1)\operatorname{diam}(Q)\bigr)^{-1}\bigl(2C_{\mathrm{hit}}N\bigr)^{-\frac1{d-2}} .
+\end{equation}
+Fix $\mathcal J^1\subset\mathcal J^0_k$ with $s$ elements. For $J\subset\mathcal J^1$, $(\mathsf c,k,J)$ is admissible, as $(2|J|)^{2m+1}\mathsf c^2\le(2s)^{2m+1}\mathsf c^2\le R^2$ and $|J|\mathsf c^2\le4^{-m}$, so $a_J\in\Sigma^m(R,L_0)$ by Lemma~\ref{lem:hypotheses}(i).
+
+\emph{Step 3.} Let $J\subset\mathcal J^1$, $i\in\mathcal J^1\setminus J$ and $\mathcal Q_i:=\supp\Psi_{\boldsymbol k,i}$. As $a_{J\cup\{i\}}-a_J=\mathsf c\psi_{\boldsymbol k,i}e_1e_1^\top$ vanishes outside $\mathcal Q_i\subset B(y_i,r_k)$, Lemma~\ref{lem:coupling} and the choice of $k$ bound the total variation distance between $\mathbf P_{a_J}$ and $\mathbf P_{a_{J\cup\{i\}}}$ by $\frac12$. By Lemma~\ref{lem:prewavelets}(ii) for a single coefficient, $\lVert a_J-a_{J\cup\{i\}}\rVert^2_{L_2(\mathcal Q_i)}=\mathsf c^2\lVert\psi_{\boldsymbol k,i}\rVert^2_{L_2(Q)}\ge C_\psi^{-1}\mathsf c^2$.
+
+\emph{Step 4 (Assouad's argument).} If $a,a'$ satisfy \eqref{eq:ellipticity}, $\mathsf f,\mathsf f'$ are densities of the laws of the data under $\mathbf P_a,\mathbf P_{a'}$ with respect to their sum, and $\mathsf L,\mathsf L'\ge0$ are measurable functions of the data with $\mathsf L+\mathsf L'\ge\mathfrak m\ge0$, then $\mathbb E_a[\mathsf L]+\mathbb E_{a'}[\mathsf L']\ge\mathfrak m\int\min\{\mathsf f,\mathsf f'\}=\mathfrak m(1-\mathrm{TV})$, with $\mathrm{TV}$ the total variation distance between the two laws. Let $\widetilde a$ be an estimator, and $\mathsf L_{J,i}:=\lVert\widetilde a-a_J\rVert^2_{L_2(\mathcal Q_i)}$ for $J\subset\mathcal J^1$, $i\in\mathcal J^1$. If $i\notin J$, then $\mathsf L_{J,i}+\mathsf L_{J\cup\{i\},i}\ge\frac12\lVert a_J-a_{J\cup\{i\}}\rVert^2_{L_2(\mathcal Q_i)}\ge\mathsf c^2/(2C_\psi)$, and Step~3 gives $\mathbb E_{a_J}[\mathsf L_{J,i}]+\mathbb E_{a_{J\cup\{i\}}}[\mathsf L_{J\cup\{i\},i}]\ge\mathsf c^2/(4C_\psi)$. The sets $\mathcal Q_i$, $i\in\mathcal J^1$, are disjoint subsets of $Q$, and each $i$ lies outside $2^{s-1}$ subsets of $\mathcal J^1$, so averaging over the $2^s$ subsets of $\mathcal J^1$ gives
+\begin{equation*}
+\max_{J\subset\mathcal J^1}\mathbb E_{a_J}\bigl[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}\bigr]\ge\frac1{2^s}\sum_{i\in\mathcal J^1}\sum_{J\subset\mathcal J^1\setminus\{i\}}\Bigl(\mathbb E_{a_J}\bigl[\mathsf L_{J,i}\bigr]+\mathbb E_{a_{J\cup\{i\}}}\bigl[\mathsf L_{J\cup\{i\},i}\bigr]\Bigr)\ge\frac{s\mathsf c^2}{8C_\psi}.
+\end{equation*}
+By the last assertion of Lemma~\ref{lem:coupling}, the same holds for estimators depending on the whole paths.
+
+\emph{Step 5: proof of (i).} As $s\ge1$, $s\ge\frac14(R^2/\mathsf c^2)^{1/(2m+1)}$, so 
+\begin{equation*}
+s\mathsf c^2\ge\frac14R^{\frac2{2m+1}}\mathsf c^{\frac{4m}{2m+1}}=\frac14c_{\mathrm{adm}}^{\frac{4m}{2m+1}}R^{\frac2{2m+1}}2^{-k\frac{2m(d+2m)}{2m+1}},
+\end{equation*}
+and \eqref{eq:floor-level} gives (i), with
+\begin{equation*}
+c_{\mathrm{floor}}:=\frac{c_{\mathrm{adm}}^{4m/(2m+1)}}{32C_\psi}\bigl(4(p+1)\operatorname{diam}(Q)\bigr)^{-\frac{2m(d+2m)}{2m+1}}\bigl(2C_{\mathrm{hit}}\bigr)^{-\frac{2m(d+2m)}{(2m+1)(d-2)}} .
+\end{equation*}
+
+\emph{Step 6: proof of (ii).} Put $\gamma_{\mathrm f}:=2m(d+2m)/((2m+1)(d-2))$, and let $N\ge N_{\mathrm{floor}}$. As in Step~4 of the proof of Theorem~\ref{thm:lower}, $\mathcal E_a(\widetilde a)\ge\frac{c_{\mathbb P}}2\lVert\widetilde a-a\rVert^2_{L_2(Q)}-C_\beta^2\Delta^2$ for all $a\in\Sigma^m(R,L_0)$ and estimators $\widetilde a$, so (i) gives $\mathfrak R(\Sigma^m(R,L_0))\ge\frac{c_{\mathbb P}c_{\mathrm{floor}}}2R^{\frac2{2m+1}}N^{-\gamma_{\mathrm f}}-C_\beta^2C_\Delta^2N^{-2\delta}$. As $d\le2m+1$, $2m(d+2m)\le8m^2+2m<(4m+4)(2m+1)$, so $\gamma_{\mathrm f}<(4m+4)/(d-2)<2\delta$, and the last term is at most a quarter of the first one for $N$ large. Moreover, $NM\ge(T/C_\Delta)N^{1+\delta}$, and $\log(NM)\le C\log N$ with $C$ depending on $\delta$, $c_\Delta$ and $T$. As $(d+2m)/(d-2)=1+(2m+2)/(d-2)$, the exponent $\kappa_{\mathrm{floor}}$ of Theorem~\ref{thm:floor}(ii) satisfies $\frac{2m(1+\delta)}{2m+1}-\gamma_{\mathrm f}=\frac{2m}{2m+1}(\delta-\frac{2m+2}{d-2})=2\kappa_{\mathrm{floor}}>0$. Hence, for a constant $c>0$, $R^{\frac2{2m+1}}N^{-\gamma_{\mathrm f}}\ge cN^{2\kappa_{\mathrm{floor}}}(\log N)^{-\frac{2m}{2m+1}}R^{\frac2{2m+1}}(\log(NM)/NM)^{\frac{2m}{2m+1}}$, which proves (ii) for $N$ large.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:minimax} and of its corollaries}
+\label{sec:proof-minimax}
+
+We write $\rho_{NM}:=R^{\frac2{2m+1}}(\log(NM)/NM)^{\frac{2m}{2m+1}}$ for the rate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:minimax}]
+Assume the hypotheses of Theorem~\ref{thm:minimax}. As $p=m+1$, $\mathsf D\ge\mathsf D_\Psi+3$, and we use $\mathsf D$ as the depth of Section~\ref{sec:approximation}. Let $\kappa_F$, $L$, $C_{\mathrm{app}}$, $S_1$ be the constants of Theorem~\ref{thm:approximation}, and $c_{\mathrm{low}}$, $c_{\mathrm s}$, $\mathsf n_{\mathrm{low}}$ those of Theorem~\ref{thm:lower}. Put $\epsilon_{\mathrm b}:=c_{\mathrm{low}}/(2C_\beta^2)$ and $S_\circ:=(NMR^2/\log(NM))^{1/(2m+1)}$, so that $S_\circ\le S_{NM}\le S_\circ+1$. Let $N_0\ge\mathsf n_{\mathrm{low}}$ be an integer such that, for $N\ge N_0$, Lemma~\ref{lem:remainders} holds with these $\epsilon_{\mathrm b}$ and $c_{\mathrm s}$, $S_\circ\ge1$ and $S_{NM}\ge\max\{2,S_\star,S_1\}$. Let $N\ge N_0$ and $S:=S_{NM}$.
+
+\emph{Lower bound.} As $NM\ge N\ge\mathsf n_{\mathrm{low}}$, Lemma~\ref{lem:remainders}(iii) shows that $\Delta$ satisfies the condition of Theorem~\ref{thm:lower} and that $C_\beta^2\Delta^2\le\frac{c_{\mathrm{low}}}2\rho_{NM}$, so Theorem~\ref{thm:lower} gives $\mathfrak R(\Sigma^m(R,L_0))\ge\frac{c_{\mathrm{low}}}2\rho_{NM}$.
+
+\emph{Upper bound.} Let $\widetilde a$ be an estimator with values in $\mathcal M_{S,L}$ whose optimization gap satisfies, for a constant $C_{\mathsf G}\ge0$,
+\begin{equation}
+\label{eq:gap-condition}
+\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathsf G(\widetilde a)\bigr]\le C_{\mathsf G}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
+\end{equation}
+Let $a\in\Sigma^m(R,L_0)$ and $\sigma\sigma^\top=a$, so $a_0=a\mathbf 1_Q$. By Lemma~\ref{lem:remainders}(i), \eqref{eq:budget} holds with $c_{\mathrm r}=\frac12$, so Theorem~\ref{thm:population} applies, and \eqref{eq:gap-condition} bounds its term $\mathbb E_a[\mathsf G(\widetilde a)]$. As $S\ge S_1$, Theorem~\ref{thm:approximation} and Lemma~\ref{lem:design} give $\inf_{a'\in\mathcal M_{S,L}}\lVert a'-a_0\rVert^2_{L_2(\mathbb P)}\le C_{\mathbb P}\lVert a^\circ_S-a\rVert^2_{L_2(Q)}\le C_{\mathbb P}C_{\mathrm{app}}^2R^2S^{-2m}$. As $S_\circ\le S\le2S_\circ$, $R^2S^{-2m}\le R^2S_\circ^{-2m}=\rho_{NM}$ and $S\log(NM)/(NM)\le2S_\circ\log(NM)/(NM)=2\rho_{NM}$. By Lemma~\ref{lem:remainders}(ii) and (iii), the last two terms of \eqref{eq:oracle-inequality} are at most $(1+\epsilon_{\mathrm b})\rho_{NM}$. With the constant $C$ of Theorem~\ref{thm:population}, it follows that
+\begin{equation}
+\label{eq:upper-gap}
+\mathbb E_a\bigl[\mathcal E_a(\widetilde a)\bigr]\le C\bigl(C_{\mathbb P}C_{\mathrm{app}}^2+C_{\mathsf G}+3+\epsilon_{\mathrm b}\bigr)R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}} .
+\end{equation}
+
+\emph{Conclusion.} As $S\ge S_\star$ and $L\ge\mu\sqrt d$, Lemma~\ref{lem:existence} gives a least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$. Every such estimator satisfies \eqref{eq:gap-condition} with $C_{\mathsf G}=0$, so, by \eqref{eq:upper-gap}, its maximal risk is at most $C(C_{\mathbb P}C_{\mathrm{app}}^2+3+\epsilon_{\mathrm b})\rho_{NM}$, and so is the minimax risk, as $\widehat a$ is one of the estimators of the infimum in \eqref{eq:minimax-risk}. With the lower bound, this proves (i). The lower bound of (ii) follows from (i), and its upper bound is that on the maximal risk of $\widehat a$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:l2}]
+Let $N\ge N_0$, $a\in\Sigma^m(R,L_0)$, and $\widehat a$ a least-squares estimator over $\mathcal M_{S,L}$. Lemma~\ref{lem:design} and the lower inequality of \eqref{eq:excess-vs-target}, under $\mathbf P_a$, give $c_{\mathbb P}\lVert\widehat a-a\rVert^2_{L_2(Q)}\le\lVert\widehat a-a\mathbf 1_Q\rVert^2_{L_2(\mathbb P)}\le2\mathcal E_a(\widehat a)+2C_\beta^2\Delta^2$. By \eqref{eq:upper-gap} with $C_{\mathsf G}=0$ and Lemma~\ref{lem:remainders}(iii), the expectation of the right-hand side is at most $C\rho_{NM}$, uniformly over $a$, which gives both upper bounds, as $\widehat a$ is one of the estimators of the infimum. For the lower bounds, let $\widetilde a$ be an estimator. As $N\ge N_0$, the assumptions of Theorem~\ref{thm:lower} hold, as in the proof of Theorem~\ref{thm:minimax}, and, in the notation of the proof of Theorem~\ref{thm:lower}, its Steps~3 and~4 give
+\begin{equation*}
+\max_{J\in\mathfrak J\cup\{\varnothing\}}\mathbb E_{a_J}\bigl[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}\bigr]\ge\frac{\mathsf r^2}4=\frac{\mathsf c^2s}{32C_{\mathrm{hyp}}}\ge\frac{c_{\mathrm{amp}}^{2m/(2m+1)}}{128C_{\mathrm{hyp}}}\rho_{NM}.
+\end{equation*}
+As every $a_J$ belongs to $\Sigma^m(R,L_0)$, this proves the lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:drift}]
+Neither $b$ nor $\nu$ enters $\mathcal M_{S,L}$. The drift enters the constants only through Lemmas~\ref{lem:aronson}, \ref{lem:moments} and~\ref{lem:gauss}, whose proofs use only $\lVert b\rVert_{\infty,\mathbb R^d}$, Lemma~\ref{lem:derivatives}, whose proof uses $\lVert b\rVert_{C^1}$, and Lemma~\ref{lem:ito-taylor}, whose constant depends on $\lVert b\rVert_{C^2}$; $\nu$ enters only through $C_\nu$ and $r_\nu$, in Lemma~\ref{lem:design}. Hence the upper bounds of Theorem~\ref{thm:minimax} hold uniformly over these drifts and laws, and a lower bound for one drift and one law bounds from below the minimax risk over all of them.
+\end{proof}

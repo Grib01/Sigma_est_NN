@@ -1,0 +1,7 @@
+use Cwd qw(abs_path);
+
+# Keep generated files in out/, as in the parent Paper directory.
+my $root = abs_path('.');
+$aux_dir = "$root/out";
+$out_dir = "$root/out";
+$pdf_mode = 1;

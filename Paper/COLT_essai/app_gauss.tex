@@ -1,0 +1,208 @@
+\section{Gaussian estimates}
+\label{app:gauss}
+
+The notation is that of Section~\ref{sec:divergence}, integrals without domain are over $\mathbb R^d$, and constants depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$ and $L_0$.
+
+\subsection{Gaussian bounds}
+\label{app:gauss-bounds}
+
+\begin{lemma}
+\label{lem:gauss}
+For every $\mathfrak e\in(0,\frac12]$ there is a constant $C_{\mathfrak e}$, which depends in addition on $\mathfrak e$, such that the following hold for $0<t\le T$, $x,y,z\in\mathbb R^d$ and every $a$ that satisfies \eqref{eq:ellipticity}.
+\begin{enumerate}[(i)]
+\item $p_a(t,x,y)\le C_{\mathfrak e}\mathfrak g_{(1+\mathfrak e)\mu_a}(t,y-x)$.
+\item $p_\star(t,x,y)\ge C_{\mathfrak e}^{-1}\mathfrak g_{(1-\mathfrak e)\mu}(t,y-x)$.
+\item With $\alpha_0$ the exponent of Lemma~\ref{lem:aronson}, 
+\begin{equation*}
+|p_a(t,x,z)-p_a(t,x,y)|\le C_{\mathfrak e}(|z-y|/\sqrt t)^{\alpha_0}\bigl(\mathfrak g_{(1+\mathfrak e)\mu_a}(t,z-x)+\mathfrak g_{(1+\mathfrak e)\mu_a}(t,y-x)\bigr).
+\end{equation*}
+
+\end{enumerate}
+\end{lemma}
+
+As for Lemma~\ref{lem:aronson}, $C_{\mathfrak e}$ depends on $b$ only through $\lVert b\rVert_{\infty,\mathbb R^d}$.
+
+\begin{proof}
+\emph{(i)} If $y=x$, (i) follows from Lemma~\ref{lem:aronson}(i). Let $y\ne x$, $\mathbf n:=(y-x)/|y-x|$, $\varkappa:=\min\{\frac12,\mathfrak e^2\lambda/(32C_{\mathrm A})\}$ and $t':=(1-\varkappa)t$. We split the Chapman--Kolmogorov integral $p_a(t,x,y)=\int p_a(t',x,\xi)p_a(\varkappa t,\xi,y)\dd\xi$ at $|\xi-y|=\mathfrak e|y-x|/8$. If $|\xi-y|\ge\mathfrak e|y-x|/8$, Lemma~\ref{lem:aronson}(i), the choice of $\varkappa$ and $\lambda\le\mu_a$ give $p_a(\varkappa t,\xi,y)\le C_{\mathrm A}(\varkappa t)^{-d/2}\exp(-\mathfrak e^2|y-x|^2/(64C_{\mathrm A}\varkappa t))\le C_{\mathrm A}(\varkappa t)^{-d/2}\exp(-|y-x|^2/(2(1+\mathfrak e)\mu_at))$, and $p_a(t',x,\cdot)$ is a probability density. If $|\xi-y|<\mathfrak e|y-x|/8$, then $p_a(\varkappa t,\xi,y)\le C_{\mathrm A}(\varkappa t)^{-d/2}$ and $\mathbf n\cdot(\xi-x)\ge(1-\mathfrak e/8)|y-x|$. Let $X$ solve \eqref{eq:diff} with $\sigma=a^{1/2}$, started at $x$. Then $\mathbf n\cdot(X_v-x)=\int_0^v\mathbf n\cdot b(X_{v'})\dd v'+\mathsf M_v$, where $\mathsf M_v:=\int_0^v\mathbf n^\top a^{1/2}(X_{v'})\dd B_{v'}$ is a continuous martingale with $\langle\mathsf M\rangle_v\le\mu_av$. Put $\mathsf y:=((1-\mathfrak e/8)|y-x|-\lVert b\rVert_{\infty,\mathbb R^d}t)_+$. For $\mathsf l\ge0$, $\exp(\mathsf l\mathsf M_v-\mathsf l^2\langle\mathsf M\rangle_v/2)$ is a positive local martingale, hence a supermartingale with expectation at most one, and Markov's inequality with $\mathsf l:=\mathsf y/(\mu_at')$ gives $\int_{|\xi-y|<\mathfrak e|y-x|/8}p_a(t',x,\xi)\dd\xi\le\mathbf P(\mathsf M_{t'}\ge\mathsf y)\le\exp(-\mathsf l\mathsf y+\mathsf l^2\mu_at'/2)=\exp(-\mathsf y^2/(2\mu_at'))$. By $(A-A')_+^2\ge A^2-2AA'$ for $A,A'\ge0$ and $2|y-x|\lVert b\rVert_{\infty,\mathbb R^d}t\le\frac{\mathfrak e}8|y-x|^2+\frac8{\mathfrak e}\lVert b\rVert^2_{\infty,\mathbb R^d}t^2$, $\mathsf y^2\ge(1-\frac{3\mathfrak e}8)|y-x|^2-\frac8{\mathfrak e}\lVert b\rVert^2_{\infty,\mathbb R^d}t^2$. As $(1-\frac{3\mathfrak e}8)(1+\mathfrak e)\ge1$ for $\mathfrak e\le\frac12$ and $t^2/t'\le2T$, both parts of the integral are at most $C(\varkappa t)^{-d/2}\exp(-|y-x|^2/(2(1+\mathfrak e)\mu_at))$, which proves (i).
+
+\emph{(ii)} Put $t':=(1-\frac{\mathfrak e}4)t$, $\mathsf X_v:=x+\sqrt\mu B_v$ and 
+\begin{equation*}
+\mathsf Z_v:=\exp(\mu^{-1/2}\int_0^vb(\mathsf X_{v'})\cdot\dd B_{v'}-(2\mu)^{-1}\int_0^v|b(\mathsf X_{v'})|^2\dd v')
+\end{equation*}
+for $0\le v\le t'$. Since $b$ is bounded, $\mathsf Z$ is a martingale by Novikov's condition \cite[Corollary~3.5.13]{karatzas1991brownian}, and, by Girsanov's theorem \cite[Theorem~3.5.1]{karatzas1991brownian}, $\widetilde B_v:=B_v-\mu^{-1/2}\int_0^vb(\mathsf X_{v'})\dd v'$ is a Brownian motion on $[0,t']$ under $\widetilde{\mathbf P}:=\mathsf Z_{t'}\cdot\mathbf P$. As $\dd\mathsf X_v=b(\mathsf X_v)\dd v+\sqrt\mu\dd\widetilde B_v$, $\mathsf X$ solves \eqref{eq:diff} with $\sigma=\sqrt\mu I_d$ under $\widetilde{\mathbf P}$, started at $x$, and the martingale problem for $\mu I_d$ and $b$ is well posed \cite[Theorem~7.2.1]{StroockVaradhan1979}, so that 
+\begin{equation*}
+\int_Ap_\star(t',x,\xi)\dd\xi=\widetilde{\mathbf P}(\mathsf X_{t'}\in A)=\mathbb E[\mathsf Z_{t'}\mathbf 1_A(\mathsf X_{t'})]
+\end{equation*}
+for every Borel set $A\subset\mathbb R^d$. Now $\mathsf Z_{t'}^{-4/\mathfrak e}$ is the product of the stochastic exponential at time $t'$ of $-4\mathfrak e^{-1}\mu^{-1/2}\int_0^\cdot b(\mathsf X_v)\cdot\dd B_v$, of expectation one by Novikov's condition, and of $\exp((8\mathfrak e^{-2}+2\mathfrak e^{-1})\mu^{-1}\int_0^{t'}|b(\mathsf X_v)|^2\dd v)$, so that 
+\begin{equation*}
+\mathbb E[\mathsf Z_{t'}^{-4/\mathfrak e}]\le\mathsf F:=\exp((8\mathfrak e^{-2}+2\mathfrak e^{-1})\lVert b\rVert^2_{\infty,\mathbb R^d}T/\mu).
+\end{equation*}
+Hölder's inequality with the exponents $1+\mathfrak e/2$ and $(2+\mathfrak e)/\mathfrak e$, then the Cauchy--Schwarz inequality, give
+\begin{align*}
+\mathbf P(\mathsf X_{t'}\in A)&=\mathbb E\Bigl[\bigl(\mathsf Z_{t'}\mathbf 1_A(\mathsf X_{t'})\bigr)^{\frac2{2+\mathfrak e}}\bigl(\mathsf Z_{t'}^{-2/\mathfrak e}\mathbf 1_A(\mathsf X_{t'})\bigr)^{\frac{\mathfrak e}{2+\mathfrak e}}\Bigr]\\
+&\le\mathbb E\bigl[\mathsf Z_{t'}\mathbf 1_A(\mathsf X_{t'})\bigr]^{\frac2{2+\mathfrak e}}\bigl(\mathsf F\mathbf P(\mathsf X_{t'}\in A)\bigr)^{\frac{\mathfrak e}{2(2+\mathfrak e)}},
+\end{align*}
+hence 
+\begin{equation*}
+\int_Ap_\star(t',x,\xi)\dd\xi\ge\mathsf F^{-\mathfrak e/4}(\int_A\mathfrak g_\mu(t',\xi-x)\dd\xi)^{1+\mathfrak e/4}.
+\end{equation*}
+Let $\mathsf O$ be the ball of centre $y$ and radius $\sqrt{\mathfrak et}/2$. The Chapman--Kolmogorov equation and Lemma~\ref{lem:aronson}(i) give 
+\begin{equation*}
+p_\star(t,x,y)\ge\int_{\mathsf O}p_\star(t',x,\xi)p_\star(\mathfrak et/4,\xi,y)\dd\xi\ge C_{\mathrm A}^{-1}e^{-C_{\mathrm A}}(\mathfrak et/4)^{-d/2}\int_{\mathsf O}p_\star(t',x,\xi)\dd\xi.
+\end{equation*}
+For $\xi\in\mathsf O$, $|\xi-x|^2\le(|y-x|+\sqrt{\mathfrak et}/2)^2\le(1+\frac{\mathfrak e}4)(|y-x|^2+t)$, and $t/2\le t'\le t$; as $|\mathsf O|$ is a constant times $t^{d/2}$, 
+\begin{equation*}
+\int_{\mathsf O}\mathfrak g_\mu(t',\xi-x)\dd\xi\ge C^{-1}\exp(-(1+\mathfrak e/4)|y-x|^2/(2(1-\mathfrak e/4)\mu t)).
+\end{equation*}
+Since $(1+\frac{\mathfrak e}4)^2\le(1-\frac{\mathfrak e}4)/(1-\mathfrak e)$ for $\mathfrak e\le\frac12$, the last three bounds, with $A=\mathsf O$, give $p_\star(t,x,y)\ge C^{-1}t^{-d/2}\exp(-|y-x|^2/(2(1-\mathfrak e)\mu t))$, which is (ii).
+
+\emph{(iii)} Let $r:=\min\{1,\sqrt t/4\}$ be the radius of Lemma~\ref{lem:aronson}(ii); then $r\ge c_T\sqrt t$, with $c_T:=\min\{T^{-1/2},\frac14\}$. If $|z-y|\ge r$, then $(|z-y|/\sqrt t)^{\alpha_0}\ge c_T^{\alpha_0}$, and (iii) follows from (i), as its left-hand side is at most $p_a(t,x,z)+p_a(t,x,y)$. If $|z-y|<r$, Lemma~\ref{lem:aronson}(ii) bounds $|p_a(t,x,z)-p_a(t,x,y)|$ by $C_{\mathrm A}c_T^{-\alpha_0}(|z-y|/\sqrt t)^{\alpha_0}$ times the supremum of $p_a(v,x,\xi)$ over $\frac34t<v\le t$ and $|\xi-y|<\sqrt dr$. For such $v,\xi$, (i) with $\mathfrak e/3$ in place of $\mathfrak e$, the inequality $|\xi-x|^2\ge(1-\frac{\mathfrak e}3)|y-x|^2-\frac3{\mathfrak e}|\xi-y|^2\ge(1-\frac{\mathfrak e}3)|y-x|^2-\frac{3dt}{16\mathfrak e}$ and $(1+\frac{\mathfrak e}3)/(1-\frac{\mathfrak e}3)\le1+\mathfrak e$ give $p_a(v,x,\xi)\le C\mathfrak g_{(1+\mathfrak e)\mu_a}(t,y-x)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:derivatives}
+Let $y\in\mathbb R^d$. The function $(t,z)\mapsto p_\star(t,z,y)$ is of class $C^{1,2}$ on $(0,T]\times\mathbb R^d$, and it satisfies $\partial_tp_\star=\mathcal L_{a_\star}p_\star$ there. For every $\mathfrak e\in(0,\frac12]$ there is a constant $C'_{\mathfrak e}$, which depends in addition on $\mathfrak e$, such that, for $0<t\le T$ and $z\in\mathbb R^d$,
+\begin{equation*}
+|\nabla_zp_\star(t,z,y)|\le\frac{C'_{\mathfrak e}}{\sqrt t}\mathfrak g_{(1+\mathfrak e)\mu}(t,y-z),
+\qquad
+\lVert\nabla_z^2p_\star(t,z,y)\rVert_F\le\frac{C'_{\mathfrak e}}t\mathfrak g_{(1+\mathfrak e)\mu}(t,y-z).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For $\varepsilon>0$, let $b_\varepsilon$ be the convolution of $b$ with a mollifier, as in the proof of Lemma~\ref{lem:aronson}, and $p_\varepsilon$ the transition density of \eqref{eq:diff} with the drift $b_\varepsilon$ and $\sigma=\sqrt\mu I_d$. As $\lVert b_\varepsilon\rVert_{\infty,\mathbb R^d}\le\lVert b\rVert_{\infty,\mathbb R^d}$, Lemma~\ref{lem:gauss}(i) holds for $p_\varepsilon$ with a constant independent of $\varepsilon$. By the proof of Lemma~\ref{lem:aronson}, with the horizon $2T$ in place of $T$, $\mathsf u_\varepsilon(t,z):=p_\varepsilon(t,z,y)$ is a classical solution of $\partial_t\mathsf u_\varepsilon=b_\varepsilon\cdot\nabla\mathsf u_\varepsilon+\frac\mu2\Tr(\nabla^2\mathsf u_\varepsilon)$ on $(0,2T)\times\mathbb R^d$. The operator $\frac\mu2\Tr(\nabla_z^2\cdot)+b_\varepsilon\cdot\nabla_z-\partial_t=\sum_{j=1}^dX_j^2+X_0$, with $X_j:=(\mu/2)^{1/2}\partial_{z_j}$ and $X_0:=b_\varepsilon\cdot\nabla_z-\partial_t$, smooth vector fields on $\mathbb R^{d+1}$ that span $\mathbb R^{d+1}$ at every point, is hypoelliptic \cite[Theorem~1.1]{Hormander1967}, so $\mathsf u_\varepsilon\in C^\infty((0,2T)\times\mathbb R^d)$.
+
+Fix $(t,z)\in(0,T]\times\mathbb R^d$, $r:=\sqrt t/2$ and $\mathsf U:=\{\xi:|\xi-z|<r\}\times(t-r^2,t]$. Mapping $\mathsf U$ onto a cylinder of unit size gives an equation with the diffusion matrix $\frac\mu2I_d$ and the drift $rb_\varepsilon$, of $C^1$ norm at most $(\sqrt T+T)\lVert b\rVert_{C^1}$. The interior Schauder estimate \cite[Theorem~4.9]{Lieberman1996}, applied there and transported back to $\mathsf U$, gives $r|\nabla\mathsf u_\varepsilon(t,z)|+r^2\lVert\nabla^2\mathsf u_\varepsilon(t,z)\rVert_F+r^2|\partial_t\mathsf u_\varepsilon(t,z)|\le C\sup_{\mathsf U}\mathsf u_\varepsilon$, and bounds the Hölder seminorms of exponent $\frac12$ of $\nabla^2\mathsf u_\varepsilon$ and $\partial_t\mathsf u_\varepsilon$ on $\{\xi:|\xi-z|<r/2\}\times(t-r^2/4,t]$ by $Cr^{-5/2}\sup_{\mathsf U}\mathsf u_\varepsilon$, with $C$ independent of $\varepsilon$. For $(v,\xi)\in\mathsf U$, $\frac34t<v\le t$ and $|\xi-z|<\sqrt t/2$, so Lemma~\ref{lem:gauss}(i) with $\mathfrak e/3$ in place of $\mathfrak e$, the inequality $|y-\xi|^2\ge(1-\frac{\mathfrak e}3)|y-z|^2-\frac{3t}{4\mathfrak e}$ and $(1+\frac{\mathfrak e}3)/(1-\frac{\mathfrak e}3)\le1+\mathfrak e$ give $\mathsf u_\varepsilon(v,\xi)\le C(4/3)^{d/2}(2\pi\mu t)^{-d/2}\exp(1/(2\mathfrak e\mu)-(1-\mathfrak e/3)|y-z|^2/(2(1+\mathfrak e/3)\mu t))\le C\mathfrak g_{(1+\mathfrak e)\mu}(t,y-z)$. The bounds of the lemma therefore hold for $p_\varepsilon$. As $\varepsilon\to0$, $p_\varepsilon(t,\cdot,\cdot)\to p_\star(t,\cdot,\cdot)$ locally uniformly, by the proof of Lemma~\ref{lem:aronson}. The bounds above, with $\mathfrak e=\frac12$, make $\mathsf u_\varepsilon$, $\nabla\mathsf u_\varepsilon$, $\nabla^2\mathsf u_\varepsilon$ and $\partial_t\mathsf u_\varepsilon$ bounded and equicontinuous on every compact subset of $(0,T]\times\mathbb R^d$, so that, by the Arzelà--Ascoli theorem, they converge locally uniformly along a sequence $\varepsilon_j\to0$. Hence $(t,z)\mapsto p_\star(t,z,y)$ is of class $C^{1,2}$, with the limits as derivatives, and letting $\varepsilon_j\to0$ in the equation and in the bounds proves the lemma.
+\end{proof}
+
+From now on, $\mathfrak e:=\frac1{128}$ in Lemmas~\ref{lem:gauss} and~\ref{lem:derivatives}.
+
+\begin{lemma}
+\label{lem:compare}
+The following hold for $0<t\le T$ and $x,y,w\in\mathbb R^d$.
+\begin{enumerate}[(i)]
+\item Let $\varsigma>0$ and $0\le\varpi<1/(2\varsigma)$, and define $\varsigma'$ by $1/(2\varsigma')=1/(2\varsigma)-\varpi$. Then 
+\begin{equation*}
+e^{\varpi|w|^2/t}\mathfrak g_\varsigma(t,w)=(\varsigma'/\varsigma)^{d/2}\mathfrak g_{\varsigma'}(t,w).
+\end{equation*}
+If $0<\varsigma\le\varsigma'$, then $\mathfrak g_\varsigma(t,w)\le(\varsigma'/\varsigma)^{d/2}\mathfrak g_{\varsigma'}(t,w)$.
+\item If $a$ satisfies \eqref{eq:ellipticity} and $\lVert a-a_\star\rVert_{\infty,\mathbb R^d}\le\mu/128$, then
+\begin{equation*}
+\mathfrak g_{(1+\mathfrak e)\mu_a}(t,y-x)\le Ce^{|y-x|^2/(64\mu t)}p_\star(t,x,y).
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Item (i) follows from the definition of $\mathfrak g_\varsigma$. For (ii), as the operator norm is at most the Frobenius norm, $\lambda\le\mu_a\le\mu+\mu/128=(1+\mathfrak e)\mu$. With $1/(1-\mathfrak e)\le1+2\mathfrak e$ and $1/(1+\mathfrak e)^2\ge1-2\mathfrak e$, we get $1/((1-\mathfrak e)\mu)-1/((1+\mathfrak e)\mu_a)\le\mu^{-1}(1/(1-\mathfrak e)-1/(1+\mathfrak e)^2)\le4\mathfrak e/\mu=1/(32\mu)$, hence $\mathfrak g_{(1+\mathfrak e)\mu_a}(t,w)\le(\mu/\lambda)^{d/2}e^{|w|^2/(64\mu t)}\mathfrak g_{(1-\mathfrak e)\mu}(t,w)$, and Lemma~\ref{lem:gauss}(ii), at $w=y-x$, concludes.
+\end{proof}
+
+
+\subsection{Duhamel's formula and integrals along bridges}
+\label{app:duhamel}
+
+In this subsection and the next one, $a$ satisfies \eqref{eq:ellipticity}, and $g:=a-a_\star$ has compact support. For $0<t<\Delta\le T$ and $x,y\in\mathbb R^d$, by the Chapman--Kolmogorov equation, $z\mapsto p_\star(t,x,z)p_\star(\Delta-t,z,y)/p_\star(\Delta,x,y)$ is a probability density: that of the bridge of the diffusion with coefficient $a_\star$ from $x$ to $y$, of duration $\Delta$, at time $t$. For a measurable $f\ge0$ on $\mathbb R^d$ and $z\in\mathbb R^d$, put $\mathbb E^t_{x,y}[f]:=\int f(z)p_\star(t,x,z)p_\star(\Delta-t,z,y)\dd z/p_\star(\Delta,x,y)$ and $\Upsilon_t(x,z,y):=\exp(|z-x|^2/(32\mu t)+|y-z|^2/(32\mu(\Delta-t)))$.
+
+\begin{lemma}
+\label{lem:duhamel}
+Let $0<\Delta\le T$ and $x\in\mathbb R^d$. For $0<t<\Delta$ and $y\in\mathbb R^d$, the integral
+\begin{equation*}
+\mathsf K_t(y):=\int p_a(t,x,z)\frac12\Tr\bigl(g(z)\nabla_z^2p_\star(\Delta-t,z,y)\bigr)\dd z
+\end{equation*}
+converges absolutely, $\int_0^\Delta\sup_{y\in\mathbb R^d}|\mathsf K_t(y)|\dd t<\infty$, and
+\begin{equation}
+\label{eq:duhamel}
+p_a(\Delta,x,y)-p_\star(\Delta,x,y)=\int_0^\Delta\mathsf K_t(y)\dd t\qquad\text{for almost every }y\in\mathbb R^d .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here constants may also depend on $x$, $\Delta$ and $g$; we use Lemmas~\ref{lem:gauss} and~\ref{lem:derivatives} with $\mathfrak e=\frac12$, and $|\Tr(AA')|\le\lVert A\rVert_F\lVert A'\rVert_F$.
+
+\emph{Step 1: absolute convergence.} If $0<t\le\Delta/2$, then $\Delta-t\ge\Delta/2$, Lemma~\ref{lem:derivatives} gives $\lVert\nabla_z^2p_\star(\Delta-t,z,y)\rVert_F\le C$, and $|\mathsf K_t(y)|\le C\lVert g\rVert_{\infty,\mathbb R^d}$, as $p_a(t,x,\cdot)$ is a probability density. For $0<v\le T$ and $y\in\mathbb R^d$, by Lemma~\ref{lem:derivatives}, $\nabla_zp_\star(v,\cdot,y)$ is integrable, has integrable derivatives and tends to zero at infinity, hence
+\begin{equation}
+\label{eq:centering}
+\int\nabla_z^2p_\star(v,z,y)\dd z=0,
+\qquad 0<v\le T,\quad y\in\mathbb R^d .
+\end{equation}
+Let $\Delta/2<t<\Delta$. By \eqref{eq:centering}, we may subtract $p_a(t,x,y)g(y)$ from $p_a(t,x,z)g(z)$ in $\mathsf K_t(y)$. As $t\ge\Delta/2$, Lemma~\ref{lem:gauss}(i) and (iii) give $p_a(t,x,y)\le C$ and $|p_a(t,x,z)-p_a(t,x,y)|\le C|z-y|^{\alpha_0}$; as $g$ is bounded and Lipschitz, $\lVert p_a(t,x,z)g(z)-p_a(t,x,y)g(y)\rVert_F\le C(|z-y|^{\alpha_0}+|z-y|)$. With Lemma~\ref{lem:derivatives}, uniformly in $y$, $|\mathsf K_t(y)|\le C(\Delta-t)^{-1}\int(|z-y|^{\alpha_0}+|z-y|)\mathfrak g_{3\mu/2}(\Delta-t,y-z)\dd z\le C((\Delta-t)^{\alpha_0/2-1}+(\Delta-t)^{-1/2})$. Both bounds are integrable on $(0,\Delta)$.
+
+\emph{Step 2: the identity.} Let $f\in C_c^\infty(\mathbb R^d)$, and $\mathsf u(t,z):=\int p_\star(\Delta-t,z,y)f(y)\dd y$ for $0\le t<\Delta$, $z\in\mathbb R^d$. By Lemma~\ref{lem:derivatives}, which allows differentiation under the integral sign, $\mathsf u$ is of class $C^{1,2}$ on $[0,\Delta)\times\mathbb R^d$, $\partial_t\mathsf u+\mathcal L_{a_\star}\mathsf u=0$, and $\nabla\mathsf u$ is bounded on $[0,\Delta-\varepsilon]\times\mathbb R^d$ for every $\varepsilon\in(0,\Delta)$. Since $\int p_\star(\Delta-t,z,y)\dd y=1$, we have $\int\nabla_z^2p_\star(\Delta-t,z,y)\dd y=0$, and Lemma~\ref{lem:derivatives} yields $\lVert\nabla^2\mathsf u(t,z)\rVert_F=\lVert\int\nabla_z^2p_\star(\Delta-t,z,y)(f(y)-f(z))\dd y\rVert_F\le C\lVert\nabla f\rVert_{\infty,\mathbb R^d}(\Delta-t)^{-1/2}$. Let $X$ solve \eqref{eq:diff} with $\sigma=a^{1/2}$, started at $x$. Itô's formula on $[0,\Delta-\varepsilon]$, the martingale property of the stochastic integral, whose integrand is bounded, and Fubini's theorem give
+\begin{equation*}
+\mathbb E\bigl[\mathsf u(\Delta-\varepsilon,X_{\Delta-\varepsilon})\bigr]-\mathsf u(0,x)=\int_0^{\Delta-\varepsilon}\int p_a(t,x,z)\frac12\Tr\bigl(g(z)\nabla^2\mathsf u(t,z)\bigr)\dd z\dd t .
+\end{equation*}
+By Dynkin's formula for $a_\star$, $\sup_{z\in\mathbb R^d}|\mathsf u(\Delta-\varepsilon,z)-f(z)|\le\varepsilon\lVert\mathcal L_{a_\star}f\rVert_{\infty,\mathbb R^d}$, and, as $X$ has continuous paths, the left-hand side tends to $\mathbb E[f(X_\Delta)]-\mathsf u(0,x)$ as $\varepsilon\to0$. The right-hand side converges by dominated convergence and the bound on $\nabla^2\mathsf u$. Finally, $\nabla^2\mathsf u(t,z)=\int\nabla_z^2p_\star(\Delta-t,z,y)f(y)\dd y$, and Fubini's theorem, first in $(z,y)$ for a fixed $t$, then in $(t,y)$, which Step~1 allows, gives $\int f(y)(p_a(\Delta,x,y)-p_\star(\Delta,x,y))\dd y=\int f(y)\int_0^\Delta\mathsf K_t(y)\dd t\dd y$. Since $f$ is arbitrary, \eqref{eq:duhamel} follows.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bridge}
+Let $0<\Delta\le T$, let $\mathsf k\ge0$ be integrable on $(0,\Delta)$, and let $f\ge0$ be measurable on $\mathbb R^d$. Then
+\begin{equation*}
+\int\int p_\star(\Delta,x,y)\Bigl(\int_0^\Delta\mathsf k(t)\mathbb E^t_{x,y}\bigl[\Upsilon_t(x,\cdot,y)f\bigr]\dd t\Bigr)^2\dd y\dd x\le C\lVert\mathsf k\rVert_{L_1(0,\Delta)}^2\lVert f\rVert^2_{L_2(\mathbb R^d)} .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For fixed $x,y$, the Cauchy--Schwarz inequality, for $\mathsf k(t)\dd t$ and for the bridge densities, bounds the squared time integral by $\lVert\mathsf k\rVert_{L_1(0,\Delta)}\int_0^\Delta\mathsf k(t)\mathbb E^t_{x,y}[\Upsilon_t(x,\cdot,y)^2f^2]\dd t$. For $0<t<\Delta$, the factor $p_\star(\Delta,x,y)$ cancels the denominator of the bridge density, and Tonelli's theorem gives
+\begin{align*}
+&\int p_\star(\Delta,x,y)\mathbb E^t_{x,y}\bigl[\Upsilon_t(x,\cdot,y)^2f^2\bigr]\dd y\\
+&\qquad=\int p_\star(t,x,z)e^{\frac{|z-x|^2}{16\mu t}}f(z)^2\int p_\star(\Delta-t,z,y)e^{\frac{|y-z|^2}{16\mu(\Delta-t)}}\dd y\dd z .
+\end{align*}
+By Lemma~\ref{lem:gauss}(i) for $a_\star$ and Lemma~\ref{lem:compare}(i), with $\varsigma=(1+\mathfrak e)\mu$ and $\varpi=1/(16\mu)$, the inner integral is at most $C$, and $p_\star(t,x,z)e^{|z-x|^2/(16\mu t)}\le C\mathfrak g_{2\mu}(t,z-x)$. Since $\mathfrak g_{2\mu}(t,z-\cdot)$ has integral one, integrating in $x$ proves the claim.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:chi-square}}
+\label{app:chi-square}
+
+\begin{proof}[Proof of Proposition~\ref{prop:chi-square}]
+Fix $0<\Delta\le T$ and $x\in\mathbb R^d$; $\lVert g\rVert_F$ denotes the map $z\mapsto\lVert g(z)\rVert_F$.
+
+\emph{Step 1: decomposition.} As $p_\star>0$, \eqref{eq:duhamel} gives $(p_a(\Delta,x,y)-p_\star(\Delta,x,y))/p_\star(\Delta,x,y)=\int_0^\Delta\mathsf H_t(y)\dd t$ for almost every $y$, with $\mathsf H_t(y):=\mathsf K_t(y)/p_\star(\Delta,x,y)$. For $\Delta/2\le t<\Delta$, \eqref{eq:centering} gives $\mathsf H_t=\mathsf H^{(1)}_t+\mathsf H^{(2)}_t$, with
+\begin{align*}
+\mathsf H^{(1)}_t(y)&:=\frac1{p_\star(\Delta,x,y)}\int\bigl(p_a(t,x,z)-p_a(t,x,y)\bigr)\frac12\Tr\bigl(g(z)\nabla_z^2p_\star(\Delta-t,z,y)\bigr)\dd z,\\
+\mathsf H^{(2)}_t(y)&:=\frac{p_a(t,x,y)}{p_\star(\Delta,x,y)}\int\frac12\Tr\bigl((g(z)-g(y))\nabla_z^2p_\star(\Delta-t,z,y)\bigr)\dd z .
+\end{align*}
+
+\emph{Step 2: four bounds.} For $0<v\le T$ and $z,z'\in\mathbb R^d$, Lemmas~\ref{lem:derivatives} and~\ref{lem:compare}(ii) for $a_\star$ give the first bound below, and Lemmas~\ref{lem:gauss}(i) and~\ref{lem:compare}(ii) the second:
+\begin{equation*}
+\lVert\nabla_z^2p_\star(v,z,z')\rVert_F\le\frac Cve^{\frac{|z'-z|^2}{64\mu v}}p_\star(v,z,z'),
+\qquad
+p_a(v,z,z')\le Ce^{\frac{|z'-z|^2}{64\mu v}}p_\star(v,z,z').
+\end{equation*}
+(a) For $0<t<\Delta/2$, these bounds at the times $\Delta-t$ and $t$ give $|\mathsf H_t(y)|\le C(\Delta-t)^{-1}\mathbb E^t_{x,y}[\Upsilon_t(x,\cdot,y)\lVert g\rVert_F]$.
+
+(b) Let $\Delta/2\le t<\Delta$. By Lemma~\ref{lem:gauss}(iii), $|\mathsf H^{(1)}_t|\le\mathsf R^{(1)}_t+\mathsf R^{(2)}_t$, with
+\begin{multline*}
+\mathsf R^{(1)}_t(y):=\frac C{p_\star(\Delta,x,y)}\\
+\times\int\Bigl(\frac{|z-y|}{\sqrt t}\Bigr)^{\alpha_0}\mathfrak g_{(1+\mathfrak e)\mu_a}(t,z-x)\lVert g(z)\rVert_F\lVert\nabla_z^2p_\star(\Delta-t,z,y)\rVert_F\dd z,
+\end{multline*}
+and $\mathsf R^{(2)}_t$ defined likewise with $\mathfrak g_{(1+\mathfrak e)\mu_a}(t,y-x)$ in place of $\mathfrak g_{(1+\mathfrak e)\mu_a}(t,z-x)$. We bound $\mathfrak g_{(1+\mathfrak e)\mu_a}(t,z-x)$ by Lemma~\ref{lem:compare}(ii) and $\nabla_z^2p_\star$ by the first bound above; as $t^{-\alpha_0/2}\le2\Delta^{-\alpha_0/2}$ and 
+\begin{equation*}
+|z-y|^{\alpha_0}e^{|y-z|^2/(64\mu(\Delta-t))}\le C(\Delta-t)^{\alpha_0/2}e^{|y-z|^2/(32\mu(\Delta-t))},
+\end{equation*}
+we obtain 
+\begin{equation*}
+\mathsf R^{(1)}_t(y)\le C\Delta^{-\alpha_0/2}(\Delta-t)^{\alpha_0/2-1}\mathbb E^t_{x,y}[\Upsilon_t(x,\cdot,y)\lVert g\rVert_F].
+\end{equation*}
+
+
+(c) Let $\Delta/2\le t<\Delta$. As $\mathfrak g_\varsigma(t,\cdot)\le2^{d/2}\mathfrak g_\varsigma(\Delta,\cdot)$ for $\varsigma>0$, Lemma~\ref{lem:compare}(ii) gives $\mathfrak g_{(1+\mathfrak e)\mu_a}(t,y-x)\le Ce^{|y-x|^2/(64\mu\Delta)}p_\star(\Delta,x,y)$. Lemma~\ref{lem:derivatives}, the inequality of (b) on $|z-y|^{\alpha_0}$ and Lemma~\ref{lem:compare}(i) yield $|z-y|^{\alpha_0}\lVert\nabla_z^2p_\star(\Delta-t,z,y)\rVert_F\le C(\Delta-t)^{\alpha_0/2-1}\mathfrak g_{2\mu}(\Delta-t,y-z)$. Hence, with $\ast$ the convolution in space, $\mathsf R^{(2)}_t(y)\le C\Delta^{-\alpha_0/2}(\Delta-t)^{\alpha_0/2-1}e^{|y-x|^2/(64\mu\Delta)}(\mathfrak g_{2\mu}(\Delta-t,\cdot)\ast\lVert g\rVert_F)(y)$.
+
+(d) Let $\Delta/2\le t<\Delta$. As in (c), $p_a(t,x,y)\le Ce^{|y-x|^2/(64\mu\Delta)}p_\star(\Delta,x,y)$, and Lemmas~\ref{lem:derivatives} and~\ref{lem:compare}(i) give $|\mathsf H^{(2)}_t(y)|\le C(\Delta-t)^{-1}e^{|y-x|^2/(64\mu\Delta)}\mathsf W_{\Delta-t}(y)$, with $\mathsf W_v(y):=\int\mathfrak g_{2\mu}(v,y-z)\lVert g(z)-g(y)\rVert_F\dd z$.
+
+\emph{Step 3: integration.} Put $\mathsf I_1:=\int_0^{\Delta/2}|\mathsf H_t|\dd t$, $\mathsf I_2:=\int_{\Delta/2}^\Delta\mathsf R^{(1)}_t\dd t$, $\mathsf I_3:=\int_{\Delta/2}^\Delta\mathsf R^{(2)}_t\dd t$ and $\mathsf I_4:=\int_{\Delta/2}^\Delta|\mathsf H^{(2)}_t|\dd t$. By Step~1, the inner integral of the proposition is at most $4\sum_{\iota=1}^4\int p_\star(\Delta,x,y)\mathsf I_\iota(y)^2\dd y$; we integrate each term in $x$.
+
+For $\mathsf I_1$ and $\mathsf I_2$, we apply Lemma~\ref{lem:bridge} with $f:=\lVert g\rVert_F$ and the weights given by (a) and (b): $\mathsf k_1(t):=C(\Delta-t)^{-1}$ for $0<t<\Delta/2$, $\mathsf k_2(t):=C\Delta^{-\alpha_0/2}(\Delta-t)^{\alpha_0/2-1}$ for $\Delta/2\le t<\Delta$, both zero elsewhere. Their integrals, $C\log2$ and $2C\alpha_0^{-1}2^{-\alpha_0/2}$, do not depend on $\Delta$, so both contributions are at most $C\lVert g\rVert^2_{L_2(\mathbb R^d)}$.
+
+For $\mathsf I_3$, the Cauchy--Schwarz inequality for the weight $\mathsf k_2$ and Jensen's inequality $(\mathfrak g_{2\mu}(v,\cdot)\ast\lVert g\rVert_F)^2\le\mathfrak g_{2\mu}(v,\cdot)\ast\lVert g\rVert_F^2$, $0<v\le T$, give $\mathsf I_3(y)^2\le Ce^{|y-x|^2/(32\mu\Delta)}\int_{\Delta/2}^\Delta\mathsf k_2(t)(\mathfrak g_{2\mu}(\Delta-t,\cdot)\ast\lVert g\rVert_F^2)(y)\dd t$. By Lemmas~\ref{lem:gauss}(i) and~\ref{lem:compare}(i), $p_\star(\Delta,x,y)e^{|y-x|^2/(32\mu\Delta)}\le C\mathfrak g_{2\mu}(\Delta,y-x)$; integrating in $x$, then in $y$, bounds the contribution of $\mathsf I_3$ by $C\lVert g\rVert^2_{L_2(\mathbb R^d)}$.
+
+For $\mathsf I_4$, the Cauchy--Schwarz inequality for the weight $v^{-1/2}\dd v$ on $(0,\Delta/2]$ gives 
+\begin{equation*}
+(\int_0^{\Delta/2}\mathsf W_v(y)v^{-1}\dd v)^2\le\sqrt{2\Delta}\int_0^{\Delta/2}\mathsf W_v(y)^2v^{-3/2}\dd v,
+\end{equation*}
+and the integrations used for $\mathsf I_3$ bound the contribution of $\mathsf I_4$ by $C\sqrt\Delta\int_0^{\Delta/2}v^{-3/2}\lVert\mathsf W_v\rVert^2_{L_2(\mathbb R^d)}\dd v$. By Taylor's formula and Minkowski's inequality, $\lVert g(\cdot-w)-g\rVert_{L_2(\mathbb R^d)}\le|w|\lVert\nabla g\rVert_{L_2(\mathbb R^d)}$ for $w\in\mathbb R^d$, hence 
+\begin{equation*}
+\lVert\mathsf W_v\rVert_{L_2(\mathbb R^d)}\le\int\mathfrak g_{2\mu}(v,w)\lVert g(\cdot-w)-g\rVert_{L_2(\mathbb R^d)}\dd w\le C\sqrt v\lVert\nabla g\rVert_{L_2(\mathbb R^d)}.
+\end{equation*}
+The contribution of $\mathsf I_4$ is thus at most $C\Delta\lVert\nabla g\rVert^2_{L_2(\mathbb R^d)}$, and the four contributions prove the proposition.
+\end{proof}
