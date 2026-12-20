@@ -1,0 +1,187 @@
+{
+  "config": {
+    "name": "pilot",
+    "dims": [
+      2
+    ],
+    "smoothness": 5,
+    "q_half_width": 3.0,
+    "horizon": 1.0,
+    "coefficient_seed": 0,
+    "amplitudes": [
+      1.5,
+      1.2,
+      0.9,
+      0.6,
+      0.5,
+      0.3
+    ],
+    "random_signs": false,
+    "n_train": [
+      128,
+      256,
+      512
+    ],
+    "m_steps": 576,
+    "substeps": 10,
+    "n_valid": 1000,
+    "n_test": 1000,
+    "n_seeds": 3,
+    "estimators": [
+      "nn_spd"
+    ],
+    "widths": [
+      16,
+      32
+    ],
+    "sparsity_ratios": [
+      0.5,
+      1.0
+    ],
+    "c_stab": 0.5,
+    "batch_size": 4096,
+    "max_steps": 20000,
+    "eval_every": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "grad_clip": 1.0,
+    "eval_chunk": 16384,
+    "projection_dims": [
+      2
+    ],
+    "projection_levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "nw_dims": [
+      2,
+      5,
+      10
+    ],
+    "nw_bandwidths": [
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.6,
+      3.2
+    ],
+    "nw_eval_points": 20000
+  },
+  "depth_by_dimension": {
+    "2": 8
+  },
+  "coefficients": {
+    "2": {
+      "d": 2,
+      "spline_degree": 6,
+      "q_half_width": 3.0,
+      "bumps": [
+        {
+          "level": 5,
+          "coords": [
+            0
+          ],
+          "shifts": [
+            21
+          ],
+          "amplitude": 1.5
+        },
+        {
+          "level": 4,
+          "coords": [
+            1
+          ],
+          "shifts": [
+            3
+          ],
+          "amplitude": 1.2
+        },
+        {
+          "level": 4,
+          "coords": [
+            0
+          ],
+          "shifts": [
+            1
+          ],
+          "amplitude": 0.9
+        },
+        {
+          "level": 4,
+          "coords": [
+            0
+          ],
+          "shifts": [
+            7
+          ],
+          "amplitude": 0.6
+        },
+        {
+          "level": 5,
+          "coords": [
+            0,
+            1
+          ],
+          "shifts": [
+            12,
+            23
+          ],
+          "amplitude": 0.5
+        },
+        {
+          "level": 5,
+          "coords": [
+            0,
+            1
+          ],
+          "shifts": [
+            17,
+            17
+          ],
+          "amplitude": 0.3
+        }
+      ],
+      "directions": [
+        [
+          0.192179652399663,
+          -0.9813597613533707
+        ],
+        [
+          0.2672135605359945,
+          0.963637334823468
+        ],
+        [
+          0.8026670103916306,
+          -0.5964274225997344
+        ],
+        [
+          -0.8970870186329193,
+          -0.44185391364148896
+        ],
+        [
+          0.017771572452126155,
+          -0.9998420731358423
+        ],
+        [
+          -0.1729611401882815,
+          -0.9849286491846857
+        ]
+      ]
+    }
+  },
+  "command": "/workspace/Sigma_est_NN/experiments/run.py --preset pilot --out experiments/runs/pilot",
+  "started": "2026-12-19 12:52:48",
+  "git_commit": "unknown",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu132",
+  "numpy": "2.5.5",
+  "device": "cuda",
+  "device_name": "NVIDIA RTX PRO 4000 Blackwell"
+}

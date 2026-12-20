@@ -77,7 +77,7 @@ The Kullback--Leibler divergence is at most the $\chi^2$ divergence \cite[Lemma~
 \label{thm:lower}
 Let Assumption~\ref{ass:initial} hold, let $d\ge2$, and let $L_0\ge L_\star$ and $R\ge R_\star$. There are constants $c_{\mathrm{low}}>0$ and $c_{\mathrm s}>0$, and an integer $\mathsf n_{\mathrm{low}}$, which depends in addition on $R$, such that, if $NM\ge \mathsf n_{\mathrm{low}}$ and $\Delta\le c_{\mathrm s}(\log(NM)/NM)^{2/(d+2m)}$, then
 \begin{equation*}
-\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\ge c_{\mathrm{low}}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}-C_\beta^2\Delta^2 .
+\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\ge c_{\mathrm{low}}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}} .
 \end{equation*}
 \end{theorem}
 
@@ -114,21 +114,21 @@ Hence there is an integer $\mathsf n_{\mathrm{low}}$, depending on $R$, such tha
 \end{equation*}
 and Markov's inequality gives $\max_J\mathbb E_{a_J}[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}]\ge\mathsf r^2/4$.
 
-\emph{Step 4.} For $a\in\Sigma^m(R,L_0)$, the lower inequality of \eqref{eq:excess-vs-target}, under $\mathbf P_a$, and Lemma~\ref{lem:design} give $\mathcal E_a(\widetilde a)\ge\frac{c_{\mathbb P}}2\lVert\widetilde a-a\rVert^2_{L_2(Q)}-C_\beta^2\Delta^2$. By Step~3,
+\emph{Step 4.} For $a\in\Sigma^m(R,L_0)$, Lemma~\ref{lem:design}, under $\mathbf P_a$, gives $\lVert\widetilde a-a\mathbf 1_Q\rVert^2_{L_2(\mathbb P_{a,M})}\ge c_{\mathbb P}\lVert\widetilde a-a\rVert^2_{L_2(Q)}$, so that $\mathcal R(\widetilde a,a\mathbf 1_Q)\ge c_{\mathbb P}\mathbb E_a[\lVert\widetilde a-a\rVert^2_{L_2(Q)}]$. By Step~3,
 \begin{equation*}
-\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathcal E_a(\widetilde a)\bigr]\ge\max_{J\in\mathfrak J\cup\{\varnothing\}}\mathbb E_{a_J}\bigl[\mathcal E_{a_J}(\widetilde a)\bigr]\ge\frac{c_{\mathbb P}}{64C_{\mathrm{hyp}}}\mathsf c^2s-C_\beta^2\Delta^2 .
+\sup_{a\in\Sigma^m(R,L_0)}\mathcal R\bigl(\widetilde a,a\mathbf 1_Q\bigr)\ge c_{\mathbb P}\max_{J\in\mathfrak J\cup\{\varnothing\}}\mathbb E_{a_J}\bigl[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}\bigr]\ge\frac{c_{\mathbb P}}{32C_{\mathrm{hyp}}}\mathsf c^2s .
 \end{equation*}
 As $s\ge1$, $s\ge\frac14(R^2/\mathsf c^2)^{1/(2m+1)}$, so that 
 \begin{equation*}
 \mathsf c^2s\ge\frac14R^{\frac2{2m+1}}(\mathsf c^2)^{\frac{2m}{2m+1}}=\frac14c_{\mathrm{amp}}^{2m/(2m+1)}R^{\frac2{2m+1}}(\log(NM)/NM)^{\frac{2m}{2m+1}}.
 \end{equation*}
-The infimum over $\widetilde a$ gives the theorem, with $c_{\mathrm{low}}:=c_{\mathbb P}c_{\mathrm{amp}}^{2m/(2m+1)}/(256C_{\mathrm{hyp}})$.
+The infimum over $\widetilde a$ gives the theorem, with $c_{\mathrm{low}}:=c_{\mathbb P}c_{\mathrm{amp}}^{2m/(2m+1)}/(128C_{\mathrm{hyp}})$.
 \end{proof}
 
 \subsection{The design floor}
 \label{sec:floor}
 
-In this subsection, constants depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $\lambda$, $\Lambda$ and $L_0$. Let $(\bar\Omega,\bar{\mathcal F},(\bar{\mathcal F}_t)_{t\in[0,2T]},\bar{\mathbf P})$ be a filtered probability space satisfying the usual conditions and supporting an $\bar{\mathcal F}_0$-measurable random vector $\bar X_0$ with law $\nu$ and a $d$-dimensional $(\bar{\mathcal F}_t)$-Brownian motion $\bar B$ on $[0,2T]$. For $a$ satisfying \eqref{eq:ellipticity}, let $X^a$ be the strong solution of \eqref{eq:diff} on $[0,2T]$ with $\sigma=a^{1/2}$, driven by $\bar B$ and started at $\bar X_0$; by uniqueness in law (Section~\ref{sec:diffusion}), $X^a$ has on $[0,T]$ the law of the solution of \eqref{eq:diff} under $\mathbf P_a$. Lemma~\ref{lem:aronson}, whose proof uses $T$ only as the length of the time interval, holds on $(0,2T]$, with a constant $C'_{\mathrm A}$ depending only on $d$, $\lambda$, $\Lambda$, $L_0$, $\lVert b\rVert_{\infty,\mathbb R^d}$ and $T$, and, as in the proof of Lemma~\ref{lem:design}, $X^a_t$ has, for $0<t\le2T$, a density bounded by $C'_\infty:=C_\nu C'_{\mathrm A}(\pi C'_{\mathrm A})^{d/2}$.
+In this subsection, constants depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$ and $L_0$. Let $(\bar\Omega,\bar{\mathcal F},(\bar{\mathcal F}_t)_{t\in[0,2T]},\bar{\mathbf P})$ be a filtered probability space satisfying the usual conditions and supporting an $\bar{\mathcal F}_0$-measurable random vector $\bar X_0$ with law $\nu$ and a $d$-dimensional $(\bar{\mathcal F}_t)$-Brownian motion $\bar B$ on $[0,2T]$. For $a$ satisfying \eqref{eq:ellipticity}, let $X^a$ be the strong solution of \eqref{eq:diff} on $[0,2T]$ with $\sigma=a^{1/2}$, driven by $\bar B$ and started at $\bar X_0$; by uniqueness in law (Section~\ref{sec:diffusion}), $X^a$ has on $[0,T]$ the law of the solution of \eqref{eq:diff} under $\mathbf P_a$. Lemma~\ref{lem:aronson}, whose proof uses $T$ only as the length of the time interval, holds on $(0,2T]$, with a constant $C'_{\mathrm A}$ depending only on $d$, $\lambda$, $\Lambda$, $L_0$, $\lVert b\rVert_{\infty,\mathbb R^d}$ and $T$, and, as in the proof of Lemma~\ref{lem:design}, $X^a_t$ has, for $0<t\le2T$, a density bounded by $C'_\infty:=C_\nu C'_{\mathrm A}(\pi C'_{\mathrm A})^{d/2}$.
 
 \begin{lemma}
 \label{lem:hitting}
@@ -184,48 +184,65 @@ Fix $\mathcal J^1\subset\mathcal J^0_k$ with $s$ elements. For $J\subset\mathcal
 \end{equation*}
 By the last assertion of Lemma~\ref{lem:coupling}, the same holds for estimators depending on the whole paths.
 
-\emph{Step 5: proof of (i).} As $s\ge1$, $s\ge\frac14(R^2/\mathsf c^2)^{1/(2m+1)}$, so 
+\emph{Step 5: conclusion.} As $s\ge1$, $s\ge\frac14(R^2/\mathsf c^2)^{1/(2m+1)}$, so
 \begin{equation*}
 s\mathsf c^2\ge\frac14R^{\frac2{2m+1}}\mathsf c^{\frac{4m}{2m+1}}=\frac14c_{\mathrm{adm}}^{\frac{4m}{2m+1}}R^{\frac2{2m+1}}2^{-k\frac{2m(d+2m)}{2m+1}},
 \end{equation*}
-and \eqref{eq:floor-level} gives (i), with
+and Step~4 and \eqref{eq:floor-level} give $\max_{J\subset\mathcal J^1}\mathbb E_{a_J}[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}]\ge c'_{\mathrm{floor}}R^{\frac2{2m+1}}N^{-\frac{2m(d+2m)}{(2m+1)(d-2)}}$, with
 \begin{equation*}
-c_{\mathrm{floor}}:=\frac{c_{\mathrm{adm}}^{4m/(2m+1)}}{32C_\psi}\bigl(4(p+1)\operatorname{diam}(Q)\bigr)^{-\frac{2m(d+2m)}{2m+1}}\bigl(2C_{\mathrm{hit}}\bigr)^{-\frac{2m(d+2m)}{(2m+1)(d-2)}} .
+c'_{\mathrm{floor}}:=\frac{c_{\mathrm{adm}}^{4m/(2m+1)}}{32C_\psi}\bigl(4(p+1)\operatorname{diam}(Q)\bigr)^{-\frac{2m(d+2m)}{2m+1}}\bigl(2C_{\mathrm{hit}}\bigr)^{-\frac{2m(d+2m)}{(2m+1)(d-2)}} .
 \end{equation*}
-
-\emph{Step 6: proof of (ii).} Put $\gamma_{\mathrm f}:=2m(d+2m)/((2m+1)(d-2))$, and let $N\ge N_{\mathrm{floor}}$. As in Step~4 of the proof of Theorem~\ref{thm:lower}, $\mathcal E_a(\widetilde a)\ge\frac{c_{\mathbb P}}2\lVert\widetilde a-a\rVert^2_{L_2(Q)}-C_\beta^2\Delta^2$ for all $a\in\Sigma^m(R,L_0)$ and estimators $\widetilde a$, so (i) gives $\mathfrak R(\Sigma^m(R,L_0))\ge\frac{c_{\mathbb P}c_{\mathrm{floor}}}2R^{\frac2{2m+1}}N^{-\gamma_{\mathrm f}}-C_\beta^2C_\Delta^2N^{-2\delta}$. As $d\le2m+1$, $2m(d+2m)\le8m^2+2m<(4m+4)(2m+1)$, so $\gamma_{\mathrm f}<(4m+4)/(d-2)<2\delta$, and the last term is at most a quarter of the first one for $N$ large. Moreover, $NM\ge(T/C_\Delta)N^{1+\delta}$, and $\log(NM)\le C\log N$ with $C$ depending on $\delta$, $c_\Delta$ and $T$. As $(d+2m)/(d-2)=1+(2m+2)/(d-2)$, the exponent $\kappa_{\mathrm{floor}}$ of Theorem~\ref{thm:floor}(ii) satisfies $\frac{2m(1+\delta)}{2m+1}-\gamma_{\mathrm f}=\frac{2m}{2m+1}(\delta-\frac{2m+2}{d-2})=2\kappa_{\mathrm{floor}}>0$. Hence, for a constant $c>0$, $R^{\frac2{2m+1}}N^{-\gamma_{\mathrm f}}\ge cN^{2\kappa_{\mathrm{floor}}}(\log N)^{-\frac{2m}{2m+1}}R^{\frac2{2m+1}}(\log(NM)/NM)^{\frac{2m}{2m+1}}$, which proves (ii) for $N$ large.
+As in Step~4 of the proof of Theorem~\ref{thm:lower}, Lemma~\ref{lem:design} gives $\mathcal R(\widetilde a,a\mathbf 1_Q)\ge c_{\mathbb P}\mathbb E_a[\lVert\widetilde a-a\rVert^2_{L_2(Q)}]$ for every $a\in\Sigma^m(R,L_0)$ and every estimator $\widetilde a$, also when $\widetilde a$ depends on the whole paths. Since every $a_J$ belongs to $\Sigma^m(R,L_0)$, the infimum over $\widetilde a$ gives \eqref{eq:floor}, with $c_{\mathrm{floor}}:=c_{\mathbb P}c'_{\mathrm{floor}}$.
 \end{proof}
 
-\subsection{Proofs of Theorem~\ref{thm:minimax} and of its corollaries}
+\paragraph{Comparison with the rate of Theorem~\ref{thm:minimax}.}
+Suppose that $c_\Delta N^{-\delta}\le\Delta\le C_\Delta N^{-\delta}$ for every $N\ge1$, with $0<c_\Delta\le C_\Delta$ and $\delta>(2m+2)/(d-2)$, and put $\gamma_{\mathrm f}:=2m(d+2m)/((2m+1)(d-2))$. Then $NM\ge(T/C_\Delta)N^{1+\delta}$, and $\log(NM)\le C\log N$ with $C$ depending on $\delta$, $c_\Delta$ and $T$. As $(d+2m)/(d-2)=1+(2m+2)/(d-2)$, we have $\frac{2m(1+\delta)}{2m+1}-\gamma_{\mathrm f}=\frac{2m}{2m+1}(\delta-\frac{2m+2}{d-2})=:2\kappa_{\mathrm{floor}}>0$. Hence, for a constant $c>0$, the right-hand side of \eqref{eq:floor} satisfies
+\begin{equation*}
+c_{\mathrm{floor}}R^{\frac2{2m+1}}N^{-\gamma_{\mathrm f}}\ge cN^{2\kappa_{\mathrm{floor}}}(\log N)^{-\frac{2m}{2m+1}}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}} :
+\end{equation*}
+the minimax risk exceeds the rate of Theorem~\ref{thm:minimax} by a power of $N$.
+
+\subsection{Proofs of Theorem~\ref{thm:minimax}, of Proposition~\ref{prop:one-sided} and of the corollaries}
 \label{sec:proof-minimax}
 
 We write $\rho_{NM}:=R^{\frac2{2m+1}}(\log(NM)/NM)^{\frac{2m}{2m+1}}$ for the rate.
 
-\begin{proof}[Proof of Theorem~\ref{thm:minimax}]
-Assume the hypotheses of Theorem~\ref{thm:minimax}. As $p=m+1$, $\mathsf D\ge\mathsf D_\Psi+3$, and we use $\mathsf D$ as the depth of Section~\ref{sec:approximation}. Let $\kappa_F$, $L$, $C_{\mathrm{app}}$, $S_1$ be the constants of Theorem~\ref{thm:approximation}, and $c_{\mathrm{low}}$, $c_{\mathrm s}$, $\mathsf n_{\mathrm{low}}$ those of Theorem~\ref{thm:lower}. Put $\epsilon_{\mathrm b}:=c_{\mathrm{low}}/(2C_\beta^2)$ and $S_\circ:=(NMR^2/\log(NM))^{1/(2m+1)}$, so that $S_\circ\le S_{NM}\le S_\circ+1$. Let $N_0\ge\mathsf n_{\mathrm{low}}$ be an integer such that, for $N\ge N_0$, Lemma~\ref{lem:remainders} holds with these $\epsilon_{\mathrm b}$ and $c_{\mathrm s}$, $S_\circ\ge1$ and $S_{NM}\ge\max\{2,S_\star,S_1\}$. Let $N\ge N_0$ and $S:=S_{NM}$.
+\begin{proof}[Proof of Proposition~\ref{prop:one-sided}]
+Assume the hypotheses of Proposition~\ref{prop:one-sided}; in particular, $R\ge R_\star\ge1$. As $p=m+1$, $\mathsf D\ge\mathsf D_\Psi+3$, and we use $\mathsf D$ as the depth of Section~\ref{sec:approximation}. Let $\kappa_F$, $L$, $C_{\mathrm{app}}$, $S_1$ be the constants of Theorem~\ref{thm:approximation}, and $c_{\mathrm{low}}$, $c_{\mathrm s}$, $\mathsf n_{\mathrm{low}}$ those of Theorem~\ref{thm:lower}. Put $\epsilon_{\mathrm b}:=c_{\mathrm{low}}/(4C_\beta^2)$, a choice used in the proof of Corollary~\ref{cor:l2}, and $S_\circ:=(NMR^2/\log(NM))^{1/(2m+1)}$, so that $S_\circ\le S_{NM}\le S_\circ+1$. Let $N_0\ge\mathsf n_{\mathrm{low}}$ be an integer such that, for $N\ge N_0$, the four assertions of Lemma~\ref{lem:remainders} hold with these $\epsilon_{\mathrm b}$ and $c_{\mathrm s}$, $S_\circ\ge1$ and $S_{NM}\ge\max\{2,S_\star,S_1\}$. Let $N\ge N_0$ and $S:=S_{NM}$.
 
-\emph{Lower bound.} As $NM\ge N\ge\mathsf n_{\mathrm{low}}$, Lemma~\ref{lem:remainders}(iii) shows that $\Delta$ satisfies the condition of Theorem~\ref{thm:lower} and that $C_\beta^2\Delta^2\le\frac{c_{\mathrm{low}}}2\rho_{NM}$, so Theorem~\ref{thm:lower} gives $\mathfrak R(\Sigma^m(R,L_0))\ge\frac{c_{\mathrm{low}}}2\rho_{NM}$.
+\emph{Proof of (i).} Let $\delta>2/(d+2m-2)$. As $NM\ge N\ge\mathsf n_{\mathrm{low}}$, and as $\Delta$ satisfies the condition of Theorem~\ref{thm:lower} by Lemma~\ref{lem:remainders}(iv), this theorem gives $\mathfrak R(\Sigma^m(R,L_0))\ge c_{\mathrm{low}}\rho_{NM}$.
 
-\emph{Upper bound.} Let $\widetilde a$ be an estimator with values in $\mathcal M_{S,L}$ whose optimization gap satisfies, for a constant $C_{\mathsf G}\ge0$,
+\emph{Proof of (ii).} Let $\delta<\delta^\ast$, and let $\widetilde a$ be an estimator with values in $\mathcal M_{S,L}$ whose expected optimization gap satisfies, for a constant $C_{\mathsf G}\ge0$,
 \begin{equation}
 \label{eq:gap-condition}
 \sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathsf G(\widetilde a)\bigr]\le C_{\mathsf G}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
 \end{equation}
-Let $a\in\Sigma^m(R,L_0)$ and $\sigma\sigma^\top=a$, so $a_0=a\mathbf 1_Q$. By Lemma~\ref{lem:remainders}(i), \eqref{eq:budget} holds with $c_{\mathrm r}=\frac12$, so Theorem~\ref{thm:population} applies, and \eqref{eq:gap-condition} bounds its term $\mathbb E_a[\mathsf G(\widetilde a)]$. As $S\ge S_1$, Theorem~\ref{thm:approximation} and Lemma~\ref{lem:design} give $\inf_{a'\in\mathcal M_{S,L}}\lVert a'-a_0\rVert^2_{L_2(\mathbb P)}\le C_{\mathbb P}\lVert a^\circ_S-a\rVert^2_{L_2(Q)}\le C_{\mathbb P}C_{\mathrm{app}}^2R^2S^{-2m}$. As $S_\circ\le S\le2S_\circ$, $R^2S^{-2m}\le R^2S_\circ^{-2m}=\rho_{NM}$ and $S\log(NM)/(NM)\le2S_\circ\log(NM)/(NM)=2\rho_{NM}$. By Lemma~\ref{lem:remainders}(ii) and (iii), the last two terms of \eqref{eq:oracle-inequality} are at most $(1+\epsilon_{\mathrm b})\rho_{NM}$. With the constant $C$ of Theorem~\ref{thm:population}, it follows that
+Let $a\in\Sigma^m(R,L_0)$ and $\sigma\sigma^\top=a$, so $a_0=a\mathbf 1_Q$. By Lemma~\ref{lem:remainders}(i), \eqref{eq:budget} holds with $c_{\mathrm r}=\frac12$, so Theorem~\ref{thm:population} applies, and \eqref{eq:gap-condition} bounds its term $\Psi^{\mathcal M_{S,L}}(\widetilde a)=\mathbb E_a[\mathsf G(\widetilde a)]$. As $S\ge S_1$, Theorem~\ref{thm:approximation} and Lemma~\ref{lem:design} give $\inf_{a'\in\mathcal M_{S,L}}\mathcal R(a',a_0)\le\lVert a^\circ_S-a_0\rVert^2_{L_2(\mathbb P_M)}\le C_{\mathbb P}\lVert a^\circ_S-a\rVert^2_{L_2(Q)}\le C_{\mathbb P}C_{\mathrm{app}}^2R^2S^{-2m}$. As $S_\circ\le S\le2S_\circ$, $R^2S^{-2m}\le R^2S_\circ^{-2m}=\rho_{NM}$ and $S\log(NM)/(NM)\le2S_\circ\log(NM)/(NM)=2\rho_{NM}$. By Lemma~\ref{lem:remainders}(ii), $\mathsf E_N\le\rho_{NM}$. With the constant $C$ of Theorem~\ref{thm:population}, it follows that
 \begin{equation}
 \label{eq:upper-gap}
-\mathbb E_a\bigl[\mathcal E_a(\widetilde a)\bigr]\le C\bigl(C_{\mathbb P}C_{\mathrm{app}}^2+C_{\mathsf G}+3+\epsilon_{\mathrm b}\bigr)R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}} .
+\mathcal R\bigl(\widetilde a,a\mathbf 1_Q\bigr)\le C\bigl(C_{\mathbb P}C_{\mathrm{app}}^2+C_{\mathsf G}+3\bigr)R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}+C\Delta^2 .
 \end{equation}
+As $S\ge S_\star$ and $L\ge\mu\sqrt d$, Lemma~\ref{lem:existence} gives a least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$. Every such estimator satisfies \eqref{eq:gap-condition} with $C_{\mathsf G}=0$, so \eqref{eq:upper-gap} proves (ii).
+\end{proof}
 
-\emph{Conclusion.} As $S\ge S_\star$ and $L\ge\mu\sqrt d$, Lemma~\ref{lem:existence} gives a least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$. Every such estimator satisfies \eqref{eq:gap-condition} with $C_{\mathsf G}=0$, so, by \eqref{eq:upper-gap}, its maximal risk is at most $C(C_{\mathbb P}C_{\mathrm{app}}^2+3+\epsilon_{\mathrm b})\rho_{NM}$, and so is the minimax risk, as $\widehat a$ is one of the estimators of the infimum in \eqref{eq:minimax-risk}. With the lower bound, this proves (i). The lower bound of (ii) follows from (i), and its upper bound is that on the maximal risk of $\widehat a$.
+\begin{proof}[Proof of Theorem~\ref{thm:minimax}]
+Assume the hypotheses of Theorem~\ref{thm:minimax}. The exponent $\delta$ of an admissible scheme satisfies $\delta<\delta^\ast$ and $\delta\ge\frac m{m+1}>\frac2{d+2m-2}$ (Lemma~\ref{lem:remainders}), so both parts of Proposition~\ref{prop:one-sided} apply, and we keep the notation of its proof. Let $N\ge N_0$. By Proposition~\ref{prop:one-sided}(i) and its proof, $\mathfrak R(\Sigma^m(R,L_0))\ge c_{\mathrm{low}}\rho_{NM}$. By Lemma~\ref{lem:remainders}(iii), $\Delta^2\le\epsilon_{\mathrm b}\rho_{NM}$, so, by \eqref{eq:upper-gap}, every estimator $\widetilde a$ with values in $\mathcal M_{S,L}$ that satisfies \eqref{eq:gap-condition} has a maximal risk at most $C(C_{\mathbb P}C_{\mathrm{app}}^2+C_{\mathsf G}+3+\epsilon_{\mathrm b})\rho_{NM}$. A least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$ satisfies \eqref{eq:gap-condition} with $C_{\mathsf G}=0$, and it is one of the estimators of the infimum in \eqref{eq:minimax-risk}. Hence, with $C_{\mathrm{up}}:=C(C_{\mathbb P}C_{\mathrm{app}}^2+3+\epsilon_{\mathrm b})$,
+\begin{equation*}
+c_{\mathrm{low}}\rho_{NM}\le\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\le\sup_{a\in\Sigma^m(R,L_0)}\mathcal R\bigl(\widehat a,a\mathbf 1_Q\bigr)\le C_{\mathrm{up}}\rho_{NM},
+\end{equation*}
+which proves the two relations of the theorem.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:l2}]
-Let $N\ge N_0$, $a\in\Sigma^m(R,L_0)$, and $\widehat a$ a least-squares estimator over $\mathcal M_{S,L}$. Lemma~\ref{lem:design} and the lower inequality of \eqref{eq:excess-vs-target}, under $\mathbf P_a$, give $c_{\mathbb P}\lVert\widehat a-a\rVert^2_{L_2(Q)}\le\lVert\widehat a-a\mathbf 1_Q\rVert^2_{L_2(\mathbb P)}\le2\mathcal E_a(\widehat a)+2C_\beta^2\Delta^2$. By \eqref{eq:upper-gap} with $C_{\mathsf G}=0$ and Lemma~\ref{lem:remainders}(iii), the expectation of the right-hand side is at most $C\rho_{NM}$, uniformly over $a$, which gives both upper bounds, as $\widehat a$ is one of the estimators of the infimum. For the lower bounds, let $\widetilde a$ be an estimator. As $N\ge N_0$, the assumptions of Theorem~\ref{thm:lower} hold, as in the proof of Theorem~\ref{thm:minimax}, and, in the notation of the proof of Theorem~\ref{thm:lower}, its Steps~3 and~4 give
+Let $N\ge N_0$, with $N_0$, $c_{\mathrm{low}}$, $C_{\mathrm{up}}$ and $\epsilon_{\mathrm b}$ as in the proof of Theorem~\ref{thm:minimax}, let $\widetilde a$ be an estimator, and let $a\in\Sigma^m(R,L_0)$. By Lemma~\ref{lem:design} under $\mathbf P_a$,
 \begin{equation*}
-\max_{J\in\mathfrak J\cup\{\varnothing\}}\mathbb E_{a_J}\bigl[\lVert\widetilde a-a_J\rVert^2_{L_2(Q)}\bigr]\ge\frac{\mathsf r^2}4=\frac{\mathsf c^2s}{32C_{\mathrm{hyp}}}\ge\frac{c_{\mathrm{amp}}^{2m/(2m+1)}}{128C_{\mathrm{hyp}}}\rho_{NM}.
+C_{\mathbb P}^{-1}\mathcal R\bigl(\widetilde a,a\mathbf 1_Q\bigr)\le\mathbb E_a\bigl[\lVert\widetilde a-a\rVert^2_{L_2(Q)}\bigr]\le c_{\mathbb P}^{-1}\mathcal R\bigl(\widetilde a,a\mathbf 1_Q\bigr).
 \end{equation*}
-As every $a_J$ belongs to $\Sigma^m(R,L_0)$, this proves the lower bounds.
+Taking the supremum over $a$, for $\widetilde a=\widehat a$ and then with the infimum over $\widetilde a$, shows that the first two quantities of the corollary lie between $C_{\mathbb P}^{-1}c_{\mathrm{low}}\rho_{NM}$ and $c_{\mathbb P}^{-1}C_{\mathrm{up}}\rho_{NM}$, by the last display of the proof of Theorem~\ref{thm:minimax}. Taking expectations in \eqref{eq:excess-vs-target}, under $\mathbf P_a$, gives
+\begin{equation*}
+\tfrac12\mathcal R\bigl(\widetilde a,a\mathbf 1_Q\bigr)-C_\beta^2\Delta^2\le\mathbb E_a\bigl[\mathcal E_a(\widetilde a)\bigr]\le2\mathcal R\bigl(\widetilde a,a\mathbf 1_Q\bigr)+2C_\beta^2\Delta^2 ,
+\end{equation*}
+and $C_\beta^2\Delta^2\le C_\beta^2\epsilon_{\mathrm b}\rho_{NM}=\frac{c_{\mathrm{low}}}4\rho_{NM}$ by Lemma~\ref{lem:remainders}(iii). In the same way, the last two quantities lie between $\frac{c_{\mathrm{low}}}4\rho_{NM}$ and $(2C_{\mathrm{up}}+\frac{c_{\mathrm{low}}}2)\rho_{NM}$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:drift}]

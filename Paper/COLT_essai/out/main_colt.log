@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2026.11.2)  8 DEC 2026 16:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2026.11.2)  17 DEC 2026 13:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -546,7 +546,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1{/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
 
 ] [2] [3]
-LaTeX Font Info:    Trying to load font information for U+euf on input line 116
+LaTeX Font Info:    Trying to load font information for U+euf on input line 118
 .
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/ueuf.fd
@@ -564,11 +564,27 @@ Underfull \hbox (badness 2269) in paragraph at lines 65--70
 . Soc.\OT1/ptm/m/n/10.95 , 330(2):903--915, 1992.  doi: $10 . 1090 /
  []
 
-[13] [14] [15]) [16] (./appendix.tex (./app_setting.tex [17
+[13] [14] [15]) [16] (./appendix.tex (./app_setting.tex
+Underfull \hbox (badness 1603) in paragraph at lines 28--29
+[]\OT1/ptm/m/n/10.95 We write $\U/msb/m/n/10.95 P[] \OT1/cmr/m/n/10.95 := \U/ms
+b/m/n/10.95 P[]$ \OT1/ptm/m/n/10.95 for the design meas-ure of Sec-tion [][]2[]
+[]. With $[] \OT1/cmr/m/n/10.95 :=
+ []
 
-] [18] [19] [20])
-(./app_complements.tex [21]) (./app_upper.tex [22] [23] [24] [25] [26] [27])
-(./app_lower.tex [28]
+[17
+
+] [18] [19] [20] [21]) (./app_complements.tex) (./app_upper.tex [22]
+[23] [24]
+Underfull \hbox (badness 1735) in paragraph at lines 96--98
+\OT1/ptm/m/n/10.95 either $\OMS/cmsy/m/n/10.95 k\OML/cmm/m/it/10.95 g\OMS/cmsy/
+m/n/10.95 k[] ^^T \OML/cmm/m/it/10.95 "$ \OT1/ptm/m/n/10.95 (we use $\OML/cmm/m
+/it/10.95 E[]$ \OT1/ptm/m/n/10.95 and $[] \OMS/cmsy/m/n/10.95 ^^T \OML/cmm/m/it
+/10.95 v[]"[] \OT1/cmr/m/n/10.95 + \OT1/cmss/m/n/10.95 t\OML/cmm/m/it/10.95 =\O
+T1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 NM\OT1/cmr/m/n/10.95 )$\OT1/ptm/m/n/10.95
+ ), or
+ []
+
+[25] [26] [27]) (./app_lower.tex [28]
 Underfull \hbox (badness 1303) in paragraph at lines 54--55
 []\OT1/ptm/m/n/10.95 Proposition [][]5.1[][] is proved in Ap-pendix [][]G.3[][]
 . If $\OT1/cmr/bx/n/10.95 P[] \OMS/cmsy/m/n/10.95 ^^\ \OT1/cmr/bx/n/10.95 P[]$\
@@ -576,7 +592,7 @@ OT1/ptm/m/n/10.95 , put $[]\OT1/cmr/m/n/10.95 (\OT1/cmr/bx/n/10.95 P[]\OML/cmm/
 m/it/10.95 ; \OT1/cmr/bx/n/10.95 P[]\OT1/cmr/m/n/10.95 ) :=
  []
 
-
+[29]
 Underfull \hbox (badness 1087) in paragraph at lines 94--95
 []\OT1/ptm/m/it/10.95 Step 1. \OT1/ptm/m/n/10.95 Let $\OML/cmm/m/it/10.95 k$ \O
 T1/ptm/m/n/10.95 be the largest in-teger such that $\OT1/cmss/m/n/10.95 c\OT1/c
@@ -584,20 +600,9 @@ mr/m/n/10.95 2[] \OMS/cmsy/m/n/10.95 ^^T \OML/cmm/m/it/10.95 c[]$\OT1/ptm/m/n/1
 0.95 . Then $\OT1/cmr/m/n/10.95 2[] \OMS/cmsy/m/n/10.95 ^^U
  []
 
-[29]
-Underfull \hbox (badness 1320) in paragraph at lines 131--132
-\OT1/ptm/m/n/10.95 In this sub-sec-tion, con-stants de-pend only on $\OML/cmm/m
-/it/10.95 d$\OT1/ptm/m/n/10.95 , $\OML/cmm/m/it/10.95 m$\OT1/ptm/m/n/10.95 , $\
-OML/cmm/m/it/10.95 T$\OT1/ptm/m/n/10.95 , $\OML/cmm/m/it/10.95 Q$\OT1/ptm/m/n/1
-0.95 , $\OML/cmm/m/it/10.95 b$\OT1/ptm/m/n/10.95 , $\OML/cmm/m/it/10.95 C[]$\OT
-1/ptm/m/n/10.95 , $\OML/cmm/m/it/10.95 ^^U$\OT1/ptm/m/n/10.95 , $\OT1/cmr/m/n/1
-0.95 ^^C$ \OT1/ptm/m/n/10.95 and $\OML/cmm/m/it/10.95 L[]$\OT1/ptm/m/n/10.95 . 
-Let
- []
-
-[30] [31] [32] [33]) (./app_analytic.tex [34] [35] [36] [37])
-(./app_networks.tex [38] [39] [40] [41] [42] [43]) (./app_gauss.tex [44]
-[45] [46] [47] [48]
+[30] [31] [32] [33] [34]) (./app_analytic.tex [35] [36] [37] [38])
+(./app_networks.tex [39] [40] [41] [42] [43] [44]) (./app_gauss.tex [45]
+[46] [47] [48] [49]
 Underfull \hbox (badness 1377) in paragraph at lines 193--194
 \OT1/ptm/m/n/10.95 and $\OT1/cmss/m/n/10.95 I[] \OT1/cmr/m/n/10.95 := [][] \OMS
 /cmsy/m/n/10.95 j\OT1/cmss/m/n/10.95 H[]\OMS/cmsy/m/n/10.95 j \OT1/cmr/m/n/10.9
@@ -605,18 +610,18 @@ Underfull \hbox (badness 1377) in paragraph at lines 193--194
 of the pro-pos-i-tion is at most
  []
 
-) (./app_aux.tex [49] [50])) [51] (out/main_colt.aux)
+) (./app_aux.tex [50] [51])) [52] (out/main_colt.aux)
 Package rerunfilecheck Info: File `main_colt.out' has not changed.
-(rerunfilecheck)             Checksum: F79A968A075C4F3C6ACEFCF59C13868C;8939.
+(rerunfilecheck)             Checksum: FB1ADAB5FBACA5AD0E1C5FCDB98AD8E9;9040.
  ) 
 Here is how much of TeX's memory you used:
- 14893 strings out of 478268
- 232651 string characters out of 5846347
- 586506 words of memory out of 5000000
- 32555 multiletter control sequences out of 15000+600000
+ 14896 strings out of 478268
+ 232691 string characters out of 5846347
+ 587716 words of memory out of 5000000
+ 32556 multiletter control sequences out of 15000+600000
  498233 words of font info for 94 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,12n,91p,2258b,602s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,12n,91p,2258b,583s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/t
 exlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/te
 xlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx6.pfb></usr/local/texl
@@ -641,14 +646,13 @@ fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2022/texmf-dist/fo
 nts/type1/public/amsfonts/euler/eufm10.pfb></usr/local/texlive/2022/texmf-dist/
 fonts/type1/public/amsfonts/euler/eufm7.pfb></usr/local/texlive/2022/texmf-dist
 /fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2022/texmf-
-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2022/tex
-mf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2022/texmf-dist/fo
-nts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/
-urw/times/utmri8a.pfb>
-Output written on out/main_colt.pdf (51 pages, 659585 bytes).
+dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2022/texmf-dist/fonts
+/type1/urw/times/utmr8a.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/urw
+/times/utmri8a.pfb>
+Output written on out/main_colt.pdf (52 pages, 664704 bytes).
 PDF statistics:
- 1425 PDF objects out of 1440 (max. 8388607)
- 1304 compressed objects within 14 object streams
- 289 named destinations out of 1000 (max. 500000)
+ 1446 PDF objects out of 1728 (max. 8388607)
+ 1326 compressed objects within 14 object streams
+ 291 named destinations out of 1000 (max. 500000)
  385 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,0 +1,181 @@
+% Version of the introduction of main.tex revised after Krantz, "A Primer of Mathematical Writing" (2nd ed.).
+% main.tex is left untouched. A comment "[n]" refers to item n of the list of changes; passages without a
+% comment are copied from main.tex unchanged.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[shortlabels]{enumitem}
+\usepackage{array,booktabs}
+% natbib accepts \cite, \citet and \citep, so text from the other versions compiles unchanged.
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\softplus}{softplus}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\KL}{KL}
+
+\title{Minimax estimation of the diffusion coefficient of a multidimensional stochastic process via neural networks\thanks{This work was supported by the French National Research Agency (ANR) under the France 2030 program, reference ANR-23-EXMA-0011 (MIRTE project).}}
+
+\author{%
+Mathis Ribordy\thanks{CEREMADE, CNRS, Université Paris Dauphine-PSL, Place du Maréchal de Lattre de Tassigny, 75016 Paris, France. E-mail: \texttt{ribordy@ceremade.dauphine.fr}. ORCID: 0009-0001-6061-0594.}
+\and
+Yating Liu\thanks{CEREMADE, CNRS, Université Paris Dauphine-PSL, Place du Maréchal de Lattre de Tassigny, 75016 Paris, France. E-mail: \texttt{liu@ceremade.dauphine.fr}. ORCID: 0000-0002-5041-3140.}}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% [6] first sentence split in two. [7] "which ensures" -> "a property that ensures". [8] last sentence: what is new.
+% [34] "neural network estimator", without hyphen, as in the rest of the text.
+\begin{abstract}
+This paper focuses on the estimation of the diffusion coefficient of a multidimensional, time-homogeneous stochastic process over a compact domain. The estimation uses neural networks and is based on high-frequency observations of independent paths. We propose a neural network estimator that is positive definite by construction, a property that ensures the well-posedness of downstream applications such as risk management and portfolio selection. Under conditions on the time step, we derive the minimax rate of convergence over a certain class of diffusion coefficients, which includes sufficiently smooth Hölder classes, and show that our estimator achieves this optimal rate. To our knowledge, no minimax rate was previously available for a matrix-valued diffusion coefficient observed along independent paths.
+\end{abstract}
+
+% [9] keywords and classification, taken from Paper/main.tex; the keyword on the positive definite estimator is new.
+\noindent\emph{Keywords.} Diffusion coefficient estimation, high-frequency data, minimax rates, neural networks, positive definite estimator.
+
+\noindent\emph{MSC 2020.} Primary 62M45; Secondary 62G05, 62C20, 62M05, 60J60, 41A46, 68T07.
+
+\section{Introduction}
+\label{sec:introduction}
+
+% [2] the main result, in words, in the first paragraph. [5] the Hölder classes of the abstract appear in the introduction.
+In this paper, we study the nonparametric estimation of the diffusion coefficient of a multidimensional, time-homogeneous stochastic process using neural networks. The data are high-frequency observations of independent paths of the process over a fixed time interval. We propose an estimator that is positive definite by construction, as is the diffusion coefficient. Under conditions on the time step, we prove that this estimator attains the minimax rate of convergence over a class of diffusion coefficients that contains sufficiently smooth Hölder classes.
+
+% [3] motivation and difficulty, adapted from the introduction of the COLT version.
+Diffusion processes model continuous-time random dynamics in finance, biology, physics and engineering, and they underlie diffusion-based generative modelling \citep{HoEtAl2020,SongEtAl2021}. Over a short time step, the contribution of the diffusion coefficient to an increment of the process dominates that of the drift. High-frequency observations therefore carry direct information on the diffusion coefficient, through the squared increments of the paths, and the estimation becomes a regression problem. This problem has three non-standard features. First, the noise is not independent of the observed points, and the discretization creates a bias. Second, the observations of one path are strongly dependent; since the time interval is fixed, more observations on the same paths do not replace new paths. Third, the diffusion coefficient takes values in the positive definite matrices, a constraint that a neural network does not satisfy in general.
+
+% [1] the filtered probability space and the regularity of the drift move to Section 2.1 (see the comment there).
+% [18], [19] B, nu, b and sigma are introduced before the equation. [17] the second line of the display has a verb.
+More precisely, fix $T > 0$. Let $B=(B_t)_{t \in [0,T]}$ be a $d$-dimensional Brownian motion, and let $\nu$ be a probability law on $\mathbb R^d$. Let $b: \mathbb R^d \to \mathbb R^d$ be a drift function, and suppose that the function $\sigma: \mathbb R^d \to \mathbb R^{d\times d}$ is unknown. We consider the $d$-dimensional stochastic process $X = (X_t)_{t \in [0,T]}$ that solves the stochastic differential equation
+\begin{equation}
+\label{eq:sde}
+\left\{ \begin{aligned}&\dd X_t = b(X_t) \dd t + \sigma(X_t) \dd B_t, \\
+    &X_0 \text{ has law } \nu.
+\end{aligned} \right.
+\end{equation}
+The assumptions under which \eqref{eq:sde} has a unique solution are stated in Section~\ref{sec:model}. The law of the stochastic process $X$ depends on $\sigma$ only through the diffusion coefficient $a := \sigma \sigma^\top$ \citep[Theorem~7.2.1]{StroockVaradhan1979}, so that $\sigma$ is identifiable only up to an orthogonal transformation. % [20] no definition attached by "where".
+We therefore aim to estimate $a$, a function from $\mathbb R^d$ to the set $\mathbb S_+^d$ of symmetric positive semidefinite $d \times d$ matrices.
+
+We assume that we have access to $N$ independent copies $X^{(1)}, \dots , X^{(N)}$ of $X$, each observed at high frequency on the uniform time grid $t_n = n\Delta$, $0 \le n \le M$, with $\Delta = \frac{T}{M} \to 0$.
+
+\subsection{Literature review}
+\label{sec:literature}
+
+% [30] the opening sentence "There is an important literature..." is deleted.
+% [27], [28] active voice, with the authors as subjects, in the whole subsection. [29] \citep for parenthetical citations.
+Early work treated one-dimensional processes observed along a single trajectory. \citet{Dohnal1987} estimated the diffusion coefficient from densely sampled observations, and \citet{GenonCatalot1990} introduced a maximum-contrast approach. \citet{FlorensZmirou1993} proposed a kernel estimator, and \citet{Hoffmann1999Lp} studied the estimation of the diffusion coefficient under $L_p$ loss. In the multidimensional case, \citet{GenonCatalotJacod1993} estimated a parametric diffusion coefficient from high-frequency observations of one path over a fixed interval.
+
+% [10] new paragraph.
+\citet{ComteGenonCatalot2020} introduced the framework of $N$ independent paths observed over a finite horizon, without ergodicity, for the nonparametric estimation of the drift of a one-dimensional stochastic process. \citet{denis2024} observed $N$ independent trajectories over a finite horizon on a common discrete grid, and constructed nonparametric estimators of the drift functions and of the diffusion coefficient as part of a plug-in classification procedure. \citet{EllaMintsa2024} built ridge estimators of the diffusion coefficient by minimizing a least-squares contrast. In a subsequent work, \citet{EllaMintsa2025Minimax} established matching minimax lower bounds on compact intervals for both the single-path and repeated-path settings, and also studied estimation on growing intervals and on the real line.
+
+\citet{BandiMoloche2018} introduced a Nadaraya--Watson kernel estimator of a state-dependent diffusion coefficient in the multidimensional setting. A related literature in financial econometrics estimates the integrated covariance $\int_0^t\sigma(X_s)\sigma(X_s)^\top\dd s$ along one path. It includes estimators of the realized volatility \citep{AndersenEtAl2003,BarndorffNielsenShephard2004}, estimators of the covariation of processes observed at nonsynchronous times \citep{HayashiYoshida2005}, and methods that are robust to market microstructure noise \citep{ZhangMyklandAitSahalia2005,AitSahaliaFanXiu2010,ChristensenKinnebrockPodolskij2010}.
+
+% [13] first sentence split. [22] n, not N, for the number of observations of other works.
+\citet{HoffmannRay2025} obtained minimax rates for the diffusion coefficient of a reflected diffusion in a bounded domain, observed at high frequency along one path. In their model, the diffusion coefficient is $2fI_d$ and the drift is $\nabla f$, for a scalar function $f$. Over Hölder balls of smoothness $s$, they proved that the rate $n^{-2s/(2s+d)}$ in squared $L_2$ norm, for $n$ observations, is a minimax lower bound, and that penalized least-squares estimators and posterior means attain it. For low-frequency observations of the same model, \citet{Nickl2024} studied consistent inference on $f$.
+
+% [14] the passage on Gloter and Yoshida is split into short sentences. [25] "ReLU" is defined once.
+% [41] theorem and remark numbers for Gloter and Yoshida. [34] "positive definiteness", not "positivity".
+Several authors have also used neural networks for the inference of stochastic processes. \citet{RenEtAl2024} estimated both the drift and a spatially inhomogeneous diffusion tensor from a single multidimensional ergodic trajectory. Over Hölder classes of smoothness $s$, their convergence rate for the diffusion tensor is $n^{-2s/(2s+d)}$, for $n$ observations, up to logarithmic factors and a term of the order of the time step. More recently, \citet{GloterYoshida2026} estimated the diffusion coefficient of a multidimensional process from a single trajectory observed at high frequency over a long time horizon, under a mixing condition. They minimized a Gaussian quasi-likelihood contrast over a general class of functions, and projected the minimizer onto a Hölder class. For sparse neural networks with the rectified linear unit (ReLU) activation $u\mapsto\max\{0,u\}$, their bound is the rate of \citet{SchmidtHieber2020}, up to logarithmic factors and a term of the order of the squared time step \citep[Theorem~5.1]{GloterYoshida2026}. They only outlined the case of independent paths over a finite horizon \citep[Remark~3.7]{GloterYoshida2026}. Their neural network estimator carries no positive definiteness constraint, whereas ours is positive definite by construction. \citet{OgaKoike2024} used deep neural networks to estimate the drift of a multidimensional diffusion observed along one long path, and \citet{ZhaoLiuHoffmann2026} the drift from discretely observed independent copies of a multidimensional stochastic process.
+
+% [11] the former last paragraph is split into three.
+In regression with independent observations, sparse ReLU neural networks attain the minimax rates up to logarithmic factors under a composition assumption on the regression function \citep{SchmidtHieber2020}. Sparse neural networks with general activation functions, $\tanh$ and the sigmoid included, attain the rate $n^{-2s/(2s+d)}$ over Hölder balls of smoothness $s$, for $n$ observations, up to a power of $\log n$ \citep[Definition~2 and Theorem~2]{OhnandKim}. \citet{Langer2021} approximated functions of Hölder smoothness by neural networks of fixed depth with the sigmoid activation, and \citet{KohlerLanger2021} showed that fully connected ReLU neural networks attain rates that avoid the curse of dimensionality under structural assumptions. \citet[Theorems~7 and~8]{NakadaImaizumi2020} showed that the rate does not deteriorate with $d$ when the covariates have a support of low Minkowski dimension.
+
+On classes of functions whose coefficients in a wavelet basis are sparse, deep ReLU neural networks attain the minimax rate up to logarithmic factors, while linear estimators do not attain it \citep{HayakawaSuzuki2020}. That paper treats Gaussian regression with independent design points, weak $\ell_p$ balls of coefficients in an orthonormal wavelet basis, mostly in dimension one. Linear estimators do not attain the minimax rates over Besov and Triebel classes with $p<2$ \citep{DonohoJohnstone1998}, and deep neural networks outperform them over Besov spaces \citep{Suzuki2019}.
+
+% [4] the statement of what is new has its own paragraph.
+To our knowledge, no minimax rate was available for a matrix-valued diffusion coefficient observed along independent paths over a finite horizon.
+
+\subsection{Approach and contributions}
+\label{sec:contributions}
+
+% [31] the first sentence no longer repeats the opening of the introduction. [26] the display is not numbered: it is never cited.
+We estimate the diffusion coefficient $a$ over a compact set $Q \subset \mathbb R^d$. More precisely, our estimation target is the restriction
+\begin{equation*}
+a_0 := \sigma\sigma^\top \mathbf 1_Q .
+\end{equation*}
+
+% [35] "positive definite" without "on Q"; the coefficients are sorted. [5] the Hölder classes.
+In the following, a function defined on $Q$ is extended by zero outside $Q$. We assume that, for every $x \in \mathbb R^d$, the eigenvalues of $a(x)$ are bounded from below by a constant $\lambda > 0$, so that $a(x)$ is positive definite. We expand $a_0$ in a Riesz basis of $L_2(Q)$, made of tensor products of spline prewavelets with compact support, and assume that the norms of the coefficients of $a_0$ in this basis, sorted in decreasing order, decay at a polynomial rate. The class of diffusion coefficients defined by these assumptions contains sufficiently smooth Hölder classes (Section~\ref{sec:class}).
+
+% [12] the former single paragraph is split into three. [21], [23], [24] the weights are introduced before the
+% quadratic form, and they are called pi, since w will denote the coefficients of the expansion.
+% [32] broken sentence repaired. [34] "positive definiteness constraint".
+We impose on our estimator the positive definiteness constraint satisfied by $a_0$. When the coordinates of $X$ are the log-prices of $d$ assets, the portfolio with weights $\pi\in\mathbb R^d$ has the instantaneous variance $\pi^\top a(x)\pi$. An estimate with a negative eigenvalue therefore attributes a negative variance to some portfolio, and an optimizer under a risk budget may then take arbitrarily large positions \citep[Section~3.1]{SchmelzerHauser2013}. Moreover, applications such as principal component analysis and portfolio optimization rely on positive semidefiniteness \citep{BoudtEtAl2017}, and \citet{BarndorffNielsenEtAl2011} count this property among those that are essential for empirical work with high-frequency data, since it keeps the correlations computed from the entries of the estimate in $[-1,1]$.
+
+Yet several estimators designed for high-frequency data give up this property in exchange for accuracy, for instance the estimator of \citet{HayashiYoshida2005} and the estimators built pair by pair \citep{AitSahaliaFanXiu2010,FanLiYu2012}, as \citet{BoudtEtAl2017} point out. The usual remedy is a projection onto the cone of positive semidefinite matrices after the estimation, which distorts the accuracy of the individual entries \citep{FanLiYu2012}.
+
+% [33] "every vector". [34] "time step", not "sampling step".
+We impose the constraint in the estimator itself instead. A neural network $H$ produces a vector, and we compose it with an operator $\mathcal A$ that maps every vector to a positive definite matrix. Our main result establishes that, under some conditions on the time step $\Delta$, our estimator of the form $(\mathcal A \circ H)\mathbf 1_Q$ achieves the minimax rate of convergence over the class under consideration.
+
+\paragraph{Contributions.}
+\begin{enumerate}[(i)]
+% [27] active voice in the sentence on the dimension d >= 3.
+\item We determine the minimax rate of convergence over the class described above, when the time step $\Delta$ decreases as a power of the number $N$ of paths, with an exponent in an explicit range (Section~\ref{sec:results}). This rate depends on $N$ and $M$ only through the total number $NM$ of observations, and our estimator attains it. The lower end of the range keeps the discretization bias below the statistical accuracy. The upper end prevents the time step from being too small: a smaller step adds observations on the same $N$ paths, without exploring new regions of $Q$. A restriction of this kind is necessary: when $d\ge3$, we bound the minimax risk from below by a quantity that does not depend on $M$, and that exceeds the rate by a power of $N$ when $\Delta$ decreases too fast. Outside the range, we prove one-sided bounds.
+% [15] one sub-item for each tool.
+\item We develop three tools.
+\begin{enumerate}[(a)]
+\item The first one bounds the $\chi^2$ divergence between the transition densities, over one time step, of two diffusions whose diffusion coefficients differ by a function $g$. The bound is a constant times $\lVert g\rVert^2_{L_2}+\Delta\lVert\nabla g\rVert^2_{L_2}$, and the lower bound of the minimax rate rests on it (Section~\ref{sec:lower}).
+\item The second one compares the empirical $L_2$ norm of a function, computed at the observed points, with its population counterpart, through the occupation times of the paths. Two sample sizes appear: $N$ for the design and $NM$ for the noise (Section~\ref{sec:upper}).
+\item The third one is the operator $\mathcal A$, a variant of the factorization $LDL^\top$ in the spirit of \citet{PinheiroBates1996}. This operator is smooth, and its inverse is explicit and can be approximated, together with its derivatives, by neural networks of fixed depth (Section~\ref{sec:estimator}).
+\end{enumerate}
+% [16] the long sentence is split.
+\item We prove an approximation result for the same class (Section~\ref{sec:upper}). Neural networks with the activation $\tanh$ approximate each of its elements in $L_2(Q)$, with a control of the derivatives. The number of nonzero weights that they need is of the order of the number of terms that the expansion in the basis needs for the same accuracy. Results of this kind are known in $L_2(\mathbb R^d)$ for functions that are sparse in affine systems \citep{BolcskeiGrohsKutyniokPetersen2019}.
+\end{enumerate}
+
+\subsection{Organization of the paper}
+\label{sec:organization}
+
+% [36] reference repaired. [37] "namely". [38] agreement of the verb. [39] "technical proofs".
+This paper is organized as follows. Section~\ref{sec:setting} introduces the model, the class of diffusion coefficients under consideration, and the estimator. Section~\ref{sec:results} states the main result, namely the minimax rate of convergence over the class and the fact that our estimator attains it. Sections~\ref{sec:upper} and~\ref{sec:lower} describe the proofs of the upper bound and of the lower bound of the minimax rate, respectively. The technical proofs are deferred to the appendix.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+\subsection{Observation model}
+\label{sec:model}
+
+% [1] Sentences removed from the introduction, to be placed here:
+% Let $(\Omega, \mathcal F, (\mathcal F_t)_{t \ge 0}, \mathbb P)$ be a filtered probability space satisfying the usual conditions.
+% The initial condition $X_0$ is $\mathcal F_0$-measurable.
+% The drift $b$ is of class $C^2$ and bounded together with its derivatives.
+
+\subsection{Class of diffusion coefficients}
+\label{sec:class}
+
+\subsection{The estimator}
+\label{sec:estimator}
+
+\section{Main result}
+\label{sec:results}
+
+\section{Proof of the upper bound: overview}
+\label{sec:upper}
+
+\section{Proof of the lower bound}
+\label{sec:lower}
+
+% [40] no \nocite{*}: the list contains only the references cited in the text.
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

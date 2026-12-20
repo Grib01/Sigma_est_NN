@@ -1,0 +1,5 @@
+# Fdb version 3
+["pdflatex"] 1797511899 "main.tex" "$root/out/main.pdf" "main" 1797511899
+  (generated)
+  "$root/out/main.log"
+  "$root/out/main.pdf"

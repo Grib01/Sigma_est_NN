@@ -1,0 +1,4 @@
+estimator,seed,dimension,N_train,M,width,depth,s_ratio,level,bandwidth,n_eval_points,n_parameters,n_nonzero,valid_error,test_error,best_step,steps_run,pd_violation_rate,train_frac_in_Q,test_frac_in_Q,time_s,device,dtype,torch_version
+prewavelet,0,2,128,576,,,,4,,,1936,1936,0.11705124755137841,0.10375065455247623,,,0.011271980449719695,0.9859212040901184,0.9881927371025085,0.42002236493863165,cuda,float32 (simulation and truth in float64),2.14.1+cu132
+prewavelet,1,2,128,576,,,,4,,,1936,1936,0.0670935492380365,0.06474647082566362,,,0.001268510796358463,0.9809841513633728,0.9908819794654846,0.41712177300360054,cuda,float32 (simulation and truth in float64),2.14.1+cu132
+prewavelet,2,2,128,576,,,,4,,,1936,1936,0.08492087113527252,0.09875380374798416,,,0.007930787136337105,0.9908583164215088,0.9874930381774902,0.4184508959297091,cuda,float32 (simulation and truth in float64),2.14.1+cu132

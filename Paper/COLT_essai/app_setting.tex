@@ -13,7 +13,7 @@ For matrices $A,A'$ of the same size, $\langle A,A'\rangle_F:=\Tr(A^\top A')$, $
 For $\gamma,l\in\mathbb N_0^d$, $|\gamma|_1:=\sum_r\gamma_r$, $|\gamma|_\infty:=\max_r\gamma_r$, $\partial^\gamma:=\partial_1^{\gamma_1}\cdots\partial_d^{\gamma_d}$ and $\langle\gamma,l\rangle:=\sum_r\gamma_rl_r$; for an integer $k\ge0$, $\boldsymbol k:=(k,\dots,k)$ is the isotropic level $k$. For $D\subset\mathbb R^d$ and $g:D\to E$, $\lVert g\rVert_{\infty,D}:=\sup_D|g|$, $\lVert g\rVert_{L_2(D)}^2:=\int_D|g(x)|^2\dd x$, and $\lVert g\rVert_{C^k(D)}:=\max_{|\gamma|_1\le k}\lVert\partial^\gamma g\rVert_{\infty,D}$ if $g$ is of class $C^k$ on $D$ (on a closed set: the derivatives of order at most $k$ exist in the interior and extend continuously to the set); $\lVert g\rVert_{C^k}:=\lVert g\rVert_{C^k(\mathbb R^d)}$, and $|Q|$ is the volume of $Q$.
 
 \paragraph{Probability.}
-Probabilities on $\Omega$ are in bold; $\mathbf P_x$, $\mathbb E_x$ refer to the solution of \eqref{eq:diff} started at $x\in\mathbb R^d$.
+Probabilities on $\Omega$ are in bold; $\mathbf P_x$, $\mathbb E_x$ refer to the solution of \eqref{eq:diff} started at $x\in\mathbb R^d$. The design measures $\mathbb P_{a,M}$, $\mathbb P_M$ and $\widehat{\mathbb P}_{N,M}$ are measures on $Q$.
 
 \subsection{Model}
 \label{sec:model}
@@ -25,12 +25,12 @@ We assume that $\sigma\sigma^\top$ satisfies \eqref{eq:ellipticity}. The generat
 
 If $a$ satisfies \eqref{eq:ellipticity}, then $a^{1/2}$ is Lipschitz, since $\lVert A^{1/2}-A'^{1/2}\rVert_{\mathrm{op}}\le(2\sqrt\lambda)^{-1}\lVert A-A'\rVert_{\mathrm{op}}$ for $A,A'\succeq\lambda I_d$; as $b$ is Lipschitz, \eqref{eq:diff} with $\sigma=a^{1/2}$ has a unique strong solution. Since the martingale problem for $(\sigma\sigma^\top,b)$ is well posed \cite[Theorem~7.2.1]{StroockVaradhan1979}, the law of a solution depends on $\sigma$ only through $\sigma\sigma^\top$, and the data have the law $\mathbf P_{\sigma\sigma^\top}$.
 
-With $\widehat{\mathbb P}:=\frac1{NM}\sum_{i,n<M}\delta_{X^{(i)}_{t_n}}$ the empirical design measure, the two norms of a measurable $g:Q\to\mathbb S^d$, extended by zero, are
+We write $\mathbb P_M:=\mathbb P_{\sigma\sigma^\top,M}$ for the design measure of Section~\ref{sec:colt-setting}. With $\widehat{\mathbb P}_{N,M}:=\frac1{NM}\sum_{i,n<M}\delta_{X^{(i)}_{t_n}}$ the empirical design measure, the two norms of a measurable $g:Q\to\mathbb S^d$, extended by zero, are
 \begin{equation}
 \label{eq:two-norms}
-\lVert g\rVert_{L_2(\mathbb P)}^2:=\frac1M\sum_{n=0}^{M-1}\mathbb E\Bigl[\bigl\lVert g(X_{t_n})\bigr\rVert_F^2\Bigr],
+\lVert g\rVert_{L_2(\mathbb P_M)}^2:=\frac1M\sum_{n=0}^{M-1}\mathbb E\Bigl[\bigl\lVert g(X_{t_n})\bigr\rVert_F^2\Bigr],
 \qquad
-\lVert g\rVert_{L_2(\widehat{\mathbb P})}^2:=\frac1{NM}\sum_{i=1}^N\sum_{n=0}^{M-1}\bigl\lVert g(X^{(i)}_{t_n})\bigr\rVert_F^2 .
+\lVert g\rVert_{L_2(\widehat{\mathbb P}_{N,M})}^2:=\frac1{NM}\sum_{i=1}^N\sum_{n=0}^{M-1}\bigl\lVert g(X^{(i)}_{t_n})\bigr\rVert_F^2 .
 \end{equation}
 
 \begin{lemma}
@@ -49,7 +49,7 @@ Let $a\in C^2(\mathbb R^d;\mathbb S^d)$ satisfy \eqref{eq:ellipticity}, and let 
 
 \begin{lemma}
 \label{lem:design}
-Under Assumption~\ref{ass:initial}, there are constants $0<c_{\mathbb P}\le C_{\mathbb P}$ and $C_\infty$ such that, for every $a\in C^2(\mathbb R^d;\mathbb S^d)$ satisfying \eqref{eq:ellipticity}, under $\mathbf P_a$ each $X_{t_n}$ has a density bounded by $C_\infty$, and the design measure $\mathbb P$ satisfies $c_{\mathbb P}\int_Q\lVert g(x)\rVert_F^2\dd x\le\lVert g\rVert^2_{L_2(\mathbb P)}\le C_{\mathbb P}\int_Q\lVert g(x)\rVert_F^2\dd x$ for every measurable $g:Q\to\mathbb S^d$.
+Under Assumption~\ref{ass:initial}, there are constants $0<c_{\mathbb P}\le C_{\mathbb P}$ and $C_\infty$ such that, for every $a\in C^2(\mathbb R^d;\mathbb S^d)$ satisfying \eqref{eq:ellipticity}, under $\mathbf P_a$ each $X_{t_n}$ has a density bounded by $C_\infty$, and the design measure $\mathbb P_{a,M}$ satisfies $c_{\mathbb P}\int_Q\lVert g(x)\rVert_F^2\dd x\le\lVert g\rVert^2_{L_2(\mathbb P_{a,M})}\le C_{\mathbb P}\int_Q\lVert g(x)\rVert_F^2\dd x$ for every measurable $g:Q\to\mathbb S^d$ and every $M\ge2$. In particular (take $g=\mathbf 1_Ae_1e_1^\top$), $c_{\mathbb P}|A|\le\mathbb P_{a,M}(A)\le C_{\mathbb P}|A|$ for every Borel set $A\subset Q$.
 \end{lemma}
 
 \subsubsection{The operator \texorpdfstring{$\mathcal A$}{A}}
@@ -193,7 +193,7 @@ The label of the design point $X^{(i)}_{t_n}$, $n\le M-1$, is the quadratic incr
 For every $q\ge1$ there is $C_q$ such that, for $1\le i\le N$, $0\le n\le M-1$ and $t\in(0,\Delta]$, $\mathbb E[|X^{(i)}_{t_n+t}-X^{(i)}_{t_n}|^{2q}\mid\mathcal G_n]\le C_qt^q$, and there are $c_X,C_X>0$ such that $\mathbb E[\exp(c_X|X^{(i)}_{t_n+t}-X^{(i)}_{t_n}|^2/t)\mid\mathcal G_n]\le C_X$. The same bounds hold under $\mathbf P_x$, $x\in\mathbb R^d$, with $n=0$.
 \end{lemma}
 
-An estimator is a map $\widetilde a:\Omega\times Q\to\mathbb S^d$, measurable for the product of the sigma-field of $\mathcal D_N$ and the Borel sigma-field of $Q$, extended by zero outside $Q$; a measurable $a:Q\to\mathbb S^d$ is an estimator that does not depend on the data. With $\ell(\widetilde a,z):=\lVert\widetilde a(x)-y\rVert_F^2$ for $z=(x,y)$, we have $\widehat{\mathcal R}(\widetilde a)=\frac1{NM}\sum_{i,n}\ell(\widetilde a,Z^{(i)}_n)$, and $\mathcal R(\widetilde a):=\frac1M\sum_{n<M}\mathbb E[\ell(\widetilde a,Z_n)\mid\mathcal D_N]$, where $Z_n$ is built from a copy $X$ of the solution of \eqref{eq:diff} independent of $\mathcal D_N$. For measurable $a:Q\to\mathbb S^d$, $\mathcal R(a)=\mathbb E[\widehat{\mathcal R}(a)]$, as the trajectories have the law of $X$.
+An estimator is a map $\widetilde a:\Omega\times Q\to\mathbb S^d$, measurable for the product of the sigma-field of $\mathcal D_N$ and the Borel sigma-field of $Q$, extended by zero outside $Q$; a measurable $a:Q\to\mathbb S^d$ is an estimator that does not depend on the data. With $\ell(\widetilde a,z):=\lVert\widetilde a(x)-y\rVert_F^2$ for $z=(x,y)$, the empirical loss is $\mathcal Q_{\mathcal D_N}(\widetilde a)=\frac1{NM}\sum_{i,n}\ell(\widetilde a,Z^{(i)}_n)$. The estimation risk is $\mathcal R(\widetilde a,a_0)=\mathbb E[\lVert\widetilde a-a_0\rVert^2_{L_2(\mathbb P_M)}]$, the norm being evaluated at $\widetilde a(\omega,\cdot)$, and the empirical training risk is $\widehat{\mathcal R}_{\mathcal D_N}(\widetilde a,a_0)=\mathbb E[\lVert\widetilde a-a_0\rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}]$; both may be infinite. For measurable $a:Q\to\mathbb S^d$, $\widehat{\mathcal R}_{\mathcal D_N}(a,a_0)=\mathcal R(a,a_0)=\lVert a-a_0\rVert^2_{L_2(\mathbb P_M)}$ by \eqref{eq:two-norms}, as the trajectories have the law of $X$. The prediction risk is $\mathcal R_{\mathrm{pred}}(\widetilde a):=\frac1M\sum_{n<M}\mathbb E[\ell(\widetilde a,Z_n)\mid\mathcal D_N]$, where $Z_n$ is built from a copy $X$ of the solution of \eqref{eq:diff} independent of $\mathcal D_N$; it is used only in Section~\ref{sec:oracle-risk}.
 
 \subsubsection{The estimator}
 \label{sec:the-estimator}
@@ -202,10 +202,10 @@ An estimator $\widetilde a$ has values in $\mathcal M_{S,L}$ if $\widetilde a(\o
 
 \begin{lemma}
 \label{lem:existence}
-Let $L_0\ge L_\star$, $L\ge\mu\sqrt d$ and $S\ge S_\star:=\max\{d,|\alpha_\star|^{1/\kappa_F}\}$. For every value of the data, $\widehat{\mathcal R}$ attains its minimum over $\mathcal M_{S,L}$, and there is an estimator $\widehat a$ with values in $\mathcal M_{S,L}$ such that $\widehat{\mathcal R}(\widehat a)=\min_{a\in\mathcal M_{S,L}}\widehat{\mathcal R}(a)$.
+Let $L_0\ge L_\star$, $L\ge\mu\sqrt d$ and $S\ge S_\star:=\max\{d,|\alpha_\star|^{1/\kappa_F}\}$. For every value of the data, $\mathcal Q_{\mathcal D_N}$ attains its minimum over $\mathcal M_{S,L}$, and there is an estimator $\widehat a$ with values in $\mathcal M_{S,L}$ such that $\mathcal Q_{\mathcal D_N}(\widehat a)=\min_{a\in\mathcal M_{S,L}}\mathcal Q_{\mathcal D_N}(a)$.
 \end{lemma}
 
-\subsubsection{Oracle, excess risk and minimax risk}
+\subsubsection{Oracle and excess risk}
 \label{sec:oracle-risk}
 
 By the Markov property and time homogeneity, the conditional law of $Y_n$ given $X_{t_n}=x$ is, for every $n$, the law of $\Delta^{-1}(X_\Delta-x)(X_\Delta-x)^\top$ under $\mathbf P_x$, so the oracle
@@ -215,15 +215,15 @@ By the Markov property and time homogeneity, the conditional law of $Y_n$ given 
 =\frac1\Delta\mathbb E_x\bigl[(X_\Delta-x)(X_\Delta-x)^\top\bigr]\mathbf 1_Q(x),
 \qquad x\in\mathbb R^d ,
 \end{equation}
-depends neither on $n$ nor on the trajectory, and the excess risk is $\mathcal E(\widetilde a):=\mathcal R(\widetilde a)-\mathcal R(\bar a)$.
+depends neither on $n$ nor on the trajectory, and the excess risk is $\mathcal E(\widetilde a):=\mathcal R_{\mathrm{pred}}(\widetilde a)-\mathcal R_{\mathrm{pred}}(\bar a)$; we write $\mathcal E_a$ when it is computed under $\mathbf P_a$. The oracle enters the proofs of the main results only through the bias of the labels (Lemmas~\ref{lem:ito-taylor} and~\ref{lem:decomposition}), and the excess risk only through Corollary~\ref{cor:l2}.
 
 \begin{lemma}
 \label{lem:excess}
-$\mathcal R(\bar a)<\infty$, and for every estimator $\widetilde a$, both sides being possibly infinite,
+$\mathcal R_{\mathrm{pred}}(\bar a)<\infty$, and for every estimator $\widetilde a$, both sides being possibly infinite,
 \begin{equation*}
-\mathcal E(\widetilde a)=\lVert\widetilde a-\bar a\rVert^2_{L_2(\mathbb P)}=\frac1M\sum_{n=0}^{M-1}\mathbb E\Bigl[\bigl\lVert\widetilde a(X_{t_n})-\bar a(X_{t_n})\bigr\rVert_F^2\Bigm|\mathcal D_N\Bigr],
+\mathcal E(\widetilde a)=\lVert\widetilde a-\bar a\rVert^2_{L_2(\mathbb P_M)}=\frac1M\sum_{n=0}^{M-1}\mathbb E\Bigl[\bigl\lVert\widetilde a(X_{t_n})-\bar a(X_{t_n})\bigr\rVert_F^2\Bigm|\mathcal D_N\Bigr],
 \end{equation*}
-the norm being evaluated at $\widetilde a(\omega,\cdot)$. In particular, $\bar a$ minimizes $\mathcal R$ over all estimators.
+the norm being evaluated at $\widetilde a(\omega,\cdot)$. In particular, $\bar a$ minimizes $\mathcal R_{\mathrm{pred}}$ over all estimators.
 \end{lemma}
 
 \begin{lemma}
@@ -231,10 +231,10 @@ the norm being evaluated at $\widetilde a(\omega,\cdot)$. In particular, $\bar a
 For $t\in(0,\Delta]$ and $x\in Q$, $t^{-1}\mathbb E_x[(X_t-x)(X_t-x)^\top]=a_0(x)+t\mathcal T(t,x)$, with $\sup_{0<t\le\Delta}\sup_{x\in Q}\lVert\mathcal T(t,x)\rVert_F\le C_\beta$, where $C_\beta$ depends only on $d$, $\Lambda$, $L_0$, $T$ and $\lVert b\rVert_{C^2}$.
 \end{lemma}
 
-By \eqref{eq:oracle} and Lemma~\ref{lem:ito-taylor} with $t=\Delta$, $\lVert\bar a-a_0\rVert_F\le C_\beta\Delta$ on $Q$. Since $\mathbb P(Q)\le1$ and $(u+v)^2\le2u^2+2v^2$, Lemma~\ref{lem:excess} gives, for every estimator $\widetilde a$,
+By \eqref{eq:oracle} and Lemma~\ref{lem:ito-taylor} with $t=\Delta$, $\lVert\bar a-a_0\rVert_F\le C_\beta\Delta$ on $Q$. Since $\mathbb P_M(Q)\le1$ and $(u+v)^2\le2u^2+2v^2$, Lemma~\ref{lem:excess} gives, for every estimator $\widetilde a$,
 \begin{equation}
 \label{eq:excess-vs-target}
-\frac12\lVert\widetilde a-a_0\rVert_{L_2(\mathbb P)}^2-C_\beta^2\Delta^2
+\frac12\lVert\widetilde a-a_0\rVert_{L_2(\mathbb P_M)}^2-C_\beta^2\Delta^2
 \le\mathcal E(\widetilde a)\le
-2\lVert\widetilde a-a_0\rVert_{L_2(\mathbb P)}^2+2C_\beta^2\Delta^2 .
+2\lVert\widetilde a-a_0\rVert_{L_2(\mathbb P_M)}^2+2C_\beta^2\Delta^2 .
 \end{equation}

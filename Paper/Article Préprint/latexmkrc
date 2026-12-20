@@ -1,0 +1,6 @@
+# Keep generated files in out/, as in the parent Paper directory.
+# Literal relative paths, without Perl variables: VimTeX reads these two lines
+# as plain text and passes the values to latexmk on the command line.
+$aux_dir = 'out';
+$out_dir = 'out';
+$pdf_mode = 1;

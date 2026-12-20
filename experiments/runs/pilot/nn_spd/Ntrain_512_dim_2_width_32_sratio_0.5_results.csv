@@ -1,0 +1,4 @@
+estimator,seed,dimension,N_train,M,width,depth,s_ratio,level,bandwidth,n_eval_points,n_parameters,n_nonzero,valid_error,test_error,best_step,steps_run,pd_violation_rate,train_frac_in_Q,test_frac_in_Q,time_s,device,dtype,torch_version
+nn_spd,0,2,512,576,32,8,0.5,,,,7587,3793,0.007308912439478768,0.007235418574677573,17800,20000,0.0,0.985992431640625,0.9881927371025085,169.5499252139125,cuda,float32 (simulation and truth in float64),2.14.1+cu132
+nn_spd,1,2,512,576,32,8,0.5,,,,7587,3793,0.005425580660502116,0.005575484052300453,16400,20000,0.0,0.9866841435432434,0.9908819794654846,169.5499252139125,cuda,float32 (simulation and truth in float64),2.14.1+cu132
+nn_spd,2,2,512,576,32,8,0.5,,,,7587,3793,0.005091894073618783,0.005511813828514682,16800,20000,0.0,0.9912312626838684,0.9874930381774902,169.5499252139125,cuda,float32 (simulation and truth in float64),2.14.1+cu132

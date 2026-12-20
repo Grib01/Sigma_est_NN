@@ -1,0 +1,30 @@
+preset=pilot device=cuda out=experiments/runs/pilot
+[d=2] simulated 3 seeds in 98.3s, test points in Q: 0.989
+[d=2] risk of the constant predictor I: 4.123e-01
+[d=2 N=128] nn_spd width=16: mean test risk 2.443e-02, mean steps 17433, 169.3s
+[d=2 N=128] nn_spd width=32: mean test risk 1.846e-02, mean steps 10667, 115.3s
+[d=2 N=128] prewavelet level=0: mean test risk 2.182e-01, 0.9s
+[d=2 N=128] prewavelet level=1: mean test risk 1.831e-01, 0.9s
+[d=2 N=128] prewavelet level=2: mean test risk 1.215e-01, 0.9s
+[d=2 N=128] prewavelet level=3: mean test risk 1.020e-01, 1.0s
+[d=2 N=128] prewavelet level=4: mean test risk 8.908e-02, 1.3s
+[d=2 N=128] prewavelet level=5: mean test risk 3.955e-01, 3.4s
+[d=2 N=128] nadaraya_watson: best mean test risk 4.082e-02, 3.7s
+[d=2 N=256] nn_spd width=16: mean test risk 1.501e-02, mean steps 19600, 166.3s
+[d=2 N=256] nn_spd width=32: mean test risk 1.057e-02, mean steps 11933, 145.6s
+[d=2 N=256] prewavelet level=0: mean test risk 2.165e-01, 1.0s
+[d=2 N=256] prewavelet level=1: mean test risk 1.749e-01, 1.0s
+[d=2 N=256] prewavelet level=2: mean test risk 1.119e-01, 1.0s
+[d=2 N=256] prewavelet level=3: mean test risk 5.968e-02, 1.1s
+[d=2 N=256] prewavelet level=4: mean test risk 3.643e-02, 1.5s
+[d=2 N=256] prewavelet level=5: mean test risk 1.354e-01, 5.0s
+[d=2 N=256] nadaraya_watson: best mean test risk 3.396e-02, 8.3s
+[d=2 N=512] nn_spd width=16: mean test risk 1.309e-02, mean steps 20000, 167.8s
+[d=2 N=512] nn_spd width=32: mean test risk 6.255e-03, mean steps 16800, 169.5s
+[d=2 N=512] prewavelet level=0: mean test risk 2.151e-01, 1.1s
+[d=2 N=512] prewavelet level=1: mean test risk 1.733e-01, 1.1s
+[d=2 N=512] prewavelet level=2: mean test risk 1.093e-01, 1.1s
+[d=2 N=512] prewavelet level=3: mean test risk 4.934e-02, 1.3s
+[d=2 N=512] prewavelet level=4: mean test risk 1.501e-02, 2.0s
+[d=2 N=512] prewavelet level=5: mean test risk 4.893e-02, 8.3s
+[d=2 N=512] nadaraya_watson: best mean test risk 1.573e-02, 17.9s

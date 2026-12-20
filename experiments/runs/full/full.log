@@ -1,0 +1,65 @@
+preset=full device=cuda out=experiments/runs/full
+[d=2] simulated 30 seeds in 962.0s, test points in Q: 0.990
+[d=2] risk of the constant predictor I: 4.070e-01
+[d=2 N=128] nn_spd width=16: mean test risk 2.110e-02, mean steps 17240, 240.8s
+[d=2 N=128] nn_spd width=32: mean test risk 1.804e-02, mean steps 9983, 305.0s
+[d=2 N=128] prewavelet level=0: mean test risk 2.163e-01, 9.0s
+[d=2 N=128] prewavelet level=1: mean test risk 1.784e-01, 9.0s
+[d=2 N=128] prewavelet level=2: mean test risk 1.187e-01, 9.3s
+[d=2 N=128] prewavelet level=3: mean test risk 7.996e-02, 9.9s
+[d=2 N=128] prewavelet level=4: mean test risk 1.191e-01, 12.6s
+[d=2 N=128] prewavelet level=5: mean test risk 4.704e-01, 33.9s
+[d=2 N=128] nadaraya_watson: best mean test risk 4.442e-02, 37.4s
+[d=2 N=256] nn_spd width=16: mean test risk 1.301e-02, mean steps 19213, 241.3s
+[d=2 N=256] nn_spd width=32: mean test risk 9.842e-03, mean steps 12227, 305.0s
+[d=2 N=256] prewavelet level=0: mean test risk 2.141e-01, 9.6s
+[d=2 N=256] prewavelet level=1: mean test risk 1.732e-01, 9.5s
+[d=2 N=256] prewavelet level=2: mean test risk 1.110e-01, 9.9s
+[d=2 N=256] prewavelet level=3: mean test risk 5.653e-02, 10.7s
+[d=2 N=256] prewavelet level=4: mean test risk 3.546e-02, 15.0s
+[d=2 N=256] prewavelet level=5: mean test risk 1.366e-01, 50.4s
+[d=2 N=256] nadaraya_watson: best mean test risk 3.391e-02, 84.9s
+[d=2 N=512] nn_spd width=16: mean test risk 9.283e-03, mean steps 20000, 240.6s
+[d=2 N=512] nn_spd width=32: mean test risk 5.613e-03, mean steps 17547, 305.3s
+[d=2 N=512] prewavelet level=0: mean test risk 2.129e-01, 10.5s
+[d=2 N=512] prewavelet level=1: mean test risk 1.708e-01, 10.5s
+[d=2 N=512] prewavelet level=2: mean test risk 1.072e-01, 11.1s
+[d=2 N=512] prewavelet level=3: mean test risk 4.850e-02, 12.5s
+[d=2 N=512] prewavelet level=4: mean test risk 1.562e-02, 19.8s
+[d=2 N=512] prewavelet level=5: mean test risk 4.627e-02, 83.5s
+[d=2 N=512] nadaraya_watson: best mean test risk 1.711e-02, 180.1s
+[d=2 N=1024] nn_spd width=16: mean test risk 7.678e-03, mean steps 20000, 241.2s
+[d=2 N=1024] nn_spd width=32: mean test risk 3.588e-03, mean steps 18993, 305.0s
+[d=2 N=1024] prewavelet level=0: mean test risk 2.123e-01, 12.7s
+[d=2 N=1024] prewavelet level=1: mean test risk 1.698e-01, 12.6s
+[d=2 N=1024] prewavelet level=2: mean test risk 1.060e-01, 13.4s
+[d=2 N=1024] prewavelet level=3: mean test risk 4.595e-02, 16.0s
+[d=2 N=1024] prewavelet level=4: mean test risk 9.405e-03, 29.4s
+[d=2 N=1024] prewavelet level=5: mean test risk 1.822e-02, 149.6s
+[d=2 N=1024] nadaraya_watson: best mean test risk 9.870e-03, 363.9s
+[d=2 N=2048] nn_spd width=16: mean test risk 6.761e-03, mean steps 19923, 241.1s
+[d=2 N=2048] nn_spd width=32: mean test risk 2.756e-03, mean steps 19383, 305.5s
+[d=2 N=2048] prewavelet level=0: mean test risk 2.120e-01, 16.5s
+[d=2 N=2048] prewavelet level=1: mean test risk 1.692e-01, 16.7s
+[d=2 N=2048] prewavelet level=2: mean test risk 1.053e-01, 18.1s
+[d=2 N=2048] prewavelet level=3: mean test risk 4.490e-02, 22.8s
+[d=2 N=2048] prewavelet level=4: mean test risk 6.921e-03, 48.6s
+[d=2 N=2048] prewavelet level=5: mean test risk 8.019e-03, 281.9s
+[d=2 N=2048] nadaraya_watson: best mean test risk 6.904e-03, 795.1s
+[d=5] simulated 30 seeds in 985.5s, test points in Q: 0.974
+[d=5] risk of the constant predictor I: 5.222e-01
+[d=5 N=128] nn_spd width=16: mean test risk 6.251e-02, mean steps 9517, 398.4s
+[d=5 N=128] nn_spd width=32: mean test risk 4.786e-02, mean steps 6150, 202.2s
+[d=5 N=128] nadaraya_watson: best mean test risk 2.925e-01, 36.5s
+[d=5 N=256] nn_spd width=16: mean test risk 4.585e-02, mean steps 16713, 399.3s
+[d=5 N=256] nn_spd width=32: mean test risk 3.484e-02, mean steps 9033, 341.1s
+[d=5 N=256] nadaraya_watson: best mean test risk 2.599e-01, 83.6s
+[d=5 N=512] nn_spd width=16: mean test risk 4.562e-02, mean steps 19983, 399.0s
+[d=5 N=512] nn_spd width=32: mean test risk 1.778e-02, mean steps 18300, 480.1s
+[d=5 N=512] nadaraya_watson: best mean test risk 2.150e-01, 177.8s
+[d=5 N=1024] nn_spd width=16: mean test risk 6.843e-02, mean steps 20000, 398.7s
+[d=5 N=1024] nn_spd width=32: mean test risk 1.632e-02, mean steps 20000, 480.4s
+[d=5 N=1024] nadaraya_watson: best mean test risk 1.871e-01, 360.2s
+[d=5 N=2048] nn_spd width=16: mean test risk 6.445e-02, mean steps 20000, 398.9s
+[d=5 N=2048] nn_spd width=32: mean test risk 3.169e-02, mean steps 19833, 480.3s
+[d=5 N=2048] nadaraya_watson: best mean test risk 1.707e-01, 770.1s

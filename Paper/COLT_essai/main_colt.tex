@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{abstract}%
-We estimate the diffusion coefficient of a $d$-dimensional diffusion process from $N$ independent paths observed at $M$ times over a fixed horizon. If $d\ge2$ and the time step lies in an explicit range, then the minimax excess risk on a weak-$\ell_\tau$ ball of radius $R$ in a tensor basis of spline prewavelets, with $\tau=2/(2m+1)$, is of the order of $R^{2/(2m+1)}(\log(NM)/NM)^{2m/(2m+1)}$. A least-squares estimator over sparse neural networks with activation $\tanh$, composed with an explicit operator with positive definite values, attains this rate. The number $NM$ of observations is the effective sample size, although the design is replicated only $N$ times. When $d\ge3$, a lower bound that depends on $N$ only shows that the time step cannot be too small with respect to $N$. The proofs rely on a bound on the $\chi^2$ divergence between transition densities over one step, and on a comparison of the empirical and population design norms through occupation times.
+We estimate the diffusion coefficient of a $d$-dimensional diffusion process from $N$ independent paths observed at $M$ times over a fixed horizon. If $d\ge2$ and the time step lies in an explicit range, then the minimax estimation risk on a weak-$\ell_\tau$ ball of radius $R$ in a tensor basis of spline prewavelets, with $\tau=2/(2m+1)$, is of the order of $R^{2/(2m+1)}(\log(NM)/NM)^{2m/(2m+1)}$. A least-squares estimator over sparse neural networks with activation $\tanh$, composed with an explicit operator with positive definite values, attains this rate. The number $NM$ of observations is the effective sample size, although the design is replicated only $N$ times. When $d\ge3$, a lower bound that depends on $N$ only shows that the time step cannot be too small with respect to $N$. The proofs rely on a bound on the $\chi^2$ divergence between transition densities over one step, and on a comparison of the empirical and population design norms through occupation times.
 \end{abstract}
 
 \begin{keywords}%
@@ -60,7 +60,7 @@ Y^{(i)}_n:=\frac{(X^{(i)}_{t_{n+1}}-X^{(i)}_{t_n})(X^{(i)}_{t_{n+1}}-X^{(i)}_{t_
 which are approximately equal to $\sigma\sigma^\top(X^{(i)}_{t_n})$ plus a noise term \citep{ComteGenonCatalotRozenholc2007,EllaMintsa2024}. The estimation of $a_0$ is thus a regression problem with the $NM$ inputs $X^{(i)}_{t_n}$ and labels $Y^{(i)}_n$, with three non-standard features. First, the noise is not independent of the inputs: it is only centred given the past of the trajectories, and the labels have a bias of order $\Delta$. Second, the design is not independent: the $M$ inputs of a path are strongly dependent, and, since the horizon is fixed, the empirical design measure does not concentrate as $M$ grows. Third, $a_0$ takes values in the positive definite matrices: the number $d(d+1)/2$ of real functions to estimate grows quadratically with $d$, and every prediction must be positive definite, a constraint that a least-squares fit over a class of neural networks need not satisfy.
 
 \paragraph{Approach and main result.}
-We expand $a_0$ in a tensor basis of compactly supported spline prewavelets \citep{ChuiWang1992,ChuiQuak1992,Jia2006} and assume that it is sparse: the error of its best approximation by $S$ terms of the expansion is at most $RS^{-m}$, wherever these terms sit (Definition~\ref{def:class}). The estimator composes a sparse neural network $H$ with activation $\tanh$, with values in $\mathbb R^{d(d+1)/2}$, with an explicit operator $\mathcal A$ that turns every vector into a positive definite matrix (Definition~\ref{def:decoder}), and it is fitted by least squares to the labels. Theorem~\ref{thm:minimax} states that, if $d\ge2$, $m\ge\max\{2,(d-1)/2\}$ and $\Delta\asymp N^{-\delta}$ with $\delta$ in an explicit window, then the minimax excess risk is of the order of
+We expand $a_0$ in a tensor basis of compactly supported spline prewavelets \citep{ChuiWang1992,ChuiQuak1992,Jia2006} and assume that it is sparse: the error of its best approximation by $S$ terms of the expansion is at most $RS^{-m}$, wherever these terms sit (Definition~\ref{def:class}). The estimator composes a sparse neural network $H$ with activation $\tanh$, with values in $\mathbb R^{d(d+1)/2}$, with an explicit operator $\mathcal A$ that turns every vector into a positive definite matrix (Definition~\ref{def:decoder}), and it is fitted by least squares to the labels. Theorem~\ref{thm:minimax} states that, if $d\ge2$, $m\ge2$ and $\Delta\asymp N^{-\delta}$ with $\delta$ in an explicit window, then the minimax estimation risk is of order
 \begin{equation*}
 R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},
 \end{equation*}
@@ -68,7 +68,7 @@ and that the least-squares estimator attains this rate. The effective sample siz
 
 \paragraph{Contributions.}
 \begin{enumerate}[(i)]
-\item We determine the minimax rate of the excess risk over the class $\Sigma^m(R,L_0)$ of Definition~\ref{def:class} when $\Delta\asymp N^{-\delta}$, with $\delta$ in the window \eqref{eq:window} (Theorem~\ref{thm:minimax}). When $d\ge3$ and $\delta>(2m+2)/(d-2)$, the minimax risk is bounded from below by a quantity that does not depend on $M$ and exceeds this rate by a power of $N$ (Theorem~\ref{thm:floor}). Some restriction of $\delta$ from above is therefore necessary when $d\ge3$.
+\item We determine the minimax rate of the estimation risk over the class $\Sigma^m(R,L_0)$ of Definition~\ref{def:class} when $\Delta\asymp N^{-\delta}$, with $\delta$ in the window \eqref{eq:window} (Theorem~\ref{thm:minimax}), with one-sided bounds outside the window (Proposition~\ref{prop:one-sided}). When $d\ge3$, the minimax risk is bounded from below by a quantity that does not depend on $M$, and that exceeds this rate by a power of $N$ when $\delta>(2m+2)/(d-2)$ (Theorem~\ref{thm:floor}): some restriction of $\delta$ from above is necessary.
 \item We develop three tools. The first one bounds the $\chi^2$ divergence between the transition densities over one step of two diffusions whose coefficients differ by $g$, by a constant times $\lVert g\rVert^2_{L_2}+\Delta\lVert\nabla g\rVert^2_{L_2}$ (Proposition~\ref{prop:chi-square}). The second one compares the empirical and population design norms through occupation times, with two effective sample sizes: $N$ for the design and $NM$ for the noise (Section~\ref{sec:colt-upper}). The third one is the operator $\mathcal A$, a variant of the factorization $LDL^\top$ in the spirit of \citet{PinheiroBates1996}, with an explicit inverse and a smooth chart that neural networks of fixed depth approximate together with its derivatives.
 \item Neural networks with activation $\tanh$ and $S$ nonzero weights approximate every element of $\Sigma^m(R,L_0)$ to the accuracy $RS^{-m}$, with a control of the derivatives of order at most $m-1$ (Theorem~\ref{thm:approximation}). Results of this kind are known in $L_2(\mathbb R^d)$ for functions that are sparse in affine systems \citep{BolcskeiGrohsKutyniokPetersen2019}.
 \end{enumerate}
@@ -95,27 +95,29 @@ We fix $0<\lambda<\Lambda$ and $L_0>0$, and we consider the diffusion coefficien
 \qquad
 \lVert a\rVert_{C^2}\le L_0 .
 \end{equation}
-For such a function, \eqref{eq:diff} with $\sigma=a^{1/2}$ has a unique strong solution, and we write $\mathbf P_a$ and $\mathbb E_a$ for the law of the data and the corresponding expectation. This law depends on $\sigma$ only through $\sigma\sigma^\top$ \citep[Theorem~7.2.1]{StroockVaradhan1979}.
+For such a function, \eqref{eq:diff} with $\sigma=a^{1/2}$ has a unique strong solution. The data are $\mathcal D_N:=(X^{(i)}_{t_n})_{1\le i\le N,\,0\le n\le M}$, and we write $\mathbf P_a$ and $\mathbb E_a$ for their law and the corresponding expectation. This law depends on $\sigma$ only through $\sigma\sigma^\top$ \citep[Theorem~7.2.1]{StroockVaradhan1979}.
 
 \begin{assumption}
 \label{ass:initial}
 The law $\nu$ has a density $f_\nu$ such that $f_\nu\le C_\nu$ on $\mathbb R^d$, for a constant $C_\nu$. We fix $r_\nu>0$ such that $\nu$ gives the mass at least $\frac12$ to the ball of radius $r_\nu$ centred at the origin.
 \end{assumption}
 
-The design measure is the measure $\mathbb P$ on $Q$ defined by $\mathbb P(A):=\frac1M\sum_{n<M}\mathbf P(X_{t_n}\in A)$, and $\lVert g\rVert^2_{L_2(\mathbb P)}:=\frac1M\sum_{n<M}\mathbb E[\lVert g(X_{t_n})\rVert_F^2]$ for $g:Q\to\mathbb S^d$. By Gaussian bounds of Aronson's type, it is comparable with the Lebesgue measure on $Q$, uniformly over the coefficients that satisfy \eqref{eq:ellipticity} (Lemma~\ref{lem:design}). The empirical risk of an estimator $\widetilde a$ is
+Following \citet{EllaMintsa2024}, the design measure of $a$ is the measure $\mathbb P_{a,M}$ on $Q$ defined, for the solution $X$ of \eqref{eq:diff} with $\sigma=a^{1/2}$ and every Borel set $A\subset Q$, by $\mathbb P_{a,M}(A):=\frac1M\sum_{n<M}\mathbf P(X_{t_n}\in A)$. For a measurable $g:Q\to\mathbb S^d$, we put $\lVert g\rVert^2_{L_2(\mathbb P_{a,M})}:=\int_Q\lVert g(x)\rVert_F^2\,\mathbb P_{a,M}(\mathrm dx)$ and $\lVert g\rVert_{\infty,Q}:=\sup_{x\in Q}\lVert g(x)\rVert_F$. Under Assumption~\ref{ass:initial}, there are constants $0<c_{\mathbb P}\le C_{\mathbb P}$, which depend neither on $a$ nor on $M$, such that $c_{\mathbb P}|A|\le\mathbb P_{a,M}(A)\le C_{\mathbb P}|A|$, where $|A|$ is the Lebesgue measure of $A$ (Lemma~\ref{lem:design}, by Gaussian bounds of Aronson's type): the norms of $L_2(Q)$ and of $L_2(\mathbb P_{a,M})$ are equivalent, uniformly in $a$. When the coefficient is fixed, we write $\mathbb P_M$.
+
+An estimator is a measurable map $\widetilde a$ that sends the data $\mathcal D_N$ to a function from $Q$ to $\mathbb S^d$. Its estimation risk is its mean squared error along a trajectory $X'$ of \eqref{eq:diff} independent of $\mathcal D_N$,
 \begin{equation*}
-\widehat{\mathcal R}(\widetilde a):=\frac1{NM}\sum_{i=1}^N\sum_{n=0}^{M-1}\bigl\lVert\widetilde a(X^{(i)}_{t_n})-Y^{(i)}_n\bigr\rVert_F^2,
+\mathcal R(\widetilde a,a_0):=\mathbb E\Bigl[\frac1M\sum_{n=0}^{M-1}\bigl\lVert\widetilde a(X'_{t_n})-a_0(X'_{t_n})\bigr\rVert_F^2\Bigr]=\mathbb E\Bigl[\lVert\widetilde a-a_0\rVert^2_{L_2(\mathbb P_M)}\Bigr].
 \end{equation*}
-and its population risk $\mathcal R(\widetilde a)$ is the same quantity computed along an independent copy of $X$, given the data. The population risk is minimized by the oracle $\bar a(x):=\mathbb E[Y_n\mid X_{t_n}=x]\mathbf 1_Q(x)=\Delta^{-1}\mathbb E_x[(X_\Delta-x)(X_\Delta-x)^\top]\mathbf 1_Q(x)$, which differs from $a_0$ by at most a constant times $\Delta$ on $Q$ (Lemma~\ref{lem:ito-taylor}), and the excess risk is $\mathcal E(\widetilde a):=\mathcal R(\widetilde a)-\mathcal R(\bar a)=\lVert\widetilde a-\bar a\rVert^2_{L_2(\mathbb P)}$ (Lemma~\ref{lem:excess}). Consequently, with a constant $C_\beta$,
+The estimation procedure minimizes, over a class of functions, the empirical loss
 \begin{equation*}
-\tfrac12\lVert\widetilde a-a_0\rVert_{L_2(\mathbb P)}^2-C_\beta^2\Delta^2\le\mathcal E(\widetilde a)\le2\lVert\widetilde a-a_0\rVert_{L_2(\mathbb P)}^2+2C_\beta^2\Delta^2
+\mathcal Q_{\mathcal D_N}(g):=\frac1{NM}\sum_{i=1}^N\sum_{n=0}^{M-1}\bigl\lVert g(X^{(i)}_{t_n})-Y^{(i)}_n\bigr\rVert_F^2 .
 \end{equation*}
-(inequality~\eqref{eq:excess-vs-target}), so that the excess risk measures the distance to the target up to the bias of the labels. For a class $\Sigma$ of functions that satisfy \eqref{eq:ellipticity}, the minimax risk is
+For a class $\Sigma$ of functions that satisfy \eqref{eq:ellipticity}, the minimax risk is
 \begin{equation}
 \label{eq:minimax-risk}
-\mathfrak R(\Sigma):=\inf_{\widetilde a}\sup_{a\in\Sigma}\mathbb E_a\bigl[\mathcal E_a(\widetilde a)\bigr],
+\mathfrak R(\Sigma):=\inf_{\widetilde a}\sup_{a\in\Sigma}\mathcal R(\widetilde a,a\mathbf 1_Q),
 \end{equation}
-where the infimum runs over all estimators, and $\mathcal E_a$ is computed under $\mathbf P_a$.
+where the infimum runs over all estimators, and the risk of $a$ is computed under $\mathbf P_a$, with the design measure $\mathbb P_{a,M}$.
 
 \subsection{The class of diffusion coefficients}
 
@@ -152,7 +154,7 @@ Fix $\mathfrak c_{\mathrm{stab}}\in(0,\lambda)$. For a vector $h=(\alpha_1,\ldot
 \xi_r^\top&\boldsymbol v_r(h)+\xi_r^\top\boldsymbol A_{r-1}(h)^{-1}\xi_r
 \end{pmatrix}.
 \end{equation}
-The operator $\mathcal A:\mathbb R^{p_d}\to\mathbb S^d$ is defined by $\mathcal A(h):=\boldsymbol A_d(h)$.
+The operator $\mathcal A:\mathbb R^{p_d}\to\mathbb S^d_{++}$ is defined by $\mathcal A(h):=\boldsymbol A_d(h)$.
 \end{definition}
 
 By induction on $r$, $\boldsymbol A_r(h)$ is positive definite, since the Schur complement of $\boldsymbol A_{r-1}(h)$ in $\boldsymbol A_r(h)$ is $\boldsymbol v_r(h)>\mathfrak c_{\mathrm{stab}}$. The operator $\mathcal A$ is of class $C^\infty$, and it is a bijection of $\mathbb R^{p_d}$ onto the open set of the matrices whose successive Schur complements exceed $\mathfrak c_{\mathrm{stab}}$, which contains the values of every function that satisfies \eqref{eq:ellipticity}; its inverse is explicit (Lemma~\ref{lem:inverse}). A cut-off of $\mathcal A^{-1}$ gives a map $\mathcal A^\dagger\in C^\infty(\mathbb S^d;\mathbb R^{p_d})$ with compact support (Lemma~\ref{lem:chart}), and we put $B_H:=1+\sup_{A\in\mathbb S^d}|\mathcal A^\dagger(A)|$, a number that depends only on $d$, $\lambda$, $L_0$ and $\mathfrak c_{\mathrm{stab}}$.
@@ -174,11 +176,11 @@ For an integer $S\ge1$ and $L>0$, the estimator class is
 
 \begin{definition}
 \label{def:estimator}
-Let $\widetilde a$ be an estimator with values in $\mathcal M_{S,L}$. Its optimization gap is
+Let $\widetilde a$ be an estimator with values in $\mathcal M_{S,L}$. Its optimization gap, the difference between its empirical loss and the smallest empirical loss over the class, is
 \begin{equation*}
-\mathsf G(\widetilde a):=\widehat{\mathcal R}(\widetilde a)-\inf_{a\in\mathcal M_{S,L}}\widehat{\mathcal R}(a)\ge0 .
+\mathsf G(\widetilde a):=\mathcal Q_{\mathcal D_N}(\widetilde a)-\inf_{a\in\mathcal M_{S,L}}\mathcal Q_{\mathcal D_N}(a)\ge0 ,
 \end{equation*}
-A least-squares estimator over $\mathcal M_{S,L}$ is an estimator $\widehat a$ with values in $\mathcal M_{S,L}$ such that $\mathsf G(\widehat a)=0$.
+and its expected optimization gap is $\Psi^{\mathcal M_{S,L}}(\widetilde a):=\mathbb E[\mathsf G(\widetilde a)]$. A least-squares estimator over $\mathcal M_{S,L}$ is an estimator $\widehat a$ with values in $\mathcal M_{S,L}$ such that $\mathsf G(\widehat a)=0$.
 \end{definition}
 
 The values of the elements of $\mathcal M_{S,L}$ on $Q$ are positive definite. The bound $L$ on the derivatives is used only when $d\ge3$, to exclude spikes in the comparison of the design norms (Section~\ref{sec:colt-upper}). A least-squares estimator exists as soon as $S$ is large enough (Lemma~\ref{lem:existence}).
@@ -197,7 +199,7 @@ The observation scheme is admissible if there are constants $\delta>0$ and $0<c_
 \end{equation}
 \end{definition}
 
-Under an admissible scheme, the number $NM$ of labels is of the order of $N^{1+\delta}$. The left bound in \eqref{eq:window} makes the bias of the labels negligible, and the right bound makes the fluctuation of the empirical design measure negligible (Section~\ref{sec:colt-upper}). The window is nonempty if and only if $m\ge(d-1)/2$ (Lemma~\ref{lem:window}). For instance, it is $\frac m{m+1}\le\delta<2m$ when $d=2$, and $\frac23\le\delta<\frac{16}9$ when $d=3$ and $m=2$. We write $\delta^\ast:=4m^2/(2m(d-1)+d-2)$, and the sparsity level of the neural networks is
+Under an admissible scheme, the number $NM$ of labels is of the order of $N^{1+\delta}$. The left bound in \eqref{eq:window} keeps the bias of the labels, of order $\Delta$ (Lemma~\ref{lem:ito-taylor}), below the statistical accuracy. The right bound prevents the step from being too small: a smaller step adds points on the same $N$ trajectories, without exploring new regions of $Q$, and the accuracy is then limited by the number $N$ of trajectories rather than by the number $NM$ of labels (Section~\ref{sec:colt-upper}). The window is nonempty if and only if $m\ge(d-1)/2$ (Lemma~\ref{lem:window}). For instance, it is $\frac m{m+1}\le\delta<2m$ when $d=2$, and $\frac23\le\delta<\frac{16}9$ when $d=3$ and $m=2$. We write $\delta^\ast:=4m^2/(2m(d-1)+d-2)$, and the sparsity level of the neural networks is
 \begin{equation}
 \label{eq:sparsity-level}
 S_{NM}:=\Bigl\lceil\Bigl(\frac{NMR^2}{\log(NM)}\Bigr)^{\frac1{2m+1}}\Bigr\rceil .
@@ -205,58 +207,50 @@ S_{NM}:=\Bigl\lceil\Bigl(\frac{NMR^2}{\log(NM)}\Bigr)^{\frac1{2m+1}}\Bigr\rceil 
 
 \begin{theorem}
 \label{thm:minimax}
-Let Assumption~\ref{ass:initial} hold, let $d\ge2$ and $m\ge\max\{2,(d-1)/2\}$, let $L_0\ge L_\star$ and $R\ge R_\star$, let $\mathsf D\ge\lceil\log_2(m+1)\rceil+\lceil\log_2d\rceil+4$ be an integer, and let the observation scheme be admissible. There are constants $\kappa_F>0$ and $L\ge\mu\sqrt d$, and an integer $N_0$, such that the following hold for every $N\ge N_0$.
-\begin{enumerate}[(i)]
-\item The minimax risk satisfies
+Let Assumption~\ref{ass:initial} hold, let $d\ge2$ and $m\ge2$, let $L_0\ge L_\star$ and $R\ge R_\star$, let $\mathsf D\ge\lceil\log_2(m+1)\rceil+\lceil\log_2d\rceil+4$ be an integer, and let the observation scheme be admissible. There are constants $\kappa_F>0$ and $L\ge\mu\sqrt d$, and an integer $N_0$, such that, for every $N\ge N_0$,
 \begin{equation*}
 \mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\asymp R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
 \end{equation*}
-\item A least-squares estimator $\widehat a$ over $\mathcal M_{S,L}$ (Definition~\ref{def:estimator}), with sparsity level $S=S_{NM}$, $\mathsf D$ hidden layers and the constants $\kappa_F$ and $L$, exists, and every such estimator satisfies
+Moreover, a least-squares estimator $\widehat a$ over $\mathcal M_{S_{NM},L}$ (Definition~\ref{def:estimator}), with $\mathsf D$ hidden layers and the constants $\kappa_F$ and $L$, exists, and every such estimator attains this rate:
 \begin{equation*}
-\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathcal E_a(\widehat a)\bigr]\asymp R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
+\sup_{a\in\Sigma^m(R,L_0)}\mathcal R\bigl(\widehat a,a\mathbf 1_Q\bigr)\asymp\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr).
 \end{equation*}
-\end{enumerate}
 \end{theorem}
 
-The constants of the two relations $\asymp$ depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$, $L_0$, $\mathfrak c_{\mathrm{stab}}$ and $\mathsf D$, and $N_0$ depends in addition on $\delta$, $c_\Delta$, $C_\Delta$ and $R$. We prove Theorem~\ref{thm:minimax} in Appendix~\ref{sec:proof-minimax}. The same rate holds for a loss that involves neither $\Delta$ nor the design measure.
+The constants of the two relations $\asymp$ depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$, $L_0$, $\mathfrak c_{\mathrm{stab}}$ and $\mathsf D$, and $N_0$ depends in addition on $\delta$, $c_\Delta$, $C_\Delta$ and $R$. We prove Theorem~\ref{thm:minimax} in Appendix~\ref{sec:proof-minimax}. Its two relations remain true when the estimation risk is replaced by $\mathbb E_a[\lVert\widetilde a-a\rVert^2_{L_2(Q)}]$, or by the excess risk with respect to the regression function of the labels (Corollary~\ref{cor:l2}). The rate holds uniformly over the drifts with $\lVert b\rVert_{C^2}\le B$ and over the initial laws that satisfy Assumption~\ref{ass:initial} with fixed constants (Corollary~\ref{cor:drift}). The estimator uses the data, the step $\Delta$, the order $m$, the radius $R$ (only through $S_{NM}$), and the numbers $\lambda$ and $L_0$ (through $\mathfrak c_{\mathrm{stab}}$, $B_H$ and $L$), but neither $\Lambda$, nor $b$, nor $\nu$. It minimizes the empirical loss exactly, over all the sparsity patterns, so that it is not computable as defined, and our analysis does not cover training algorithms such as gradient descent. However, the oracle inequality of Section~\ref{sec:colt-upper} holds for every estimator with values in $\mathcal M_{S,L}$, through its expected optimization gap $\Psi^{\mathcal M_{S,L}}(\widetilde a)$: every estimator with values in $\mathcal M_{S_{NM},L}$ whose expected optimization gap is at most a constant times the rate attains the rate (inequality~\eqref{eq:upper-gap}).
 
-\begin{corollary}
-\label{cor:l2}
-Under the assumptions of Theorem~\ref{thm:minimax}, and with its notation, for every $N\ge N_0$,
-\begin{align*}
-\inf_{\widetilde a}\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\lVert\widetilde a-a\rVert^2_{L_2(Q)}\bigr]&\asymp R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},\\
-\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\lVert\widehat a-a\rVert^2_{L_2(Q)}\bigr]&\asymp R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},
-\end{align*}
-where the infimum runs over all estimators $\widetilde a$.
-\end{corollary}
+Outside the admissible schemes, the minimax risk is bounded by quantities of the same form.
 
-By Lemma~\ref{lem:design}, the relations of Corollary~\ref{cor:l2} remain true when the norm of $L_2(Q)$ is replaced by the norm of $L_2(\mathbb P)$ computed under $\mathbf P_a$, up to the constants of this lemma. The rate holds uniformly over the drifts with $\lVert b\rVert_{C^2}\le B$ and over the initial laws that satisfy Assumption~\ref{ass:initial} with fixed constants (Corollary~\ref{cor:drift}). The estimator uses the data, the step $\Delta$, the order $m$, the radius $R$ (only through $S_{NM}$), and the numbers $\lambda$ and $L_0$ (through $\mathfrak c_{\mathrm{stab}}$, $B_H$ and $L$), but neither $\Lambda$, nor $b$, nor $\nu$. It minimizes the empirical risk exactly, over all the sparsity patterns, so that it is not computable as defined, and our analysis does not cover training algorithms such as gradient descent. However, the oracle inequality of Section~\ref{sec:colt-upper} holds for every estimator with values in $\mathcal M_{S,L}$, through its expected optimization gap $\mathbb E[\mathsf G(\widetilde a)]$: every estimator with values in $\mathcal M_{S_{NM},L}$ whose expected optimization gap is at most a constant times the rate attains the rate (inequality~\eqref{eq:upper-gap}).
+\begin{proposition}
+\label{prop:one-sided}
+Let Assumption~\ref{ass:initial} hold, let $d\ge2$ and $m\ge2$, and let $L_0$, $R$ and $\mathsf D$ be as in Theorem~\ref{thm:minimax}. Suppose that $c_\Delta N^{-\delta}\le\Delta\le C_\Delta N^{-\delta}$ for every $N\ge1$, with $\delta>0$ and $0<c_\Delta\le C_\Delta$. There are constants $\kappa_F>0$, $L\ge\mu\sqrt d$, $c>0$ and $C$, and an integer $N_0$, such that the following hold for every $N\ge N_0$.
+\begin{enumerate}[(i)]
+\item If $\delta>\frac2{d+2m-2}$, then $\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\ge cR^{\frac2{2m+1}}\bigl(\frac{\log(NM)}{NM}\bigr)^{\frac{2m}{2m+1}}$.
+\item If $\delta<\delta^\ast$, then a least-squares estimator $\widehat a$ over $\mathcal M_{S_{NM},L}$, with $\mathsf D$ hidden layers and the constants $\kappa_F$ and $L$, exists, and every such estimator satisfies
+\begin{equation*}
+\sup_{a\in\Sigma^m(R,L_0)}\mathcal R\bigl(\widehat a,a\mathbf 1_Q\bigr)\le C\Bigl(R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}+\Delta^2\Bigr).
+\end{equation*}
+\end{enumerate}
+\end{proposition}
 
-In dimension $d\ge3$, the number $N$ of trajectories limits the accuracy of every estimator, whatever $M$.
+Theorem~\ref{thm:minimax} follows, as $\frac m{m+1}>\frac2{d+2m-2}$ and $\Delta^2$ is negligible when $\delta\ge\frac m{m+1}$. When $d\ge3$, the number $N$ of trajectories limits the accuracy of every estimator, whatever $M$.
 
 \begin{theorem}
 \label{thm:floor}
-Let Assumption~\ref{ass:initial} hold, let $d\ge3$ and $m\ge\max\{2,(d-1)/2\}$, and let $L_0\ge L_\star$ and $R\ge R_\star$. There are a constant $c_{\mathrm{floor}}>0$ and an integer $N_{\mathrm{floor}}$ such that the following hold for every $N\ge N_{\mathrm{floor}}$.
-\begin{enumerate}[(i)]
-\item For every $M\ge2$,
+Let Assumption~\ref{ass:initial} hold, let $d\ge3$ and $m\ge2$, and let $L_0\ge L_\star$ and $R\ge R_\star$. There are a constant $c_{\mathrm{floor}}>0$ and an integer $N_{\mathrm{floor}}$ such that, for every $N\ge N_{\mathrm{floor}}$ and every $M\ge2$,
 \begin{equation}
 \label{eq:floor}
-\inf_{\widetilde a}\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\lVert\widetilde a-a\rVert^2_{L_2(Q)}\bigr]\ge c_{\mathrm{floor}}R^{\frac2{2m+1}}N^{-\frac{2m(d+2m)}{(2m+1)(d-2)}},
+\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\ge c_{\mathrm{floor}}R^{\frac2{2m+1}}N^{-\frac{2m(d+2m)}{(2m+1)(d-2)}} .
 \end{equation}
-where the infimum runs over all estimators. The same bound holds when the estimators may depend on the whole paths $(X^{(i)}_t)_{0\le t\le T}$, $1\le i\le N$.
-\item Suppose that $c_\Delta N^{-\delta}\le\Delta\le C_\Delta N^{-\delta}$ for every $N\ge1$, with $0<c_\Delta\le C_\Delta$ and $\delta>(2m+2)/(d-2)$, and put $\kappa_{\mathrm{floor}}:=\frac m{2m+1}(\delta-\frac{2m+2}{d-2})$. Then, for $N$ larger than an integer that depends in addition on $\delta$, $c_\Delta$ and $C_\Delta$,
-\begin{equation*}
-\mathfrak R\bigl(\Sigma^m(R,L_0)\bigr)\ge N^{\kappa_{\mathrm{floor}}}R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
-\end{equation*}
-\end{enumerate}
+The same bound holds when the estimators may depend on the whole paths $(X^{(i)}_t)_{0\le t\le T}$, $1\le i\le N$.
 \end{theorem}
 
-The bound \eqref{eq:floor} equals the rate of Theorem~\ref{thm:minimax}, up to the logarithm, when $\delta=(2m+2)/(d-2)$, a value that exceeds $\delta^\ast$ when $d\ge3$ and $m\ge2$. The two theorems are therefore consistent. Since Theorem~\ref{thm:floor}(i) holds for continuously observed paths, no increase of $M$ compensates a small $N$ when $d\ge3$: this is the counterpart, in the lower bound, of the two effective sample sizes of Section~\ref{sec:colt-upper}. We prove Theorem~\ref{thm:floor} in Appendix~\ref{sec:floor}.
+The bound \eqref{eq:floor}, proved in Appendix~\ref{sec:floor}, equals the rate of Theorem~\ref{thm:minimax}, up to the logarithm, when $\delta=(2m+2)/(d-2)$, a value that exceeds $\delta^\ast$ when $d\ge3$ and $m\ge2$: the two theorems are consistent, and the minimax risk exceeds this rate by a power of $N$ when $\delta>(2m+2)/(d-2)$. Since Theorem~\ref{thm:floor} holds for continuously observed paths, no increase of $M$ compensates a small $N$ when $d\ge3$: this is the counterpart, in the lower bound, of the two effective sample sizes of Section~\ref{sec:colt-upper}.
 
 \section{Proof of the upper bound: overview}
 \label{sec:colt-upper}
 
-Let $\mathcal G_n$ be the sigma-field generated by the variables $X^{(i)}_s$, $s\le t_n$, $1\le i\le N$. We write $Y^{(i)}_n=a_0(X^{(i)}_{t_n})+\beta^{(i)}_n+\eta^{(i)}_n$, with $\eta^{(i)}_n:=Y^{(i)}_n-\mathbb E[Y^{(i)}_n\mid\mathcal G_n]$. The bias $\beta^{(i)}_n$ is $\mathcal G_n$-measurable and bounded by a constant times $\Delta$ on $\{X^{(i)}_{t_n}\in Q\}$, by an Itô--Taylor expansion. The noise $\eta^{(i)}_n$ is $\mathcal G_{n+1}$-measurable, centred given $\mathcal G_n$, conditionally independent across $i$, and it has a conditional exponential moment (Lemma~\ref{lem:decomposition}). Consecutive labels of a path use disjoint increments, so that $(\eta^{(i)}_n)_n$ is a martingale difference sequence. The proof of the upper bound of Theorem~\ref{thm:minimax} has four steps.
+Let $\mathcal G_n$ be the sigma-field generated by the variables $X^{(i)}_s$, $s\le t_n$, $1\le i\le N$. We write $Y^{(i)}_n=a_0(X^{(i)}_{t_n})+\beta^{(i)}_n+\eta^{(i)}_n$, with $\eta^{(i)}_n:=Y^{(i)}_n-\mathbb E[Y^{(i)}_n\mid\mathcal G_n]$. The bias $\beta^{(i)}_n$ is $\mathcal G_n$-measurable and bounded by a constant times $\Delta$ on $\{X^{(i)}_{t_n}\in Q\}$, by an Itô--Taylor expansion. The noise $\eta^{(i)}_n$ is $\mathcal G_{n+1}$-measurable, centred given $\mathcal G_n$, conditionally independent across $i$, and it has a conditional exponential moment (Lemma~\ref{lem:decomposition}). Consecutive labels of a path use disjoint increments, so that $(\eta^{(i)}_n)_n$ is a martingale difference sequence. The proof of the upper bounds of Theorem~\ref{thm:minimax} and of Proposition~\ref{prop:one-sided} has four steps: the approximation of the class by $\mathcal M_{S,L}$, a bound on an empirical training risk, its comparison with the estimation risk, and the choice of the sparsity level. Let $\widehat{\mathbb P}_{N,M}:=\frac1{NM}\sum_{i,n}\delta_{X^{(i)}_{t_n}}$ be the empirical measure of the design points, so that $\lVert g\rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}=\frac1{NM}\sum_{i,n}\lVert g(X^{(i)}_{t_n})\rVert_F^2$ and $\mathbb E[\widehat{\mathbb P}_{N,M}(A)]=\mathbb P_M(A)$. The empirical training risk of an estimator $\widetilde a$ is $\widehat{\mathcal R}_{\mathcal D_N}(\widetilde a,a_0):=\mathbb E[\lVert\widetilde a-a_0\rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}]$; for a fixed function $a$, $\widehat{\mathcal R}_{\mathcal D_N}(a,a_0)=\mathcal R(a,a_0)$.
 
 \paragraph{Step 1: approximation.}
 Fix $\mathsf D$ as in Theorem~\ref{thm:minimax}.
@@ -271,23 +265,23 @@ Let $L_0\ge L_\star$ and $R\ge R_\star$. There are constants $\kappa_F>0$, $L\ge
 
 The element $a^\circ_S$ keeps the largest coefficients of $a$ among the levels $|l|_\infty\le k_S$, with $k_S$ of the order of $\log S$; condition (c) controls the error of this selection and condition (b) that of the truncation in the level. Each univariate factor of a prewavelet is a combination of a bounded number of truncated powers $(t-\cdot)^p_+$, which the functions $s\mapsto s^p(1+\tanh(s/\upsilon))/2$ approximate together with $p-1$ derivatives, and products of $d$ factors are computed by multiplication networks of depth $\lceil\log_2d\rceil$. Hence (Theorem~\ref{thm:realization}), for every $(l,i)$, every $j\le p-1$ and every $\mathfrak a\in(0,1)$, there is a neural network $\widetilde\Psi_{l,i}$ with $\lceil\log_2p\rceil+\lceil\log_2d\rceil+1$ hidden layers, whose width and number of nonzero parameters are at most a constant $C_{\mathrm{blk}}$ and whose weights have modulus at most $C_{\mathrm{blk}}(2^{|l|_1}/\mathfrak a)^{\kappa_1}$, such that $\lVert\partial^\gamma(\widetilde\Psi_{l,i}-2^{-|l|_1/2}\psi_{l,i})\rVert_{\infty,Q}\le\mathfrak a$ for $|\gamma|_1\le j$: the network needs about as many weights as the expansion needs terms, and the size of the weights enters the covering numbers only through a logarithm. The combination is then composed with a network of fixed depth that approximates $\mathcal A^\dagger$ with its derivatives \citep[Theorem~5.1]{Deryck2021}, and with $\mathcal A$; Lemma~\ref{lem:chart} controls the error of this composition. The proof is in Appendix~\ref{app:approximation}.
 
-\paragraph{Step 2: an oracle inequality in the empirical norm.}
-Let $\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}:=\frac1{NM}\sum_{i,n}\lVert g(X^{(i)}_{t_n})\rVert_F^2$. For $2\le S\le NM$, every estimator $\widetilde a$ with values in $\mathcal M_{S,L}$ satisfies (Theorem~\ref{thm:oracle-emp})
+\paragraph{Step 2: the empirical training risk.}
+For $2\le S\le NM$, every estimator $\widetilde a$ with values in $\mathcal M_{S,L}$ satisfies (Theorem~\ref{thm:oracle-emp})
 \begin{equation*}
-\mathbb E\bigl[\lVert\widetilde a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2\bigr]\le2\inf_{a\in\mathcal M_{S,L}}\mathbb E\bigl[\lVert a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2\bigr]+2\mathbb E\bigl[\mathsf G(\widetilde a)\bigr]+C\Bigl(\frac{S\log(NM)}{NM}+\Delta^2\Bigr).
+\widehat{\mathcal R}_{\mathcal D_N}(\widetilde a,a_0)\le2\inf_{a\in\mathcal M_{S,L}}\mathcal R(a,a_0)+2\Psi^{\mathcal M_{S,L}}(\widetilde a)+C\Bigl(\frac{S\log(NM)}{NM}+\Delta^2\Bigr).
 \end{equation*}
-Put $\langle g,\eta\rangle_{NM}:=\frac1{NM}\sum_{i,n}\langle g(X^{(i)}_{t_n}),\eta^{(i)}_n\rangle_F$, and define $\langle g,\beta\rangle_{NM}$ in the same way. For $a\in\mathcal M_{S,L}$, expanding the squares in $\widehat{\mathcal R}(\widetilde a)\le\widehat{\mathcal R}(a)+\mathsf G(\widetilde a)$ gives the basic inequality
+Put $\langle g,\eta\rangle_{NM}:=\frac1{NM}\sum_{i,n}\langle g(X^{(i)}_{t_n}),\eta^{(i)}_n\rangle_F$, and define $\langle g,\beta\rangle_{NM}$ in the same way. For $a\in\mathcal M_{S,L}$, expanding the squares in $\mathcal Q_{\mathcal D_N}(\widetilde a)\le\mathcal Q_{\mathcal D_N}(a)+\mathsf G(\widetilde a)$ gives the basic inequality
 \begin{equation*}
-\lVert\widetilde a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2\le\lVert a-a_0\rVert_{L_2(\widehat{\mathbb P})}^2+\mathsf G(\widetilde a)+2\langle\widetilde a-a,\beta\rangle_{NM}+2\langle\widetilde a-a,\eta\rangle_{NM} .
+\lVert\widetilde a-a_0\rVert_{L_2(\widehat{\mathbb P}_{N,M})}^2\le\lVert a-a_0\rVert_{L_2(\widehat{\mathbb P}_{N,M})}^2+\mathsf G(\widetilde a)+2\langle\widetilde a-a,\beta\rangle_{NM}+2\langle\widetilde a-a,\eta\rangle_{NM} .
 \end{equation*}
-The bias term is at most $u\lVert\widetilde a-a\rVert^2_{L_2(\widehat{\mathbb P})}+u^{-1}C\Delta^2$ for every $u>0$. Grouped by time, the noise term $\langle g,\eta\rangle_{NM}$ is a sum of martingale differences, each of which is a sum of $N$ conditionally independent terms, so that a conditional Bernstein inequality of Freedman's type \citep[Theorem~1.6]{Freedman1975} applies: if $(U_n)$ is a martingale difference sequence whose conditional Laplace transforms are bounded with $\mathcal G_n$-measurable variance proxies $\mathsf v_n$ and a scale $\mathsf b$, then
+The bias term is at most $u\lVert\widetilde a-a\rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}+u^{-1}C\Delta^2$ for every $u>0$. Grouped by time, the noise term $\langle g,\eta\rangle_{NM}$ is a sum of martingale differences, each of which is a sum of $N$ conditionally independent terms, so that a conditional Bernstein inequality of Freedman's type \citep[Theorem~1.6]{Freedman1975} applies: if $(U_n)$ is a martingale difference sequence whose conditional Laplace transforms are bounded with $\mathcal G_n$-measurable variance proxies $\mathsf v_n$ and a scale $\mathsf b$, then
 \begin{equation*}
 \mathbf P\Bigl(\sum_{n<M}U_n\ge\mathsf x,\ \sum_{n<M}\mathsf v_n\le\mathsf v\Bigr)\le\exp\Bigl(-\frac{\mathsf x^2}{2(\mathsf v+\mathsf b\mathsf x)}\Bigr)
 \end{equation*}
-(Lemma~\ref{lem:bernstein}). For $\langle g,\eta\rangle_{NM}$, the total variance proxy is of order $\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}/(NM)$ and the scale of order $\lVert g\rVert_{\infty,Q}/(NM)$ (Lemma~\ref{lem:interlacing}). A union bound over a net of $\mathcal M_{S,L}$, whose logarithmic cardinality is at most a constant times $S(\log S+\log(1/\varepsilon))$ (Lemma~\ref{lem:covering}), and a peeling argument give the term $S\log(NM)/(NM)$. For the noise, the effective sample size is $NM$.
+(Lemma~\ref{lem:bernstein}). For $\langle g,\eta\rangle_{NM}$, the total variance proxy is of order $\lVert g\rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}/(NM)$ and the scale of order $\lVert g\rVert_{\infty,Q}/(NM)$ (Lemma~\ref{lem:interlacing}). Since the map $\widetilde a-a$ is random, we use a net of $\mathcal M_{S,L}$, whose logarithmic cardinality is at most a constant times $S(\log S+\log(1/\varepsilon))$ (Lemma~\ref{lem:covering}): a union bound and a peeling argument give the term $S\log(NM)/(NM)$. For the noise, the effective sample size is $NM$.
 
-\paragraph{Step 3: from the empirical to the population design norm.}
-This step is where the dependence of the design matters. We have $\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}=\frac1N\sum_iO_i(g)$, with $O_i(g):=\frac1M\sum_n\lVert g(X^{(i)}_{t_n})\rVert_F^2$. These are $N$ independent variables, which do not concentrate as $M$ grows, because the horizon is fixed. Their moments are controlled by occupation times: by the Gaussian upper bound on the transition density and the Markov property, $\mathbb E[O_1(g)^q]\le q!\mathsf v_g\mathsf b_g^{q-1}$, with $\mathsf v_g:=\lVert g\rVert^2_{L_2(\mathbb P)}$ and
+\paragraph{Step 3: from the empirical training risk to the estimation risk.}
+This step is where the dependence of the design matters. We have $\lVert g\rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}=\frac1N\sum_iO_i(g)$, with $O_i(g):=\frac1M\sum_n\lVert g(X^{(i)}_{t_n})\rVert_F^2$. These are $N$ independent variables, which do not concentrate as $M$ grows, because the horizon is fixed. Their moments are controlled by occupation times: by the Gaussian upper bound on the transition density and the Markov property, $\mathbb E[O_1(g)^q]\le q!\mathsf v_g\mathsf b_g^{q-1}$, with $\mathsf v_g:=\lVert g\rVert^2_{L_2(\mathbb P_M)}$ and
 \begin{equation*}
 \mathsf b_g:=
 \begin{cases}
@@ -295,24 +289,22 @@ This step is where the dependence of the design matters. We have $\lVert g\rVert
 \dfrac{C_{\mathrm{occ}}}T\Bigl(\mathsf v_g\Bigl(1+\log_+\dfrac{T\lVert g\rVert_{\infty,Q}^2}{\mathsf v_g}\Bigr)+\Delta\lVert g\rVert_{\infty,Q}^2\Bigr)&\text{if }d=2,
 \end{cases}
 \end{equation*}
-for a constant $C_{\mathrm{occ}}$ (Lemma~\ref{lem:occupation}). Heuristically, a diffusion started in a set of volume $|A|$ spends there a time of order $|A|^{2/d}$ if $d\ge3$. When $d\ge3$, a spike, that is, a map with $\lVert g\rVert^2_{\infty,Q}$ much larger than $\mathsf v_g$, inflates $\mathsf b_g$; the bound on the derivatives in Definition~\ref{def:decoded-class} excludes spikes, since $\lVert g\rVert_{\infty,Q}^{d+2j}\le CL'^d\lVert g\rVert^{2j}_{L_2(\mathbb P)}$ when $\lVert g\rVert_{C^j(Q)}\le L'$ (Lemma~\ref{lem:no-spike}), which we apply with $j=m-1$. Bernstein's inequality for the $N$ variables $O_i(g)$ and a net of $\mathcal M_{S,L}$ then give, if $S\log^2(NM)\le cN$, an event of probability at least $1-(NM)^{-1}$ on which, for every $a\in\mathcal M_{S,L}$ and $g:=a-a_0$,
+for a constant $C_{\mathrm{occ}}$ (Lemma~\ref{lem:occupation}). Heuristically, a diffusion started in a set of volume $|A|$ spends there a time of order $|A|^{2/d}$ if $d\ge3$. When $d\ge3$, a spike, that is, a map with $\lVert g\rVert^2_{\infty,Q}$ much larger than $\mathsf v_g$, inflates $\mathsf b_g$; the bound on the derivatives in Definition~\ref{def:decoded-class} excludes spikes, since $\lVert g\rVert_{\infty,Q}^{d+2j}\le CL'^d\lVert g\rVert^{2j}_{L_2(\mathbb P_M)}$ when $\lVert g\rVert_{C^j(Q)}\le L'$ (Lemma~\ref{lem:no-spike}), which we apply with $j=m-1$. Bernstein's inequality for the $N$ variables $O_i(g)$ and a net of $\mathcal M_{S,L}$ then give, if $S\log^2(NM)\le cN$, an event of probability at least $1-(NM)^{-1}$ on which, for every $a\in\mathcal M_{S,L}$ and $g:=a-a_0$,
 \begin{equation*}
-\bigl|\lVert g\rVert^2_{L_2(\widehat{\mathbb P})}-\lVert g\rVert^2_{L_2(\mathbb P)}\bigr|\le\tfrac12\lVert g\rVert^2_{L_2(\mathbb P)}+\mathsf E_N+C\frac{S\log(NM)}{NM},
-\qquad
-\mathsf E_N\le C\Bigl(\frac{S\log(NM)}N\Bigr)^{\frac{d+2m-2}{d-2}}
+\bigl|\lVert g\rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}-\lVert g\rVert^2_{L_2(\mathbb P_M)}\bigr|\le\tfrac12\lVert g\rVert^2_{L_2(\mathbb P_M)}+\mathsf E_N+C\frac{S\log(NM)}{NM},
 \end{equation*}
-when $d\ge3$, and $\mathsf E_N=0$ when $d=2$ (Lemma~\ref{lem:ratio}). When $d=2$, $\mathsf b_g$ depends on $\lVert g\rVert_{\infty,Q}$ only through a logarithm, the comparison is linear in $\mathsf v_g$, and the bound $L$ on the derivatives is not needed. For the design, the effective sample size is $N$. Combined with Step~2 and with the comparison of $\mathcal E$ and $\lVert\cdot-a_0\rVert^2_{L_2(\mathbb P)}$ up to $\Delta^2$, this yields the oracle inequality (Theorem~\ref{thm:population})
+with $\mathsf E_N\le C(S\log(NM)/N)^{(d+2m-2)/(d-2)}$ when $d\ge3$, and $\mathsf E_N=0$ when $d=2$ (Lemma~\ref{lem:ratio}). When $d=2$, $\mathsf b_g$ depends on $\lVert g\rVert_{\infty,Q}$ only through a logarithm, the comparison is linear in $\mathsf v_g$, and the bound $L$ on the derivatives is not needed. For the design, the effective sample size is $N$. Combined with Step~2, this yields the oracle inequality (Theorem~\ref{thm:population})
 \begin{equation*}
-\mathbb E\bigl[\mathcal E(\widetilde a)\bigr]\le C\Bigl(\inf_{a\in\mathcal M_{S,L}}\lVert a-a_0\rVert_{L_2(\mathbb P)}^2+\mathbb E\bigl[\mathsf G(\widetilde a)\bigr]+\frac{S\log(NM)}{NM}+\mathsf E_N+\Delta^2\Bigr).
+\mathcal R(\widetilde a,a_0)\le C\Bigl(\inf_{a\in\mathcal M_{S,L}}\mathcal R(a,a_0)+\Psi^{\mathcal M_{S,L}}(\widetilde a)+\frac{S\log(NM)}{NM}+\mathsf E_N+\Delta^2\Bigr).
 \end{equation*}
 
-\paragraph{Step 4: balance.}
+\paragraph{Step 4: choice of the sparsity level.}
 With $S=S_{NM}$, Theorem~\ref{thm:approximation} and Lemma~\ref{lem:design} bound the approximation term by a constant times $R^2S^{-2m}$, and $S_{NM}$ balances it with the complexity term: with $S_\circ:=(NMR^2/\log(NM))^{1/(2m+1)}\le S_{NM}\le2S_\circ$,
 \begin{equation*}
 R^2S_{NM}^{-2m}\le R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}},
 \qquad
 \frac{S_{NM}\log(NM)}{NM}\le2R^{\frac2{2m+1}}\Bigl(\frac{\log(NM)}{NM}\Bigr)^{\frac{2m}{2m+1}}.
-\end{equation*} The window \eqref{eq:window} makes the last two terms negligible (Lemma~\ref{lem:remainders}). Indeed, $\Delta^2\le C_\Delta^2N^{-2\delta}$ is at most a constant times $(NM)^{-2m/(2m+1)}$ if and only if $2\delta\ge2m(1+\delta)/(2m+1)$, that is, $\delta\ge m/(m+1)$. When $d\ge3$, $\mathsf E_N$ is of the order of $N^{-(\frac{2m(1+\delta)}{2m+1}-\delta)\frac{d+2m-2}{d-2}}$ up to logarithms, which is smaller than the rate by a power of $N$ if and only if $\delta<\delta^\ast$.
+\end{equation*} Each end of the window \eqref{eq:window} makes one of the last two terms negligible (Lemma~\ref{lem:remainders}). When $d\ge3$, $\mathsf E_N$ is of the order of $N^{-(\frac{2m(1+\delta)}{2m+1}-\delta)\frac{d+2m-2}{d-2}}$ up to logarithms, which is smaller than the rate by a power of $N$ if and only if $\delta<\delta^\ast$: this gives Proposition~\ref{prop:one-sided}(ii). Moreover, $\Delta^2\le C_\Delta^2N^{-2\delta}$ is at most a constant times $(NM)^{-2m/(2m+1)}$ if and only if $2\delta\ge2m(1+\delta)/(2m+1)$, that is, $\delta\ge m/(m+1)$.
 
 \section{Proof of the lower bounds: overview}
 \label{sec:colt-lower}
@@ -358,16 +350,16 @@ We take $\mathsf c^2:=c_{\mathrm{amp}}\log(NM)/(NM)$ for a small constant $c_{\m
 \qquad
 \kappa_{\mathrm{low}}:=\frac14\Bigl(\frac d{d+2m}-\frac1{2m+1}\Bigr),
 \end{equation*}
-and $\kappa_{\mathrm{low}}>0$ because $d(2m+1)-(d+2m)=2m(d-1)>0$: this is where $d\ge2$ enters the logarithm. Hence $\log|\mathfrak J|\ge\kappa_{\mathrm{low}}s\log(NM)$, whereas $\KL(\mathbf P_{a_J},\mathbf P_{a_\star})\le Cc_{\mathrm{amp}}s\log(NM)\le\frac1{16}\log|\mathfrak J|$ for $c_{\mathrm{amp}}$ small enough. Fano's lemma \citep[Theorem~2.5]{Tsybakov2009} then bounds the minimax risk in $L_2(Q)$ from below by a constant times $\mathsf c^2s\ge\frac14R^{2/(2m+1)}\mathsf c^{4m/(2m+1)}$, which is of the order of $R^{2/(2m+1)}(\log(NM)/NM)^{2m/(2m+1)}$. The comparison of $\mathcal E_a$ with $\lVert\cdot-a\rVert^2_{L_2(\mathbb P)}$ transfers this bound to the excess risk, up to a term of order $\Delta^2$. The condition $\Delta4^k\le1$ follows from the inequality $\Delta\le c_{\mathrm s}(\log(NM)/NM)^{2/(d+2m)}$, for a constant $c_{\mathrm s}>0$, which holds under an admissible scheme (Theorem~\ref{thm:lower} and Lemma~\ref{lem:remainders}).
+and $\kappa_{\mathrm{low}}>0$ because $d(2m+1)-(d+2m)=2m(d-1)>0$: this is where $d\ge2$ enters the logarithm. Hence $\log|\mathfrak J|\ge\kappa_{\mathrm{low}}s\log(NM)$, whereas $\KL(\mathbf P_{a_J},\mathbf P_{a_\star})\le Cc_{\mathrm{amp}}s\log(NM)\le\frac1{16}\log|\mathfrak J|$ for $c_{\mathrm{amp}}$ small enough. Fano's lemma \citep[Theorem~2.5]{Tsybakov2009} then bounds the minimax risk in $L_2(Q)$ from below by a constant times $\mathsf c^2s\ge\frac14R^{2/(2m+1)}\mathsf c^{4m/(2m+1)}$, which is of the order of $R^{2/(2m+1)}(\log(NM)/NM)^{2m/(2m+1)}$. Since the norms of $L_2(Q)$ and of $L_2(\mathbb P_{a,M})$ are equivalent uniformly in $a$, this bound transfers to the estimation risk. The condition $\Delta4^k\le1$ follows from $\Delta\le c_{\mathrm s}(\log(NM)/NM)^{2/(d+2m)}$, which holds for $N$ large as soon as $\delta>2/(d+2m-2)$ (Theorem~\ref{thm:lower} and Lemma~\ref{lem:remainders}): this gives Proposition~\ref{prop:one-sided}(i).
 
 \paragraph{The design floor.}
-In dimension $d\ge3$, a path reaches the ball $B(y,r)$ before the time $T$ with probability at most $C_{\mathrm{hit}}r^{d-2}$ (Lemma~\ref{lem:hitting}): after its entrance, it stays in $B(y,2r)$ during a time of order $r^2$ with probability at least $\frac12$, whereas the expected time that it spends in this ball is at most of order $r^d$. If two coefficients coincide outside $B(y,r)$, then the paths that they generate from the same Brownian motions and initial points coincide until the entrance in this ball, so that the total variation distance between the laws of the data is at most $NC_{\mathrm{hit}}r^{d-2}$, even for continuously observed paths (Lemma~\ref{lem:coupling}). We choose the level $k$ such that the supports of the prewavelets have radii $r_k\asymp2^{-k}$ with $NC_{\mathrm{hit}}r_k^{d-2}\le\frac12$, that is, $2^{-k}\asymp N^{-1/(d-2)}$, the amplitude $\mathsf c\asymp2^{-k(d/2+m)}$, and $s\asymp(R^2/\mathsf c^2)^{1/(2m+1)}$ bumps with disjoint supports. For two hypotheses $a_J$ and $a_{J\cup\{i\}}$ that differ by one bump, the total variation distance is at most $\frac12$, while their distance in $L_2$ on the support $\mathcal Q_i$ of this bump is at least a constant times $\mathsf c$; since the supports are disjoint, averaging over the $2^s$ subsets $J$ (Assouad's argument) bounds the risk from below by a constant times $s\mathsf c^2\asymp R^{2/(2m+1)}2^{-2km(d+2m)/(2m+1)}$, which gives \eqref{eq:floor} (Appendix~\ref{sec:floor}).
+In dimension $d\ge3$, a path reaches the ball $B(y,r)$ before the time $T$ with probability at most $C_{\mathrm{hit}}r^{d-2}$ (Lemma~\ref{lem:hitting}): after its entrance, it stays in $B(y,2r)$ during a time of order $r^2$ with probability at least $\frac12$, whereas the expected time that it spends in this ball is at most of order $r^d$. If two coefficients coincide outside $B(y,r)$, then the paths that they generate from the same Brownian motions and initial points coincide until the entrance in this ball, so that the total variation distance between the laws of the data is at most $NC_{\mathrm{hit}}r^{d-2}$, even for continuously observed paths (Lemma~\ref{lem:coupling}). We choose the level $k$ such that the supports of the prewavelets have radii $r_k\asymp2^{-k}$ with $NC_{\mathrm{hit}}r_k^{d-2}\le\frac12$, that is, $2^{-k}\asymp N^{-1/(d-2)}$, the amplitude $\mathsf c\asymp2^{-k(d/2+m)}$, and $s\asymp(R^2/\mathsf c^2)^{1/(2m+1)}$ bumps with disjoint supports. For two hypotheses $a_J$ and $a_{J\cup\{i\}}$ that differ by one bump, the total variation distance is at most $\frac12$, while their distance in $L_2$ on the support $\mathcal Q_i$ of this bump is at least a constant times $\mathsf c$; since the supports are disjoint, averaging over the $2^s$ subsets $J$ (Assouad's argument) bounds the risk from below by a constant times $s\mathsf c^2\asymp R^{2/(2m+1)}2^{-2km(d+2m)/(2m+1)}$, which gives \eqref{eq:floor} by the equivalence of the norms (Appendix~\ref{sec:floor}).
 
 \section{Discussion}
 \label{sec:colt-discussion}
 
 \paragraph{The exponent and the logarithm.}
-For the approximation by isotropic wavelets in $L_2(\mathbb R^d)$, the order $m$ characterizes the Besov space $B^{dm}_\tau(L_\tau(\mathbb R^d))$, with $\tau=2/(2m+1)$ \citep[Section~7.6]{DeVore1998}. The exponent $2m/(2m+1)$ then reads $2s_{\mathrm{iso}}/(2s_{\mathrm{iso}}+d)$ with $s_{\mathrm{iso}}:=dm$, the exponent of nonparametric regression with $s_{\mathrm{iso}}$ derivatives in $d$ variables \citep{Stone1982} and of \citet{HoffmannRay2025}. The logarithm comes from the unknown positions of the largest coefficients, both in the lower bound, through Lemma~\ref{lem:gv}, and in the upper bound, through the covering numbers. It is a property of the class rather than of the estimator. In the Gaussian sequence model with noise of variance $(NM)^{-1}$, the minimax risk over the ball of radius $R$ of $\ell_\tau$ in dimension $n$ is of the order of
+For the approximation by isotropic wavelets in $L_2(\mathbb R^d)$, the order $m$ characterizes the Besov space $B^{dm}_\tau(L_\tau(\mathbb R^d))$, with $\tau=2/(2m+1)$ \citep[Section~7.6]{DeVore1998}. The exponent $2m/(2m+1)$ then reads $2s_{\mathrm{iso}}/(2s_{\mathrm{iso}}+d)$ with $s_{\mathrm{iso}}:=dm$, the exponent of nonparametric regression with $s_{\mathrm{iso}}$ derivatives in $d$ variables \citep{Stone1982} and of \citet{HoffmannRay2025}. The logarithm comes from the unknown positions of the largest coefficients, both in the lower bound, through Lemma~\ref{lem:gv}, and in the upper bound, through the covering numbers. It is a property of the class rather than of the estimator. In the Gaussian sequence model with noise of variance $(NM)^{-1}$, the minimax risk over the ball of radius $R$ of $\ell_\tau$ in dimension $n$ is of order
 \begin{equation*}
 R^{\frac2{2m+1}}\Bigl(\frac{1+\log\bigl(n(R^2NM)^{-1/(2m+1)}\bigr)}{NM}\Bigr)^{\frac{2m}{2m+1}}
 \qquad\text{when }1+\log n<R^2NM\le n^{2m+1}
@@ -378,10 +370,10 @@ R^{\frac2{2m+1}}\Bigl(\frac{1+\log\bigl(n(R^2NM)^{-1/(2m+1)}\bigr)}{NM}\Bigr)^{\
 The class requires a choice of the positions of the large coefficients from the data, as do the Besov and Triebel classes with $p<2$, over which linear estimators do not attain the minimax rates \citep{DonohoJohnstone1998}, and the sparse wavelet classes of \citet{HayakawaSuzuki2020}. We expect that linear estimators, such as projection or kernel estimators, do not attain the exponent $\frac{2m}{2m+1}$ over $\Sigma^m(R,L_0)$ when $d\ge2$.
 
 \paragraph{The observation scheme.}
-In dimension $d\ge3$, three regimes appear. If $\frac m{m+1}\le\delta<\delta^\ast$, the minimax rate is that of Theorem~\ref{thm:minimax}. If $\delta>(2m+2)/(d-2)$, it is not, by Theorem~\ref{thm:floor}. If $\delta^\ast\le\delta\le(2m+2)/(d-2)$, we do not know the minimax rate: the lower bound of Theorem~\ref{thm:lower} still holds, but the comparison of the design norms of Section~\ref{sec:colt-upper} no longer makes $\mathsf E_N$ negligible.
+If $\frac m{m+1}\le\delta<\delta^\ast$, the minimax rate is that of Theorem~\ref{thm:minimax}. If $\frac2{d+2m-2}<\delta<\frac m{m+1}$, the bounds of Proposition~\ref{prop:one-sided} differ by the term $\Delta^2$, which comes from the bias of the labels; we do not know whether another estimator removes it. If $\delta\ge\delta^\ast$, the lower bound still holds, but $\mathsf E_N$ is no longer negligible, and we do not know the minimax rate; when $d\ge3$ and $\delta>(2m+2)/(d-2)$, it is not that of Theorem~\ref{thm:minimax}, by Theorem~\ref{thm:floor}.
 
 \paragraph{Open questions.}
-The estimators use the order $m$, and a data-driven choice of $S$ might remove this dependence. Whether a training algorithm reaches an optimization gap of the order of the rate (inequality~\eqref{eq:upper-gap}) is open, and so is the replacement of the bound $L$ on the derivatives, when $d\ge3$, by a penalty. The class follows the axes of $Q$: the small regions where a coefficient varies rapidly may sit anywhere, but they are products of intervals, and we do not know a class of coefficients with localized variations of arbitrary orientation over which $R$ stays bounded. Uniform ellipticity, used by $\mathcal A$ and by the Gaussian bounds, excludes degenerate coefficients. Other extensions include domains that grow with $N$, a single long trajectory, noisy or asynchronous observations, and processes with jumps.
+The estimators use the order $m$, and a data-driven choice of $S$ might remove this dependence. Whether a training algorithm reaches an optimization gap of the order of the rate (inequality~\eqref{eq:upper-gap}) is open, and so is the replacement of the bound $L$ on the derivatives, when $d\ge3$, by a penalty. The class follows the axes of $Q$: the small regions where a coefficient varies rapidly may sit anywhere, but they are products of intervals, and we do not know a class of coefficients with localized variations of arbitrary orientation over which $R$ stays bounded. Uniform ellipticity, used by $\mathcal A$ and by the Gaussian bounds, excludes degenerate coefficients. Extensions include domains that grow with $N$, one long trajectory, noisy or asynchronous observations, and jump processes.
 
 \acks{This work was supported by the French National Research Agency (ANR) under the France 2030 program, reference ANR-23-EXMA-0011 (MIRTE project).}
 
@@ -391,7 +383,7 @@ The estimators use the order $m$, and a data-driven choice of $S$ might remove t
 \appendix
 
 \section*{Organization of the appendices}
-Appendix~\ref{sec:setting} fixes the notation and collects the auxiliary results on the setting, and Appendix~\ref{sec:main} complements the main results. Appendices~\ref{sec:upper} and~\ref{sec:lower} prove the upper and lower bounds, and the proofs of Theorems~\ref{thm:minimax} and~\ref{thm:floor} and of Corollary~\ref{cor:l2} are in Appendices~\ref{sec:proof-minimax} and~\ref{sec:floor}. Appendices~\ref{app:analytic} to~\ref{app:gap} contain the analytic tools, the constructions of neural networks, the Gaussian estimates and auxiliary proofs.
+Appendix~\ref{sec:setting} fixes the notation and collects the auxiliary results on the setting, and Appendix~\ref{sec:main} complements the main results. Appendices~\ref{sec:upper} and~\ref{sec:lower} prove the upper and lower bounds, and the proofs of Theorems~\ref{thm:minimax} and~\ref{thm:floor}, of Proposition~\ref{prop:one-sided} and of Corollary~\ref{cor:l2} are in Appendices~\ref{sec:proof-minimax} and~\ref{sec:floor}. Appendices~\ref{app:analytic} to~\ref{app:gap} contain the analytic tools, the constructions of neural networks, the Gaussian estimates and auxiliary proofs.
 
 % To check the length of the main text alone:
 % pdflatex -jobname=mainonly '\def\colskipappendix{}\input{main_colt}'

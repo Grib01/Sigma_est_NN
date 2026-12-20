@@ -11,6 +11,22 @@ As $2m(d-1)+d-2>0$ and the right end point is excluded, the set is nonempty if a
 \end{proof}
 
 \begin{corollary}
+\label{cor:l2}
+Under the assumptions of Theorem~\ref{thm:minimax}, and with its notation, each of the four quantities
+\begin{gather*}
+\inf_{\widetilde a}\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\lVert\widetilde a-a\rVert^2_{L_2(Q)}\bigr],
+\qquad
+\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\lVert\widehat a-a\rVert^2_{L_2(Q)}\bigr],\\
+\inf_{\widetilde a}\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathcal E_a(\widetilde a)\bigr],
+\qquad
+\sup_{a\in\Sigma^m(R,L_0)}\mathbb E_a\bigl[\mathcal E_a(\widehat a)\bigr]
+\end{gather*}
+is, for every $N\ge N_0$, of the order of $R^{\frac2{2m+1}}(\log(NM)/NM)^{\frac{2m}{2m+1}}$, in the sense of the relation $\asymp$. Here the infima run over all estimators, and $\mathcal E_a$ is the excess risk of Section~\ref{sec:oracle-risk}.
+\end{corollary}
+
+The first two quantities involve neither $\Delta$ nor the design measure. The corollary is proved in Appendix~\ref{sec:proof-minimax}.
+
+\begin{corollary}
 \label{cor:drift}
 Let $B>0$. Under the assumptions of Theorem~\ref{thm:minimax}, the two relations of this theorem hold uniformly over the drifts $b$ with $\lVert b\rVert_{C^2}\le B$ and over the laws $\nu$ that satisfy Assumption~\ref{ass:initial} with fixed $C_\nu$ and $r_\nu$, with $B$ in place of $b$ in the list of the quantities on which the constants depend. In particular, the rate of Theorem~\ref{thm:minimax} is also the minimax rate when the supremum in \eqref{eq:minimax-risk} runs over these drifts and these laws as well.
 \end{corollary}
