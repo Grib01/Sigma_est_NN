@@ -1,0 +1,539 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[shortlabels]{enumitem}
+\usepackage{array,booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\softplus}{softplus}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\KL}{KL}
+
+\title{Minimax estimation of the diffusion coefficient of a multidimensional stochastic process via neural networks\thanks{This work was supported by the French National Research Agency (ANR) under the France 2030 program, reference ANR-23-EXMA-0011 (MIRTE project).}}
+
+\author{%
+Mathis Ribordy\thanks{CEREMADE, CNRS, Université Paris Dauphine-PSL, Place du Maréchal de Lattre de Tassigny, 75016 Paris, France. E-mail: \texttt{ribordy@ceremade.dauphine.fr}. ORCID: 0009-0001-6061-0594.}}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper focuses on the estimation of the diffusion coefficient of a multidimensional, time-homogeneous stochastic process over a compact domain using neural networks, based on high-frequency observations of independent paths. We introduce a neural network estimator that is positive definite by construction, as required by downstream financial applications. Under conditions on the time step, we show that the minimax rate of convergence over a class of diffusion coefficients defined by nonlinear wavelet approximation is $(\log(NM)/(NM))^{2m/(2m+1)}$ where $NM$ is the number of observations and $m$ the approximation order of the class, and that our estimator achieves this rate.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+In this paper, we study the nonparametric estimation of the diffusion coefficient of a multidimensional, time-homogeneous stochastic process, from $N$ independent paths observed at high frequency over a finite horizon. We determine the minimax rate over a class of diffusion coefficients whose wavelet expansion is well approximated by its largest terms, and we show that a neural network estimator, positive definite by construction, attains it.
+
+Let $T > 0$, and let $(\Omega, \mathcal F, (\mathcal F_t)_{t \ge 0}, \mathbb P)$ be a filtered probability space satisfying the usual conditions. We consider the $d$-dimensional stochastic process $X = (X_t)_{t \in [0,T]}$ that solves the stochastic differential equation
+\begin{equation}
+\label{eq:sde}
+\left\{ \begin{aligned}&\dd X_t = b(X_t) \dd t + \sigma(X_t) \dd B_t, \\
+    &X_0 \quad \mathcal F_0\text{-measurable with law} \quad \nu,
+\end{aligned} \right.
+\end{equation}
+where $b: \mathbb R^d \to \mathbb R^d$ is of class $C^2$ and bounded together with its derivatives, $B=(B_t)_{t \in [0,T]}$ is a $d$-dimensional Brownian motion, and $\sigma: \mathbb R^d \to \mathbb R^{d\times d}$ is unknown. 
+
+The law of $X$ depends on $\sigma$ only through the diffusion coefficient $a := \sigma \sigma^\top$ \citep{StroockVaradhan1979}, so that $\sigma$ is identifiable only up to an orthogonal transformation. We therefore aim to estimate $a : \mathbb R^d \to \mathbb S_+^d$, where $\mathbb S_+^d$ is the set of symmetric positive semidefinite $d \times d$ matrices.
+
+Stochastic processes provide a widely used framework for modelling continuous-time random dynamics in fields such as finance \citep{Merton1973,Vasicek1977,CoxIngersollRoss1985}, biology \citep{Fisher1937,Turing1952}, physics \citep{Kramers1940,Chandrasekhar1943}, and engineering \citep{KalmanBucy1961,Kushner1967}. More recently, they have become the basis of diffusion-based generative modelling \citep{HoEtAl2020,SongEtAl2021}.
+
+Over a short interval of length $\Delta > 0$, the increments of $X$ are mostly driven by the diffusion coefficient (whose contribution is of order $\sqrt{\Delta}$, whereas that of the drift $b$ is of order $\Delta$). High-frequency observations, that is, observations for which $\Delta \to 0$, consequently provide direct information about the diffusion coefficient.
+
+There are two ways to recover the information carried by the increments: either we observe a single path, often under an additional assumption such as ergodicity, or we observe several paths over a finite horizon. Here, we assume that we have access to $N$ independent copies $X^{(1)}, \dots , X^{(N)}$ of $X$, each observed at high frequency on the uniform time grid $t_n = n\Delta$, $0 \le n \le M$, with $\Delta = T/M \to 0$.
+
+This setting combines three difficulties. First, the $M$ observations of a path are strongly dependent and $T$ is fixed, so that refining the time grid does not replace new paths. Second, $a$ takes values in the $d \times d$ symmetric matrices, so the number of real functions to estimate, $d(d+1)/2$, grows quadratically with $d$. Third, in order to ensure the well-posedness of downstream financial applications, every prediction must be symmetric positive definite, and a least-squares estimator over a class of functions, such as a class of neural networks, need not satisfy this geometric constraint.
+
+\subsection{Approach and contributions}
+\label{sec:contributions}
+
+We address the nonparametric estimation of the diffusion coefficient $a$ over a compact set $Q \subset \mathbb R^d$ using neural networks. More precisely, our estimation target is the restriction
+\begin{equation*}
+a_0 := a \mathbf 1_Q .
+\end{equation*}
+
+The assumption of a compact domain is standard in the literature \citep{Hoffmann1999Adaptive,ComteGenonCatalotRozenholc2007,EllaMintsa2024,OgaKoike2024,ZhaoLiuHoffmann2026}. In the following, a function defined on $Q$ is extended by zero outside $Q$. We assume that, for all $x \in \mathbb R^d$, the eigenvalues of $a(x)$ are bounded from below by a constant $\lambda > 0$, so that $a$ is positive definite. 
+
+We expand $a_0$ in a tensor basis of compactly supported spline prewavelets \citep{ChuiWang1992,ChuiQuak1992,Jia2006} and assume that, for an order $m \ge 2$ and a radius $R > 0$, the error of the expansion restricted to its $S$ largest coefficients is at most $RS^{-m}$ for every integer $S \ge 1$. The class is defined in Section~\ref{sec:class}, where an additional condition bounds each coefficient. Such classes are the classes of nonlinear approximation \citep{DeVore1998}. They contain diffusion coefficients whose variations are concentrated in unknown regions of $Q$, a setting in which, in nonparametric regression, neural networks outperform kernel and projection estimators \citep{DonohoJohnstone1998,HayakawaSuzuki2020}.
+
+We impose on our estimator the positivity constraint satisfied by $a$ on $Q$. When the coordinates of $X$ are the log-prices of $d$ assets, $w^\top a(x)w$ is the instantaneous variance of the portfolio with weights $w\in\mathbb R^d$. An estimate with a negative eigenvalue therefore attributes a negative variance to some portfolio, and an optimizer under a risk budget may then take arbitrarily large positions \citep{SchmelzerHauser2013}. Moreover, applications such as principal component analysis and portfolio optimization rely on positive definiteness. Yet several estimators designed for high-frequency data give up this property in exchange for accuracy \citep{HayashiYoshida2005,AitSahaliaFanXiu2010,FanLiYu2012}, as pointed out in \cite{BoudtEtAl2017}. The usual remedy is a projection onto the cone of positive semidefinite matrices after the estimation, which distorts the accuracy of the individual entries \citep{FanLiYu2012}.
+
+We impose the constraint in the estimator itself instead. A neural network $H$ produces a vector, which we compose with an operator $\mathcal A$ that maps it to a positive definite matrix. Our estimator is of the form $(\mathcal A \circ H)\mathbf 1_Q$. We do not claim that neural networks outperform a thresholding estimator built on this basis, however, such an estimator would require the basis to be known and would have to be projected onto the positive definite matrices afterwards. 
+
+\paragraph{Contributions.}
+\begin{enumerate}[(i)]
+\item We determine the minimax rate of convergence for $d \ge 2$ over the class described above, with a condition on the time step $\Delta$, and we give one-sided bounds outside this condition.  When $d \ge 3$, we show that the rate cannot hold for every time step, since the number $N$ of paths alone bounds the accuracy of every estimator from below. To our knowledge, no minimax rate was available for multidimensional diffusion coefficients observed along independent paths over a finite horizon.
+\item We develop two tools. 
+  \begin{enumerate}[(a)] 
+  \item We bound the $\chi^2$ divergence between the transition densities of two stochastic processes whose diffusion coefficients differ by a function $g$ by a constant times $\lVert g\rVert^2_{L_2}+\Delta\lVert\nabla g\rVert^2_{L_2}$.
+  \item We propose the operator $\mathcal A$, a variant of the factorization $LDL^\top$ in the spirit of \cite{PinheiroBates1996}. The operator is smooth, and its inverse is explicit and can be approximated, together with its derivatives, by neural networks of fixed depth (Section~\ref{sec:estimator}).
+  \end{enumerate}
+\item We prove an approximation result for the same class. Neural networks with the activation $\tanh$ approximate each of its elements in $L_2(Q)$, with a number of nonzero weights of the order of the number of terms that the expansion in the basis needs for the same accuracy, and with a control of the derivatives (Section~\ref{sec:upper}). Results of this kind are known in $L_2(\mathbb R^d)$ for functions that are sparse in affine systems \citep{BolcskeiGrohsKutyniokPetersen2019}.
+\end{enumerate}
+
+\subsection{Literature review}
+\label{sec:literature}
+There is a large literature on the estimation of the coefficients of a stochastic process. Early work treats one-dimensional processes observed along a single path. In \cite{Dohnal1987}, a parameter of the diffusion coefficient is estimated from densely sampled observations, and a maximum-contrast approach is introduced for the drift in \cite{GenonCatalot1990}. A kernel estimator is proposed in \cite{FlorensZmirou1993}, and the estimation of the diffusion coefficient under $L_p$ loss is studied in \cite{Hoffmann1999Lp}. In the multidimensional case, a parametric diffusion coefficient is estimated in \cite{GenonCatalotJacod1993} from high-frequency observations of one path over a finite horizon, and a Nadaraya--Watson kernel estimator of a state-dependent diffusion coefficient is introduced in \cite{BandiMoloche2018}. A related literature in financial econometrics estimates the integrated covariance $\int_0^t\sigma(X_s)\sigma(X_s)^\top\dd s$ along one path. It includes estimators of the realized volatility \cite{AndersenEtAl2003,BarndorffNielsenShephard2004}, estimators of the covariation of processes observed at nonsynchronous times \cite{HayashiYoshida2005}, and methods that are robust to market microstructure noise \cite{ZhangMyklandAitSahalia2005,AitSahaliaFanXiu2010,ChristensenKinnebrockPodolskij2010}.
+
+The framework of $N$ independent paths observed over a finite horizon, without ergodicity, is studied for the nonparametric estimation of the drift of a one-dimensional stochastic process in \cite{ComteGenonCatalot2020}, where the paths are observed continuously. In \cite{denis2024}, $N$ independent paths are observed over a finite horizon on a common discrete grid, and nonparametric estimators of the drift functions and of the diffusion coefficient are constructed as part of a plug-in classification procedure. In \cite{EllaMintsa2024}, ridge estimators of the diffusion coefficient are built by minimizing a least-squares contrast. The subsequent work \cite{EllaMintsa2025Minimax} establishes matching minimax lower bounds on compact intervals for both the single-path and repeated-path settings, and also studies estimation on growing intervals and on the real line.
+
+Minimax rates for the diffusion coefficient are obtained in \cite{HoffmannRay2025}, for a reflected stochastic process in a bounded domain whose diffusion coefficient is $2fI_d$ and whose drift is $\nabla f$, for a scalar function $f$, observed at high frequency along one path. Over Hölder balls of smoothness $s$, the rate $n^{-2s/(2s+d)}$ in squared $L_2$ norm, for $n$ observations, is proved there to be a minimax lower bound, and it is attained by penalized least-squares estimators and by posterior means. For low-frequency observations of the same model, consistent inference on $f$ is studied in \cite{Nickl2024}.
+
+Neural network estimators have also been considered for inference for stochastic processes. In \cite{RenEtAl2024}, both the drift and a spatially inhomogeneous diffusion coefficient are estimated from a single multidimensional ergodic path, and the convergence rate obtained for the diffusion coefficient over Hölder classes of smoothness $s$ is $n^{-2s/(2s+d)}$, for $n$ observations, up to logarithmic factors and a term of the order of the time step. Deep neural networks estimate the drift of a multidimensional stochastic process observed along one long path in \cite{OgaKoike2024}, and the drift from discretely observed independent copies of a multidimensional stochastic process in \cite{ZhaoLiuHoffmann2026}. More recently, in \cite{GloterYoshida2026}, the diffusion coefficient of a multidimensional process is estimated from a single path observed at high frequency over a long time horizon, under a mixing condition. A Gaussian quasi-likelihood contrast is minimized over a general class of functions, and the minimizer is projected onto a Hölder class. For sparse neural networks with the ReLU activation $u\mapsto\max\{0,u\}$, the resulting bound is the rate of \cite{SchmidtHieber2020}, up to logarithmic factors and a term of the order of the squared time step. The case of independent paths over a finite horizon is only outlined there, in a remark, without a lower bound, and the neural network estimator carries no positivity constraint, whereas ours is positive definite by construction.
+
+In regression with independent observations, sparse neural networks with the ReLU activation attain the minimax rates up to logarithmic factors under a composition assumption on the regression function \cite{SchmidtHieber2020}. Sparse neural networks with general activation functions, $\tanh$ and the sigmoid included, attain the rate $n^{-2s/(2s+d)}$ over Hölder balls of smoothness $s$, for $n$ observations, up to a power of $\log n$ \cite{OhnandKim}. Neural networks of fixed depth with the sigmoid activation approximate functions of Hölder smoothness in \cite{Langer2021}, and fully connected neural networks with the ReLU activation attain rates that avoid the curse of dimensionality under structural assumptions in \cite{KohlerLanger2021}. In \cite{NakadaImaizumi2020}, the rate does not deteriorate with $d$ when the covariates have a support of low Minkowski dimension. On classes of functions whose coefficients in a wavelet basis are sparse, deep neural networks with the ReLU activation attain the minimax rate up to logarithmic factors, while linear estimators do not attain it \cite{HayakawaSuzuki2020}. That paper treats Gaussian regression with independent design points and weak $\ell_p$ balls of coefficients in an orthonormal wavelet basis, mostly in dimension one. Linear estimators do not attain the minimax rates over Besov and Triebel classes with $p<2$ \cite{DonohoJohnstone1998}, and deep neural networks outperform them over Besov spaces \cite{Suzuki2019}.
+
+\subsection{Organization of the paper}
+\label{sec:organization}
+
+This paper is organized as follows. Section~\ref{sec:setting} introduces the model, the class of diffusion coefficients under consideration, and the estimator. Section~\ref{sec:results} states the main result, namely the minimax rate of convergence over the class and the fact that our estimator attains it. Sections~\ref{sec:upper} and~\ref{sec:lower} describe the proofs of the upper and lower bounds of the minimax risk, respectively. The technical proofs are deferred to the appendices.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+We denote by $\mathbb S^d$ (respectively $\mathbb S^d_{++}$) the set of symmetric (respectively symmetric positive definite) $d \times d$ matrices. For $A, B \in \mathbb S^d$, we write $A \preceq B$ if $B - A$ is positive semidefinite (Loewner order). We denote by $\lVert\cdot\rVert_F$ the Frobenius norm, and we set $p_d := d(d+1)/2$. For $l \in \mathbb N_0^d$, we set $|l|_1 := \sum_r l_r$ and $|l|_\infty := \max_r l_r$. For two quantities $u, v > 0$, we write $u \asymp v$ if there exist constants $0 < c \le C$, independent of $N$, $M$, $\Delta$, $R$ and $S$, such that $cu \le v \le Cu$. Throughout, $Q$ is a product of $d$ compact intervals with nonempty interior, and a function defined on $Q$ is extended by zero outside $Q$. For a matrix-valued function $g$ on a set $U$, we set $\lVert g \rVert_{\infty,U} := \sup_{x \in U} \lVert g(x) \rVert_F$, and we use the same notation, with the Euclidean norm, for a vector-valued function. For an integer $k \ge 0$, we set $\lVert g \rVert_{C^k(U)} := \max_{|\gamma|_1 \le k} \lVert \partial^\gamma g \rVert_{\infty,U}$, and we write $\lVert g \rVert_{C^k}$ when $U = \mathbb R^d$. Finally, $\lVert g \rVert^2_{L_2(Q)} := \int_Q \lVert g(x) \rVert_F^2 \,\mathrm dx$.
+
+\subsection{Observation model}
+\label{sec:model}
+
+In the following, the drift $b$ and the initial law $\nu$ are fixed, and $b$ is of class $C^2$ and bounded together with its derivatives of order $1$ and $2$. Let $0 < \lambda < \Lambda$ and $L_0 > 0$. We consider the diffusion coefficients $a \in C^2(\mathbb R^d; \mathbb S^d)$ such that
+\begin{equation}
+\label{eq:ellipticity}
+\left\{ \begin{aligned}
+&\lambda I_d \preceq a(x) \preceq \Lambda I_d \quad \text{for all } x \in \mathbb R^d, \\
+&\lVert a \rVert_{C^2} \le L_0 .
+\end{aligned} \right.
+\end{equation}
+For such an $a$, equation~\eqref{eq:sde} with $\sigma = a^{1/2}$, the unique square root of $a$ with values in $\mathbb S^d_{++}$, admits a unique strong solution $X$. Let $X^{(1)}, \dots, X^{(N)}$ be $N$ independent copies of $X$. The data are
+\begin{equation*}
+\mathcal D_N := \bigl\{ X^{(i)}_{t_n} : 1 \le i \le N,\ 0 \le n \le M \bigr\} .
+\end{equation*}
+We denote by $\mathbf P_a$ the law of $\mathcal D_N$, and by $\mathbb E_a$ the associated expectation. This law depends on $\sigma$ only through $\sigma\sigma^\top$ \citep{StroockVaradhan1979}.
+
+\begin{assumption}
+\label{ass:initial}
+The law $\nu$ of $X_0$ has a density $f_\nu$, and there exists a constant $C_\nu > 0$ such that $f_\nu \le C_\nu$ on $\mathbb R^d$.
+\end{assumption}
+
+We fix $r_\nu > 0$ such that $\nu\bigl(B(0; r_\nu)\bigr) \ge \frac12$, where $B(0; r_\nu)$ is the closed ball with centre $0$ and radius $r_\nu$.
+
+Following \cite{EllaMintsa2024}, we call design measure the measure $\mathbb P_{a,M}$ defined, for every Borel set $E \subset Q$, by
+\begin{equation*}
+\mathbb P_{a,M}(E) := \frac1M \sum_{n=0}^{M-1} \mathbb P(X_{t_n} \in E) ,
+\end{equation*}
+and we set, for a measurable $g : Q \to \mathbb S^d$,
+\begin{equation*}
+\lVert g \rVert^2_{L_2(\mathbb P_{a,M})} := \int_Q \lVert g(x) \rVert_F^2 \, \mathbb P_{a,M}(\mathrm dx) .
+\end{equation*}
+Under Assumption~\ref{ass:initial} and for $M \ge 2$, there exist constants $0 < c_{\mathbb P} \le C_{\mathbb P}$, independent of $a$ and $M$, such that
+\begin{equation*}
+c_{\mathbb P}|E| \le \mathbb P_{a,M}(E) \le C_{\mathbb P}|E| ,
+\end{equation*}
+where $|E|$ denotes the Lebesgue measure of $E$ (Lemma~\ref{lem:design}).
+The norms $\lVert\cdot\rVert_{L_2(Q)}$ and $\lVert\cdot\rVert_{L_2(\mathbb P_{a,M})}$ are therefore equivalent, uniformly in $a$. When the coefficient $a$ is fixed, we simply write $\mathbb P_M$.
+
+The classical approach to estimating the diffusion coefficient relies on the quadratic variation of $X$ \citep{ComteGenonCatalotRozenholc2007,EllaMintsa2024}. We set
+\begin{equation*}
+Y^{(i)}_n := \frac{\bigl(X^{(i)}_{t_{n+1}} - X^{(i)}_{t_n}\bigr)\bigl(X^{(i)}_{t_{n+1}} - X^{(i)}_{t_n}\bigr)^\top}{\Delta} , \qquad 1 \le i \le N,\ 0 \le n \le M-1 .
+\end{equation*}
+
+An estimator is a measurable map $\widetilde a$ that sends the data $\mathcal D_N$ to a function from $Q$ to $\mathbb S^d$. We measure its quality by its mean squared error along a copy $X'$ of $X$ independent of $\mathcal D_N$, called the estimation risk,
+\begin{equation*}
+\mathcal R(\widetilde a, a_0) := \mathbb E_a\biggl[ \frac1M \sum_{n=0}^{M-1} \bigl\lVert \widetilde a(X'_{t_n}) - a_0(X'_{t_n}) \bigr\rVert_F^2 \biggr] = \mathbb E_a\Bigl[ \lVert \widetilde a - a_0 \rVert^2_{L_2(\mathbb P_M)} \Bigr] .
+\end{equation*}
+The estimation procedure then consists in minimizing, over a class $\mathcal M$ of functions, the empirical loss
+\begin{equation*}
+\mathcal Q_{\mathcal D_N}(g) := \frac1{NM} \sum_{i=1}^N \sum_{n=0}^{M-1} \bigl\lVert g(X^{(i)}_{t_n}) - Y^{(i)}_n \bigr\rVert_F^2 .
+\end{equation*}
+For a class $\Sigma$ of functions satisfying \eqref{eq:ellipticity}, the minimax risk is
+\begin{equation}
+\label{eq:minimax-risk}
+\mathfrak R(\Sigma) := \inf_{\widetilde a} \sup_{a \in \Sigma} \mathcal R(\widetilde a, a \mathbf 1_Q) ,
+\end{equation}
+where the infimum is taken over all estimators, and the risk of $a$ is computed under $\mathbf P_a$.
+
+\subsection{Class of diffusion coefficients}
+\label{sec:class}
+
+The class is defined through the coefficients of $a_0$ in a basis of spline prewavelets. Let $m \ge 2$ and $p := m+1$. For $j \ge 0$, let $V_j$ be the space of splines of degree $p$ on $[0,1]$ with knots at $2^{-j}\mathbb Z \cap (0,1)$. We set $W_0 := V_0$ and, for $j \ge 1$, we let $W_j$ be the orthogonal complement of $V_{j-1}$ in $V_j$, for the scalar product of $L_2(0,1)$.
+
+We use the bases $\{\varphi_{j,i}\}_{i \in \mathcal I_j}$ of $W_j$ made of the semi-orthogonal spline wavelets of \cite{ChuiWang1992}, adapted to the end points of $[0,1]$ in \cite{ChuiQuak1992} and \cite{Jia2006}, and normalized by $\lVert \varphi_{j,i} \rVert_{\infty,[0,1]} = 1$. With $T_Q$ the affine map from $Q$ onto $[0,1]^d$, we construct the system $\{\psi_{l,i}\}$, indexed by $l \in \mathbb N_0^d$ and $i \in \mathcal I_{l_1} \times \dots \times \mathcal I_{l_d}$, defined by
+\begin{equation*}
+\psi_{l,i}(x) := 2^{|l|_1/2} \prod_{r=1}^d \varphi_{l_r,i_r}\bigl((T_Q x)_r\bigr) .
+\end{equation*}
+This system is a Riesz basis of $L_2(Q)$ \cite{Jia2006} (Lemma~\ref{lem:prewavelets}).
+Thus, every $g \in L_2(Q; \mathbb S^d)$ admits a unique decomposition $g = \sum_{l,i} w_{l,i}\psi_{l,i}$, with $w_{l,i} \in \mathbb S^d$ and $\sum_{l,i} \lVert w_{l,i} \rVert_F^2 \asymp \lVert g \rVert^2_{L_2(Q)}$. We write $|w|_{(1)} \ge |w|_{(2)} \ge \cdots$ for the norms $|w_{l,i}| := \lVert w_{l,i} \rVert_F$, arranged in nonincreasing order.
+
+\begin{definition}
+\label{def:class}
+Let $R > 0$. The class $\Sigma^m(R, L_0)$ is the set of functions $a \in C^2(\mathbb R^d; \mathbb S^d)$ such that the following hold.
+\begin{enumerate}[(a)]
+\item The function $a$ satisfies \eqref{eq:ellipticity}.
+\item The coefficients $w_{l,i}$ of $a_0 = a \mathbf 1_Q$ in the basis $\{\psi_{l,i}\}$ satisfy $|w_{l,i}| \le L_0 2^{-|l|_1/2 - m|l|_\infty}$ for all $(l,i)$.
+\item The same coefficients satisfy $\sum_{k > S} |w|_{(k)}^2 \le R^2 S^{-2m}$ for every integer $S \ge 1$.
+\end{enumerate}
+\end{definition}
+
+We set $\mu := (\lambda+\Lambda)/2$ and $a_\star := \mu I_d$. The class $\Sigma^m(R, L_0)$ contains the constant coefficient $a_\star$ provided that $L_0 \ge L^\ast$ and $R \ge R^\ast$, for numbers $L^\ast$ and $R^\ast$ that depend only on $d$, $m$, $\lambda$, $\Lambda$ and $Q$ (Lemma~\ref{lem:nonempty}).
+
+\subsection{The estimator}
+\label{sec:estimator}
+
+A neural network produces a vector of size $p_d$, and the following operator transforms this vector into a positive definite matrix.
+
+\begin{definition}
+\label{def:decoder}
+Let $c_{\mathrm{stab}} \in (0, \lambda)$. For every $h = (\alpha_1, \dots, \alpha_d, \xi_2, \dots, \xi_d) \in \mathbb R^{p_d}$, with $\alpha_r \in \mathbb R$ and $\xi_r \in \mathbb R^{r-1}$, we set $\boldsymbol v_r(h) := c_{\mathrm{stab}} + \softplus(\alpha_r)$, where $\softplus(u) := \log(1 + e^u)$. We set $\boldsymbol A_1(h) := (\boldsymbol v_1(h))$ and, for every $r = 2, \dots, d$,
+\begin{equation}
+\label{eq:decoder-recursion}
+\boldsymbol A_r(h) :=
+\begin{pmatrix}
+\boldsymbol A_{r-1}(h) & \xi_r \\
+\xi_r^\top & \boldsymbol v_r(h) + \xi_r^\top \boldsymbol A_{r-1}(h)^{-1} \xi_r
+\end{pmatrix} .
+\end{equation}
+We then define the operator $\mathcal A : \mathbb R^{p_d} \to \mathbb S^d_{++}$ by $\mathcal A(h) := \boldsymbol A_d(h)$.
+\end{definition}
+
+By induction on $r$, the matrix $\boldsymbol A_r(h)$ is positive definite, since the Schur complement of $\boldsymbol A_{r-1}(h)$ in $\boldsymbol A_r(h)$ is $\boldsymbol v_r(h) > c_{\mathrm{stab}} > 0$. The operator $\mathcal A$ is of class $C^\infty$, and it is a bijection from $\mathbb R^{p_d}$ onto the set of symmetric matrices whose successive Schur complements exceed $c_{\mathrm{stab}}$. Since $c_{\mathrm{stab}} < \lambda$, this set contains the values of every function that satisfies \eqref{eq:ellipticity}.
+
+To produce the vector $h$, we use a neural network with $\mathsf D$ hidden layers of width $S$ and activation $\tanh$, applied coordinatewise. Its output is the vector
+\begin{equation*}
+H_\theta(x) = W^{(\mathsf D+1)} z_{\mathsf D}(x) + v^{(\mathsf D+1)} ,
+\end{equation*}
+with $z_0(x) = x$ and $z_j(x) = \tanh\bigl(W^{(j)} z_{j-1}(x) + v^{(j)}\bigr)$, where the parameter $\theta$ denotes the collection of the weights and vectors $(W^{(j)}, v^{(j)})$. We denote by $\lVert\theta\rVert_0$ the number of nonzero parameters, and by $\lVert\theta\rVert_\infty$ the largest of their moduli.
+
+\begin{definition}
+\label{def:networks}
+Let $\kappa_F > 0$ and $B_H > 0$. For every integer $S \ge 1$, we set $F_S := S^{\kappa_F}$. The class of neural networks $\mathcal F_S$ is the set of functions $H_\theta$ with $\mathsf D$ hidden layers of width $S$ such that $\lVert\theta\rVert_0 \le S$, $\lVert\theta\rVert_\infty \le F_S$ and $\lVert H_\theta \rVert_{\infty,Q} \le B_H$.
+\end{definition}
+
+We now define the class of estimators of our diffusion coefficient.
+
+\begin{definition}
+\label{def:decoded-class}
+For an integer $S \ge 1$ and $L > 0$, the class of estimators is
+\begin{equation*}
+\mathcal M_{S,L} := \Bigl\{ (\mathcal A \circ H) \mathbf 1_Q : H \in \mathcal F_S,\ \lVert \mathcal A \circ H \rVert_{C^{m-1}(Q)} \le L \Bigr\} .
+\end{equation*}
+\end{definition}
+
+Finally, we define the optimization gap, that is, the gap between the empirical loss of an estimator in $\mathcal M_{S,L}$ and the smallest empirical loss that one can hope to obtain over the class.
+
+\begin{definition}
+\label{def:estimator}
+Let $\widetilde a$ be an estimator with values in $\mathcal M_{S,L}$. Its optimization gap is
+\begin{equation*}
+\mathsf G(\widetilde a) := \mathcal Q_{\mathcal D_N}(\widetilde a) - \inf_{g \in \mathcal M_{S,L}} \mathcal Q_{\mathcal D_N}(g) \ge 0 ,
+\end{equation*}
+and its expected optimization gap is $\Psi^{\mathcal M_{S,L}}(\widetilde a) := \mathbb E_a[\mathsf G(\widetilde a)]$. A least-squares estimator over $\mathcal M_{S,L}$ is an estimator $\widehat a$ with values in $\mathcal M_{S,L}$ such that $\mathsf G(\widehat a) = 0$.
+\end{definition}
+
+\section{Main result}
+\label{sec:results}
+
+This section is devoted to our main result. Let $T > 0$ be the time horizon and $\Delta$ the time step at which we discretize our data.
+
+\begin{definition}
+\label{def:scheme}
+The observation scheme is said to be admissible if there exist $\delta > 0$ and $0 < c_\Delta \le C_\Delta$ such that $c_\Delta N^{-\delta} \le \Delta \le C_\Delta N^{-\delta}$ for every $N \ge 1$, and
+\begin{equation}
+\label{eq:window}
+\frac{m}{m+1} \le \delta < \frac{4m^2}{2m(d-1)+d-2} .
+\end{equation}
+\end{definition}
+
+Under an admissible scheme, the number $NM$ of labels is of the order of $N^{1+\delta}$. The left bound requires a time step small enough for the bias of the labels, of order $\Delta$ \citep{ComteGenonCatalotRozenholc2007}, to remain below the desired statistical accuracy. The right bound requires, conversely, that the time step not be too small. Reducing the time step adds points on the same $N$ paths, without exploring new regions of $Q$. For $d \ge 3$, Theorem~\ref{thm:floor} shows that a restriction of this kind cannot be removed, although we do not claim that the threshold $\delta^\ast$ is sharp.
+
+The window is nonempty if and only if $m \ge (d-1)/2$ (Lemma~\ref{lem:window}). We write
+\begin{equation*}
+\delta^\ast := \frac{4m^2}{2m(d-1)+d-2} ,
+\end{equation*}
+and the sparsity level of the neural network is
+\begin{equation}
+\label{eq:sparsity-level}
+S_{NM} := \biggl\lceil \Bigl( \frac{NMR^2}{\log(NM)} \Bigr)^{\frac{1}{2m+1}} \biggr\rceil .
+\end{equation}
+
+We now present the main result of this paper.
+
+\begin{theorem}
+\label{thm:minimax}
+Suppose that Assumption~\ref{ass:initial} holds. Let $d \ge 2$ and $m \ge 2$, let $L_0 \ge L^\ast$ and $R \ge R^\ast$, let $\mathsf D \ge \lceil \log_2(m+1) \rceil + \lceil \log_2 d \rceil + 4$ be an integer, and let the observation scheme be admissible. Then there exist constants $\kappa_F > 0$, $B_H > 0$ and $L \ge \mu\sqrt d$, and an integer $N_0$, such that, for every $N \ge N_0$,
+\begin{equation*}
+\mathfrak R\bigl(\Sigma^m(R, L_0)\bigr) \asymp R^{\frac{2}{2m+1}} \Bigl( \frac{\log(NM)}{NM} \Bigr)^{\frac{2m}{2m+1}} .
+\end{equation*}
+Moreover, a least-squares estimator $\widehat a$ over $\mathcal M_{S_{NM},L}$, with $\mathsf D$ hidden layers and the constants $\kappa_F$, $B_H$ and $L$, exists, and every such estimator attains this rate, that is,
+\begin{equation*}
+\sup_{a \in \Sigma^m(R, L_0)} \mathcal R\bigl(\widehat a, a \mathbf 1_Q\bigr) \asymp \mathfrak R\bigl(\Sigma^m(R, L_0)\bigr) .
+\end{equation*}
+\end{theorem}
+
+The constants of the two relations $\asymp$ depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$, $L_0$, $c_{\mathrm{stab}}$ and $\mathsf D$, and $N_0$ depends in addition on $\delta$, $c_\Delta$, $C_\Delta$ and $R$. We prove Theorem~\ref{thm:minimax} in Appendix~\ref{sec:proof-minimax}. Its two statements remain true when the estimation risk is replaced by $\mathbb E_a\bigl[\lVert \widetilde a - a \rVert^2_{L_2(Q)}\bigr]$ (Corollary~\ref{cor:l2}).
+
+Outside the admissible schemes, the minimax risk can be bounded by quantities similar to the rate of the theorem.
+
+\begin{proposition}
+\label{prop:one-sided}
+Suppose that Assumption~\ref{ass:initial} holds, and let $d \ge 2$, $m \ge 2$, $L_0$, $R$ and $\mathsf D$ be as in Theorem~\ref{thm:minimax}. Suppose moreover that $c_\Delta N^{-\delta} \le \Delta \le C_\Delta N^{-\delta}$ for every $N \ge 1$, with $\delta > 0$ and $0 < c_\Delta \le C_\Delta$. Then there exist constants $\kappa_F > 0$, $B_H > 0$, $L \ge \mu\sqrt d$, $c_{\mathrm{low}} > 0$ and $C_{\mathrm{up}}$, and an integer $N_0$, which may be taken equal to that of Theorem~\ref{thm:minimax}, such that the following hold for every $N \ge N_0$.
+\begin{enumerate}[(i)]
+\item If $\delta > \frac{2}{d+2m-2}$, then
+\begin{equation*}
+\mathfrak R\bigl(\Sigma^m(R, L_0)\bigr) \ge c_{\mathrm{low}} R^{\frac{2}{2m+1}} \Bigl( \frac{\log(NM)}{NM} \Bigr)^{\frac{2m}{2m+1}} .
+\end{equation*}
+\item If $\delta < \delta^\ast$, then a least-squares estimator $\widehat a$ over $\mathcal M_{S_{NM},L}$, with $\mathsf D$ hidden layers and the constants $\kappa_F$, $B_H$ and $L$, exists, and every such estimator satisfies
+\begin{equation*}
+\sup_{a \in \Sigma^m(R, L_0)} \mathcal R\bigl(\widehat a, a \mathbf 1_Q\bigr) \le C_{\mathrm{up}} \biggl( R^{\frac{2}{2m+1}} \Bigl( \frac{\log(NM)}{NM} \Bigr)^{\frac{2m}{2m+1}} + \Delta^2 \biggr) .
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+
+In dimension $d \ge 3$, the number $N$ of paths limits the accuracy of every estimator, whatever the value of $M$.
+
+\begin{theorem}
+\label{thm:floor}
+Suppose that Assumption~\ref{ass:initial} holds. Let $d \ge 3$ and $m \ge 2$, and let $L_0 \ge L^\ast$ and $R \ge R^\ast$. Then there exist a constant $c_{\mathrm{floor}} > 0$ and an integer $N_{\mathrm{floor}}$ such that, for every $N \ge N_{\mathrm{floor}}$ and every $M \ge 2$,
+\begin{equation}
+\label{eq:floor}
+\mathfrak R\bigl(\Sigma^m(R, L_0)\bigr) \ge c_{\mathrm{floor}} R^{\frac{2}{2m+1}} N^{-\frac{2m(d+2m)}{(2m+1)(d-2)}} .
+\end{equation}
+\end{theorem}
+
+This bound coincides with the rate of Theorem~\ref{thm:minimax}, up to a logarithm, when
+\begin{equation*}
+\delta = \frac{2m+2}{d-2} > \frac{4m^2}{2m(d-1)+d-2} ,
+\end{equation*}
+provided that $d \ge 3$ and $m \ge 2$. The two theorems are therefore consistent. The minimax rate remains open for $\delta \ge \delta^\ast$, and for $\delta < m/(m+1)$, where the two bounds of Proposition~\ref{prop:one-sided} differ by $\Delta^2$.
+
+\section{Proof of the upper bound: overview}
+\label{sec:upper}
+
+In Sections~\ref{sec:upper} and~\ref{sec:lower}, $c$ and $C$ denote positive constants that depend only on $d$, $m$, $T$, $Q$, $b$, $C_\nu$, $r_\nu$, $\lambda$, $\Lambda$, $L_0$, $c_{\mathrm{stab}}$ and $\mathsf D$, and whose value may change from one occurrence to another. This section is devoted to an overview of the proof of the upper bound of Theorem~\ref{thm:minimax}. This proof relies on four steps. First, we approximate the diffusion coefficient $a_0$ by an element of $\mathcal M_{S,L}$. Second, we bound the empirical estimation risk on the training set, and then we transfer this bound to the estimation risk along an independent path. Finally, we choose the sparsity level $S$ of the neural network that minimizes the estimation risk. The complete proofs are given in Appendix~\ref{app:upper}.
+
+Let $\mathcal G_n$ be the sigma-field generated by the variables $X^{(i)}_s$, $s \le t_n$, $1 \le i \le N$. We write
+\begin{equation}
+  \label{eq:decomposition}
+Y^{(i)}_n = a_0(X^{(i)}_{t_n}) + \beta^{(i)}_n + \eta^{(i)}_n ,
+\qquad
+\eta^{(i)}_n := Y^{(i)}_n - \mathbb E\bigl[ Y^{(i)}_n \mid \mathcal G_n \bigr] .
+\end{equation}
+The bias $\beta^{(i)}_n$ is $\mathcal G_n$-measurable, and an Itô--Taylor expansion of the second moment of $Y_n^{(i)}$ gives $\lVert \beta^{(i)}_n \rVert_F \le C\Delta$ on $\{X^{(i)}_{t_n} \in Q\}$. The noise $\eta^{(i)}_n$ is $\mathcal G_{n+1}$-measurable and centred given $\mathcal G_n$. Since the paths are independent Markov processes, $\eta^{(1)}_n, \dots, \eta^{(N)}_n$ are independent given $\mathcal G_n$, and since $\lVert Y^{(i)}_n \rVert_F = |X^{(i)}_{t_{n+1}} - X^{(i)}_{t_n}|^2/\Delta$ and the increments have Gaussian tails, $\mathbb E[\exp(c \lVert \eta^{(i)}_n \rVert_F) \mid \mathcal G_n] \le C$ (Lemma~\ref{lem:decomposition}).
+
+We denote by $\widehat{\mathbb P}_{N,M}$ the empirical measure of the $NM$ observation points $X^{(i)}_{t_n}$, $n < M$, so that, for every function $g$,
+\begin{equation*}
+  \lVert g \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} = \frac{1}{NM} \sum_{i,n} \lVert g(X^{(i)}_{t_n}) \rVert_F^2, \quad \mathbb E[\lVert g \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}] = \lVert g \rVert^2_{L_2(\mathbb P_M)}.
+\end{equation*}
+The empirical estimation risk on the training set of an estimator $\widetilde a$ is
+\begin{equation*}
+\widehat{\mathcal R}_{\mathcal D_N}(\widetilde a, a_0) := \mathbb E_a[\lVert \widetilde a - a_0 \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}] .
+\end{equation*}
+
+\subsection{Approximation of diffusion coefficients by elements of $\mathcal M_{S,L}$}
+
+We fix $\mathsf D$ as in Theorem~\ref{thm:minimax}.
+
+\begin{theorem}
+\label{thm:approximation}
+Let $L_0 \ge L^\ast$ and $R \ge R^\ast$. Then there exist constants $\kappa_F > 0$, $B_H > 0$, $L \ge \mu\sqrt d$ and $C_{\mathrm{app}}$, and an integer $S_1$ that depends in addition on $R$, such that, for $F_S = S^{\kappa_F}$, for every $a \in \Sigma^m(R, L_0)$ and for every $S \ge S_1$, the class $\mathcal M_{S,L}$ contains an element $a^\circ$ with
+\begin{equation*}
+\lVert a^\circ - a \rVert_{L_2(Q)} \le C_{\mathrm{app}} R S^{-m} .
+\end{equation*}
+\end{theorem}
+
+We prove Theorem~\ref{thm:approximation} in Appendix~\ref{app:approximation}. The first part of the proof is devoted to bounding the $S$ largest terms of the expansion of $a_0$ in the prewavelet basis. Each of these $S$ terms is replaced by a neural network, with $\tanh$ activation. The weights of these networks are polynomial in $S$. We then sum these networks, and denote the sum by $\Gamma$.
+
+The network $\Gamma$ approximates $a$, but it is not of the form required by the class $\mathcal M_{S,L}$, which contains only functions $\mathcal A \circ H$. We therefore compose $\Gamma$ with a network $\mathcal N$ that approximates $\mathcal A^{-1}$, and we set $H := \mathcal N \circ \Gamma$ and $a^\circ := \mathcal A \circ H$. The function $a^\circ$ is then close to $\mathcal A \circ \mathcal A^{-1} \circ a = a$.
+
+The depth of $H$ explains the condition on $\mathsf D$ in Theorem~\ref{thm:minimax}. Each of the $S$ networks has $\lceil \log_2(m+1) \rceil + \lceil \log_2 d \rceil + 1$ hidden layers, and $\mathcal N$ adds three, which gives $\lceil \log_2(m+1) \rceil + \lceil \log_2 d \rceil + 4$.
+
+\subsection{Upper bound of $\widehat{\mathcal R}_{\mathcal D_N}$}
+For $2 \le S \le NM$, every estimator $\widetilde a$ with values in $\mathcal M_{S,L}$ satisfies (Theorem~\ref{thm:oracle-emp})
+\begin{equation}
+\label{eq:oracle-emp}
+\widehat{\mathcal R}_{\mathcal D_N}(\widetilde a, a_0) \le 2 \inf_{a \in \mathcal M_{S,L}} \mathcal R(a, a_0) + 2 \Psi^{\mathcal M_{S,L}}(\widetilde a) + C \Bigl( \frac{S \log(NM)}{NM} + \Delta^2 \Bigr) .
+\end{equation}
+To prove \eqref{eq:oracle-emp}, let $a \in \mathcal M_{S,L}$. By the definition of the optimization gap, $\mathcal Q_{\mathcal D_N}(\widetilde a) \le \mathcal Q_{\mathcal D_N}(a) + \mathsf G(\widetilde a)$. Substituting \eqref{eq:decomposition} gives
+\begin{equation}
+\label{eq:basic}
+\lVert \widetilde a - a_0 \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} \le \lVert a - a_0 \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} + \mathsf G(\widetilde a) + 2 \langle \widetilde a - a, \beta \rangle_{NM} + 2 \langle \widetilde a - a, \eta \rangle_{NM} ,
+\end{equation}
+with $\langle g, \eta \rangle_{NM} := \frac{1}{NM} \sum_{i,n} \langle g(X^{(i)}_{t_n}), \eta^{(i)}_n \rangle_F$, and $\langle g, \beta \rangle_{NM}$ defined in the same way. The Cauchy--Schwarz and Young inequalities and the bound $\lVert \beta^{(i)}_n \rVert_F \le C\Delta$ give $2 \langle \widetilde a - a, \beta \rangle_{NM} \le u \lVert \widetilde a - a \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} + C\Delta^2/u$ for every $u > 0$.
+
+For the noise term, we fix a function $g$ and set $U_n := \frac{1}{NM} \sum_i \langle g(X^{(i)}_{t_n}), \eta^{(i)}_n \rangle_F$. The sequence $(U_n)$ is a martingale difference sequence for $(\mathcal G_n)$, with sum $\langle g, \eta \rangle_{NM}$, and each $U_n$ is a sum of $N$ terms that are independent given $\mathcal G_n$. A Bernstein inequality for martingales \citep{Freedman1975}, in the form of Lemmas~\ref{lem:bernstein} and~\ref{lem:interlacing}, then gives, for all $\mathsf x > 0$ and $\mathsf v > 0$,
+\begin{equation*}
+\mathbb P\bigl( \langle g, \eta \rangle_{NM} \ge \mathsf x ,\ \mathsf V \le \mathsf v \bigr) \le \exp\Bigl( - \frac{\mathsf x^2}{2(\mathsf v + \mathsf b \mathsf x)} \Bigr) ,
+\qquad
+\mathsf V \le \frac{C \lVert g \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})}}{NM} ,
+\quad
+\mathsf b := \frac{\lVert g \rVert_{\infty,Q}}{c_\eta NM} ,
+\end{equation*}
+where $\mathsf V$ is the sum of the conditional variances of the variables $U_n$ and $c_\eta$ is the constant of Lemma~\ref{lem:decomposition}. Since $\widetilde a - a$ depends on the data, we apply this inequality to the elements of an $\varepsilon$-net $\mathcal H_\varepsilon$ of the differences of two elements of $\mathcal M_{S,L}$, for the norm $\lVert\cdot\rVert_{\infty,Q}$ and with $\varepsilon := S/(NM)$. The number of nonzero parameters of the networks gives $\log|\mathcal H_\varepsilon| \le CS\log(NM)$ (Lemma~\ref{lem:covering}). Since $\mathsf V$ depends on $\lVert g \rVert_{L_2(\widehat{\mathbb P}_{N,M})}$, we apply the inequality on each event $\{2^{k-1}\varepsilon < \lVert g \rVert_{L_2(\widehat{\mathbb P}_{N,M})} \le 2^k\varepsilon\}$. A union bound over $g$ and $k$ gives an event of probability at least $1 - (NM)^{-1}$ on which, for every $g \in \mathcal H_\varepsilon$,
+\begin{equation*}
+\langle g, \eta \rangle_{NM} \le C \sqrt{\frac{S\log(NM)}{NM}} \, \lVert g \rVert_{L_2(\widehat{\mathbb P}_{N,M})} + C \frac{S\log(NM)}{NM} .
+\end{equation*}
+By Young's inequality, $2\langle \widetilde a - a, \eta \rangle_{NM} \le u \lVert \widetilde a - a \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} + C S\log(NM)/(uNM)$ on this event. Substituting these two bounds on the bias term and on the noise term into \eqref{eq:basic} and taking the expectation gives \eqref{eq:oracle-emp}.
+
+\subsection{Upper bound of $\mathcal R$}
+
+We compare the norms of $L_2(\widehat{\mathbb P}_{N,M})$ and of $L_2(\mathbb P_M)$ uniformly over $\mathcal M_{S,L}$. For a constant $C_{\mathsf E}$, made explicit in \eqref{eq:design-term}, we set
+\begin{equation*}
+  \mathsf E_N := \left\{ \begin{aligned}
+  &0 && \text{if } d = 2 , \\
+  &C_{\mathsf E} \bigl( S\log(NM)/N \bigr)^{(d+2m-2)/(d-2)} && \text{if } d \ge 3 .
+  \end{aligned} \right.
+\end{equation*}
+
+There is a constant $c_{\mathsf E} > 0$ such that, if $S\log^2(NM) \le c_{\mathsf E} N$, which is condition \eqref{eq:budget}, there is an event of probability at least $1 - (NM)^{-1}$ on which, for every $a \in \mathcal M_{S,L}$, the function $g := a - a_0$ satisfies (Lemma~\ref{lem:ratio})
+\begin{equation}
+\label{eq:comparison}
+\Bigl| \lVert g \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} - \lVert g \rVert^2_{L_2(\mathbb P_M)} \Bigr| \le \frac12 \lVert g \rVert^2_{L_2(\mathbb P_M)} + \mathsf E_N + C \frac{S\log(NM)}{NM} .
+\end{equation}
+To prove \eqref{eq:comparison}, we write
+\begin{equation*}
+\lVert g \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} = \frac1N \sum_{i=1}^N O_i(g) ,
+\qquad
+O_i(g) := \frac1M \sum_{n=0}^{M-1} \bigl\lVert g(X^{(i)}_{t_n}) \bigr\rVert_F^2 .
+\end{equation*}
+By the Markov property and the Gaussian upper bound on the transition density (Lemma~\ref{lem:occupation}), we have $\mathbb E[O_1(g)^q] \le q! \, \mathsf v_g \mathsf b_g^{q-1}$ for every $q \ge 1$, where $\mathsf v_g := \lVert g \rVert^2_{L_2(\mathbb P_M)}$, $\log_+ := \max\{\log, 0\}$ and, for a constant $C_{\mathrm{occ}}$,
+\begin{equation*}
+  \mathsf b_g := \left\{ \begin{aligned}
+  &\frac{C_{\mathrm{occ}}}{T} \Bigl( \lVert g \rVert_{\infty,Q}^{2-4/d} \, \mathsf v_g^{2/d} + \Delta \lVert g \rVert_{\infty,Q}^2 \Bigr) && \text{if } d \ge 3 , \\
+  &\frac{C_{\mathrm{occ}}}{T} \Bigl( \mathsf v_g \Bigl( 1 + \log_+ \frac{T \lVert g \rVert_{\infty,Q}^2}{\mathsf v_g} \Bigr) + \Delta \lVert g \rVert_{\infty,Q}^2 \Bigr) && \text{if } d = 2 .
+  \end{aligned} \right.
+\end{equation*}
+Bernstein's inequality for the $N$ variables $O_i(g)$ then gives, with probability at least $1 - 2e^{-\mathsf t}$,
+\begin{equation*}
+\Bigl| \lVert g \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} - \mathsf v_g \Bigr| \le C \sqrt{\frac{\mathsf v_g (\mathsf b_g + \mathsf v_g) \mathsf t}{N}} + C \frac{(\mathsf b_g + \mathsf v_g) \mathsf t}{N} .
+\end{equation*}
+
+We apply this bound to the elements of an $(NM)^{-1}$-net of $\mathcal M_{S,L}$, with $\mathsf t$ of the order of $S\log(NM)$. The condition $S\log^2(NM) \le c_{\mathsf E} N$ ensures that the terms proportional to $\mathsf v_g$ sum to at most $\frac12 \mathsf v_g$. On the event of \eqref{eq:comparison}, the function $g = \widetilde a - a_0$ satisfies $\lVert g \rVert^2_{L_2(\mathbb P_M)} \le 2\lVert g \rVert^2_{L_2(\widehat{\mathbb P}_{N,M})} + 2\mathsf E_N + CS\log(NM)/(NM)$. Taking expectations and inserting \eqref{eq:oracle-emp} gives (Theorem~\ref{thm:population})
+\begin{equation}
+\label{eq:oracle}
+\mathcal R(\widetilde a, a_0) \le C \Bigl( \inf_{a \in \mathcal M_{S,L}} \mathcal R(a, a_0) + \Psi^{\mathcal M_{S,L}}(\widetilde a) + \frac{S \log(NM)}{NM} + \mathsf E_N + \Delta^2 \Bigr) .
+\end{equation}
+
+\subsection{Choice of the sparsity level $S$}
+
+By Theorem~\ref{thm:approximation}, for $S \ge S_1$, the approximation error $\inf_{a \in \mathcal M_{S,L}} \mathcal R(a, a_0)$ in \eqref{eq:oracle} is at most $C_{\mathbb P} C_{\mathrm{app}}^2 R^2S^{-2m}$. We choose $S = S_{NM}$, which is the best trade-off between this bound and the term $S\log(NM)/(NM)$ in \eqref{eq:oracle}. For a least-squares estimator, \eqref{eq:oracle} then becomes
+  \begin{equation*}
+  \mathcal R(\widehat a, a_0) \le C \biggl( R^{\frac{2}{2m+1}} \Bigl( \frac{\log(NM)}{NM} \Bigr)^{\frac{2m}{2m+1}} + \mathsf E_N + \Delta^2 \biggr) .
+  \end{equation*}
+  For $N$ large (Lemma~\ref{lem:remainders}), $\mathsf E_N$ is at most the rate of Theorem~\ref{thm:minimax} when $\delta < \delta^\ast$, which gives Proposition~\ref{prop:one-sided}(ii), and the term $\Delta^2$ is at most the rate when $\delta \ge m/(m+1)$. Under an admissible scheme, both conditions hold, which gives the upper bound of Theorem~\ref{thm:minimax}.
+
+\section{Proof of the lower bound: overview}
+\label{sec:lower}
+
+This section is devoted to an overview of the proof of the lower bounds of Theorem~\ref{thm:minimax} and of Theorem~\ref{thm:floor}. This proof relies on four steps. First, we construct hypotheses in $\Sigma^m(R, L_0)$ that are well separated in the norm of $L_2(Q)$. Second, we bound the divergence between the laws of the data under two hypotheses. We then apply Fano's lemma, which gives Proposition~\ref{prop:one-sided}(i). Finally, when $d \ge 3$, we apply Assouad's lemma, which gives Theorem~\ref{thm:floor}. The complete proofs are given in Appendix~\ref{app:lower}.
+
+The norms of $L_2(Q)$ and of $L_2(\mathbb P_{a,M})$ are equivalent uniformly in $a$, so that, for every estimator $\widetilde a$ and every $a \in \Sigma^m(R, L_0)$,
+\begin{equation}
+\label{eq:reduction}
+\mathcal R(\widetilde a, a \mathbf 1_Q) \ge c_{\mathbb P} \, \mathbb E_a\Bigl[ \lVert \widetilde a - a \rVert^2_{L_2(Q)} \Bigr] ,
+\end{equation}
+and it is enough to bound the error in the norm of $L_2(Q)$ from below.
+
+\subsection{Construction of the hypotheses}
+
+We perturb the first diagonal entry of $a_\star$ by prewavelets of one level. Let $\boldsymbol k := (k, \dots, k)$, let $\mathcal J_k$ be the set of the indices $i$ such that the support of $\psi_{\boldsymbol k, i}$ lies in the interior of $Q$, and let $e_1$ be the first vector of the canonical basis of $\mathbb R^d$. The set $\mathcal J_k$ has at least $c2^{dk}$ elements. For $\mathsf c > 0$ and $J \subset \mathcal J_k$ with $s$ elements, we set
+\begin{equation*}
+a_J := a_\star + \mathsf c \sum_{i \in J} \psi_{\boldsymbol k, i} \, e_1 e_1^\top .
+\end{equation*}
+The triple $(\mathsf c, k, J)$ is said to be admissible if, for a constant $c_{\mathrm{adm}}$ small enough,
+\begin{equation*}
+\mathsf c \, 2^{k(d/2+m)} \le c_{\mathrm{adm}} ,
+\qquad
+(2s)^{2m+1} \mathsf c^2 \le R^2 ,
+\qquad
+s \mathsf c^2 \le 4^{-m} .
+\end{equation*}
+By Lemma~\ref{lem:hypotheses}, for admissible triples $(\mathsf c, k, J)$ and $(\mathsf c, k, J')$, the function $a_J$ belongs to $\Sigma^m(R, L_0)$, and
+\begin{equation}
+\label{eq:hypotheses}
+\lVert a_J - a_{J'} \rVert^2_{L_2(Q)} \ge C_{\mathrm{hyp}}^{-1} \mathsf c^2 |J \mathbin{\triangle} J'| ,
+\qquad
+\lVert a_J - a_\star \rVert^2_{L_2(\mathbb R^d)} + 4^{-k} \lVert \nabla(a_J - a_\star) \rVert^2_{L_2(\mathbb R^d)} \le C_{\mathrm{hyp}} \mathsf c^2 s ,
+\end{equation}
+where $J \mathbin{\triangle} J'$ is the symmetric difference of $J$ and $J'$.
+
+\subsection{Upper bound of the divergence}
+
+Let $a$ satisfy \eqref{eq:ellipticity}, and suppose that $g := a - a_\star$ has compact support and that $\lVert g \rVert_{\infty,\mathbb R^d} \le \mu/128$. Then (Lemma~\ref{lem:kl})
+\begin{equation}
+\label{eq:kl}
+\KL(\mathbf P_a, \mathbf P_{a_\star}) \le C NM \Bigl( \lVert g \rVert^2_{L_2(\mathbb R^d)} + \Delta \lVert \nabla g \rVert^2_{L_2(\mathbb R^d)} \Bigr) .
+\end{equation}
+To prove \eqref{eq:kl}, we denote by $p_a(t, x, \cdot)$ the density of $X_t$ under $a$, for the solution started at $x$, and we set $p_\star := p_{a_\star}$. Under $\mathbf P_a$, the data are $N$ independent Markov chains with initial law $\nu$ and transition density $p_a(\Delta, \cdot, \cdot)$. Conditioning on the current state $X_{t_n}$, we write $\KL(\mathbf P_a, \mathbf P_{a_\star})$ as $N$ times the sum over $n < M$ of the expected Kullback--Leibler divergence between the transition densities $p_a(\Delta, X_{t_n}, \cdot)$ and $p_\star(\Delta, X_{t_n}, \cdot)$. This divergence is at most the $\chi^2$ divergence between the same densities \citep{Tsybakov2009}. Since the law of $X_{t_n}$ under $\mathbf P_a$ has a density bounded by $C$, each expectation is at most $C$ times the integral over $x$ of this divergence, which Proposition~\ref{prop:chi-square} bounds.
+
+\begin{proposition}
+\label{prop:chi-square}
+Under the same assumptions on $a$ and $g$, for every $0 < \Delta \le T$,
+\begin{equation*}
+\int_{\mathbb R^d} \int_{\mathbb R^d} \frac{\bigl( p_a(\Delta, x, y) - p_\star(\Delta, x, y) \bigr)^2}{p_\star(\Delta, x, y)} \dd x \dd y \le C \Bigl( \lVert g \rVert^2_{L_2(\mathbb R^d)} + \Delta \lVert \nabla g \rVert^2_{L_2(\mathbb R^d)} \Bigr) .
+\end{equation*}
+\end{proposition}
+
+We prove Proposition~\ref{prop:chi-square} in Appendix~\ref{app:chi-square}, from Duhamel's formula for $p_a - p_\star$ and Gaussian bounds on the derivatives of $p_\star$.
+
+For an admissible triple with $\Delta 4^k \le 1$, \eqref{eq:kl} and \eqref{eq:hypotheses} give $\KL(\mathbf P_{a_J}, \mathbf P_{a_\star}) \le C NM \mathsf c^2 s$.
+
+\subsection{Lower bound of the minimax risk}
+
+If $NM$ is large enough and $\Delta \le c_{\mathrm s} (\log(NM)/NM)^{2/(d+2m)}$ for a suitable constant $c_{\mathrm s} > 0$, then (Theorem~\ref{thm:lower})
+\begin{equation}
+\label{eq:lower}
+\mathfrak R\bigl(\Sigma^m(R, L_0)\bigr) \ge c R^{\frac{2}{2m+1}} \Bigl( \frac{\log(NM)}{NM} \Bigr)^{\frac{2m}{2m+1}} .
+\end{equation}
+The condition on $\Delta$ holds for $N$ large when $\delta > 2/(d+2m-2)$, so that \eqref{eq:lower} gives Proposition~\ref{prop:one-sided}(i).
+
+To prove \eqref{eq:lower}, we take $\mathsf c^2 := c_{\mathrm{amp}} \log(NM)/(NM)$ for a constant $c_{\mathrm{amp}}$ chosen small enough, the largest $k$ such that $\mathsf c \, 2^{k(d/2+m)} \le c_{\mathrm{adm}}$, and $s := \lfloor \frac12 (R^2/\mathsf c^2)^{1/(2m+1)} \rfloor$. Every triple $(\mathsf c, k, J)$ with $J \subset \mathcal J_k$ and $|J| = s$ is then admissible, and the condition on $\Delta$ gives $\Delta 4^k \le 1$. A combinatorial lemma of Varshamov--Gilbert type (Lemma~\ref{lem:gv}) gives a family $\mathfrak J$ of such sets with $|J \mathbin{\triangle} J'| > s/2$ for distinct $J, J' \in \mathfrak J$ and $\log|\mathfrak J| \ge \frac s2 \log(|\mathcal J_k|/s)$. Since $2^{dk}$ is of the order of $\mathsf c^{-2d/(d+2m)}$, $s$ is of the order of $\mathsf c^{-2/(2m+1)}$ and $d \ge 2$, we obtain $\log|\mathfrak J| \ge c \, s \log(NM)$.
+
+By \eqref{eq:hypotheses}, two distinct hypotheses are at distance at least $2\mathsf r$ in $L_2(Q)$, with $\mathsf r^2 := \mathsf c^2 s/(8C_{\mathrm{hyp}})$. Since $\Delta 4^k \le 1$, $\KL(\mathbf P_{a_J}, \mathbf P_{a_\star}) \le C NM \mathsf c^2 s = C c_{\mathrm{amp}} s\log(NM) \le \frac{1}{16} \log|\mathfrak J|$. Fano's lemma \citep{Tsybakov2009} then gives $\max_J \mathbf P_{a_J}( \lVert \widetilde a - a_J \rVert_{L_2(Q)} \ge \mathsf r ) \ge \frac14$ for every estimator $\widetilde a$, where the maximum is over $J \in \mathfrak J \cup \{\varnothing\}$. Markov's inequality and \eqref{eq:reduction} give $\mathfrak R(\Sigma^m(R, L_0)) \ge c \, \mathsf c^2 s \ge c R^{2/(2m+1)} \mathsf c^{4m/(2m+1)}$, which is \eqref{eq:lower}.
+
+\subsection{Lower bound of the minimax risk when $d \ge 3$}
+
+Theorem~\ref{thm:floor} rests on two facts about a ball $B(y; r)$ with $r \le 1$. A path enters $B(y; r)$ before the time $T$ with probability at most $C_{\mathrm{hit}} r^{d-2}$ (Lemma~\ref{lem:hitting}). If two coefficients coincide outside $B(y; r)$, then the solutions of \eqref{eq:sde} that they define from the same Brownian motion and the same initial point coincide until the path enters the ball, by strong uniqueness. The total variation distance between the laws of the data under the two coefficients is therefore at most $NC_{\mathrm{hit}} r^{d-2}$ (Lemma~\ref{lem:coupling}).
+
+We take the smallest level $k$ such that the supports of the prewavelets of level $\boldsymbol k$ lie in balls of radius $r_k \le C2^{-k}$ with $NC_{\mathrm{hit}} r_k^{d-2} \le \frac12$, the amplitude $\mathsf c := c_{\mathrm{adm}} 2^{-k(d/2+m)}$, the integer $s := \lfloor \frac12 (R^2/\mathsf c^2)^{1/(2m+1)} \rfloor$, and a set $\mathcal J^1 \subset \mathcal J_k$ of $s$ indices whose prewavelets have disjoint supports. For $J \subset \mathcal J^1$ and $i \in \mathcal J^1 \setminus J$, the hypotheses $a_J$ and $a_{J \cup \{i\}}$ differ only on the support of $\psi_{\boldsymbol k, i}$, where their distance in $L_2$ is at least $c \, \mathsf c$, and the total variation distance between $\mathbf P_{a_J}$ and $\mathbf P_{a_{J \cup \{i\}}}$ is at most $\frac12$. Since the supports are disjoint, averaging over the $2^s$ subsets $J$ of $\mathcal J^1$, which is Assouad's argument, gives $\max_J \mathbb E_{a_J}[\lVert \widetilde a - a_J \rVert^2_{L_2(Q)}] \ge c \, s\mathsf c^2 \ge cR^{2/(2m+1)} 2^{-2km(d+2m)/(2m+1)}$. The minimality of $k$ gives $2^{-k} \ge cN^{-1/(d-2)}$, and \eqref{eq:reduction} then gives \eqref{eq:floor}. The complete proof is in Appendix~\ref{sec:floor}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section*{Organization of the appendices}
+Appendix~\ref{app:setting} fixes the notation and proves the auxiliary results on the setting, and Appendix~\ref{sec:main} complements the main results. Appendices~\ref{app:upper} and~\ref{app:lower} prove the upper and lower bounds, and the proofs of Theorems~\ref{thm:minimax} and~\ref{thm:floor}, of Proposition~\ref{prop:one-sided} and of Corollary~\ref{cor:l2} are in Appendices~\ref{sec:proof-minimax} and~\ref{sec:floor}. Appendices~\ref{app:analytic} to~\ref{app:gap} contain the analytic tools, the constructions of neural networks, the Gaussian estimates and auxiliary proofs.
+
+\input{app_setting}
+\input{app_complements}
+\input{app_upper}
+\input{app_lower}
+\input{app_analytic}
+\input{app_networks}
+\input{app_gauss}
+\input{app_aux}
+
+\end{document}
+\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}
